@@ -1,0 +1,51 @@
+.tablePageDemo {
+  :global {
+    // 工具列
+    .tablePageDemo-toolbar {
+      display: flex;
+      gap: 8rem;
+      align-items: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+      }
+    }
+
+    // 換頁鈕
+    .tablePageDemo-turn {
+      height: 28rem;
+      padding-inline: 12rem;
+      font-size: 11rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 16px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.35;
+      }
+    }
+
+    // 頁碼
+    .tablePageDemo-page {
+      font-size: 11rem;
+      font-variant-numeric: tabular-nums;
+      color: #6e6e73;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+  }
+}

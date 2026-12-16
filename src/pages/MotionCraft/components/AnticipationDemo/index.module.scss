@@ -1,0 +1,62 @@
+.anticipationDemo {
+  :global {
+    // 揭曉鈕
+    .anticipationDemo-replay {
+      height: 30rem;
+      padding-inline: 14rem;
+      font-size: 12rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 38px;
+        padding-inline: 18px;
+        font-size: 14px;
+        border-radius: 10px;
+      }
+    }
+
+    // 舞台
+    .anticipationDemo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 110rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 150px;
+      }
+    }
+
+    // 獎勵幣
+    .anticipationDemo-coin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72rem;
+      height: 72rem;
+      font-size: 15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #5a3500;
+      background: radial-gradient(
+        circle at 35% 30%,
+        #fff3b0 0%,
+        #f6c445 55%,
+        #d98e04 100%
+      );
+      border-radius: 50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 96px;
+        height: 96px;
+        font-size: 20px;
+      }
+    }
+  }
+}

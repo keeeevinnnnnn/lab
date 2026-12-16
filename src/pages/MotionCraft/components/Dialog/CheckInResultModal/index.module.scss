@@ -1,0 +1,136 @@
+// 簽到抽獎結果彈窗
+.checkInResultModal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 300rem;
+  padding-block: 20rem 18rem;
+  padding-inline: 16rem;
+  background: linear-gradient(180deg, #1c2340 0%, #11162b 100%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 14rem;
+
+  @media (min-width: $breakpoint-desktop) {
+    width: 360px;
+    padding-block: 24px 22px;
+    padding-inline: 20px;
+    border-radius: 16px;
+  }
+
+  :global {
+    // 標題
+    .checkInResultModal-title {
+      font-size: 22rem;
+      font-weight: 800;
+      color: #ffd25e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 26px;
+      }
+    }
+
+    // 副標
+    .checkInResultModal-subtitle {
+      margin-top: 6rem;
+      font-size: 12rem;
+      color: #c9cfe8;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-top: 8px;
+        font-size: 14px;
+      }
+    }
+
+    // 獎品框
+    .checkInResultModal-prize {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 90rem;
+      height: 90rem;
+      margin-top: 16rem;
+      background: #4a3a10;
+      border: 2px solid #ffd25e;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 110px;
+        height: 110px;
+        margin-top: 20px;
+        border-radius: 16px;
+      }
+    }
+
+    // Check-in 角標
+    .checkInResultModal-ribbon {
+      position: absolute;
+      top: -8rem;
+      right: -10rem;
+      padding-inline: 6rem;
+      font-size: 9rem;
+      font-weight: 700;
+      line-height: 16rem;
+      color: #0e1120;
+      background: #ffd25e;
+      border-radius: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: -10px;
+        right: -12px;
+        padding-inline: 8px;
+        font-size: 11px;
+        line-height: 20px;
+        border-radius: 10px;
+      }
+    }
+
+    // 獎品圖
+    .checkInResultModal-prizeIcon {
+      font-size: 44rem;
+      line-height: 1;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 54px;
+      }
+    }
+
+    // 獎勵值
+    .checkInResultModal-amount {
+      margin-top: 10rem;
+      font-size: 18rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffd25e;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-top: 12px;
+        font-size: 22px;
+      }
+    }
+
+    // Claim 鈕
+    .checkInResultModal-claim {
+      height: 38rem;
+      padding-inline: 28rem;
+      margin-top: 16rem;
+      font-size: 14rem;
+      font-weight: 700;
+      color: #0e1120;
+      cursor: pointer;
+      outline: none;
+      background: #ffd25e;
+      border: none;
+      border-radius: 19rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 44px;
+        padding-inline: 34px;
+        margin-top: 20px;
+        font-size: 16px;
+        border-radius: 22px;
+      }
+    }
+  }
+}

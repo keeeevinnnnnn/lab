@@ -1,0 +1,56 @@
+.frequencyDemo {
+  :global {
+    // 選項列
+    .frequencyDemo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+      outline: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 6px;
+      }
+    }
+
+    // 單個選項
+    .frequencyDemo-item {
+      position: relative;
+      height: 32rem;
+      padding-inline: 10rem;
+      font-size: 12rem;
+      color: #6e6e73;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 40px;
+        padding-inline: 14px;
+        font-size: 14px;
+        border-radius: 8px;
+      }
+
+      // 選中態
+      &--active {
+        font-weight: 600;
+        color: #fff;
+      }
+    }
+
+    // 選中底
+    .frequencyDemo-highlight {
+      position: absolute;
+      inset: 0;
+      background: #3860f5;
+      border-radius: inherit;
+    }
+
+    // 文字壓在選中底上
+    .frequencyDemo-label {
+      position: relative;
+    }
+  }
+}

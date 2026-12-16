@@ -1,0 +1,376 @@
+.missionListDemo {
+  :global {
+    // 工具列
+    .missionListDemo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 模擬投注鈕
+    .missionListDemo-bet {
+      height: 28rem;
+      padding-inline: 12rem;
+      font-size: 11rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      outline: none;
+      background: #1c1c1e;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 16px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+    }
+
+    // 重播鈕
+    .missionListDemo-replay {
+      height: 28rem;
+      padding-inline: 12rem;
+      font-size: 11rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 16px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+    }
+
+    // 看板 → 循環任務 → 任務列表，也是入帳飛行的定位上下文
+    .missionListDemo-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 16px;
+      }
+    }
+
+    // 入帳飛行的定位點
+    .missionListDemo-flight {
+      position: absolute;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    // 飛行中的獎勵 chip
+    .missionListDemo-flightChip {
+      display: inline-block;
+      padding-inline: 8rem;
+      font-size: 13rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 24rem;
+      color: #ffe36b;
+      white-space: nowrap;
+      background: rgb(40 8 4 / 85%);
+      border: 1px solid rgb(232 181 74 / 60%);
+      border-radius: 12rem;
+      transform: translate(-50%, -50%);
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-inline: 10px;
+        font-size: 16px;
+        line-height: 30px;
+        border-radius: 15px;
+      }
+    }
+
+    // 任務列表
+    .missionListDemo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+      }
+    }
+
+    // 任務卡
+    .missionListDemo-card {
+      position: relative;
+      padding-block: 10rem 12rem;
+      padding-inline: 12rem;
+      border: 1px solid rgb(232 181 74 / 45%);
+      border-radius: 10rem;
+      box-shadow: 0 6rem 16rem rgb(0 0 0 / 35%);
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-block: 12px 14px;
+        padding-inline: 16px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 35%);
+      }
+
+      // 充值任務
+      &--topUp {
+        background: linear-gradient(180deg, #1a6b3a 0%, #0f4a28 100%);
+      }
+
+      // 投注任務
+      &--bet {
+        background: linear-gradient(180deg, #8a1422 0%, #5a0912 100%);
+      }
+
+      // 已領取
+      &--claimed {
+        opacity: 0.55;
+        transition: opacity 0.3s linear;
+      }
+    }
+
+    // 等級 & 任務名 & 獎勵
+    .missionListDemo-head {
+      display: flex;
+      gap: 8rem;
+      align-items: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+      }
+    }
+
+    // 等級
+    .missionListDemo-level {
+      flex-shrink: 0;
+      padding-inline: 6rem;
+      font-size: 9rem;
+      font-weight: 700;
+      line-height: 16rem;
+      color: #5a1600;
+      background: linear-gradient(180deg, #ffe08a, #e8b54a);
+      border-radius: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-inline: 8px;
+        font-size: 11px;
+        line-height: 20px;
+        border-radius: 10px;
+      }
+    }
+
+    // 任務名
+    .missionListDemo-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 15px;
+      }
+    }
+
+    // 獎勵
+    .missionListDemo-rewards {
+      display: flex;
+      flex-shrink: 0;
+      gap: 6rem;
+      align-items: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 彩金
+    .missionListDemo-cash {
+      font-size: 13rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #ffe36b;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+      }
+    }
+
+    // PAROL
+    .missionListDemo-parol {
+      padding-inline: 6rem;
+      font-size: 10rem;
+      font-weight: 700;
+      line-height: 18rem;
+      color: #fff;
+      background: rgb(0 0 0 / 30%);
+      border-radius: 9rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-inline: 8px;
+        font-size: 12px;
+        line-height: 22px;
+        border-radius: 11px;
+      }
+    }
+
+    // 完成次數 & 當前 / 目標
+    .missionListDemo-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 8rem;
+      font-size: 10rem;
+      color: #d7f5df;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-top: 10px;
+        font-size: 12px;
+      }
+    }
+
+    // 當前 / 目標
+    .missionListDemo-amount {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    // 底列
+    .missionListDemo-bottom {
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      margin-top: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        margin-top: 8px;
+      }
+    }
+
+    // 軌道
+    .missionListDemo-track {
+      position: relative;
+      flex: 1;
+      height: 10rem;
+      overflow: hidden;
+      background: #072f16;
+      border: 1px solid rgb(232 181 74 / 40%);
+      border-radius: 999px;
+      box-shadow: 0 0 5px rgb(255 214 110 / 35%);
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 12px;
+      }
+    }
+
+    // 填充
+    .missionListDemo-fill {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    // 條紋：左外擴兩個 tile 給滾動用
+    .missionListDemo-stripes {
+      position: absolute;
+      inset: 0 0 0 -72px;
+      background: repeating-linear-gradient(
+          -45deg,
+          #1f9a46 0,
+          #1f9a46 11px,
+          #fffaf2 11px,
+          #fffaf2 12.6px,
+          #e3262f 12.6px,
+          #e3262f 20.4px,
+          #fffaf2 20.4px,
+          #fffaf2 22px,
+          #1f9a46 22px,
+          #1f9a46 25.456px
+        )
+        0 0 / 36px 36px;
+    }
+
+    // 高光：上亮下暗的圓柱感 & 內圈深綠描邊
+    .missionListDemo-gloss {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 55%) 0%,
+        rgb(255 255 255 / 18%) 35%,
+        rgb(255 255 255 / 0%) 50%,
+        rgb(0 0 0 / 12%) 70%,
+        rgb(0 0 0 / 35%) 100%
+      );
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgb(10 60 25 / 55%);
+    }
+
+    // 按鈕
+    .missionListDemo-btn {
+      flex-shrink: 0;
+      width: 64rem;
+      height: 28rem;
+      font-size: 11rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 84px;
+        height: 34px;
+        font-size: 13px;
+        border-radius: 17px;
+      }
+
+      // 可領取
+      &--claim {
+        color: #fff;
+        background: linear-gradient(180deg, #ff4452, #a8121f);
+        border: 1px solid rgb(255 255 255 / 35%);
+      }
+
+      // 進行中
+      &--progress {
+        color: #5a1600;
+        background: linear-gradient(180deg, #ffe08a, #e8b54a);
+      }
+
+      // 已領取
+      &--claimed {
+        color: #c9c9c9;
+        cursor: default;
+        background: #4a5a4e;
+      }
+
+      // 彈窗開著
+      &--busy {
+        cursor: default;
+        filter: saturate(0.4) brightness(0.8);
+      }
+    }
+  }
+}

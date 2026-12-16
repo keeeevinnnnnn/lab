@@ -1,0 +1,68 @@
+.closeButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40rem;
+  height: 40rem;
+  padding: 12rem;
+  cursor: pointer;
+  background-color: transparent;
+  border: unset;
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+.customContent {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+  // H5：彈窗比視窗高時由這層整體捲動。捲動不放在 <Dialog>：overflow 會裁掉凸出 Dialog 外框的關閉鈕與裝飾。
+  // 只開垂直捲動（x hidden、y auto）；水平明確 hidden，裝飾超出視窗寬度時才不會變成可左右拖曳。
+  // PC 由父頁面捲動 iframe，這層不接管。
+  @media (max-width: $breakpoint-desktop - 1px) {
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+// H5 垂直置中改用 auto margin：空間夠時上下平分＝置中；彈窗比視窗高時 auto margin 依 flexbox 規格歸 0，
+// 變成貼頂往下溢出，整段都捲得到。效果等同 align-items: safe center，但 safe 要 iOS 17.6+，這招全支援。
+// !important：彈窗普遍帶 style={{ marginTop: useTopOffset(...) }}，H5 回傳 0 是「不偏移、交給 CSS 置中」，
+// 但行內 margin-top: 0 會蓋掉一般宣告的 auto，彈窗變貼頂；H5 沒有其他行內 margin 來源，蓋掉不丟資訊。
+// :where() 讓特異度為 0：真有彈窗要在 H5 自訂 margin，class 裡寫 !important 就能蓋過這裡。
+@media (max-width: $breakpoint-desktop - 1px) {
+  :where(.customContent) > * {
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+  }
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+}

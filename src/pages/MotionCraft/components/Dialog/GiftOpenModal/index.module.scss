@@ -1,0 +1,241 @@
+// 開箱揭曉彈窗：無殼，去背禮盒直接懸在遮罩上
+.giftOpenModal {
+  position: relative;
+  width: 300rem;
+  cursor: pointer;
+
+  @media (min-width: $breakpoint-desktop) {
+    width: 380px;
+  }
+
+  :global {
+    // 禮盒舞台
+    .giftOpenModal-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 220rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 270px;
+      }
+    }
+
+    // 搖晃層：禮盒各層的共同原點
+    .giftOpenModal-shake {
+      position: relative;
+      width: 150rem;
+      height: 130rem;
+      transform-origin: 50% 100%;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 190px;
+        height: 160px;
+      }
+
+      // 等接口：搖晃
+      &--charging {
+        animation: giftOpenModal-shake 0.45s ease-in-out infinite;
+      }
+    }
+
+    // 盒口光暈
+    .giftOpenModal-glow {
+      position: absolute;
+      top: 18rem;
+      left: 50%;
+      width: 150rem;
+      height: 90rem;
+      margin-left: -75rem;
+      pointer-events: none;
+      background: radial-gradient(
+        50% 50% at 50% 50%,
+        rgb(255 240 170 / 90%) 0%,
+        rgb(255 214 110 / 40%) 45%,
+        rgb(255 214 110 / 0%) 100%
+      );
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 22px;
+        width: 190px;
+        height: 110px;
+        margin-left: -95px;
+      }
+    }
+
+    // 盒身：紅盒 & 金色直緞帶 & 上緣深色內壁
+    .giftOpenModal-body {
+      position: absolute;
+      inset: 44rem 14rem 0;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 42%,
+          #ffd25e 42%,
+          #ffd25e 58%,
+          transparent 58%
+        ),
+        linear-gradient(
+          180deg,
+          #5a0a10 0%,
+          #5a0a10 10%,
+          #e3262f 10%,
+          #a8121f 100%
+        );
+      border-radius: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        inset: 54px 18px 0;
+        border-radius: 8px;
+      }
+    }
+
+    // 盒蓋：略寬的紅蓋 & 蝴蝶結
+    .giftOpenModal-lid {
+      position: absolute;
+      inset: 30rem 6rem auto;
+      height: 28rem;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 42%,
+          #ffd25e 42%,
+          #ffd25e 58%,
+          transparent 58%
+        ),
+        linear-gradient(180deg, #ff5a62 0%, #c9202c 100%);
+      border-radius: 6rem;
+      transform-origin: 100% 100%;
+
+      @media (min-width: $breakpoint-desktop) {
+        inset: 36px 8px auto;
+        height: 34px;
+        border-radius: 8px;
+      }
+
+      // 蝴蝶結
+      &::before {
+        position: absolute;
+        top: -18rem;
+        left: 50%;
+        width: 44rem;
+        height: 22rem;
+        content: "";
+        background: #ffd25e;
+        border-radius: 50% / 60% 60% 40% 40%;
+        transform: translateX(-50%);
+
+        @media (min-width: $breakpoint-desktop) {
+          top: -22px;
+          width: 54px;
+          height: 27px;
+        }
+      }
+    }
+
+    // 火花
+    .giftOpenModal-spark {
+      position: absolute;
+      top: 40rem;
+      left: 50%;
+      width: 8rem;
+      height: 8rem;
+      margin-left: -4rem;
+      pointer-events: none;
+      background: #ffe36b;
+      border-radius: 50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 48px;
+        width: 10px;
+        height: 10px;
+        margin-left: -5px;
+      }
+    }
+
+    // 金額
+    .giftOpenModal-amount {
+      position: absolute;
+      top: 44rem;
+      right: 0;
+      left: 0;
+      font-size: 34rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 40rem;
+      color: #ffe36b;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: 0 2px 0 #7a2a0a;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 54px;
+        font-size: 42px;
+        line-height: 50px;
+      }
+    }
+
+    // PAROL
+    .giftOpenModal-parol {
+      position: absolute;
+      top: 88rem;
+      right: 0;
+      left: 0;
+      width: fit-content;
+      padding-inline: 10rem;
+      margin-inline: auto;
+      font-size: 13rem;
+      font-weight: 700;
+      line-height: 24rem;
+      color: #fff;
+      white-space: nowrap;
+      background: rgb(0 0 0 / 35%);
+      border: 1px solid rgb(232 181 74 / 60%);
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 108px;
+        padding-inline: 12px;
+        font-size: 15px;
+        line-height: 28px;
+        border-radius: 14px;
+      }
+    }
+
+    // 底部提示
+    .giftOpenModal-footer {
+      display: flex;
+      justify-content: center;
+      height: 18rem;
+      margin-top: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 22px;
+        margin-top: 16px;
+      }
+    }
+
+    // 提示文字
+    .giftOpenModal-hint {
+      font-size: 12rem;
+      color: #ffe6a8;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// 等接口：禮盒左右搖
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(giftOpenModal-shake) {
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(5deg) scale(1.04);
+  }
+}

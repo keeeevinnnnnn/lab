@@ -1,0 +1,279 @@
+.motionCraft {
+  min-height: 100vh;
+  padding-block: 12rem 40rem;
+  padding-inline: 16rem;
+  color: #1c1c1e;
+  background: #f4f4f5;
+
+  @media (min-width: $breakpoint-desktop) {
+    padding-block: 24px 96px;
+    padding-inline: 40px;
+  }
+
+  :global {
+    // 內容欄
+    .motionCraft-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 32px;
+        max-width: 1640px;
+        margin-inline: auto;
+      }
+    }
+
+    // 頁頭
+    .motionCraft-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    // 浮水印標題
+    .motionCraft-title {
+      align-self: stretch;
+      height: 38rem;
+      margin: 0;
+      overflow: hidden;
+      font-size: 46rem;
+      font-weight: 800;
+      line-height: 46rem;
+      color: #e8e8ea;
+      text-align: center;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+      border-bottom: 1px solid #e3e3e6;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 118px;
+        font-size: 144px;
+        line-height: 144px;
+      }
+    }
+
+    // 標語
+    .motionCraft-slogan {
+      margin-block: 20rem 0;
+      font-size: 15rem;
+      font-weight: 500;
+      line-height: 22rem;
+      color: #6e6e73;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-block: 40px 0;
+        font-size: 20px;
+        line-height: 30px;
+      }
+    }
+
+    // 參考站
+    .motionCraft-refs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18rem 12rem;
+      padding: 16rem;
+      background: #fafafa;
+      border: 1px solid #ebebed;
+      border-radius: 18rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+        padding: 28px;
+        border-radius: 24px;
+      }
+    }
+
+    // 分組標題
+    .motionCraft-refsTitle {
+      margin: 0;
+      font-size: 11rem;
+      font-weight: 500;
+      color: #a1a1a6;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 分組列表
+    .motionCraft-refsList {
+      display: flex;
+      flex-direction: column;
+      gap: 10rem;
+      padding: 0;
+      margin-block: 10rem 0;
+      list-style: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        margin-block: 14px 0;
+      }
+    }
+
+    // 單筆
+    .motionCraft-refsItem {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 3px;
+      }
+    }
+
+    // 站名
+    .motionCraft-refsLink {
+      font-size: 13rem;
+      font-weight: 500;
+      color: #1c1c1e;
+      text-decoration: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 說明
+    .motionCraft-refsNote {
+      font-size: 11rem;
+      line-height: 16rem;
+      color: #8e8e93;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+        line-height: 19px;
+      }
+    }
+
+    // 分類篩選
+    .motionCraft-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6rem;
+      justify-content: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 篩選項
+    .motionCraft-filterItem {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      height: 32rem;
+      padding-inline: 14rem;
+      font-size: 13rem;
+      font-weight: 500;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: #fff;
+      border: none;
+      border-radius: 999px;
+      transition: color 0.2s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 40px;
+        padding-inline: 18px;
+        font-size: 15px;
+      }
+
+      &--active {
+        color: #fff;
+      }
+    }
+
+    // 選中底
+    .motionCraft-filterIndicator {
+      position: absolute;
+      inset: 0;
+      background: #1c1c1e;
+      border-radius: inherit;
+    }
+
+    // 篩選名
+    .motionCraft-filterLabel {
+      position: relative;
+      align-self: center;
+    }
+
+    // 數量
+    .motionCraft-filterCount {
+      position: relative;
+      top: 6rem;
+      margin-left: 2rem;
+      font-size: 9rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.6;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 8px;
+        margin-left: 3px;
+        font-size: 11px;
+      }
+    }
+
+    // 卡片格
+    .motionCraft-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        align-items: start;
+      }
+    }
+
+    // 卡片
+    .motionCraft-card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 6rem;
+      background: #fafafa;
+      border: 1px solid #ebebed;
+      border-radius: 18rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding: 8px;
+        border-radius: 24px;
+      }
+    }
+
+    // 卡頭
+    .motionCraft-cardHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 6rem 10rem;
+      padding-inline: 8rem;
+      font-size: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-block: 8px 12px;
+        padding-inline: 12px;
+        font-size: 14px;
+      }
+    }
+
+    // 編號
+    .motionCraft-cardNo {
+      font-variant-numeric: tabular-nums;
+      color: #b4b4b8;
+    }
+
+    // 分類
+    .motionCraft-cardCategory {
+      font-weight: 500;
+      color: #6e6e73;
+    }
+  }
+}

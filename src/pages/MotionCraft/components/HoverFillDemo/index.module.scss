@@ -1,0 +1,73 @@
+.hoverFillDemo {
+  :global {
+    // 舞台
+    .hoverFillDemo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 110rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 150px;
+      }
+    }
+
+    // 觸發區
+    .hoverFillDemo-hit {
+      display: inline-flex;
+    }
+
+    // 箭頭鈕
+    .hoverFillDemo-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60rem;
+      height: 36rem;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      outline: none;
+      background: linear-gradient(180deg, #4290ff 0%, #2327f5 100%);
+      border: none;
+      border-radius: 20rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 72px;
+        height: 44px;
+        border-radius: 24px;
+      }
+    }
+
+    // 填色
+    .hoverFillDemo-fill {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 72rem;
+      height: 72rem;
+      background: linear-gradient(180deg, #6aa8ff 0%, #4448ff 100%);
+      border-radius: 50%;
+      translate: -50% -50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 88px;
+        height: 88px;
+      }
+    }
+
+    // 箭頭
+    .hoverFillDemo-arrow {
+      position: relative;
+      width: 16rem;
+      height: 16rem;
+      background: url("./images/btn-arrow.webp") center / 100% 100% no-repeat;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+}

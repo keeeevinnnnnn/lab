@@ -1,0 +1,303 @@
+.categoryTabsDemo {
+  :global {
+    // 工具列
+    .categoryTabsDemo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 候選選項
+    .categoryTabsDemo-option {
+      height: 28rem;
+      padding-inline: 10rem;
+      font-size: 11rem;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 14px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+
+      // 選中態
+      &--active {
+        font-weight: 600;
+        color: #fff;
+        background: #1c1c1e;
+      }
+    }
+
+    // 頁籤列
+    .categoryTabsDemo-tabs {
+      display: flex;
+      gap: 16rem;
+      align-items: center;
+      height: 56rem;
+      overflow: auto hidden;
+      touch-action: pan-x;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 16px;
+        height: 56px;
+      }
+    }
+
+    // 類別
+    .categoryTabsDemo-item {
+      position: relative;
+      display: flex;
+      flex-shrink: 0;
+      gap: 4rem;
+      align-items: center;
+      justify-content: center;
+      height: 36rem;
+      padding-block: 6rem;
+      padding-inline: 8rem;
+      cursor: pointer;
+      outline: none;
+      background: #e2edfa;
+      border: none;
+      border-radius: 18rem;
+      isolation: isolate;
+      transition: background-color 0.2s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 4px;
+        height: 36px;
+        padding-block: 6px;
+        padding-inline: 8px;
+        border-radius: 18px;
+      }
+
+      // 選中底
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background: linear-gradient(90deg, #2c79de 0%, #0a95f2 100%);
+        border-radius: inherit;
+        opacity: 0;
+        scale: 0.92;
+        transition:
+          opacity 0.2s ease-in,
+          scale 0.2s ease-in;
+      }
+
+      // 選中
+      &--active::before {
+        opacity: 1;
+        scale: 1;
+        transition:
+          opacity 0.25s linear,
+          scale 0.45s cubic-bezier(0.165, 0.84, 0.44, 1);
+      }
+    }
+
+    // PC hover 邊框光
+    .categoryTabsDemo-ring {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+
+      // 蓋住中間
+      &::after {
+        position: absolute;
+        inset: 2px;
+        content: "";
+        background: #e2edfa;
+        border-radius: inherit;
+      }
+    }
+
+    // 繞行的光
+    .categoryTabsDemo-ringLight {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 150%;
+      aspect-ratio: 1;
+      background: conic-gradient(
+        from 0deg,
+        rgb(44 121 222 / 0%) 75%,
+        #2c79de 100%
+      );
+      translate: -50% -50%;
+    }
+
+    // 全部圖示
+    .categoryTabsDemo-allIcon {
+      flex-shrink: 0;
+      width: 24rem;
+      height: 24rem;
+      background-color: #6d7693;
+      mask: url("./images/all.webp") center / 100% 100% no-repeat;
+      transition: background-color 0.3s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    // 全部圖示選中
+    .categoryTabsDemo-item--active .categoryTabsDemo-allIcon {
+      background-color: #fff;
+    }
+
+    // 類別名稱
+    .categoryTabsDemo-name {
+      font-size: 15rem;
+      font-weight: 600;
+      color: #6d7693;
+      white-space: nowrap;
+      transition:
+        color 0.3s ease-out,
+        text-shadow 0.3s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+      }
+    }
+
+    // 類別名稱選中
+    .categoryTabsDemo-item--active .categoryTabsDemo-name {
+      color: #fff;
+      text-shadow: 0 1rem 3rem rgb(20 14 20 / 60%);
+
+      @media (min-width: $breakpoint-desktop) {
+        text-shadow: 0 1px 3px rgb(20 14 20 / 60%);
+      }
+    }
+
+    // 只有滑鼠才有 hover
+    @media (hover: hover) and (pointer: fine) {
+      // 底色加深
+      .categoryTabsDemo-tabs--bg
+        .categoryTabsDemo-item:not(.categoryTabsDemo-item--active):hover {
+        background-color: #cfe0f6;
+      }
+
+      // 邊框光亮起
+      .categoryTabsDemo-tabs--ring
+        .categoryTabsDemo-item:not(.categoryTabsDemo-item--active):hover
+        .categoryTabsDemo-ring {
+        opacity: 1;
+      }
+
+      // 光開始繞
+      .categoryTabsDemo-tabs--ring
+        .categoryTabsDemo-item:not(.categoryTabsDemo-item--active):hover
+        .categoryTabsDemo-ringLight {
+        animation: categoryTabsDemo-ringSpin 3s linear infinite;
+      }
+    }
+  }
+}
+
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(categoryTabsDemo-ringSpin) {
+  0% {
+    rotate: 0deg;
+  }
+
+  5% {
+    rotate: 7.5deg;
+  }
+
+  10% {
+    rotate: 16.3deg;
+  }
+
+  15% {
+    rotate: 29.1deg;
+  }
+
+  20% {
+    rotate: 51.2deg;
+  }
+
+  25% {
+    rotate: 90deg;
+  }
+
+  30% {
+    rotate: 128.8deg;
+  }
+
+  35% {
+    rotate: 150.9deg;
+  }
+
+  40% {
+    rotate: 163.7deg;
+  }
+
+  45% {
+    rotate: 172.5deg;
+  }
+
+  50% {
+    rotate: 180deg;
+  }
+
+  55% {
+    rotate: 187.5deg;
+  }
+
+  60% {
+    rotate: 196.3deg;
+  }
+
+  65% {
+    rotate: 209.1deg;
+  }
+
+  70% {
+    rotate: 231.2deg;
+  }
+
+  75% {
+    rotate: 270deg;
+  }
+
+  80% {
+    rotate: 308.8deg;
+  }
+
+  85% {
+    rotate: 330.9deg;
+  }
+
+  90% {
+    rotate: 343.7deg;
+  }
+
+  95% {
+    rotate: 352.5deg;
+  }
+
+  100% {
+    rotate: 360deg;
+  }
+}

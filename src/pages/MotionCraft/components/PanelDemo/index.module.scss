@@ -1,0 +1,153 @@
+.panelDemo {
+  :global {
+    // tab 列
+    .panelDemo-tabs {
+      display: flex;
+      height: 34rem;
+      padding-block: 4rem;
+      padding-inline: 4rem;
+      background: #f2f2f4;
+      border-radius: 17rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        max-width: 420px;
+        height: 44px;
+        padding-block: 5px;
+        padding-inline: 5px;
+        border-radius: 22px;
+      }
+    }
+
+    // 單個 tab
+    .panelDemo-tab {
+      position: relative;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      font-size: 12rem;
+      font-weight: 500;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      transition: color 0.2s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+
+      // 選中態
+      &--active {
+        font-weight: 600;
+        color: #fff;
+      }
+    }
+
+    // 選中膠囊
+    .panelDemo-indicator {
+      position: absolute;
+      inset: 0;
+      background: #3860f5;
+      border-radius: 13rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        border-radius: 17px;
+      }
+    }
+
+    // 文字壓在膠囊上
+    .panelDemo-tabLabel {
+      position: relative;
+    }
+
+    // 面板舞台
+    .panelDemo-stage {
+      position: relative;
+      height: 120rem;
+      overflow: hidden;
+      border-radius: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 160px;
+        border-radius: 10px;
+      }
+    }
+
+    // 底色層容器
+    .panelDemo-bgs {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      isolation: isolate;
+    }
+
+    // 底色層
+    .panelDemo-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+
+      &--0 {
+        background: linear-gradient(135deg, #2f55e8 0%, #5b7dff 100%);
+      }
+
+      &--1 {
+        background: linear-gradient(135deg, #9b3fe0 0%, #c86bff 100%);
+      }
+
+      &--2 {
+        background: linear-gradient(135deg, #0f8f6c 0%, #5ce0a1 100%);
+      }
+    }
+
+    // 單塊面板
+    .panelDemo-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10rem;
+      padding-block: 12rem;
+      padding-inline: 12rem;
+      border-radius: inherit;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        padding-block: 16px;
+        padding-inline: 16px;
+      }
+    }
+
+    // 面板標題
+    .panelDemo-panelTitle {
+      font-size: 14rem;
+      font-weight: 600;
+      color: #fff;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 18px;
+      }
+    }
+
+    // 假文字行
+    .panelDemo-panelLine {
+      width: 70%;
+      height: 8rem;
+      background: rgb(255 255 255 / 35%);
+      border-radius: 4rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 10px;
+        border-radius: 5px;
+      }
+
+      &:last-child {
+        width: 45%;
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+// 簽到抽獎九宮格彈窗
+.lotteryModal {
+  position: relative;
+  width: 300rem;
+  padding-block: 18rem 16rem;
+  padding-inline: 16rem;
+  background: linear-gradient(180deg, #1c2340 0%, #11162b 100%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 14rem;
+
+  @media (min-width: $breakpoint-desktop) {
+    width: 360px;
+    padding-block: 22px 20px;
+    padding-inline: 20px;
+    border-radius: 16px;
+  }
+
+  :global {
+    // 標題
+    .lotteryModal-title {
+      font-size: 16rem;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 20px;
+      }
+    }
+
+    // 九宮格
+    .lotteryModal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8rem;
+      margin-top: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        margin-top: 18px;
+      }
+    }
+
+    // 獎品格
+    .lotteryModal-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+      background: #242a45;
+      border: 2px solid transparent;
+      border-radius: 10rem;
+      transition: border-color 0.1s linear;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 5px;
+        border-radius: 12px;
+      }
+
+      // 跑燈亮到這格 & 中獎格：同一組邊框與光暈，底色不動（正式版換成切圖邊框層）
+      &--active,
+      &--winner {
+        border-color: #ffd25e;
+        box-shadow: 0 0 10rem rgb(255 210 94 / 60%);
+
+        @media (min-width: $breakpoint-desktop) {
+          box-shadow: 0 0 12px rgb(255 210 94 / 60%);
+        }
+      }
+
+      // 拖尾：剛走過的上一格留半亮邊框
+      &--trail {
+        border-color: rgb(255 210 94 / 45%);
+      }
+    }
+
+    // 獎品圖
+    .lotteryModal-prizeIcon {
+      font-size: 24rem;
+      line-height: 1;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 30px;
+      }
+    }
+
+    // 獎品名
+    .lotteryModal-prizeLabel {
+      font-size: 10rem;
+      line-height: 12rem;
+      color: #c9cfe8;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 12px;
+        line-height: 14px;
+      }
+    }
+
+    // 底部
+    .lotteryModal-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10rem;
+      align-items: center;
+      margin-top: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        margin-top: 16px;
+      }
+    }
+
+    // 狀態文字
+    .lotteryModal-status {
+      height: 16rem;
+      font-size: 12rem;
+      line-height: 16rem;
+      color: #c9cfe8;
+      text-align: center;
+
+      p {
+        margin: 0;
+      }
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 20px;
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+
+    // 狀態文字裡的獎品名
+    .lotteryModal-statusPrize {
+      font-weight: 700;
+      color: #ffd25e;
+    }
+
+    // Draw / Collect 鈕：只定尺寸，兩張按鈕面疊在裡面
+    .lotteryModal-btn {
+      position: relative;
+      width: 150rem;
+      height: 38rem;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 180px;
+        height: 44px;
+      }
+
+      // 待按：呼吸引導，獨立 scale 屬性不跟 framer 的 transform 打架
+      &--breathe {
+        animation: lotteryModal-breathe 1.6s ease-in-out infinite;
+      }
+
+      // 轉動中
+      &--busy {
+        cursor: default;
+        filter: saturate(0.4) brightness(0.7);
+      }
+    }
+
+    // 按鈕面（正式版換成 Draw / Collect 兩張圖）
+    .lotteryModal-btnFace {
+      position: absolute;
+      inset: 0;
+      font-size: 14rem;
+      font-weight: 700;
+      line-height: 38rem;
+      color: #0e1120;
+      text-align: center;
+      border-radius: 19rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+        line-height: 44px;
+        border-radius: 22px;
+      }
+
+      // Draw 面
+      &--draw {
+        background: #ffd25e;
+      }
+
+      // Collect 面
+      &--collect {
+        color: #fff;
+        background: linear-gradient(180deg, #ff8a4c 0%, #e0541f 100%);
+      }
+    }
+
+    // 關閉鈕
+    .lotteryModal-close {
+      position: absolute;
+      top: 8rem;
+      right: 8rem;
+      width: 28rem;
+      height: 28rem;
+      font-size: 18rem;
+      line-height: 1;
+      color: #9aa3c7;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 10px;
+        right: 10px;
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+      }
+    }
+  }
+}
+
+// 按鈕呼吸
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(lotteryModal-breathe) {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.05;
+  }
+}

@@ -1,0 +1,237 @@
+// 循環任務區塊
+.cycleMission {
+  padding-block: 10rem 12rem;
+  padding-inline: 12rem;
+  background: linear-gradient(180deg, #fbe9b0 0%, #e9be5c 55%, #c98f2a 100%);
+  border: 2px solid #8a5a12;
+  border-radius: 12rem;
+
+  @media (min-width: $breakpoint-desktop) {
+    padding-block: 14px 16px;
+    padding-inline: 16px;
+    border-radius: 14px;
+  }
+
+  :global {
+    // 標題
+    .cycleMission-title {
+      display: flex;
+      gap: 8rem;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 8rem;
+      margin: 0;
+      font-size: 15rem;
+      font-weight: 800;
+      color: #8a1422;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgb(138 20 34 / 35%);
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        padding-bottom: 10px;
+        font-size: 19px;
+      }
+    }
+
+    // 金色星點
+    .cycleMission-star {
+      font-size: 0.75em;
+      color: #b8801f;
+    }
+
+    // 任務名 & 每輪獎勵
+    .cycleMission-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-top: 12px;
+      }
+    }
+
+    // 任務名
+    .cycleMission-name {
+      display: flex;
+      gap: 6rem;
+      align-items: center;
+      font-size: 14rem;
+      font-weight: 700;
+      color: #3a2206;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+        font-size: 17px;
+      }
+    }
+
+    // 每輪獎勵
+    .cycleMission-prize {
+      display: flex;
+      gap: 6rem;
+      align-items: center;
+      font-size: 14rem;
+      font-weight: 800;
+      color: #8a1422;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+        font-size: 17px;
+      }
+    }
+
+    // 進度卡 & Bet 鈕
+    .cycleMission-body {
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      margin-top: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        margin-top: 12px;
+      }
+    }
+
+    // 進度卡
+    .cycleMission-task {
+      flex: 1;
+      min-width: 0;
+      padding-block: 8rem 10rem;
+      padding-inline: 10rem;
+      background: linear-gradient(180deg, #4a1a06 0%, #2a0c02 100%);
+      border: 1px solid rgb(255 224 138 / 45%);
+      border-radius: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-block: 10px 12px;
+        padding-inline: 12px;
+        border-radius: 12px;
+      }
+    }
+
+    // 完成輪數 & 當前 / 目標
+    .cycleMission-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8rem;
+      font-size: 11rem;
+      color: #ffe6a8;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+    }
+
+    // 完成輪數
+    .cycleMission-done {
+      font-weight: 600;
+    }
+
+    // 輪數數字
+    .cycleMission-times {
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    // 當前 / 目標
+    .cycleMission-amount {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    // 軌道
+    .cycleMission-track {
+      position: relative;
+      height: 10rem;
+      overflow: hidden;
+      background: #1a0802;
+      border: 1px solid rgb(232 181 74 / 40%);
+      border-radius: 999px;
+      box-shadow: 0 0 5px rgb(255 214 110 / 35%);
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 12px;
+      }
+    }
+
+    // 填充
+    .cycleMission-fill {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    // 條紋：左外擴兩個 tile 給滾動用
+    .cycleMission-stripes {
+      position: absolute;
+      inset: 0 0 0 -72px;
+      background: repeating-linear-gradient(
+          -45deg,
+          #1f9a46 0,
+          #1f9a46 11px,
+          #fffaf2 11px,
+          #fffaf2 12.6px,
+          #e3262f 12.6px,
+          #e3262f 20.4px,
+          #fffaf2 20.4px,
+          #fffaf2 22px,
+          #1f9a46 22px,
+          #1f9a46 25.456px
+        )
+        0 0 / 36px 36px;
+    }
+
+    // 高光：上亮下暗的圓柱感 & 內圈深綠描邊
+    .cycleMission-gloss {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 55%) 0%,
+        rgb(255 255 255 / 18%) 35%,
+        rgb(255 255 255 / 0%) 50%,
+        rgb(0 0 0 / 12%) 70%,
+        rgb(0 0 0 / 35%) 100%
+      );
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgb(10 60 25 / 55%);
+    }
+
+    // Bet 鈕
+    .cycleMission-bet {
+      flex-shrink: 0;
+      width: 64rem;
+      height: 40rem;
+      font-size: 14rem;
+      font-style: italic;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      outline: none;
+      background: linear-gradient(
+        180deg,
+        #ff5a62 0%,
+        #d4202e 55%,
+        #9c0d18 100%
+      );
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 20rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 84px;
+        height: 48px;
+        font-size: 17px;
+        border-radius: 24px;
+      }
+    }
+  }
+}

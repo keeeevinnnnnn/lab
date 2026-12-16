@@ -1,0 +1,103 @@
+.easeDemo {
+  :global {
+    // 工具列
+    .easeDemo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 選項
+    .easeDemo-option {
+      height: 28rem;
+      padding-inline: 10rem;
+      font-size: 11rem;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 14px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+
+      // 選中態
+      &--active {
+        font-weight: 600;
+        color: #fff;
+        background: #1c1c1e;
+      }
+    }
+
+    // 重播鈕
+    .easeDemo-replay {
+      height: 28rem;
+      padding-inline: 12rem;
+      font-size: 11rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 16px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+    }
+
+    // 獎勵卡
+    .easeDemo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+      padding-block: 14rem;
+      padding-inline: 12rem;
+      background: linear-gradient(135deg, #eef1fe 0%, #f6f7fb 100%);
+      border: 1px solid #e5e5ea;
+      border-radius: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 6px;
+        padding-block: 20px;
+        padding-inline: 18px;
+        border-radius: 12px;
+      }
+    }
+
+    // 標題
+    .easeDemo-title {
+      font-size: 11rem;
+      color: #6e6e73;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 金額
+    .easeDemo-amount {
+      font-size: 20rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #1c1c1e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 28px;
+      }
+    }
+  }
+}

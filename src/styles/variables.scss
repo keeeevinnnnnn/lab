@@ -1,0 +1,18 @@
+// 断点变量
+$breakpoint-small: 375px;
+$breakpoint-medium: 414px;
+$breakpoint-large: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-large-desktop: 1440px;
+
+/* ===== 动画时间 ===== */
+$transition-fast: 0.2s;
+$transition-normal: 0.3s;
+$transition-slow: 0.5s;
+
+/* ===== 尺寸变量 ===== */
+$container-max-width: 100%;
+$container-min-width: 320px;
+$container-default-width: 390px;
+$container-desktop-width: 1200px; // PC端内容区宽度

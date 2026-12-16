@@ -1,0 +1,258 @@
+// 簽到進程：日格列外框，兩端掛箭頭
+.checkInStrip {
+  position: relative;
+
+  :global {
+    // 上一天 / 下一天箭頭
+    .checkInStrip-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 1;
+      width: 22rem;
+      height: 22rem;
+      margin-top: -7rem;
+      font-size: 16rem;
+      line-height: 1;
+      color: #0e1120;
+      cursor: pointer;
+      outline: none;
+      background: #ffd25e;
+      border: none;
+      border-radius: 50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 26px;
+        height: 26px;
+        margin-top: -8px;
+        font-size: 18px;
+      }
+
+      &--prev {
+        left: 0;
+      }
+
+      &--next {
+        right: 0;
+      }
+    }
+
+    // 橫向滾動的日格列
+    .checkInStrip-list {
+      display: flex;
+      gap: 5rem;
+      padding-block: 14rem 6rem;
+      padding-inline: 26rem;
+      margin: 0;
+      overflow: auto hidden;
+      touch-action: pan-x;
+      list-style: none;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 6px;
+        padding-block: 18px 8px;
+        padding-inline: 30px;
+      }
+    }
+
+    // 單格
+    .checkInStrip-cell {
+      position: relative;
+      flex: 0 0 54rem;
+      height: 72rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, #00624b 0%, #0b443b 100%);
+      border: 1px solid rgb(255 255 255 / 45%);
+      border-radius: 6rem;
+      transform-origin: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        flex-basis: 60px;
+        height: 80px;
+        border-radius: 7px;
+      }
+
+      // 已簽：整格轉暗
+      &--signed {
+        opacity: 0.4;
+      }
+
+      // 今天：鈴鐺要掛在格外
+      &--today {
+        overflow: visible;
+        border-color: #fff;
+      }
+
+      // 今天還沒抽，可點
+      &--open {
+        cursor: pointer;
+      }
+    }
+
+    // 今天金底
+    .checkInStrip-gold {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffe46a 0%, #ffd632 100%);
+      border-radius: inherit;
+      box-shadow: 0 0 6rem #ffd400;
+
+      @media (min-width: $breakpoint-desktop) {
+        box-shadow: 0 0 8px #ffd400;
+      }
+    }
+
+    // 日期
+    .checkInStrip-day {
+      position: relative;
+      display: block;
+      padding-top: 5rem;
+      font-size: 11rem;
+      font-weight: 500;
+      line-height: 14rem;
+      color: #fff;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-top: 6px;
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+
+    // 今天的字換深紅
+    .checkInStrip-cell--today .checkInStrip-day,
+    .checkInStrip-cell--today .checkInStrip-amount {
+      font-weight: 600;
+      color: #a11c28;
+    }
+
+    // 獎勵圖槽：金幣與抽到的獎疊在同一格
+    .checkInStrip-iconSlot {
+      position: relative;
+      display: block;
+      height: 20rem;
+      margin-top: 6rem;
+      perspective: 300px;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 22px;
+        margin-top: 7px;
+      }
+    }
+
+    // 獎勵圖
+    .checkInStrip-coin {
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      width: 26rem;
+      height: 18rem;
+      margin-left: -13rem;
+      background: linear-gradient(135deg, #ffe27a 0%, #e59b1c 100%);
+      border-radius: 4rem;
+      transform: rotate(-12deg);
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 30px;
+        height: 20px;
+        margin-left: -15px;
+        border-radius: 5px;
+      }
+    }
+
+    // 抽到的獎
+    .checkInStrip-prize {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      font-size: 18rem;
+      line-height: 20rem;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 20px;
+        line-height: 22px;
+      }
+    }
+
+    // 金額
+    .checkInStrip-amount {
+      position: relative;
+      display: block;
+      margin-top: 5rem;
+      font-size: 10rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 12rem;
+      color: #fff;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-top: 6px;
+        font-size: 11px;
+        line-height: 14px;
+      }
+    }
+
+    // 已簽勾章
+    .checkInStrip-stamp {
+      position: absolute;
+      top: 28rem;
+      left: 50%;
+      width: 16rem;
+      height: 16rem;
+      margin-left: -8rem;
+      background: #5ce0a1;
+      border: 1px solid #fff;
+      border-radius: 50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: 31px;
+        width: 18px;
+        height: 18px;
+        margin-left: -9px;
+      }
+
+      // 今天抽完：掛右上角
+      &--corner {
+        top: -4rem;
+        right: -4rem;
+        left: auto;
+        width: 14rem;
+        height: 14rem;
+        margin-left: 0;
+
+        @media (min-width: $breakpoint-desktop) {
+          top: -5px;
+          right: -5px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    // 今天鈴鐺
+    .checkInStrip-bell {
+      position: absolute;
+      top: -12rem;
+      left: 50%;
+      width: 20rem;
+      height: 20rem;
+      margin-left: -10rem;
+      background: radial-gradient(circle at 40% 35%, #fff2a8 0%, #d99a1e 70%);
+      border-radius: 50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: -14px;
+        width: 22px;
+        height: 22px;
+        margin-left: -11px;
+      }
+    }
+  }
+}

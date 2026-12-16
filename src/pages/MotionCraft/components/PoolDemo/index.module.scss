@@ -1,0 +1,37 @@
+.poolDemo {
+  :global {
+    // 重播鈕
+    .poolDemo-replay {
+      height: 28rem;
+      padding-inline: 12rem;
+      font-size: 11rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 16px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+    }
+
+    // 獎池列表
+    .poolDemo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12rem;
+      max-width: 360rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 16px;
+        max-width: 420px;
+      }
+    }
+  }
+}

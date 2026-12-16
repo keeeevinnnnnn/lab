@@ -1,0 +1,5 @@
+allowBuilds:
+  "@parcel/watcher": true
+# 跟 webview-pages 鎖定的版本一致：3.2 起多了 pathLength，會跟 framer-motion 11.11 的 style 型別衝突
+overrides:
+  csstype: 3.1.3

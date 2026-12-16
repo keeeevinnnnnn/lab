@@ -1,0 +1,112 @@
+// 看板：整張底圖佔位（正式版換 url()），裡面全部絕對定位
+.rewardBoard {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 380 / 260;
+  background: linear-gradient(180deg, #b01f2e 0%, #7a0c16 55%, #4e0810 100%);
+  border: 2px solid #e8b54a;
+  border-radius: 12rem;
+
+  @media (min-width: $breakpoint-desktop) {
+    height: 300px;
+    aspect-ratio: auto;
+    border-radius: 14px;
+  }
+
+  :global {
+    // 吉祥物佔位
+    .rewardBoard-mascot {
+      position: absolute;
+      top: 16%;
+      left: 5%;
+      font-size: 64rem;
+      line-height: 1;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 96px;
+      }
+    }
+
+    // 標題
+    .rewardBoard-title {
+      position: absolute;
+      top: 4%;
+      left: 0;
+      width: 100%;
+      margin: 0;
+      font-size: 14rem;
+      font-weight: 800;
+      color: #ffe36b;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 20px;
+      }
+    }
+
+    // 數字欄
+    .rewardBoard-field {
+      position: absolute;
+      right: 5%;
+      left: 34%;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 4px;
+      }
+
+      // 今日已領彩金
+      &--cash {
+        top: 18%;
+      }
+
+      // PAROL 總量
+      &--parol {
+        top: 37%;
+      }
+    }
+
+    // 欄名
+    .rewardBoard-label {
+      font-size: 10rem;
+      font-style: italic;
+      color: #ffe6a8;
+      white-space: nowrap;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 數值
+    .rewardBoard-value {
+      align-self: flex-start;
+      padding-inline: 10rem;
+      font-size: 14rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 22rem;
+      color: #ffe36b;
+      background: rgb(0 0 0 / 35%);
+      border: 1px solid rgb(232 181 74 / 60%);
+      border-radius: 11rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-inline: 12px;
+        font-size: 18px;
+        line-height: 30px;
+        border-radius: 15px;
+      }
+    }
+
+    // 簽到進程：貼在底圖下半
+    .rewardBoard-checkIn {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+  }
+}

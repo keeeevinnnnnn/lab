@@ -1,0 +1,87 @@
+.springDemo {
+  :global {
+    // 彈性選項列
+    .springDemo-bounces {
+      display: flex;
+      gap: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 彈性選項
+    .springDemo-bounce {
+      height: 28rem;
+      padding-inline: 10rem;
+      font-size: 11rem;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 14px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+
+      // 選中態
+      &--active {
+        font-weight: 600;
+        color: #fff;
+        background: #1c1c1e;
+      }
+    }
+
+    // 軌道
+    .springDemo-track {
+      position: relative;
+      display: flex;
+      height: 36rem;
+      background: #f2f2f4;
+      border-radius: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 48px;
+        border-radius: 10px;
+      }
+    }
+
+    // 滑塊
+    .springDemo-knob {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 25%;
+      height: 100%;
+      background: #3860f5;
+      border-radius: inherit;
+    }
+
+    // 格位
+    .springDemo-slot {
+      position: relative;
+      flex: 1;
+      font-size: 12rem;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 15px;
+      }
+
+      // 選中態
+      &--active {
+        font-weight: 600;
+        color: #fff;
+      }
+    }
+  }
+}

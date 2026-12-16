@@ -1,0 +1,57 @@
+@use "normalize.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  // font-size 不寫在這裡：由 JS 依 viewport 寬度寫進 inline style
+  // （手機 100vw / 390 等比縮放、桌機固定 1rem = 1px）
+  // 來源：src/utils/rwd.ts 的 applyRootFontSize，進入點在 src/main.tsx
+  // 全局砍 iOS/Android 點擊瞬間高亮
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter Variable", sans-serif;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li,
+button,
+input,
+th,
+td {
+  padding: 0;
+  margin: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

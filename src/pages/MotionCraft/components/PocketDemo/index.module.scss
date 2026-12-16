@@ -1,0 +1,254 @@
+.pocketDemo {
+  :global {
+    // 舞台
+    .pocketDemo-stage {
+      position: relative;
+      width: 200rem;
+      height: 330rem;
+      margin-inline: auto;
+      overflow: hidden;
+      background: #0b0b0d;
+      border-radius: 24rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 220px;
+        height: 364px;
+        border-radius: 24px;
+      }
+    }
+
+    // 表單
+    .pocketDemo-form {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24rem 16rem 16rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding: 24px 16px 16px;
+      }
+    }
+
+    // 表單標題
+    .pocketDemo-formTitle {
+      font-size: 15rem;
+      font-weight: 600;
+      color: #fff;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+      }
+    }
+
+    // 建立鈕
+    .pocketDemo-create {
+      height: 36rem;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #0b0b0d;
+      cursor: pointer;
+      outline: none;
+      background: #fff;
+      border: none;
+      border-radius: 18rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 40px;
+        font-size: 14px;
+        border-radius: 20px;
+      }
+    }
+
+    // 卡片
+    .pocketDemo-card {
+      position: absolute;
+      inset: 0;
+    }
+
+    // 卡面
+    .pocketDemo-body {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40rem 16rem 16rem;
+      background: linear-gradient(
+        180deg,
+        #6b5a7a 0%,
+        #e8823c 36%,
+        #3a241a 46%,
+        #1c1614 100%
+      );
+      border-radius: 24rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding: 44px 16px 16px;
+        border-radius: 24px;
+      }
+    }
+
+    // 卡面散掉
+    .pocketDemo-card--closing .pocketDemo-body {
+      mask-image: linear-gradient(90deg, transparent 45%, #000 55%);
+      mask-repeat: no-repeat;
+      mask-position: 100% 0;
+      mask-size: 220% 100%;
+      animation: pocketDemo-wipe 0.9s linear 0.75s both;
+    }
+
+    // 名稱
+    .pocketDemo-name {
+      font-size: 12rem;
+      color: rgb(255 255 255 / 80%);
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 金額
+    .pocketDemo-amount {
+      margin-top: 4rem;
+      font-size: 28rem;
+      font-weight: 700;
+      color: #fff;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-top: 4px;
+        font-size: 30px;
+      }
+    }
+
+    // 列表
+    .pocketDemo-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8rem;
+      width: 100%;
+      margin-top: auto;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 列
+    .pocketDemo-row {
+      padding: 10rem 12rem;
+      font-size: 12rem;
+      color: rgb(255 255 255 / 85%);
+      background: rgb(255 255 255 / 8%);
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding: 10px 12px;
+        font-size: 13px;
+        border-radius: 12px;
+      }
+    }
+
+    // 關閉鈕
+    .pocketDemo-close {
+      width: 100%;
+      height: 36rem;
+      margin-top: 12rem;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      outline: none;
+      background: rgb(255 255 255 / 16%);
+      border: none;
+      border-radius: 18rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 40px;
+        margin-top: 12px;
+        font-size: 14px;
+        border-radius: 20px;
+      }
+    }
+
+    // 沙
+    .pocketDemo-sand {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 45%,
+        #000 50%,
+        transparent 54%
+      );
+      mask-repeat: no-repeat;
+      mask-position: 100% 0;
+      mask-size: 220% 100%;
+    }
+
+    // 沙跟著掃
+    .pocketDemo-card--closing .pocketDemo-sand {
+      animation: pocketDemo-wipe 0.9s linear 0.75s both;
+    }
+
+    // 沙粒
+    .pocketDemo-sandGrain {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        #c9b8d8 0%,
+        #ffb878 36%,
+        #a07c66 46%,
+        #7a6a62 100%
+      );
+      opacity: 0;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mask-size: 160px 160px;
+    }
+
+    // 沙粒飄散
+    .pocketDemo-card--closing .pocketDemo-sandGrain {
+      animation: pocketDemo-sandDrift 1.5s ease-out 0.75s both;
+    }
+  }
+}
+
+// 由左掃到右
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(pocketDemo-wipe) {
+  from {
+    mask-position: 100% 0;
+  }
+
+  to {
+    mask-position: 0% 0;
+  }
+}
+
+// 沙粒亮起後飄散淡掉
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(pocketDemo-sandDrift) {
+  0% {
+    opacity: 0;
+    scale: 1;
+    translate: 0 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 1.05;
+    translate: -3% -2%;
+  }
+}

@@ -2,8 +2,8 @@
   min-height: 100vh;
   padding-block: 12rem 40rem;
   padding-inline: 16rem;
-  color: #1c1c1e;
-  background: #f4f4f5;
+  color: var(--ui-text);
+  background: var(--ui-page-bg);
 
   @media (min-width: $breakpoint-desktop) {
     padding-block: 24px 96px;
@@ -40,11 +40,11 @@
       font-size: 46rem;
       font-weight: 800;
       line-height: 46rem;
-      color: #e8e8ea;
+      color: var(--ui-line);
       text-align: center;
       letter-spacing: -0.04em;
       white-space: nowrap;
-      border-bottom: 1px solid #e3e3e6;
+      border-bottom: 1px solid var(--ui-line);
 
       @media (min-width: $breakpoint-desktop) {
         height: 118px;
@@ -59,7 +59,7 @@
       font-size: 15rem;
       font-weight: 500;
       line-height: 22rem;
-      color: #6e6e73;
+      color: var(--ui-text-2);
       text-align: center;
 
       @media (min-width: $breakpoint-desktop) {
@@ -75,9 +75,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18rem 12rem;
       padding: 16rem;
-      background: #fafafa;
-      border: 1px solid #ebebed;
+      background: var(--ui-card-bg);
+      border: 1px solid transparent;
       border-radius: 18rem;
+      box-shadow: var(--ui-card-shadow);
 
       @media (min-width: $breakpoint-desktop) {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -92,7 +93,7 @@
       margin: 0;
       font-size: 11rem;
       font-weight: 500;
-      color: #a1a1a6;
+      color: var(--ui-text-3);
 
       @media (min-width: $breakpoint-desktop) {
         font-size: 13px;
@@ -128,8 +129,8 @@
     // 站名
     .motionCraft-refsLink {
       font-size: 13rem;
-      font-weight: 500;
-      color: #1c1c1e;
+      font-weight: 600;
+      color: var(--ui-text);
       text-decoration: none;
 
       @media (min-width: $breakpoint-desktop) {
@@ -141,7 +142,7 @@
     .motionCraft-refsNote {
       font-size: 11rem;
       line-height: 16rem;
-      color: #8e8e93;
+      color: var(--ui-text-2);
 
       @media (min-width: $breakpoint-desktop) {
         font-size: 13px;
@@ -151,13 +152,26 @@
 
     // 分類篩選
     .motionCraft-filter {
+      position: sticky;
+      top: 8rem;
+      z-index: 10;
       display: flex;
       flex-wrap: wrap;
-      gap: 6rem;
+      gap: 2rem;
+      align-self: center;
       justify-content: center;
+      padding: 4rem;
+      background: var(--ui-glass-bg);
+      border: 1px solid var(--ui-glass-line);
+      border-radius: 20rem;
+      box-shadow: var(--ui-glass-shadow);
+      backdrop-filter: var(--ui-glass-filter);
 
       @media (min-width: $breakpoint-desktop) {
-        gap: 8px;
+        top: 16px;
+        gap: 4px;
+        padding: 5px;
+        border-radius: 999px;
       }
     }
 
@@ -170,10 +184,10 @@
       padding-inline: 14rem;
       font-size: 13rem;
       font-weight: 500;
-      color: #6e6e73;
+      color: var(--ui-text-2);
       cursor: pointer;
       outline: none;
-      background: #fff;
+      background: transparent;
       border: none;
       border-radius: 999px;
       transition: color 0.2s ease-out;
@@ -185,7 +199,7 @@
       }
 
       &--active {
-        color: #fff;
+        color: var(--ui-on-accent);
       }
     }
 
@@ -193,8 +207,9 @@
     .motionCraft-filterIndicator {
       position: absolute;
       inset: 0;
-      background: #1c1c1e;
+      background: var(--ui-ink-bg);
       border-radius: inherit;
+      box-shadow: var(--ui-ink-shadow);
     }
 
     // 篩選名
@@ -238,9 +253,10 @@
       flex-direction: column;
       min-width: 0;
       padding: 6rem;
-      background: #fafafa;
-      border: 1px solid #ebebed;
+      background: var(--ui-card-bg);
+      border: 1px solid transparent;
       border-radius: 18rem;
+      box-shadow: var(--ui-card-shadow);
 
       @media (min-width: $breakpoint-desktop) {
         padding: 8px;
@@ -260,20 +276,25 @@
       @media (min-width: $breakpoint-desktop) {
         padding-block: 8px 12px;
         padding-inline: 12px;
-        font-size: 14px;
+        font-size: var(--ui-label-size);
       }
     }
 
     // 編號
     .motionCraft-cardNo {
       font-variant-numeric: tabular-nums;
-      color: #b4b4b8;
+      color: var(--ui-text-3);
     }
 
     // 分類
     .motionCraft-cardCategory {
-      font-weight: 500;
-      color: #6e6e73;
+      font-size: 15rem;
+      font-weight: var(--ui-subtitle-weight);
+      color: var(--ui-text);
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: var(--ui-subtitle-size);
+      }
     }
   }
 }

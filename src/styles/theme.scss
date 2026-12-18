@@ -1,0 +1,95 @@
+// 全站視覺基調：站自己的外殼一律取這裡的變數，改這一檔全站生效
+// 被展示的 demo 本體不吃顏色變數，字體用 --ui-font-demo
+:root {
+  // 外殼字體
+  --ui-font: "Manrope Variable", "Chiron GoRound TC Variable", sans-serif;
+  --ui-font-weight: 500;
+
+  // demo 本體字體
+  --ui-font-demo: "Inter Variable", sans-serif;
+  --ui-font-demo-weight: 400;
+
+  // 子標題：一張卡、一個區塊的名字
+  --ui-subtitle-size: 16px;
+  --ui-subtitle-weight: 700;
+
+  // 一般文字：說明、欄位名、讀數、提示
+  --ui-body-size: 14px;
+
+  // 小字：按鈕、編號、軌道名、等寬字區塊
+  --ui-label-size: 13px;
+  --ui-label-weight: 500;
+
+  // demo 展示區的底：demo 是照白底設計的，維持白
+  --ui-demo-bg: #fff;
+
+  // 等寬字
+  --ui-font-mono: ui-monospace, "SF Mono", menlo, monospace;
+
+  // 底色
+  --ui-bg: #f5f6f8;
+  --ui-surface: #fff;
+  --ui-stage: #eceef2;
+  --ui-chip: #e9ecf1;
+
+  // 線與控制項
+  --ui-line: #e0e3e9;
+  --ui-control: #d9dde5;
+
+  // 文字：主 → 次要 → 輔助（輔助只給編號與標籤）
+  --ui-text: #0a1222;
+  --ui-text-2: #48536a;
+  --ui-text-3: #8b95a8;
+
+  // 強調
+  --ui-accent: #0d1b3a;
+  --ui-on-accent: #fff;
+
+  // 圓角
+  --ui-radius-card: 18px;
+  --ui-radius-stage: 12px;
+  --ui-radius-pill: 999px;
+
+  // 細節一：頁面底深藍光暈，強度 0% 即關閉
+  --ui-glow-strength: 7%;
+  --ui-page-bg:
+    radial-gradient(
+      90% 420px at 12% 0,
+      rgb(30 58 138 / var(--ui-glow-strength)),
+      transparent 70%
+    ),
+    radial-gradient(
+      70% 360px at 100% 8%,
+      rgb(13 27 58 / calc(var(--ui-glow-strength) * 0.8)),
+      transparent 70%
+    ),
+    var(--ui-bg);
+
+  // 細節二：毛玻璃，只給固定浮在內容上的元素；模糊 0px 且濃度 100% 即關閉
+  --ui-glass-blur: 16px;
+  --ui-glass-opacity: 62%;
+  --ui-glass-bg: color-mix(
+    in srgb,
+    var(--ui-bg) var(--ui-glass-opacity),
+    transparent
+  );
+  --ui-glass-filter: blur(var(--ui-glass-blur)) saturate(1.5);
+  --ui-glass-line: rgb(10 18 34 / 6%);
+  --ui-glass-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 60%), 0 8px 24px -16px rgb(13 27 58 / 30%);
+
+  // 細節三：卡片漸層細邊與表面，搭配 border: 1px solid transparent
+  --ui-card-bg:
+    linear-gradient(180deg, #fff, #fafbfc) padding-box,
+    linear-gradient(180deg, #fff, #dfe3ea) border-box;
+  --ui-card-shadow:
+    0 1px 2px rgb(10 18 34 / 5%), 0 14px 32px -18px rgb(13 27 58 / 22%);
+  --ui-stage-bg: linear-gradient(180deg, #eef0f4, #e8ebf0);
+  --ui-stage-shadow: inset 0 1px 2px rgb(10 18 34 / 5%);
+
+  // 細節四：墨藍漸層，給強調按鈕與大標題
+  --ui-ink-bg: linear-gradient(180deg, #23345f, #0a1222);
+  --ui-ink-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%), 0 4px 10px -4px rgb(13 27 58 / 50%);
+  --ui-title-ink: linear-gradient(100deg, #0a1222 30%, #33487f);
+}

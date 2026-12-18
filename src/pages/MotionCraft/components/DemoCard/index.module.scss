@@ -11,8 +11,11 @@
       flex-direction: column;
       gap: 14rem;
       padding: 14rem;
-      background: #fff;
-      border: 1px solid #f0f0f0;
+      font-family: var(--ui-font-demo);
+      font-weight: var(--ui-font-demo-weight);
+      color: #1c1c1e;
+      background: var(--ui-demo-bg);
+      border: 1px solid var(--ui-line);
       border-radius: 14rem;
 
       @media (min-width: $breakpoint-desktop) {
@@ -46,10 +49,11 @@
       align-self: flex-start;
       padding-block: 3rem;
       padding-inline: 8rem;
+      font-family: var(--ui-font);
       font-size: 10rem;
-      font-weight: 500;
-      color: #6e6e73;
-      background: #f2f2f4;
+      font-weight: var(--ui-font-weight);
+      color: var(--ui-text-2);
+      background: var(--ui-chip);
       border-radius: 999px;
 
       @media (min-width: $breakpoint-desktop) {
@@ -83,24 +87,24 @@
     .demoCard-title {
       margin: 0;
       font-size: 15rem;
-      font-weight: 600;
-      color: #1c1c1e;
+      font-weight: var(--ui-subtitle-weight);
+      color: var(--ui-text);
 
       @media (min-width: $breakpoint-desktop) {
-        font-size: 17px;
+        font-size: var(--ui-subtitle-size);
       }
     }
 
     // 判準
     .demoCard-desc {
       margin-block: 4rem 0;
-      font-size: 12rem;
-      line-height: 18rem;
-      color: #8e8e93;
+      font-size: 13rem;
+      line-height: 19rem;
+      color: var(--ui-text-2);
 
       @media (min-width: $breakpoint-desktop) {
         margin-block: 6px 0;
-        font-size: 14px;
+        font-size: var(--ui-body-size);
         line-height: 22px;
       }
     }

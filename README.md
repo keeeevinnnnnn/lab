@@ -5,6 +5,16 @@
 - `/#/` Motion Craft：常用互動動效配方，一張卡一個效果，可以直接按、直接看
 - `/#/mystery-box` MysteryBox 動效預覽：整頁動效的可拖時間軸，參數可用滑桿調
 
+## 線上網址
+
+首頁：
+https://keeeevinnnnnn.github.io/lab/#
+
+盲盒：
+https://keeeevinnnnnn.github.io/lab/#/mystery-box
+
+## Motion Craft
+
 現在有 20 張卡，分四類：
 
 | 分類       | 張數 | 內容                                          |
@@ -17,6 +27,8 @@
 路由用 hash（GitHub Pages 只照實體檔回應），每頁各自懶載入，在 `src/App.tsx` 加一行就多一頁。
 
 Tailwind 只給 `src/pages/MysteryBox/components/Scene` 用（設計稿圖層匯出的版面），沒有載入它的全域重置；其餘一律 SCSS Modules。
+
+站自己的外殼（頁頭、卡片外框、工具列、時間軸與參數面板）的字體、顏色、陰影全部收在 `src/styles/theme.scss`，是一組 `--ui-*` 變數，改這一檔全站生效。外殼字體是 Manrope 與昭源環方，字重 500；卡片展示區裡被展示的內容維持 Inter。
 
 技術棧：Vite、React 18、framer-motion 11、SCSS Modules。H5 用 rem（設計稿寬 390），桌機用 px。
 

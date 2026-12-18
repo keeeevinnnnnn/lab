@@ -2,6 +2,9 @@
 .giftOpenModal {
   position: relative;
   width: 300rem;
+  font-family: var(--ui-font-demo);
+  font-weight: var(--ui-font-demo-weight);
+  color: #000;
   cursor: pointer;
 
   @media (min-width: $breakpoint-desktop) {

@@ -188,13 +188,13 @@ const MysteryBox = () => {
       {/* 播放區：標題 → 播放列 → 時間軸 */}
       <section className="mysteryBox-col mysteryBox-col--play">
         <div className="mysteryBox-colInner">
-          <h1 className="mysteryBox-title">MysteryBox 动效预览</h1>
+          <h1 className="mysteryBox-title">MysteryBox 動效預覽</h1>
           <p className="mysteryBox-sub">
-            在时间轴上按住拖动，看任意一刻。空格键播放 / 暂停。
+            在時間軸上按住拖動，看任意一刻。空白鍵播放 / 暫停。
           </p>
           {reducedMotion && (
             <p className="mysteryBox-hint">
-              系统已开启「减少动态效果」，不播进场，动效默认停在第一帧。点「播放」可手动查看。
+              系統已開啟「減少動態效果」，不播進場，動效預設停在第一幀。點「播放」可手動查看。
             </p>
           )}
 
@@ -204,10 +204,10 @@ const MysteryBox = () => {
               className="mysteryBox-btn mysteryBox-btn--main"
               onClick={handlePlay}
             >
-              {playing ? "暂停" : "播放"}
+              {playing ? "暫停" : "播放"}
             </MotionButton>
             <MotionButton className="mysteryBox-btn" onClick={handleReplay}>
-              从头
+              從頭
             </MotionButton>
             <span ref={clockRef} className="mysteryBox-clock">
               0.00 s

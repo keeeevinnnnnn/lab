@@ -28,7 +28,7 @@ const Pill = memo(({ dev, amount, position }: PillProps) => (
         {amount}
       </p>
       <p className="f-inter font-normal relative shrink-0 text-[#fffb00] text-[10px] w-full">
-        你将获得最高
+        你將獲得最高
       </p>
     </div>
     <div className="flex flex-col h-[38px] items-center justify-center px-[5px] py-[10px] relative shrink-0">

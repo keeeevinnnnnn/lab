@@ -100,11 +100,11 @@ export const MYSTERY_BOX_DEFAULT_CONFIG = {
     messages: [
       ["彩金20×10", "Okokokk***111"],
       ["彩金50×5", "Mar***208"],
-      ["现金₱1,000", "Jun***77"],
+      ["現金₱1,000", "Jun***77"],
       ["彩金10×20", "Lucky***666"],
-      ["现金₱3,000", "Ann***915"],
+      ["現金₱3,000", "Ann***915"],
       ["彩金100×2", "Pau***034"],
-      ["现金₱50", "Kim***550"],
+      ["現金₱50", "Kim***550"],
       ["彩金20×10", "Rey***123"],
     ],
   },
@@ -166,57 +166,57 @@ export const MYSTERY_BOX_RATE_OPTIONS: { value: number; label: string }[] = [
 export const MYSTERY_BOX_CONTROL_GROUPS: MysteryBoxControlGroup[] = [
   {
     value: "intro",
-    title: "进场",
-    desc: "标题落下 → 四台设备依次浮起 → 盲盒落入 → 按钮长出 → 播报进场。",
+    title: "進場",
+    desc: "標題落下 → 四台設備依次浮起 → 盲盒落入 → 按鈕長出 → 播報進場。",
     controls: [
-      { label: "设备错开", path: "intro.deviceStagger", min: 0, max: 500, step: 10, unit: "ms" },
-      { label: "设备浮起距离", path: "intro.deviceRise", min: 0, max: 120, step: 2, unit: "px" },
-      { label: "盲盒下落距离", path: "intro.boxDrop", min: 0, max: 140, step: 2, unit: "px" },
-      { label: "盲盒下落时长", path: "intro.boxDuration", min: 200, max: 1200, step: 10, unit: "ms" },
-      { label: "标题下落距离", path: "intro.titleDrop", min: 0, max: 100, step: 2, unit: "px" },
+      { label: "設備錯開", path: "intro.deviceStagger", min: 0, max: 500, step: 10, unit: "ms" },
+      { label: "設備浮起距離", path: "intro.deviceRise", min: 0, max: 120, step: 2, unit: "px" },
+      { label: "盲盒下落距離", path: "intro.boxDrop", min: 0, max: 140, step: 2, unit: "px" },
+      { label: "盲盒下落時長", path: "intro.boxDuration", min: 200, max: 1200, step: 10, unit: "ms" },
+      { label: "標題下落距離", path: "intro.titleDrop", min: 0, max: 100, step: 2, unit: "px" },
     ],
   },
   {
     value: "lights",
-    title: "灯光氛围",
-    desc: "两道光束左右摇摆；光束、光晕、星光各自明暗呼吸，互不同步。",
+    title: "燈光氛圍",
+    desc: "兩道光束左右搖擺；光束、光暈、星光各自明暗呼吸，互不同步。",
     controls: [
-      { label: "光束摇摆幅度", path: "lights.beamSway.sway", min: 0, max: 20, step: 0.5, unit: "°" },
-      { label: "光束摇摆单程", path: "lights.beamSway.period", min: 800, max: 8000, step: 100, unit: "ms" },
-      { label: "整体速度", path: "lights.tempo", min: 0.25, max: 3, step: 0.05, unit: "×" },
+      { label: "光束搖擺幅度", path: "lights.beamSway.sway", min: 0, max: 20, step: 0.5, unit: "°" },
+      { label: "光束搖擺單程", path: "lights.beamSway.period", min: 800, max: 8000, step: 100, unit: "ms" },
+      { label: "整體速度", path: "lights.tempo", min: 0.25, max: 3, step: 0.05, unit: "×" },
     ],
   },
   {
     value: "ticker",
-    title: "中奖播报",
-    desc: "两行胶囊从右侧进入，匀速向左，到左侧边走边淡出。",
+    title: "中獎播報",
+    desc: "兩行膠囊從右側進入，等速向左，到左側邊走邊淡出。",
     controls: [
-      { label: "移动速度", path: "ticker.speed", min: 10, max: 150, step: 1, unit: "px/s" },
-      { label: "相邻间距", path: "ticker.gap", min: 0, max: 150, step: 2, unit: "px" },
-      { label: "开始淡出位置", path: "ticker.fadeFrom", min: 0, max: 200, step: 2, unit: "px" },
-      { label: "淡出距离", path: "ticker.fadeLength", min: 20, max: 200, step: 2, unit: "px" },
+      { label: "移動速度", path: "ticker.speed", min: 10, max: 150, step: 1, unit: "px/s" },
+      { label: "相鄰間距", path: "ticker.gap", min: 0, max: 150, step: 2, unit: "px" },
+      { label: "開始淡出位置", path: "ticker.fadeFrom", min: 0, max: 200, step: 2, unit: "px" },
+      { label: "淡出距離", path: "ticker.fadeLength", min: 20, max: 200, step: 2, unit: "px" },
     ],
   },
   {
     value: "boxes",
-    title: "盲盒抖动",
-    desc: "橙黄 → 蓝 → 紫 → 绿依次抖一下，以盒底为轴，不改大小。",
+    title: "盲盒抖動",
+    desc: "橙黃 → 藍 → 紫 → 綠依次抖一下，以盒底為軸，不改大小。",
     controls: [
       { label: "最大角度", path: "shake.angle", min: 0, max: 15, step: 0.5, unit: "°" },
-      { label: "上移距离", path: "shake.rise", min: 0, max: 12, step: 0.5, unit: "px" },
-      { label: "单次时长", path: "shake.duration", min: 200, max: 1500, step: 10, unit: "ms" },
-      { label: "盒子间隔", path: "rhythm.boxStep", min: 200, max: 2000, step: 20, unit: "ms" },
-      { label: "一轮周期", path: "rhythm.boxCycle", min: 2000, max: 12000, step: 100, unit: "ms" },
+      { label: "上移距離", path: "shake.rise", min: 0, max: 12, step: 0.5, unit: "px" },
+      { label: "單次時長", path: "shake.duration", min: 200, max: 1500, step: 10, unit: "ms" },
+      { label: "盒子間隔", path: "rhythm.boxStep", min: 200, max: 2000, step: 20, unit: "ms" },
+      { label: "一輪週期", path: "rhythm.boxCycle", min: 2000, max: 12000, step: 100, unit: "ms" },
     ],
   },
   {
     value: "sweep",
-    title: "按钮描边扫光",
-    desc: "高光沿描边顺时针走一圈，四个按钮错开。圈间休息调到 0 就是不间断。",
+    title: "按鈕描邊掃光",
+    desc: "高光沿描邊順時針走一圈，四個按鈕錯開。圈間休息調到 0 就是不間斷。",
     controls: [
-      { label: "一圈时长", path: "rhythm.sweepLap", min: 600, max: 6000, step: 10, unit: "ms" },
-      { label: "圈间休息", path: "rhythm.sweepRest", min: 0, max: 5000, step: 10, unit: "ms" },
-      { label: "按钮错开", path: "rhythm.sweepStagger", min: 0, max: 0.5, step: 0.01, unit: "周期" },
+      { label: "一圈時長", path: "rhythm.sweepLap", min: 600, max: 6000, step: 10, unit: "ms" },
+      { label: "圈間休息", path: "rhythm.sweepRest", min: 0, max: 5000, step: 10, unit: "ms" },
+      { label: "按鈕錯開", path: "rhythm.sweepStagger", min: 0, max: 0.5, step: 0.01, unit: "週期" },
     ],
   },
 ]
@@ -228,15 +228,15 @@ export const MYSTERY_BOX_CONTROLS = MYSTERY_BOX_CONTROL_GROUPS.flatMap(
 
 /** 貼上參數那格的三種提示 */
 export const MYSTERY_BOX_PASTE_GUIDE =
-  "分享调好的效果：点「复制参数」→ 把文字发给对方 → 对方贴到上面这格。"
+  "分享調好的效果：點「複製參數」→ 把文字傳給對方 → 對方貼到上面這格。"
 export const MYSTERY_BOX_PASTE_EMPTY =
-  "没有认到可用的参数。请贴上从「复制参数」得到的整段文字。"
+  "沒有認到可用的參數。請貼上從「複製參數」得到的整段文字。"
 
 /** 貼上那格下方的提示：還沒貼 → 用法；沒認到 → 提醒；認到 → 套用了幾項 */
 export const getMysteryBoxPasteHint = (applied: number | null) => {
   if (applied === null) return MYSTERY_BOX_PASTE_GUIDE
   if (!applied) return MYSTERY_BOX_PASTE_EMPTY
-  return `已套用 ${applied} 项，画面已重播。数字变黑的是与默认不同的。`
+  return `已套用 ${applied} 項，畫面已重播。數字變黑的是與預設不同的。`
 }
 
 /** 時間軸軌道列高（px），跟樣式檔同值 */
@@ -265,7 +265,7 @@ export const getMysteryBoxFillStyle = (
 })
 
 /** 單位前面要空一格的 */
-const SPACED_UNITS = ["ms", "px/s", "周期"]
+const SPACED_UNITS = ["ms", "px/s", "週期"]
 
 /** 讀某根滑桿目前的值 */
 export const readMysteryBoxValue = (
@@ -286,7 +286,7 @@ export const formatMysteryBoxValue = (value: number, unit: string) =>
 
 /**
  * 把目前所有滑桿的值寫成一段文字，一行一個「路徑: 數值」，組與組之間空一行。
- * 用在「复制参数」，貼回貼上那格可以還原（parseMysteryBoxConfigText）
+ * 用在「複製參數」，貼回貼上那格可以還原（parseMysteryBoxConfigText）
  */
 export const formatMysteryBoxConfigText = (config: MysteryBoxConfig) =>
   MYSTERY_BOX_CONTROL_GROUPS.map((group) =>
@@ -299,7 +299,7 @@ export const formatMysteryBoxConfigText = (config: MysteryBoxConfig) =>
   ).join("\n\n")
 
 /**
- * 把「复制参数」得到的文字讀回來 → 回傳套用後的參數物件與套用了幾項。
+ * 把「複製參數」得到的文字讀回來 → 回傳套用後的參數物件與套用了幾項。
  * 用在貼上參數那格
  * - 只認面板上有滑桿的路徑，認不得的行略過
  * - 數值超出滑桿範圍會夾回範圍內

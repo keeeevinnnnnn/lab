@@ -1,7 +1,9 @@
 import { useRootFontSize } from "@/hooks/useRootFontSize"
 import "@/styles/globals.scss"
 import NiceModal from "@ebay/nice-modal-react"
+import "@fontsource-variable/chiron-goround-tc"
 import "@fontsource-variable/inter"
+import "@fontsource-variable/manrope"
 import { lazy, memo, Suspense } from "react"
 import { HashRouter, Route, Routes } from "react-router-dom"
 

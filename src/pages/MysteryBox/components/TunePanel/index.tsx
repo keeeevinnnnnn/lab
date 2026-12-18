@@ -61,9 +61,9 @@ const CopyButton = memo(({ label, className, getText }: CopyButtonProps) => {
   const handleCopy = useMemoizedFn(async () => {
     try {
       await navigator.clipboard.writeText(getText())
-      setResult("已复制")
+      setResult("已複製")
     } catch {
-      setResult("复制失败")
+      setResult("複製失敗")
     }
   })
 
@@ -122,7 +122,7 @@ const TunePanel = memo(
           className="tunePanel-paste"
           rows={2}
           spellCheck={false}
-          placeholder="把复制的参数贴到这里，自动套用"
+          placeholder="把複製的參數貼到這裡，自動套用"
           value={pasted}
           onChange={handlePaste}
         />
@@ -138,11 +138,11 @@ const TunePanel = memo(
         <div className="tunePanel-tools">
           <CopyButton
             className="tunePanel-btn"
-            label="复制参数"
+            label="複製參數"
             getText={getConfigText}
           />
           <MotionButton className="tunePanel-btn" onClick={handleReset}>
-            重置参数
+            重置參數
           </MotionButton>
         </div>
 
@@ -163,7 +163,7 @@ const TunePanel = memo(
                     className="tunePanel-switch"
                     role="switch"
                     aria-checked={!isOff}
-                    aria-label="开关"
+                    aria-label="開關"
                     onClick={() => onToggle(loopGroup)}
                   />
                 )}
@@ -215,10 +215,10 @@ const TunePanel = memo(
         {/* 時間表 */}
         <section className="tunePanel-card">
           <header className="tunePanel-cardHead">
-            <h3 className="tunePanel-cardTitle">时间表</h3>
+            <h3 className="tunePanel-cardTitle">時間表</h3>
             <CopyButton
               className="tunePanel-btn tunePanel-btn--small"
-              label="复制时间表"
+              label="複製時間表"
               getText={getTimeTable}
             />
           </header>
@@ -226,8 +226,8 @@ const TunePanel = memo(
         </section>
 
         <p className="tunePanel-note">
-          所有动效只动 transform 与
-          opacity，以关键帧交给浏览器播放。时间轴只是读取并设定播放进度，不参与每一帧的计算。
+          所有動效只動 transform 與
+          opacity，以關鍵影格交給瀏覽器播放。時間軸只是讀取並設定播放進度，不參與每一幀的計算。
         </p>
       </div>
     )

@@ -1,4 +1,5 @@
 @use "normalize.css";
+@use "./theme";
 
 *,
 *::before,
@@ -21,7 +22,11 @@ body {
 }
 
 body {
-  font-family: "Inter Variable", sans-serif;
+  font-family: var(--ui-font);
+  font-weight: var(--ui-font-weight);
+  color: var(--ui-text);
+  background: var(--ui-bg);
+  -webkit-font-smoothing: antialiased;
 }
 
 body,

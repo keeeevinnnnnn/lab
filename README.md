@@ -1,6 +1,9 @@
 # Kevinnnnnnnn
 
-給其他團隊看的動效展示站。目前只有一頁 Motion Craft：常用互動動效配方，一張卡一個效果，可以直接按、直接看。
+給其他團隊看的動效展示站，目前兩頁：
+
+- `/#/` Motion Craft：常用互動動效配方，一張卡一個效果，可以直接按、直接看
+- `/#/mystery-box` MysteryBox 動效預覽：整頁動效的可拖時間軸，參數可用滑桿調
 
 現在有 20 張卡，分四類：
 
@@ -11,7 +14,9 @@
 | 列表與表格 | 4    | 列表進場編排、卡片列表、表格進場與換頁        |
 | 狀態與流程 | 5    | 面板互換、簽到進程、任務列表、獎池九宮格等    |
 
-還沒掛路由。之後要用同一套技術棧放其他展示頁時，再加 hash 路由（`/#/` 是 Motion Craft）。
+路由用 hash（GitHub Pages 只照實體檔回應），每頁各自懶載入，在 `src/App.tsx` 加一行就多一頁。
+
+Tailwind 只給 `src/pages/MysteryBox/components/Scene` 用（設計稿圖層匯出的版面），沒有載入它的全域重置；其餘一律 SCSS Modules。
 
 技術棧：Vite、React 18、framer-motion 11、SCSS Modules。H5 用 rem（設計稿寬 390），桌機用 px。
 
@@ -46,6 +51,10 @@ eslint、prettier、stylelint 的設定照抄 webview-pages，拿掉了管 store
   - `components/XxxDemo`：一張卡一個資料夾
   - `animations.ts`：動畫編排，多張卡共用的放頁面這層，單張卡自己的放它的資料夾
   - `constants.ts`：選項與假資料
+- `src/pages/MysteryBox`：MysteryBox 動效預覽
+  - `components/Scene`：活動頁畫面
+  - `animations.ts`：關鍵影格
+  - `engine.ts`：播放與拖動
 - `src/components/MotionButton`：帶按壓回饋的按鈕
 - `src/constant/ease.ts`：進場曲線常量
 - `src/model/ui/useModal.tsx`：彈窗封裝

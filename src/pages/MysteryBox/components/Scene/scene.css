@@ -1,0 +1,164 @@
+/* 場景專用：Tailwind 只掃這個資料夾，不載入它的全域重置；漸層是設計稿匯出的原值，不套專案的 stylelint 規則 */
+/* stylelint-disable */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@layer base {
+  .mbScene,
+  .mbScene *,
+  .mbScene ::before,
+  .mbScene ::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: 0 solid;
+  }
+
+  .mbScene img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+}
+
+.mbScene .f-inter {
+  font-family: Inter, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+.mbScene .f-ping {
+  font-family:
+    "PingFang SC", "PingFang HK", "Helvetica Neue", Arial, sans-serif;
+}
+
+.mbScene .f-go {
+  font-family: "Akzidenz-Grotesk BQ Extra", Impact, "Arial Narrow", sans-serif;
+  font-style: italic;
+}
+
+.mbScene .bgTop {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 390 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-1.85 -12.117 19.334 -2.3958 191 103.15)'><stop stop-color='rgba(201,249,255,1)' offset='0'/><stop stop-color='rgba(220,233,254,0)' offset='1'/></radialGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 390 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-3.75 -11.126 17.753 -4.8564 253 9.009)'><stop stop-color='rgba(246,255,251,1)' offset='0'/><stop stop-color='rgba(220,233,254,0)' offset='1'/></radialGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 390 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(13.25 -8.6937 11.639 14.398 27.5 32.432)'><stop stop-color='rgba(233,212,255,1)' offset='0'/><stop stop-color='rgba(220,233,254,0)' offset='1'/></radialGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 390 200' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-9.1 -5.7658 9.2 -11.785 298 81.532)'><stop stop-color='rgba(234,246,255,1)' offset='0'/><stop stop-color='rgba(220,233,254,0)' offset='1'/></radialGradient></defs></svg>"),
+    linear-gradient(180deg, rgb(187, 221, 255) 0%, rgb(246, 247, 248) 100%);
+}
+
+.mbScene .groundA {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 178.8 178.8' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.3799999952316284'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(4.4541 -4.5099 3.5905 3.5037 4.6498 175.46)'><stop stop-color='rgba(255,255,255,1)' offset='0'/><stop stop-color='rgba(255,255,255,0)' offset='1'/></radialGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 178.8 178.8' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.30000001192092896'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-3.6769 5.3316 -7.7094 -3.6195 103.09 165.87)'><stop stop-color='rgba(235,132,255,1)' offset='0'/><stop stop-color='rgba(229,99,255,0.75)' offset='0.25'/><stop stop-color='rgba(223,66,255,0.5)' offset='0.5'/><stop stop-color='rgba(212,0,255,0)' offset='1'/></radialGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 178.8 178.8' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.20000000298023224'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-1.6933 4.5574 -3.4549 -1.6933 78.939 2.8883)'><stop stop-color='rgba(255,255,255,1)' offset='0'/><stop stop-color='rgba(204,204,204,0.5)' offset='0.5'/><stop stop-color='rgba(153,153,153,0)' offset='1'/></radialGradient></defs></svg>"),
+    linear-gradient(
+      211.2384888033284deg,
+      rgb(146, 154, 254) 18.877%,
+      rgb(94, 118, 255) 94.916%
+    );
+}
+
+.mbScene .groundB {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 178.8 178.8' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.30000001192092896'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-5.0944 1.4813 0.16707 -4.3469 11.047 44.427)'><stop stop-color='rgba(255,63,255,1)' offset='0'/><stop stop-color='rgba(255,63,255,0)' offset='1'/></radialGradient></defs></svg>");
+}
+
+.mbScene .pillBg {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 137 38' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.4000000059604645'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-0.50741 2.9157 7.9449 1.9543 33.827 43.735)'><stop stop-color='rgba(209,111,255,1)' offset='0.089196'/><stop stop-color='rgba(173,49,217,0)' offset='1'/></radialGradient></defs></svg>"),
+    url("data:image/svg+xml;utf8,<svg viewBox='0 0 137 38' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='0.4000000059604645'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(0.084568 3.167 10.765 -0.4063 98.522 -5.5298)'><stop stop-color='rgba(47,70,191,1)' offset='0'/><stop stop-color='rgba(32,54,142,0.5)' offset='0.5'/><stop stop-color='rgba(16,38,94,0)' offset='1'/></radialGradient></defs></svg>"),
+    linear-gradient(
+      179.99999977188682deg,
+      rgb(0, 26, 255) 3.943%,
+      rgba(22, 100, 191, 0) 307.7%
+    );
+}
+
+.mbScene .goBg {
+  background-image: linear-gradient(
+    62.102726913416106deg,
+    rgb(255, 231, 137) 13.955%,
+    rgb(255, 255, 255) 91.827%
+  );
+}
+
+.mbScene [data-light="beam"] {
+  transform-origin: 50% 100%;
+}
+
+.mbScene .tk-row {
+  position: absolute;
+  left: 0;
+  width: 390px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.mbScene .tk-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: 204px;
+  height: 24px;
+  padding-left: 31px;
+  font-size: 10px;
+  line-height: 1;
+  color: #fffb00;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.mbScene .tk-item::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, #a369ff, rgb(0 35 252 / 60%));
+  border-radius: 62.5px;
+  opacity: 0.7;
+}
+
+.mbScene .tk-prize {
+  flex: none;
+  width: 81px;
+}
+
+.mbScene .box {
+  transform-origin: 50% 88%;
+}
+
+.mbScene .pill-ring {
+  position: absolute;
+  inset: -3px;
+  padding: 3.5px;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 99px;
+  opacity: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.mbScene .pill-ring > i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 170%;
+  aspect-ratio: 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 68%,
+    rgb(110 210 255 / 70%) 88%,
+    #fff 98%,
+    transparent 100%
+  );
+  transform: translate(-50%, -50%);
+}

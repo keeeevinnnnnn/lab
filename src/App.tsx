@@ -1,18 +1,30 @@
 import { useRootFontSize } from "@/hooks/useRootFontSize"
-import MotionCraft from "@/pages/MotionCraft"
 import "@/styles/globals.scss"
 import NiceModal from "@ebay/nice-modal-react"
 import "@fontsource-variable/inter"
-import { memo } from "react"
+import { lazy, memo, Suspense } from "react"
+import { HashRouter, Route, Routes } from "react-router-dom"
 
-/** 應用入口：只有動效配方展示頁一頁，不掛路由 */
+/** 動效配方展示頁 */
+const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
+/** MysteryBox 動效預覽 */
+const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
+
+/** 應用入口：hash 路由（GitHub Pages 只照實體檔回應），每頁各自懶載入 */
 const App = memo(() => {
   // 根 font-size 跟著 viewport 走（首次寫入在 main.tsx，這裡負責 resize / 旋轉後續同步）
   useRootFontSize()
 
   return (
     <NiceModal.Provider>
-      <MotionCraft />
+      <HashRouter>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<MotionCraft />} />
+            <Route path="/mystery-box" element={<MysteryBox />} />
+          </Routes>
+        </Suspense>
+      </HashRouter>
     </NiceModal.Provider>
   )
 })

@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="978" height="777" viewBox="0 0 978 777" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ellipse 5555" filter="url(#filter0_i_0_449)">
+<ellipse cx="489" cy="388.5" rx="489" ry="388.5" fill="url(#paint0_linear_0_449)"/>
+</g>
+<defs>
+<filter id="filter0_i_0_449" x="0" y="0" width="978" height="781" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="4.45"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.1 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_449"/>
+</filter>
+<linearGradient id="paint0_linear_0_449" x1="775" y1="278.125" x2="203" y2="278.125" gradientUnits="userSpaceOnUse">
+<stop stop-color="#151C8F"/>
+<stop offset="0.5" stop-color="#2344FA"/>
+<stop offset="1" stop-color="#151C8F"/>
+</linearGradient>
+</defs>
+</svg>

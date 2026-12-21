@@ -1,0 +1,507 @@
+// 規格的一章：外框卡，裡面每個小節一塊面板
+.specSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: var(--ui-bezel-bg);
+  border: 1px solid transparent;
+  border-radius: 32px;
+  box-shadow: var(--ui-card-shadow);
+
+  :global {
+    // 卡頭
+    .specSection-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding-block: 10px 0;
+      padding-inline: 16px;
+    }
+
+    // 大編號
+    .specSection-no {
+      font-size: var(--ui-number-size);
+      font-weight: var(--ui-number-weight);
+      line-height: 1;
+      color: transparent;
+      letter-spacing: -0.02em;
+      background: var(--ui-number-ink);
+      background-clip: text;
+    }
+
+    .specSection-headText {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    // 章節名稱
+    .specSection-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: transparent;
+      background: var(--ui-title-ink);
+      background-clip: text;
+    }
+
+    // 章節名稱下的小字
+    .specSection-change {
+      font-size: 11px;
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+    }
+
+    // 章節摘要
+    .specSection-summary {
+      max-width: 68ch;
+      padding-inline: 16px;
+      margin-block: 4px 8px;
+      font-size: var(--ui-body-size);
+      line-height: 1.9;
+      color: var(--ui-text-2);
+    }
+
+    // 小節面板
+    .specSection-panel {
+      padding: 20px;
+      background: var(--ui-demo-bg);
+      border-radius: 24px;
+      box-shadow: var(--ui-demo-shadow);
+
+      // 既有規則：凹下去，預設收著
+      &--legacy {
+        padding-block: 14px;
+        background: var(--ui-stage-bg);
+        box-shadow: var(--ui-stage-shadow);
+
+        .specSection-itemHead {
+          cursor: pointer;
+          list-style: none;
+
+          &::-webkit-details-marker {
+            display: none;
+          }
+
+          &::after {
+            padding: 2px 10px;
+            margin-left: auto;
+            font-size: var(--ui-label-size);
+            color: var(--ui-text);
+            content: "展開";
+            background: var(--ui-surface);
+            border: 1px solid var(--ui-line);
+            border-radius: var(--ui-radius-pill);
+          }
+        }
+
+        &[open] .specSection-itemHead::after {
+          content: "收合";
+        }
+      }
+    }
+
+    // 小節名稱
+    .specSection-itemHead {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    // 小節編號標籤
+    .specSection-itemNo {
+      flex: none;
+      padding: 3px 11px;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      color: var(--ui-on-accent);
+      letter-spacing: 0.02em;
+      background: var(--ui-ink-bg);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-ink-shadow);
+    }
+
+    .specSection-itemTitle {
+      margin: 0;
+      font-size: var(--ui-subtitle-size);
+      font-weight: var(--ui-subtitle-weight);
+    }
+
+    // 既有規則的說明
+    .specSection-itemSub {
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+    }
+
+    // 小節內容
+    .specSection-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    // 一段話
+    .specSection-text {
+      max-width: 68ch;
+      margin: 0;
+      font-size: var(--ui-body-size);
+      line-height: 1.7;
+      color: var(--ui-text-2);
+    }
+
+    // 一行
+    .specSection-line {
+      display: block;
+
+      &--bullet {
+        position: relative;
+        padding-left: 14px;
+
+        &::before {
+          position: absolute;
+          left: 2px;
+          color: var(--ui-text-3);
+          content: "•";
+        }
+      }
+    }
+
+    // 參照
+    .specSection-ref {
+      display: inline-block;
+      padding: 0 8px;
+      margin-inline: 6px 0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: var(--ui-label-weight);
+      line-height: 20px;
+      vertical-align: 1px;
+      color: var(--ui-text);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-pill);
+      transition: background-color 0.15s ease-out;
+
+      &:hover {
+        background: var(--ui-chip);
+      }
+
+      &--out,
+      &--out:hover {
+        color: var(--ui-text-3);
+        cursor: default;
+        background: transparent;
+        border-style: dashed;
+      }
+    }
+
+    // 調整紀錄
+    .specSection-history {
+      margin-top: 6px;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+
+      summary {
+        display: inline-block;
+        padding: 0 8px;
+        font-size: 12px;
+        line-height: 20px;
+        color: var(--ui-text-2);
+        cursor: pointer;
+        list-style: none;
+        background: var(--ui-surface);
+        border: 1px solid var(--ui-line);
+        border-radius: var(--ui-radius-pill);
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+      }
+
+      span {
+        display: block;
+        margin-top: 6px;
+      }
+    }
+
+    // 幾條補充
+    .specSection-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .specSection-group,
+    .specSection-tableWrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      overflow-x: auto;
+    }
+
+    // 條件清單
+    .specSection-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .specSection-step {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      font-size: var(--ui-body-size);
+      background: var(--ui-bg);
+      border-radius: var(--ui-radius-stage);
+    }
+
+    .specSection-stepNo {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      background: var(--ui-surface);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--ui-line);
+    }
+
+    // 文案模板
+    .specSection-template {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px;
+      background: var(--ui-bg);
+      border-radius: var(--ui-radius-stage);
+    }
+
+    .specSection-templateLead {
+      font-size: 11px;
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+    }
+
+    // 文案本體
+    .specSection-code {
+      padding: 12px 14px;
+      font-family: var(--ui-font-mono);
+      font-size: var(--ui-body-size);
+      line-height: 1.9;
+      color: var(--ui-text);
+      background: var(--ui-surface);
+      border-radius: 10px;
+      box-shadow: 0 0 0 1px var(--ui-line);
+    }
+
+    // 變數
+    .specSection-var {
+      display: inline-block;
+      padding: 0 7px;
+      margin-inline: 2px;
+      font-family: var(--ui-font);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--ui-on-accent);
+      white-space: nowrap;
+      background: var(--ui-ink-bg);
+      border-radius: 6px;
+    }
+
+    // 變數的說明
+    .specSection-varRow {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .specSection-varNames {
+      flex: none;
+    }
+
+    // 狀態圖例
+    .specSection-statuses {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .specSection-statusItem {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+
+      @media (width < 720px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+    }
+
+    .specSection-statusText {
+      display: flex;
+      flex-direction: column;
+      font-size: var(--ui-body-size);
+      line-height: 1.6;
+    }
+
+    .specSection-statusLook {
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+    }
+
+    // 規則表
+    .specSection-table {
+      width: 100%;
+      font-size: var(--ui-body-size);
+      line-height: 1.65;
+      border-spacing: 0;
+      border-collapse: separate;
+
+      th {
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: var(--ui-label-weight);
+        color: var(--ui-text-3);
+        text-align: left;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        border-bottom: 1px solid var(--ui-line);
+      }
+
+      td {
+        padding: 11px 12px;
+        vertical-align: top;
+        color: var(--ui-text-2);
+        border-bottom: 1px solid var(--ui-line);
+        transition: background-color 0.15s ease-out;
+
+        &:first-child {
+          min-width: 104px;
+          font-weight: 700;
+          color: var(--ui-text);
+        }
+
+        &:last-child {
+          width: 1%;
+          padding-left: 0;
+          text-align: right;
+          white-space: nowrap;
+        }
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+    }
+
+    // 總覽表的一格：記號 → 文字
+    .specSection-markCell {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    // 結果不斷行，補充才換行
+    .specSection-markText {
+      white-space: nowrap;
+    }
+
+    .specSection-markSub {
+      display: block;
+      font-size: var(--ui-label-size);
+      line-height: 1.5;
+      white-space: normal;
+    }
+
+    // 看得到／看不到／沒寫明
+    .specSection-mark {
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+
+      &--on {
+        background: var(--ui-accent);
+      }
+
+      &--off {
+        box-shadow: inset 0 0 0 1.5px var(--ui-control);
+      }
+
+      &--unknown {
+        border: 1.5px dashed var(--ui-text-3);
+      }
+    }
+
+    // 帶畫面的規則
+    .specSection-row--link {
+      cursor: pointer;
+
+      &:hover td {
+        background: var(--ui-bg);
+      }
+
+      td:first-child {
+        border-top-left-radius: 10px;
+        border-bottom-left-radius: 10px;
+      }
+
+      td:last-child {
+        border-top-right-radius: 10px;
+        border-bottom-right-radius: 10px;
+      }
+    }
+
+    .specSection-row--active {
+      td,
+      &:hover td {
+        color: var(--ui-text);
+        background: var(--ui-chip);
+      }
+
+      td:first-child {
+        box-shadow: inset 3px 0 0 var(--ui-accent);
+      }
+
+      .specSection-play {
+        color: var(--ui-on-accent);
+        background: var(--ui-ink-bg);
+        border-color: transparent;
+        box-shadow: var(--ui-ink-shadow);
+      }
+    }
+
+    // 看畫面的小鈕
+    .specSection-play {
+      display: inline-block;
+      flex: none;
+      padding: 2px 10px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      font-weight: var(--ui-label-weight);
+      color: var(--ui-text);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-pill);
+    }
+  }
+}

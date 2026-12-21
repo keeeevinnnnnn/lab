@@ -1,0 +1,78 @@
+// 清單的一列：照正式頁的樣子呈現，字體設回 demo 用的
+.statusRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr 1fr;
+  align-items: center;
+  height: 44px;
+  padding-inline: 14px;
+  font-family: var(--ui-font-demo);
+  font-size: 13px;
+  font-weight: var(--ui-font-demo-weight);
+  font-variant-numeric: tabular-nums;
+  color: #1a1d26;
+  white-space: nowrap;
+  background: #f3f5f9;
+  border-radius: 12px;
+  transition:
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
+
+  &--next {
+    font-weight: 700;
+    color: #fff;
+    background: #f0a800;
+  }
+
+  &--pending,
+  &--success,
+  &--failed {
+    color: #a3a9b8;
+    background: #f7f8fa;
+  }
+
+  :global {
+    // 皇冠
+    .statusRow-crown {
+      position: absolute;
+      top: -5px;
+      left: -4px;
+      width: 16px;
+      height: 12px;
+      fill: #f0a800;
+      stroke: #fff;
+      stroke-width: 1.5px;
+      transform: rotate(-18deg);
+    }
+
+    // 狀態
+    .statusRow-status {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    // 綠色勾
+    .statusRow-check {
+      position: relative;
+      flex: none;
+      width: 16px;
+      height: 16px;
+      background: #1fb866;
+      border-radius: 50%;
+
+      &::after {
+        position: absolute;
+        top: 3px;
+        left: 5.5px;
+        width: 3px;
+        height: 7px;
+        content: "";
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+    }
+  }
+}

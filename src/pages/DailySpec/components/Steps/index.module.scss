@@ -1,0 +1,94 @@
+// 照先後順序走的步驟
+.specSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+
+  :global {
+    // 步驟列
+    .specSteps-track {
+      display: flex;
+      gap: 2px;
+      padding: 4px;
+      overflow-x: auto;
+      background: var(--ui-chip);
+      border-radius: 18px;
+    }
+
+    // 一步
+    .specSteps-item {
+      position: relative;
+      display: flex;
+      flex: 1 0 96px;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      font: inherit;
+      color: var(--ui-text-2);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+
+      &--active {
+        color: var(--ui-text);
+      }
+    }
+
+    // 選中底
+    .specSteps-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--ui-demo-bg);
+      border-radius: inherit;
+      box-shadow: var(--ui-demo-shadow);
+    }
+
+    // 第幾步
+    .specSteps-no {
+      position: relative;
+      font-size: 18px;
+      font-weight: var(--ui-number-weight);
+      line-height: 1;
+      color: transparent;
+      background: var(--ui-number-ink);
+      background-clip: text;
+    }
+
+    .specSteps-label {
+      position: relative;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    // 目前這一步
+    .specSteps-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--ui-bg);
+      border-radius: var(--ui-radius-stage);
+    }
+
+    .specSteps-detailHead {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+
+      .specSection-play {
+        margin-left: auto;
+      }
+    }
+
+    .specSteps-detailTitle {
+      font-size: var(--ui-body-size);
+      font-weight: 700;
+    }
+  }
+}

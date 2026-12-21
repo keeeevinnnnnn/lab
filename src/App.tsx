@@ -7,6 +7,8 @@ import "@fontsource-variable/manrope"
 import { lazy, memo, Suspense } from "react"
 import { HashRouter, Route, Routes } from "react-router-dom"
 
+/** 規格書示意頁 */
+const DailySpec = lazy(() => import("@/pages/DailySpec"))
 /** 動效配方展示頁 */
 const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
 /** MysteryBox 動效預覽 */
@@ -24,6 +26,7 @@ const App = memo(() => {
           <Routes>
             <Route path="/" element={<MotionCraft />} />
             <Route path="/mystery-box" element={<MysteryBox />} />
+            <Route path="/daily-spec" element={<DailySpec />} />
           </Routes>
         </Suspense>
       </HashRouter>

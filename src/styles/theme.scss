@@ -119,4 +119,42 @@
   --ui-ink-shadow:
     inset 0 1px 0 rgb(255 255 255 / 18%), 0 4px 10px -4px rgb(13 27 58 / 50%);
   --ui-title-ink: linear-gradient(100deg, #0a1222 30%, #33487f);
+
+  // 游標追光：靛紫色，跟亮藍標籤錯開；內光淡、邊框那一段濃
+  --ui-spot-glow: rgb(129 112 255 / 14%);
+  --ui-spot-edge: rgb(112 92 255 / 80%);
+
+  // 膠囊標籤：三種共用同一組尺寸，只換顏色
+  --ui-tag-padding: 3px 11px;
+  --ui-tag-size: var(--ui-label-size);
+  --ui-tag-weight: 700;
+  --ui-tag-spacing: 0.02em;
+
+  // 墨藍標籤：小節編號
+  --ui-tag-ink-text: var(--ui-on-accent);
+  --ui-tag-ink-bg: var(--ui-ink-bg);
+  --ui-tag-ink-shadow: var(--ui-ink-shadow);
+
+  // 亮藍標籤：這次要談的那一段
+  --ui-tag-bright-text: var(--ui-on-accent);
+  --ui-tag-bright-bg: linear-gradient(180deg, #5b9bff, #2f6bff);
+  --ui-tag-bright-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%), 0 4px 10px -4px rgb(47 107 255 / 55%);
+
+  // 玻璃標籤：對照的那一段，半透明加一圈亮邊
+  --ui-tag-glass-text: #33487f;
+  --ui-tag-glass-bg: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 85%),
+    rgb(226 235 255 / 60%)
+  );
+  --ui-tag-glass-shadow:
+    inset 0 0 0 1px rgb(51 72 127 / 14%), inset 0 1px 0 #fff,
+    0 4px 10px -4px rgb(13 27 58 / 28%);
+
+  // 琥珀標籤：要讀者回覆的事
+  --ui-tag-ask-text: #6b3d00;
+  --ui-tag-ask-bg: linear-gradient(180deg, #ffd98a, #ffb938);
+  --ui-tag-ask-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%), 0 4px 10px -4px rgb(214 137 0 / 55%);
 }

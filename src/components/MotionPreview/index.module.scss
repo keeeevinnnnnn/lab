@@ -1,24 +1,16 @@
 // 預覽頁外殼：顏色與字體取全站變數；給桌機看的工具頁，尺寸一律 px
+// 三欄並排：畫面卡在視窗正中，時間軸卡在左欄置中，側邊欄貼右
 .motionPreview {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: 16px;
-  min-height: 100vh;
-  padding: 20px;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
   font-variant-numeric: tabular-nums;
   color: var(--ui-text);
   background: var(--ui-page-bg);
-
-  // 三欄並排：畫面卡在視窗正中，時間軸卡在左欄置中，側邊欄貼右
-  @media (width >= 1200px) {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    height: 100vh;
-    padding: 0;
-    overflow: hidden;
-  }
 
   :global {
     // 卡片外框
@@ -34,54 +26,42 @@
 
       // 時間軸卡：欄內置中，寬度有上限
       &--side {
-        @media (width >= 1200px) {
-          width: calc(100% - 48px);
-          max-width: 560px;
-          margin-inline: auto;
-        }
+        width: calc(100% - 48px);
+        max-width: 560px;
+        margin-inline: auto;
       }
     }
 
-    // 側邊欄：單欄時是一張卡，三欄時貼右、上下頂滿
+    // 側邊欄：貼右、上下頂滿
     .motionPreview-sidebar {
       position: relative;
+      place-self: stretch end;
+      width: min(var(--ui-sidebar-width), calc(100% - 12px));
       min-width: 0;
-      overflow: hidden;
+      height: 100%;
       background: var(--ui-sidebar-bg);
-      border-radius: 32px;
-      box-shadow: var(--ui-card-shadow);
+      box-shadow: var(--ui-sidebar-shadow);
 
-      @media (width >= 1200px) {
-        place-self: stretch end;
-        width: min(var(--ui-sidebar-width), calc(100% - 12px));
+      // 左緣的亮線
+      &::before {
+        position: absolute;
+        top: 0;
+        left: -1px;
+        z-index: 2;
+        width: 1px;
         height: 100%;
-        overflow: visible;
-        border-radius: 0;
-        box-shadow: var(--ui-sidebar-shadow);
-
-        // 左緣的亮線
-        &::before {
-          position: absolute;
-          top: 0;
-          left: -1px;
-          z-index: 2;
-          width: 1px;
-          height: 100%;
-          pointer-events: none;
-          content: "";
-          background: var(--ui-sidebar-edge);
-        }
+        pointer-events: none;
+        content: "";
+        background: var(--ui-sidebar-edge);
       }
     }
 
     // 側邊欄的捲動區
     .motionPreview-sidebarScroll {
-      @media (width >= 1200px) {
-        height: 100%;
-        overflow-y: auto;
-        scrollbar-color: var(--ui-control) transparent;
-        scrollbar-width: thin;
-      }
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-color: var(--ui-control) transparent;
+      scrollbar-width: thin;
     }
 
     // 卡頭：名稱 → 小字

@@ -13,6 +13,8 @@ const DailySpec = lazy(() => import("@/pages/DailySpec"))
 const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
 /** MysteryBox 動效預覽 */
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
+/** 周卡改版待確認事項 */
+const WeeklyCardDeposit = lazy(() => import("@/pages/WeeklyCardDeposit"))
 
 /** 應用入口：hash 路由（GitHub Pages 只照實體檔回應），每頁各自懶載入 */
 const App = memo(() => {
@@ -27,6 +29,10 @@ const App = memo(() => {
             <Route path="/" element={<MotionCraft />} />
             <Route path="/mystery-box" element={<MysteryBox />} />
             <Route path="/daily-spec" element={<DailySpec />} />
+            <Route
+              path="/weekly-card-deposit"
+              element={<WeeklyCardDeposit />}
+            />
           </Routes>
         </Suspense>
       </HashRouter>

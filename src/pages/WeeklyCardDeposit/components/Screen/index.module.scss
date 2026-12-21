@@ -1,0 +1,959 @@
+// 主站 rem
+@function r($n) {
+  @return calc(var(--u) * #{$n});
+}
+
+// 示意畫面：照主站存款頁的樣子呈現，字體設回 demo 用的
+.specScreen {
+  :global {
+    // 畫面說明
+    // 說明固定兩行高
+    .specScreen-captionBox {
+      min-height: 3.2em;
+      margin: 0 12px 12px;
+      font-size: var(--ui-body-size);
+      line-height: 1.6;
+    }
+
+    .specScreen-caption {
+      margin: 0;
+      color: var(--ui-text-2);
+    }
+
+    // 進不了存款頁
+    .specScreen-empty {
+      padding: 18px 16px;
+      margin: 0 0 12px;
+      font-size: var(--ui-body-size);
+      color: var(--ui-text-2);
+      text-align: center;
+      border: 1px dashed var(--ui-control);
+      border-radius: 14px;
+    }
+
+    // 手機框
+    .specScreen-phone {
+      max-width: 390px;
+      margin-inline: auto;
+      container-type: inline-size;
+      overflow: hidden;
+      font-family: var(--ui-font-demo);
+      font-weight: var(--ui-font-demo-weight);
+      font-variant-numeric: tabular-nums;
+      color: #0d2245;
+      background: #edeef0;
+      border-radius: 24px;
+      box-shadow: var(--ui-demo-shadow);
+    }
+
+    // 存款頁
+    .specScreen-page {
+      --u: calc(100cqw / 390);
+
+      position: relative;
+      min-height: r(560);
+      padding-bottom: r(12);
+      font-size: r(14);
+    }
+
+    // 每日存款
+    .specScreen-daily {
+      display: flex;
+      align-items: center;
+      width: r(370);
+      height: r(42);
+      padding: 0 r(8) 0 r(55);
+      margin: r(12) auto 0;
+      background: url("./images/daily-banner.webp") center / 100% 100% no-repeat;
+    }
+
+    .specScreen-dailyText {
+      flex: 1;
+      font-family: "Inter Variable", sans-serif;
+      font-size: r(14);
+      font-weight: 700;
+      line-height: r(16);
+      color: #96400b;
+      text-align: center;
+      paint-order: stroke fill;
+      -webkit-text-stroke: r(2) #ffe896a6;
+    }
+
+    .specScreen-dailyView {
+      display: flex;
+      flex: none;
+      gap: r(2);
+      align-items: center;
+      justify-content: center;
+      width: r(78);
+      height: r(24);
+      font-family: "Inter Variable", sans-serif;
+      font-size: r(12);
+      font-weight: 900;
+      color: #ff5a2e;
+      background: linear-gradient(180deg, #fff8c9, #ffdadb);
+      border: 1px solid #ffc851;
+      border-radius: r(12);
+      box-shadow: 0 r(2) r(2) #ff2f78;
+    }
+
+    .specScreen-dailyArrow {
+      width: r(13);
+      height: r(13);
+      background: url("./images/daily-arrow.webp") center / 100% 100% no-repeat;
+    }
+
+    // 白底區塊
+    .specScreen-block {
+      padding-block: r(10);
+      margin-top: r(12);
+      background: #fff;
+
+      &--first {
+        padding-block: r(12);
+      }
+    }
+
+    // 區塊標題
+    .specScreen-title {
+      padding-inline: r(12);
+      margin-bottom: r(17);
+      font-size: r(14);
+      font-weight: 500;
+
+      &--inline {
+        padding: 0;
+        margin: 0;
+      }
+    }
+
+    // 充值方式
+    .specScreen-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: r(12);
+      padding-inline: r(10);
+    }
+
+    .specScreen-tile {
+      position: relative;
+      display: flex;
+      gap: r(4);
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: r(48);
+      background: #fff9;
+      border: 1px solid #ebebeb;
+      border-radius: r(8);
+      transition:
+        background-color 0.2s ease-out,
+        border-color 0.2s ease-out;
+
+      &--selected {
+        background: #025be814;
+        border-color: #025beb;
+      }
+
+      &--disabled {
+        opacity: 0.35;
+        filter: grayscale(1);
+      }
+    }
+
+    // 預設圖示
+    .specScreen-tileIcon {
+      flex: none;
+      width: r(22);
+      height: r(22);
+      background: url("./images/bank-default.webp") center / 100% 100% no-repeat;
+    }
+
+    .specScreen-tileName {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: r(12);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    // 返利角標
+    .specScreen-rebate {
+      position: absolute;
+      top: r(-12);
+      right: r(-10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: r(32);
+      height: r(30);
+      font-size: r(8);
+      font-weight: 600;
+      line-height: r(9);
+      color: #fff;
+      text-align: center;
+      background: url("./images/rebate-badge.webp") center / 100% 100% no-repeat;
+    }
+
+    // 沒有可用
+    .specScreen-none {
+      display: flex;
+      flex-direction: column;
+      gap: r(16);
+      align-items: center;
+      min-height: r(48);
+      padding: r(24) r(24) r(12);
+    }
+
+    .specScreen-noneText {
+      font-size: r(14);
+      color: #6d7693;
+      text-align: center;
+    }
+
+    .specScreen-noneBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: r(44);
+      font-size: r(16);
+      color: #fff;
+      background: #025be8;
+      border-radius: r(8);
+    }
+
+    // 銀行清單
+    .specScreen-banks {
+      display: flex;
+      gap: r(12);
+      padding-inline: r(10);
+    }
+
+    .specScreen-bank {
+      display: flex;
+      flex: 1;
+      gap: r(4);
+      align-items: center;
+      justify-content: center;
+      height: r(44);
+      background: #fff9;
+      border: 1px solid #ebebeb;
+      border-radius: r(8);
+    }
+
+    // 兌換碼
+    .specScreen-redeemInput {
+      display: flex;
+      align-items: center;
+      height: r(46);
+      padding-inline: r(12);
+      margin-inline: r(10);
+      font-size: r(14);
+      color: #9dabc9;
+      border: 1px solid #ebebeb;
+      border-radius: r(8);
+    }
+
+    // 送出按鈕
+    .specScreen-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(100% - r(24));
+      height: r(44);
+      margin-inline: auto;
+      font-size: r(16);
+      color: #fff;
+      background: #025be8;
+      border-radius: r(8);
+
+      &--disabled {
+        background: #74aaff;
+      }
+
+      &--alone {
+        margin-top: r(12);
+      }
+    }
+
+    // 優惠標題列
+    .specScreen-offerHead {
+      display: flex;
+      gap: r(8);
+      align-items: center;
+      padding-inline: r(12);
+      margin-bottom: r(10);
+    }
+
+    .specScreen-offerHint {
+      flex: 1;
+      min-width: 0;
+      font-size: r(12);
+      color: #025be8;
+    }
+
+    .specScreen-offerMore {
+      display: flex;
+      flex: none;
+      align-items: center;
+      font-size: r(12);
+      color: #6d7693;
+    }
+
+    .specScreen-offerArrow {
+      width: r(16);
+      height: r(16);
+      background: url("./images/more-arrow.webp") center / 100% 100% no-repeat;
+    }
+
+    // 勾選與券
+    .specScreen-offerRow {
+      display: flex;
+      gap: r(8);
+      align-items: center;
+      padding-inline: r(10);
+    }
+
+    .specScreen-check {
+      flex: none;
+      width: r(24);
+      height: r(24);
+      background: url("./images/check-on.webp") center / 100% 100% no-repeat;
+    }
+
+    // 券
+    .specScreen-coupon {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      height: r(100);
+    }
+
+    .specScreen-couponLeft {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: r(94);
+      color: #025be8;
+      text-align: center;
+      background: url("./images/coupon-left.webp") center / 100% 100% no-repeat;
+    }
+
+    .specScreen-couponRate {
+      font-size: r(20);
+      font-weight: 700;
+    }
+
+    .specScreen-couponType {
+      font-size: r(14);
+      line-height: r(16);
+    }
+
+    .specScreen-couponRight {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: r(6);
+      justify-content: center;
+      min-width: 0;
+      padding-inline: r(8) r(12);
+      background:
+        url("./images/coupon-right-2.webp") center / calc(100% - r(160)) 100%
+          no-repeat,
+        url("./images/coupon-right-1.webp") left center / r(80) 100% no-repeat,
+        url("./images/coupon-right-3.webp") right center / r(82) 100% no-repeat;
+    }
+
+    .specScreen-couponName {
+      display: flex;
+      gap: r(6);
+      align-items: baseline;
+      font-size: r(14);
+      font-weight: 500;
+
+      em {
+        font-size: r(20);
+        font-style: normal;
+        font-weight: 700;
+        color: #ff4343;
+      }
+    }
+
+    .specScreen-couponText {
+      font-size: r(12);
+      line-height: r(14);
+      color: #6d7693;
+    }
+
+    .specScreen-couponDate {
+      align-self: flex-start;
+      padding: r(2) r(6);
+      font-size: r(10);
+      color: #ff4343;
+      background: #ff43431a;
+      border-radius: r(4);
+    }
+
+    // 快捷金額
+    .specScreen-quicks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: r(9);
+      padding-inline: r(10);
+    }
+
+    .specScreen-quick {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: r(44);
+      font-size: r(18);
+      font-weight: 500;
+      color: #6d7693;
+      background: #fff9;
+      border: 1px solid #ebebeb;
+      border-radius: r(8);
+
+      &--active {
+        color: #0d2245;
+        background: #025be814;
+        border-color: #025beb;
+      }
+
+      &--disabled {
+        color: #bec7dc;
+      }
+    }
+
+    // 金額輸入
+    .specScreen-amount {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: r(44);
+      padding-inline: r(12);
+      margin: r(8) r(10) 0;
+      background: #025be814;
+      border: 1px solid #025beb;
+      border-radius: r(8);
+    }
+
+    .specScreen-amountValue {
+      font-size: r(18);
+      font-weight: 500;
+    }
+
+    // 清除鈕
+    .specScreen-amountClear {
+      position: relative;
+      width: r(22);
+      height: r(22);
+      background: #bec7dc;
+      border-radius: 50%;
+
+      &::before,
+      &::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: r(10);
+        height: r(1.5);
+        content: "";
+        background: #fff;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      &::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    }
+
+    // 鎖定標示
+    .specScreen-amountLock {
+      font-size: r(12);
+      color: #6d7693;
+    }
+
+    // 底部
+    .specScreen-footer {
+      padding-block: r(12);
+      background: #fff;
+    }
+
+    // 額外獎勵
+    .specScreen-extra {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-block: r(8);
+      margin-bottom: r(12);
+      font-size: r(12);
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(270deg, #f00, #ff8a00);
+
+      em {
+        font-size: r(14);
+        font-style: normal;
+      }
+    }
+
+    // 金幣
+    .specScreen-coin {
+      flex: none;
+      width: r(24);
+      height: r(24);
+      background: url("./images/coin.webp") center / 100% 100% no-repeat;
+    }
+
+    // 廣告輪播
+    .specScreen-ads {
+      padding-inline: r(10);
+      margin-top: r(12);
+    }
+
+    .specScreen-adsSlide {
+      position: relative;
+      aspect-ratio: 375 / 86;
+      background: linear-gradient(100deg, #9db8e8, #c9d6f2);
+      border-radius: r(12);
+    }
+
+    .specScreen-adsDots {
+      position: absolute;
+      bottom: r(6);
+      left: 50%;
+      display: flex;
+      gap: r(4);
+      transform: translateX(-50%);
+    }
+
+    .specScreen-adsDot {
+      width: r(4);
+      height: r(4);
+      background: #fff6;
+      border-radius: r(2);
+
+      &--active {
+        width: r(8);
+        background: #fff;
+      }
+    }
+
+    // 遮罩
+    .specScreen-mask {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: r(90);
+      background: rgb(0 0 0 / 70%);
+
+      &--bottom {
+        align-items: flex-end;
+        padding-top: 0;
+      }
+    }
+
+    // 送出後提示
+    .specScreen-confirm {
+      position: relative;
+      width: r(360);
+      padding: r(24);
+      background: #fff;
+      border-radius: r(12);
+    }
+
+    .specScreen-confirmClose {
+      position: absolute;
+      top: r(24);
+      right: r(24);
+      width: r(20);
+      height: r(20);
+
+      &::before,
+      &::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: r(16);
+        height: r(1.5);
+        content: "";
+        background: #0d2245;
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      &::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    }
+
+    .specScreen-confirmTitle {
+      margin-bottom: r(24);
+      font-size: r(18);
+      font-weight: 500;
+      line-height: r(24);
+      text-align: center;
+    }
+
+    .specScreen-confirmRow {
+      display: flex;
+      justify-content: space-between;
+      font-size: r(16);
+      font-weight: 500;
+      line-height: r(22);
+
+      & + & {
+        margin-top: r(8);
+      }
+    }
+
+    .specScreen-confirmTips {
+      padding: r(12);
+      margin-top: r(16);
+      font-size: r(14);
+      color: #6d7693;
+      background: #edeef0;
+      border: 1px solid #ebebeb;
+      border-radius: r(8);
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .specScreen-confirmBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: r(44);
+      margin-top: r(32);
+      font-size: r(16);
+      color: #fff;
+      background: #025be8;
+      border-radius: r(8);
+    }
+
+    // 首存挽留
+    .specScreen-cancel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: r(360);
+      padding: r(60) r(24) r(24);
+      background: #fff;
+      border-radius: r(8);
+    }
+
+    .specScreen-cancelFace {
+      position: absolute;
+      top: r(-62);
+      left: 50%;
+      width: r(132);
+      height: r(122);
+      background: url("./images/crying.webp") center / 100% 100% no-repeat;
+      transform: translateX(-50%);
+    }
+
+    .specScreen-cancelTitle {
+      font-size: r(24);
+      font-weight: 600;
+    }
+
+    .specScreen-cancelText {
+      margin-top: r(12);
+      font-size: r(14);
+      text-align: center;
+    }
+
+    .specScreen-cancelReward {
+      display: flex;
+      gap: r(4);
+      align-items: center;
+      margin-top: r(12);
+      font-size: r(24);
+      font-weight: 600;
+      color: #025be8;
+    }
+
+    .specScreen-cancelBtns {
+      display: flex;
+      gap: r(16);
+      width: 100%;
+      margin-top: r(24);
+    }
+
+    .specScreen-cancelBtn {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+      height: r(44);
+      font-size: r(20);
+      color: #025be8;
+      background: #fff;
+      border: 1px solid #025be8;
+      border-radius: r(8);
+
+      &--main {
+        color: #fff;
+        background: #025be8;
+      }
+    }
+
+    // 周卡推廣
+    .specScreen-promo {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: r(350);
+      height: r(450);
+      padding-block: r(76) r(33);
+      padding-inline: r(12);
+      font-family: "Inter Variable", sans-serif;
+      background: url("./images/weekly-promo.webp") center / 100% 100% no-repeat;
+    }
+
+    .specScreen-promoClose {
+      position: absolute;
+      top: r(8);
+      right: r(7);
+      width: r(24);
+      height: r(24);
+      background: url("./images/weekly-promo-close.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 標題
+    .specScreen-promoTitle {
+      position: absolute;
+      top: r(19);
+      left: r(12);
+      width: r(240);
+      height: r(27);
+      font-size: r(20);
+      font-style: italic;
+      font-weight: 900;
+      line-height: r(27);
+      color: #3b82ff;
+      white-space: nowrap;
+      paint-order: stroke fill;
+      -webkit-text-stroke: r(3) #fff;
+    }
+
+    .specScreen-promoSub {
+      font-size: r(14);
+      font-weight: 600;
+      color: #007cff;
+      text-align: center;
+    }
+
+    .specScreen-promoPeriod {
+      margin-top: r(7);
+      font-size: r(12);
+      color: #7fa5d4;
+      text-align: center;
+    }
+
+    .specScreen-promoCards {
+      display: flex;
+      gap: r(12);
+      justify-content: center;
+      margin-top: r(12);
+    }
+
+    // 單張卡
+    .specScreen-promoCard {
+      display: flex;
+      flex-direction: column;
+      gap: r(6);
+      width: r(140);
+      height: r(190);
+      padding: r(10) r(6) 0;
+      border-radius: r(10);
+
+      &--normal {
+        color: #fb4801;
+        background: linear-gradient(180deg, #fff6dc, #ffd24a);
+      }
+
+      &--super {
+        color: #147bdf;
+        background: linear-gradient(180deg, #e8f4ff, #8cc8ff);
+
+        .specScreen-promoTableHead span {
+          background: linear-gradient(180deg, #067cff, #8cd9ff);
+        }
+
+        .specScreen-promoTableRow span {
+          background: #e9f4ff;
+        }
+      }
+    }
+
+    .specScreen-promoCardName {
+      height: r(30);
+      padding-left: r(2);
+      font-size: r(14);
+      line-height: r(15);
+    }
+
+    // 卡價
+    .specScreen-promoCardPrice {
+      font-size: r(16);
+      font-weight: 700;
+      paint-order: stroke fill;
+      -webkit-text-stroke: r(2) #fff;
+    }
+
+    // 獎勵表
+    .specScreen-promoTable {
+      width: r(128);
+      overflow: hidden;
+      border: 0.5px solid #fff;
+      border-radius: r(8);
+    }
+
+    .specScreen-promoTableHead,
+    .specScreen-promoTableRow {
+      display: flex;
+
+      span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: r(74);
+
+        &:first-child {
+          width: r(54);
+          border-right: 0.5px solid #fff;
+        }
+      }
+    }
+
+    .specScreen-promoTableHead span {
+      height: r(18);
+      font-size: r(12);
+      font-weight: 500;
+      color: #fff;
+      background: linear-gradient(180deg, #ff8b06, #ffbc8c);
+    }
+
+    .specScreen-promoTableRow {
+      border-top: 0.5px solid #fff;
+
+      span {
+        height: r(16);
+        font-size: r(10);
+        color: #067cff;
+        background: #fff5e9;
+      }
+    }
+
+    // 獎勵圖示
+    .specScreen-promoIcon {
+      width: r(14);
+      height: r(14);
+
+      &--cash {
+        background: url("./images/reward-cash.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      &--point {
+        background: url("./images/reward-point.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // 底部裝飾
+    .specScreen-promoDecor {
+      position: absolute;
+      bottom: r(101);
+      left: 50%;
+      z-index: 2;
+      width: r(327);
+      height: r(56);
+      background: url("./images/weekly-promo-bottom.webp") center / 100% 100%
+        no-repeat;
+      transform: translateX(-50%);
+    }
+
+    .specScreen-promoBtns {
+      z-index: 3;
+      display: flex;
+      gap: r(8);
+      justify-content: center;
+      margin-top: r(32);
+    }
+
+    .specScreen-promoBtn {
+      height: r(40);
+
+      &--leave {
+        width: r(120);
+        background: url("./images/weekly-promo-leave.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      &--view {
+        width: r(180);
+        background: url("./images/weekly-promo-view.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // 今日不再提示
+    .specScreen-promoDont {
+      display: flex;
+      gap: r(4);
+      align-items: center;
+      justify-content: center;
+      margin-top: r(12);
+      font-size: r(12);
+      line-height: r(16);
+      color: #6081a9;
+    }
+
+    .specScreen-promoCheckbox {
+      width: r(12);
+      height: r(12);
+      background: url("./images/weekly-promo-checkbox.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // Maya 彈窗
+    .specScreen-maya {
+      width: 100%;
+      padding-bottom: r(34);
+      background: #fff;
+      border-radius: r(24) r(24) 0 0;
+    }
+
+    .specScreen-mayaHead {
+      height: r(24);
+      margin-block: r(16) r(39);
+      font-size: r(20);
+      font-weight: 500;
+      line-height: r(24);
+      text-align: center;
+    }
+
+    .specScreen-mayaInput {
+      display: flex;
+      align-items: center;
+      height: r(44);
+      padding-inline: r(12);
+      margin: r(12);
+      font-size: r(14);
+      color: #9dabc9;
+      border: 1px solid #ebebeb;
+      border-radius: r(8);
+    }
+  }
+}

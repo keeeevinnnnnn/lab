@@ -22,8 +22,14 @@ import type {
   PreviewTrack,
 } from "./types"
 import MotionButton from "@/components/MotionButton"
+import {
+  SHELL_ENTER_LEFT,
+  SHELL_ENTER_MAIN,
+  SHELL_ENTER_RIGHT,
+} from "@/constant/shellMotion"
 import { useEventListener, useMemoizedFn } from "ahooks"
 import clsx from "clsx"
+import { motion } from "framer-motion"
 import {
   type ExoticComponent,
   type Ref,
@@ -102,9 +108,7 @@ const MotionPreview = <Config extends object>({
   /** 播放倍率 */
   const [rate, setRate] = useState(1)
   /** 畫面的縮放比例 */
-  const [scale, setScale] = useState(() =>
-    getPreviewStageScale(stageWidth, stageHeight),
-  )
+  const [scale, setScale] = useState(() => getPreviewStageScale(stageHeight))
   /** 圖片與字體就緒，動畫已起跑 */
   const [ready, setReady] = useState(false)
   /** 場景根元素 */
@@ -245,9 +249,7 @@ const MotionPreview = <Config extends object>({
   )
 
   // 視窗大小變了 → 畫面重新縮放
-  useEventListener("resize", () =>
-    setScale(getPreviewStageScale(stageWidth, stageHeight)),
-  )
+  useEventListener("resize", () => setScale(getPreviewStageScale(stageHeight)))
   // 空白鍵播放或暫停，焦點在輸入格與按鈕上時不攔
   useEventListener("keydown", (event: KeyboardEvent) => {
     const target = event.target
@@ -264,7 +266,10 @@ const MotionPreview = <Config extends object>({
   return (
     <div className={styles.motionPreview}>
       {/* 時間軸卡：卡頭 → 播放列 → 時間軸 */}
-      <section className="motionPreview-card motionPreview-card--side">
+      <motion.section
+        className="motionPreview-card motionPreview-card--side"
+        {...SHELL_ENTER_LEFT}
+      >
         <header className="motionPreview-cardHead">
           <h2 className="motionPreview-cardName">時間軸</h2>
           <span className="motionPreview-cardMeta">
@@ -317,10 +322,10 @@ const MotionPreview = <Config extends object>({
             onScrub={handleScrub}
           />
         </div>
-      </section>
+      </motion.section>
 
       {/* 畫面卡：卡頭 → 畫面，等比縮放到放得下 */}
-      <main className="motionPreview-card">
+      <motion.main className="motionPreview-card" {...SHELL_ENTER_MAIN}>
         <header className="motionPreview-cardHead">
           <h1 className="motionPreview-cardName">{title}</h1>
           <span className="motionPreview-cardMeta">
@@ -341,10 +346,10 @@ const MotionPreview = <Config extends object>({
             <Scene ref={stageRef} />
           </div>
         </div>
-      </main>
+      </motion.main>
 
       {/* 側邊欄：參數面板 */}
-      <aside className="motionPreview-sidebar">
+      <motion.aside className="motionPreview-sidebar" {...SHELL_ENTER_RIGHT}>
         <div className="motionPreview-sidebarScroll">
           <TunePanel
             groups={controlGroups}
@@ -359,7 +364,7 @@ const MotionPreview = <Config extends object>({
             onReset={handleReset}
           />
         </div>
-      </aside>
+      </motion.aside>
     </div>
   )
 }

@@ -1,0 +1,62 @@
+// 對照表
+.specCompare {
+  display: grid;
+  grid-template-columns: 136px repeat(var(--compare-cols), minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  min-width: 0;
+
+  :global {
+    // 欄名
+    .specCompare-head {
+      padding-inline: 14px;
+      font-size: 11px;
+      font-weight: var(--ui-label-weight);
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+    }
+
+    // 對象
+    .specCompare-label {
+      align-self: center;
+      padding-inline: 14px;
+      font-size: var(--ui-body-size);
+      font-weight: 700;
+      color: var(--ui-text);
+    }
+
+    // 一版做法
+    .specCompare-cell {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px 12px 14px;
+      font: inherit;
+      font-size: var(--ui-body-size);
+      line-height: 1.5;
+      color: var(--ui-text-2);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-bg);
+      border: 1px solid transparent;
+      border-radius: var(--ui-radius-stage);
+      transition:
+        background-color 0.15s ease-out,
+        border-color 0.15s ease-out;
+
+      &:hover {
+        border-color: var(--ui-line);
+      }
+
+      &--active,
+      &--active:hover {
+        color: var(--ui-text);
+        background: var(--ui-chip);
+        border-color: var(--ui-accent);
+      }
+    }
+  }
+}

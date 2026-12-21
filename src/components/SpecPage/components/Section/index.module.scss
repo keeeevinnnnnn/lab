@@ -112,14 +112,14 @@
     // 小節編號標籤
     .specSection-itemNo {
       flex: none;
-      padding: 3px 11px;
-      font-size: var(--ui-label-size);
-      font-weight: 700;
-      color: var(--ui-on-accent);
-      letter-spacing: 0.02em;
-      background: var(--ui-ink-bg);
+      padding: var(--ui-tag-padding);
+      font-size: var(--ui-tag-size);
+      font-weight: var(--ui-tag-weight);
+      color: var(--ui-tag-ink-text);
+      letter-spacing: var(--ui-tag-spacing);
+      background: var(--ui-tag-ink-bg);
       border-radius: var(--ui-radius-pill);
-      box-shadow: var(--ui-ink-shadow);
+      box-shadow: var(--ui-tag-ink-shadow);
     }
 
     .specSection-itemTitle {
@@ -149,6 +149,67 @@
       font-size: var(--ui-body-size);
       line-height: 1.7;
       color: var(--ui-text-2);
+    }
+
+    // 帶標籤的段落
+    .specSection-tagged {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    // 段落標籤
+    .specSection-tag {
+      padding: var(--ui-tag-padding);
+      font-size: var(--ui-tag-size);
+      font-weight: var(--ui-tag-weight);
+      letter-spacing: var(--ui-tag-spacing);
+      border-radius: var(--ui-radius-pill);
+
+      &--soft {
+        color: var(--ui-tag-glass-text);
+        background: var(--ui-tag-glass-bg);
+        box-shadow: var(--ui-tag-glass-shadow);
+        backdrop-filter: var(--ui-glass-filter);
+      }
+
+      &--bright {
+        color: var(--ui-tag-bright-text);
+        background: var(--ui-tag-bright-bg);
+        box-shadow: var(--ui-tag-bright-shadow);
+      }
+
+      &--ask {
+        color: var(--ui-tag-ask-text);
+        background: var(--ui-tag-ask-bg);
+        box-shadow: var(--ui-tag-ask-shadow);
+      }
+    }
+
+    // 帶建議的那格
+    .specSection-cell--suggest {
+      white-space: nowrap;
+
+      .specSection-line {
+        display: inline;
+      }
+    }
+
+    // 建議的做法
+    .specSection-suggest {
+      display: inline-block;
+      padding: 0 8px;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: var(--ui-tag-weight);
+      line-height: 18px;
+      vertical-align: 1px;
+      color: var(--ui-tag-bright-text);
+      letter-spacing: var(--ui-tag-spacing);
+      white-space: nowrap;
+      background: var(--ui-tag-bright-bg);
+      border-radius: var(--ui-radius-pill);
     }
 
     // 一行
@@ -346,11 +407,6 @@
       grid-template-columns: 280px minmax(0, 1fr);
       gap: 16px;
       align-items: center;
-
-      @media (width < 720px) {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 6px;
-      }
     }
 
     .specSection-statusText {
@@ -478,30 +534,66 @@
       td:first-child {
         box-shadow: inset 3px 0 0 var(--ui-accent);
       }
-
-      .specSection-play {
-        color: var(--ui-on-accent);
-        background: var(--ui-ink-bg);
-        border-color: transparent;
-        box-shadow: var(--ui-ink-shadow);
-      }
     }
 
     // 看畫面的小鈕
     .specSection-play {
-      display: inline-block;
+      position: relative;
+      z-index: 0;
+      display: inline-grid;
       flex: none;
       padding: 2px 10px;
       font: inherit;
       font-size: var(--ui-label-size);
       font-weight: var(--ui-label-weight);
       color: var(--ui-text);
+      text-align: center;
       white-space: nowrap;
       cursor: pointer;
       outline: none;
       background: var(--ui-surface);
       border: 1px solid var(--ui-line);
       border-radius: var(--ui-radius-pill);
+      transition: color 0.22s ease-out;
+
+      // 顯示中的墨藍底
+      &::before {
+        position: absolute;
+        inset: -1px;
+        z-index: -1;
+        content: "";
+        background: var(--ui-ink-bg);
+        border-radius: inherit;
+        box-shadow: var(--ui-ink-shadow);
+        opacity: 0;
+        transition: opacity 0.22s ease-out;
+      }
+
+      &--on {
+        color: var(--ui-on-accent);
+
+        &::before {
+          opacity: 1;
+        }
+      }
+    }
+
+    // 小鈕的兩種字疊在同一格
+    .specSection-playText {
+      grid-area: 1 / 1;
+      transition: opacity 0.22s ease-out;
+
+      &--on {
+        opacity: 0;
+      }
+    }
+
+    .specSection-play--on .specSection-playText--off {
+      opacity: 0;
+    }
+
+    .specSection-play--on .specSection-playText--on {
+      opacity: 1;
     }
   }
 }

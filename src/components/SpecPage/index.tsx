@@ -9,6 +9,8 @@ import { SpecContext } from "./context"
 import styles from "./index.module.scss"
 import type { SpecContextValue, SpecScene, SpecSection } from "./types"
 import MotionButton from "@/components/MotionButton"
+import Spotlight from "@/components/Spotlight"
+import { SHELL_ENTER_LEFT, SHELL_ENTER_RIGHT } from "@/constant/shellMotion"
 import { useMemoizedFn, useTimeout } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
@@ -35,6 +37,8 @@ type SpecPageProps<Scene extends string> = {
   sceneKey: Scene | null
   /** 切到某個情境 */
   onPick: (value: Scene) => void
+  /** 進頁面時的情境，有給欄頭才會出現「回到起始畫面」 */
+  defaultScene?: Scene
   /** 狀態圖例的樣本，key 對應 statuses 的 sample */
   samples?: Record<string, ReactNode>
   /** 欄頭情境鈕下面的操作鈕，按鈕用 specPage-btn */
@@ -55,6 +59,7 @@ const SpecPage = <Scene extends string>({
   scenes,
   sceneKey,
   onPick,
+  defaultScene,
   samples,
   actions,
   children,
@@ -67,6 +72,8 @@ const SpecPage = <Scene extends string>({
   const [copyResult, setCopyResult] = useState("")
   /** 規格內容的捲動區 */
   const mainRef = useRef<HTMLElement>(null)
+  /** 點了章節之後，讀者還沒自己捲動 */
+  const jumpingRef = useRef(false)
   /** 章節導覽的選中底 */
   const layoutId = useId()
 
@@ -75,16 +82,35 @@ const SpecPage = <Scene extends string>({
   useEffect(() => {
     const main = mainRef.current
     if (!main) return
+    const chapters = Array.from(main.querySelectorAll("[data-no]"))
     const observer = new IntersectionObserver(
       (entries) => {
-        const entry = entries.find((item) => item.isIntersecting)
-        if (entry instanceof IntersectionObserverEntry)
-          setActiveNo(entry.target.getAttribute("data-no") ?? undefined)
+        // 點章節捲過去的途中，選中的就是點的那一章
+        if (jumpingRef.current) return
+        // 有章節進出判定線 → 取開頭已經過線的最後一章，往回捲時前一章不會再進場一次，不能只看誰剛進場
+        const line = entries[0]?.rootBounds?.bottom
+        if (line === undefined) return
+        const reached = chapters.filter(
+          (el) => el.getBoundingClientRect().top <= line,
+        )
+        const current = reached[reached.length - 1] ?? chapters[0]
+        setActiveNo(current?.getAttribute("data-no") ?? undefined)
       },
       { root: main, rootMargin: "-15% 0px -75% 0px" },
     )
-    main.querySelectorAll("[data-no]").forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    chapters.forEach((el) => observer.observe(el))
+    // 讀者自己捲動 → 選中的改回跟著讀到哪
+    const release = () => {
+      jumpingRef.current = false
+    }
+    const inputs = ["wheel", "touchmove", "pointerdown", "keydown"]
+    inputs.forEach((type) =>
+      window.addEventListener(type, release, { passive: true }),
+    )
+    return () => {
+      observer.disconnect()
+      inputs.forEach((type) => window.removeEventListener(type, release))
+    }
   }, [])
 
   /** 這一頁有的小節編號 */
@@ -92,6 +118,10 @@ const SpecPage = <Scene extends string>({
   /** 要讀者決定的題數 */
   const choiceCount = useMemo(() => getSpecChoices(sections).length, [sections])
   const answeredCount = Object.keys(answers).length
+  /** 欄頭有情境鈕可以按 */
+  const hasSceneButtons = scenes.some((scene) => !scene.isHidden)
+  /** 右側不是進頁面時的那張畫面 */
+  const canReset = defaultScene !== undefined && sceneKey !== defaultScene
 
   /** 點了帶畫面的規則 → 切到那個情境 */
   const handlePick = useMemoizedFn((value: string) => {
@@ -104,12 +134,9 @@ const SpecPage = <Scene extends string>({
     const main = mainRef.current
     const target = main?.querySelector<HTMLElement>(`[data-no="${no}"]`)
     if (!main || !target) return
-    if (main.scrollHeight > main.clientHeight)
-      return main.scrollTo({ top: target.offsetTop - 28, behavior: "smooth" })
-    window.scrollTo({
-      top: target.getBoundingClientRect().top + window.scrollY - 16,
-      behavior: "smooth",
-    })
+    jumpingRef.current = true
+    setActiveNo(no)
+    main.scrollTo({ top: target.offsetTop - 28, behavior: "smooth" })
   })
 
   /** 點參照 → 跳到那個小節，收著的先展開 */
@@ -168,7 +195,7 @@ const SpecPage = <Scene extends string>({
   return (
     <div className={styles.specPage}>
       {/* 章節導覽：標題 → 章節 */}
-      <nav className="specPage-nav">
+      <motion.nav className="specPage-nav" {...SHELL_ENTER_LEFT}>
         <span className="specPage-kicker">{kicker}</span>
         <h1 className="specPage-title">{title}</h1>
         <p className="specPage-lead">{lead}</p>
@@ -190,6 +217,7 @@ const SpecPage = <Scene extends string>({
                   transition={SPEC_NAV_MOVE}
                 />
               )}
+              <Spotlight />
               <span className="specPage-chapterNo">{section.no}</span>
               <span className="specPage-chapterText">
                 <span className="specPage-chapterName">{section.title}</span>
@@ -198,7 +226,7 @@ const SpecPage = <Scene extends string>({
             </MotionButton>
           ))}
         </div>
-      </nav>
+      </motion.nav>
 
       {/* 規格內容：每一章 → 決定列 */}
       <main ref={mainRef} className="specPage-main">
@@ -226,38 +254,57 @@ const SpecPage = <Scene extends string>({
       </main>
 
       {/* 畫面側邊欄：情境與操作 → 示意畫面 */}
-      <aside className="specPage-sidebar">
+      <motion.aside className="specPage-sidebar" {...SHELL_ENTER_RIGHT}>
         <motion.div className="specPage-sidebarScroll" layoutScroll>
           <div className="specPage-top">
-            <h2 className="specPage-topTitle">畫面</h2>
-            <span className="specPage-topSub">
-              點規則旁的「▸ 畫面」，或直接操作
-            </span>
-
-            <div className="specPage-scenes">
-              {scenes.map(
-                (scene) =>
-                  !scene.isHidden && (
-                    <MotionButton
-                      key={scene.value}
-                      className={clsx(
-                        "specPage-btn",
-                        scene.value === sceneKey && "specPage-btn--main",
-                      )}
-                      onClick={() => onPick(scene.value)}
-                    >
-                      {scene.label}
-                    </MotionButton>
-                  ),
+            <div className="specPage-topRow">
+              <h2 className="specPage-topTitle">畫面</h2>
+              {defaultScene !== undefined && (
+                <MotionButton
+                  className={clsx(
+                    "specPage-reset",
+                    canReset && "specPage-reset--on",
+                  )}
+                  onClick={() => onPick(defaultScene)}
+                >
+                  ↺ 回到起始畫面
+                </MotionButton>
               )}
             </div>
+            {hasSceneButtons && (
+              <span className="specPage-topSub">
+                點規則旁的「▸ 畫面」，或直接操作
+              </span>
+            )}
+
+            {/* 情境鈕：有放進欄頭的情境才顯示 */}
+            {hasSceneButtons && (
+              <div className="specPage-scenes">
+                {scenes.map(
+                  (scene) =>
+                    !scene.isHidden && (
+                      <MotionButton
+                        key={scene.value}
+                        className={clsx(
+                          "specPage-btn",
+                          scene.value === sceneKey && "specPage-btn--main",
+                        )}
+                        onClick={() => onPick(scene.value)}
+                      >
+                        {scene.label}
+                      </MotionButton>
+                    ),
+                )}
+              </div>
+            )}
 
             {actions && <div className="specPage-actions">{actions}</div>}
           </div>
 
+          {/* 示意畫面 */}
           {children}
         </motion.div>
-      </aside>
+      </motion.aside>
     </div>
   )
 }

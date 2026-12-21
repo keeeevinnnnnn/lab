@@ -4,9 +4,6 @@ import type { CSSProperties } from "react"
 
 /** 進場那一組的名字：只播一次、沒有開關、滑桿放手後整段重播 */
 export const PREVIEW_INTRO_GROUP = "intro"
-/** 三欄並排的最小視窗寬度（px），跟樣式檔的斷點同值 */
-export const PREVIEW_WIDE_WIDTH = 1200
-
 /** 播放倍率 */
 export const PREVIEW_RATE_OPTIONS: { value: number; label: string }[] = [
   { value: 1, label: "1×" },
@@ -156,10 +153,8 @@ export const formatPreviewTimeTable = (
 }
 
 /**
- * 場景的縮放比例：三欄時跟著視窗高度，單欄時跟著視窗寬度，最大 1。
+ * 場景的縮放比例：跟著視窗高度，最大 1。
  * 扣掉的數字是畫面卡的卡頭、外框與上下留白
  */
-export const getPreviewStageScale = (width: number, height: number) =>
-  window.innerWidth >= PREVIEW_WIDE_WIDTH
-    ? Math.min((window.innerHeight - 118) / height, 1)
-    : Math.min((window.innerWidth - 58) / width, 1)
+export const getPreviewStageScale = (height: number) =>
+  Math.min((window.innerHeight - 118) / height, 1)

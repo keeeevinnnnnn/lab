@@ -1,39 +1,24 @@
 // 規格書頁外殼：顏色與字體取全站變數；給桌機看的工具頁，尺寸一律 px
+// 三欄並排：章節導覽 → 規格內容 → 畫面側邊欄
 .specPage {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-height: 100vh;
-  padding: 20px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 252px minmax(0, 1fr) auto;
+  height: 100vh;
+  overflow: hidden;
   font-variant-numeric: tabular-nums;
   color: var(--ui-text);
   background: var(--ui-page-bg);
-
-  // 三欄並排：章節導覽 → 規格內容 → 畫面側邊欄
-  @media (width >= 1200px) {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr);
-    grid-template-columns: 252px minmax(0, 1fr) auto;
-    gap: 0;
-    height: 100vh;
-    padding: 0;
-    overflow: hidden;
-  }
 
   :global {
     // 章節導覽
     .specPage-nav {
       display: flex;
       flex-direction: column;
-      order: -2;
       min-width: 0;
-
-      @media (width >= 1200px) {
-        order: 0;
-        padding-block: 36px 28px;
-        padding-inline: 28px 12px;
-        overflow-y: auto;
-      }
+      padding-block: 36px 28px;
+      padding-inline: 28px 12px;
+      overflow-y: auto;
     }
 
     // 標題上方小字
@@ -64,13 +49,9 @@
     // 章節清單
     .specPage-chapters {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 4px;
       margin-block: 24px 20px;
-
-      @media (width >= 1200px) {
-        flex-flow: column nowrap;
-      }
     }
 
     // 一個章節
@@ -138,19 +119,16 @@
 
     // 規格內容
     .specPage-main {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 20px;
       min-width: 0;
-
-      @media (width >= 1200px) {
-        position: relative;
-        padding-block: 28px 80px;
-        padding-inline: 12px 28px;
-        overflow-y: auto;
-        scrollbar-color: var(--ui-control) transparent;
-        scrollbar-width: thin;
-      }
+      padding-block: 28px 80px;
+      padding-inline: 12px 28px;
+      overflow-y: auto;
+      scrollbar-color: var(--ui-control) transparent;
+      scrollbar-width: thin;
     }
 
     // 決定列：浮在內容底部
@@ -183,77 +161,55 @@
     .specPage-answersHint {
       font-size: var(--ui-label-size);
       color: var(--ui-text-2);
-
-      @media (width < 720px) {
-        display: none;
-      }
     }
 
-    // 側邊欄：單欄時是一張卡排在內容前面，三欄時貼右、上下頂滿
+    // 側邊欄：貼右、上下頂滿
     .specPage-sidebar {
       position: relative;
-      order: -1;
+      width: min(var(--ui-sidebar-width), 38vw);
       min-width: 0;
-      overflow: hidden;
+      height: 100%;
       background: var(--ui-sidebar-bg);
-      border-radius: 32px;
-      box-shadow: var(--ui-card-shadow);
+      box-shadow: var(--ui-sidebar-shadow);
 
-      @media (width >= 1200px) {
-        order: 0;
-        width: min(var(--ui-sidebar-width), 38vw);
+      // 左緣的亮線
+      &::before {
+        position: absolute;
+        top: 0;
+        left: -1px;
+        z-index: 2;
+        width: 1px;
         height: 100%;
-        overflow: visible;
-        border-radius: 0;
-        box-shadow: var(--ui-sidebar-shadow);
-
-        // 左緣的亮線
-        &::before {
-          position: absolute;
-          top: 0;
-          left: -1px;
-          z-index: 2;
-          width: 1px;
-          height: 100%;
-          pointer-events: none;
-          content: "";
-          background: var(--ui-sidebar-edge);
-        }
+        pointer-events: none;
+        content: "";
+        background: var(--ui-sidebar-edge);
       }
     }
 
     // 側邊欄的捲動區
     .specPage-sidebarScroll {
-      padding: 0 12px 16px;
-
-      @media (width >= 1200px) {
-        height: 100%;
-        padding: 0 24px 36px;
-        overflow-y: auto;
-        scrollbar-color: var(--ui-control) transparent;
-        scrollbar-width: thin;
-      }
+      height: 100%;
+      padding: 0 24px 36px;
+      overflow-y: auto;
+      scrollbar-color: var(--ui-control) transparent;
+      scrollbar-width: thin;
     }
 
-    // 欄頭：三欄時固定在側邊欄頂端
+    // 欄頭：固定在側邊欄頂端
     .specPage-top {
-      padding-block: 16px;
-
-      @media (width >= 1200px) {
-        position: sticky;
-        top: 0;
-        z-index: 1;
-        padding: 20px 24px 16px;
-        margin-inline: -24px;
-        margin-bottom: 16px;
-        background: color-mix(
-          in srgb,
-          #f4f6f9 var(--ui-glass-opacity),
-          transparent
-        );
-        border-bottom: 1px solid var(--ui-glass-line);
-        backdrop-filter: var(--ui-glass-filter);
-      }
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      padding: 20px 24px 16px;
+      margin-inline: -24px;
+      margin-bottom: 16px;
+      background: color-mix(
+        in srgb,
+        #f4f6f9 var(--ui-glass-opacity),
+        transparent
+      );
+      border-bottom: 1px solid var(--ui-glass-line);
+      backdrop-filter: var(--ui-glass-filter);
     }
 
     .specPage-topTitle {
@@ -268,6 +224,37 @@
       font-size: 11px;
       color: var(--ui-text-3);
       letter-spacing: 0.08em;
+    }
+
+    // 標題與回到起始
+    .specPage-topRow {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 28px;
+    }
+
+    // 回到起始畫面
+    .specPage-reset {
+      padding: 3px 12px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      font-weight: var(--ui-label-weight);
+      color: var(--ui-text);
+      pointer-events: none;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-pill);
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+
+      &--on {
+        pointer-events: auto;
+        opacity: 1;
+      }
     }
 
     // 情境

@@ -39,11 +39,35 @@ export type SpecOption<Scene extends string = string> = {
 }
 
 /**
+ * 段落標籤，前後對照的兩段各掛一顆：
+ * soft → 對照的那一邊（現況、原本的規則）
+ * bright → 這次要談的那一邊
+ * ask → 要讀者回覆的事
+ */
+export type SpecTag = { label: string; tone: "soft" | "bright" | "ask" }
+
+/** 對照表：幾個對象各有同樣幾版做法，一格一張畫面 */
+export type SpecCompareBlock<Scene extends string = string> = {
+  type: "compare"
+  /** 欄名：對象那一欄 → 每一版做法 */
+  head: string[]
+  /** 我們建議的那一版做法，是欄名裡的第幾個 */
+  suggest?: number
+  rows: {
+    /** 對象 */
+    label: string
+    /** 每一版做法會員看到什麼，順序對應欄名 */
+    cells: { text: string; scene: Scene }[]
+  }[]
+}
+
+/**
  * 規格內容的一塊，文字裡的 [[4.3.5]] 是參照：
- * text → 一段話
+ * text → 一段話，可以掛一顆段落標籤
  * notes → 幾條補充
  * conditions → 要全部滿足的條件
  * table → 規則表，帶 scene 的列可以點了看畫面
+ * compare → 對照表：對象 × 做法，每一格可以點了看畫面
  * matrix → 總覽表：情況 × 元素
  * template → 文案模板，{名稱} 是變數
  * statuses → 狀態圖例，sample 對應頁面傳進來的樣本
@@ -51,14 +75,21 @@ export type SpecOption<Scene extends string = string> = {
  * choice → 要讀者決定的一題，選了畫面跟著換
  */
 export type SpecBlock<Scene extends string = string> =
-  | { type: "text"; text: string }
+  | { type: "text"; text: string; tag?: SpecTag }
   | { type: "notes"; items: string[] }
   | { type: "conditions"; lead: string; items: string[] }
   | {
       type: "table"
       head: string[]
-      rows: { cells: string[]; scene?: Scene; note?: string }[]
+      rows: {
+        cells: string[]
+        scene?: Scene
+        note?: string
+        /** 我們建議的做法 */
+        isSuggested?: boolean
+      }[]
     }
+  | SpecCompareBlock<Scene>
   | {
       type: "matrix"
       head: string[]

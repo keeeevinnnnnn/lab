@@ -1,13 +1,17 @@
+import { buildSpecPanelEnter } from "../../animations"
 import { getSpecRowNo, SPEC_VAR_PATTERN } from "../../constants"
 import { useSpec } from "../../context"
 import type { SpecBlock, SpecSection } from "../../types"
 import Choice from "../Choice"
+import Compare from "../Compare"
 import History from "../History"
+import Play from "../Play"
 import Rich from "../Rich"
 import Steps from "../Steps"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
+import { motion } from "framer-motion"
 import { memo, type ReactNode } from "react"
 
 type SceneRowProps = {
@@ -38,13 +42,7 @@ const SceneRow = ({ scene, no, children }: SceneRowProps) => {
       onClick={scene ? handleClick : undefined}
     >
       {children}
-      <td>
-        {scene && (
-          <span className="specSection-play">
-            {scene === sceneKey ? "顯示中" : "▸ 畫面"}
-          </span>
-        )}
-      </td>
+      <td>{scene && <Play active={scene === sceneKey} />}</td>
     </tr>
   )
 }
@@ -59,12 +57,23 @@ const Block = ({ block }: BlockProps) => {
   /** 狀態圖例的樣本 */
   const { samples } = useSpec()
 
-  if (block.type === "text")
-    return (
+  if (block.type === "text") {
+    const text = (
       <p className="specSection-text">
         <Rich text={block.text} />
       </p>
     )
+    if (!block.tag) return text
+
+    return (
+      <div className="specSection-tagged">
+        <span className={`specSection-tag specSection-tag--${block.tag.tone}`}>
+          {block.tag.label}
+        </span>
+        {text}
+      </div>
+    )
+  }
 
   if (block.type === "notes")
     return (
@@ -153,6 +162,8 @@ const Block = ({ block }: BlockProps) => {
 
   if (block.type === "choice") return <Choice block={block} />
 
+  if (block.type === "compare") return <Compare block={block} />
+
   if (block.type === "matrix")
     return (
       <div className="specSection-tableWrap">
@@ -213,8 +224,16 @@ const Block = ({ block }: BlockProps) => {
               no={getSpecRowNo(row.cells[0] ?? "")}
             >
               {row.cells.map((cell, i) => (
-                <td key={i}>
+                <td
+                  key={i}
+                  className={clsx(
+                    row.isSuggested && i === 0 && "specSection-cell--suggest",
+                  )}
+                >
                   <Rich text={cell} />
+                  {row.isSuggested && i === 0 && (
+                    <span className="specSection-suggest">建議</span>
+                  )}
                   {row.note && i === row.cells.length - 1 && (
                     <History note={row.note} />
                   )}
@@ -248,8 +267,8 @@ const Section = memo(({ section }: SectionProps) => (
       <Rich text={section.summary} />
     </p>
 
-    {section.items.map((item) => {
-      const Panel = item.isLegacy ? "details" : "article"
+    {section.items.map((item, index) => {
+      const Panel = item.isLegacy ? motion.details : motion.article
       const Head = item.isLegacy ? "summary" : "div"
 
       return (
@@ -260,6 +279,7 @@ const Section = memo(({ section }: SectionProps) => (
             item.isLegacy && "specSection-panel--legacy",
           )}
           data-item={item.isLegacy ? undefined : item.no}
+          {...buildSpecPanelEnter(index)}
         >
           {/* 小節名稱 */}
           <Head className="specSection-itemHead">

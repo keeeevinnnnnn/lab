@@ -7,15 +7,11 @@
     // 一列：名稱 & 軌道
     .timeline-row {
       display: grid;
-      grid-template-columns: 84px 1fr;
+      grid-template-columns: 64px 1fr;
       align-items: center;
       height: 28px;
       font-size: var(--ui-label-size);
       color: var(--ui-text-2);
-
-      @media (width >= 1200px) {
-        grid-template-columns: 64px 1fr;
-      }
 
       &--axis {
         height: 22px;
@@ -73,13 +69,9 @@
     // 拖動區
     .timeline-hit {
       position: absolute;
-      inset: 0 0 0 84px;
+      inset: 0 0 0 64px;
       touch-action: none;
       cursor: ew-resize;
-
-      @media (width >= 1200px) {
-        left: 64px;
-      }
     }
 
     // 每秒格線

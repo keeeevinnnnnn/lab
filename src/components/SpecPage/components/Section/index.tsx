@@ -232,7 +232,7 @@ const Block = ({ block }: BlockProps) => {
                 >
                   <Rich text={cell} />
                   {row.isSuggested && i === 0 && (
-                    <span className="specSection-suggest">建議</span>
+                    <span className="specSection-suggest">參考做法</span>
                   )}
                   {row.note && i === row.cells.length - 1 && (
                     <History note={row.note} />

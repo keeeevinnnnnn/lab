@@ -51,7 +51,7 @@ export type SpecCompareBlock<Scene extends string = string> = {
   type: "compare"
   /** 欄名：對象那一欄 → 每一版做法 */
   head: string[]
-  /** 我們建議的那一版做法，是欄名裡的第幾個 */
+  /** 提供給產品參考的那一版做法，是欄名裡的第幾個 */
   suggest?: number
   rows: {
     /** 對象 */
@@ -85,7 +85,7 @@ export type SpecBlock<Scene extends string = string> =
         cells: string[]
         scene?: Scene
         note?: string
-        /** 我們建議的做法 */
+        /** 提供給產品參考的做法 */
         isSuggested?: boolean
       }[]
     }

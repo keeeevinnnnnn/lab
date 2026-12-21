@@ -22,7 +22,12 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             {
               type: "text",
               tag: { label: "周卡模式會怎樣", tone: "bright" },
-              text: "· 這三種會員照樣點得到，付的不一定是卡價。建議三種都隱藏。",
+              text: "· 這三種會員照樣點得到，付的不一定是卡價。",
+            },
+            {
+              type: "text",
+              tag: { label: "要你回覆", tone: "ask" },
+              text: "· 這三種充值方式要不要隱藏。",
             },
             {
               type: "compare",
@@ -152,12 +157,12 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             {
               type: "text",
               tag: { label: "周卡模式會怎樣", tone: "bright" },
-              text: "· 會員付完款回來，人在首頁，找不到剛買的卡。建議按鈕改成回周卡頁。",
+              text: "· 會員付完款回來，人在首頁，找不到剛買的卡。",
             },
             {
               type: "text",
               tag: { label: "要你回覆", tone: "ask" },
-              text: "· 回周卡頁那顆按鈕上的文案。",
+              text: "· 按鈕要不要改成回周卡頁。\n· 要改的話，按鈕上的文案。",
             },
             {
               type: "table",
@@ -182,7 +187,12 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             {
               type: "text",
               tag: { label: "周卡模式會怎樣", tone: "bright" },
-              text: "· 會員正是來買周卡的，卻被問要不要買周卡；首存優惠在周卡模式下也用不了。建議兩個都跳過。",
+              text: "· 會員正是來買周卡的，卻被問要不要買周卡；首存優惠在周卡模式下也用不了。",
+            },
+            {
+              type: "text",
+              tag: { label: "要你回覆", tone: "ask" },
+              text: "· 周卡模式下，這兩個彈窗要不要跳過。",
             },
             {
               type: "table",

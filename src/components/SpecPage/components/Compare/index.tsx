@@ -27,7 +27,7 @@ const Compare = memo(({ block }: CompareProps) => {
         <span key={name} className="specCompare-head">
           {name}
           {i === block.suggest && (
-            <span className="specSection-suggest">建議</span>
+            <span className="specSection-suggest">參考做法</span>
           )}
         </span>
       ))}

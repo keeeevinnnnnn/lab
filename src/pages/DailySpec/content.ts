@@ -1,7 +1,8 @@
-import type { DailySpecSection } from "./types"
+import type { DailySpecSceneKey } from "./types"
+import type { SpecSection } from "@/components/SpecPage/types"
 
 /** 規格內容：4. 前台會看到什麼 */
-export const DAILY_SPEC_SECTIONS: DailySpecSection[] = [
+export const DAILY_SPEC_SECTIONS: SpecSection<DailySpecSceneKey>[] = [
   {
     no: "4.0",
     title: "總覽",
@@ -219,27 +220,27 @@ export const DAILY_SPEC_SECTIONS: DailySpecSection[] = [
             type: "statuses",
             items: [
               {
-                status: "next",
+                sample: "next",
                 when: "現在輪到的這一筆（＝今天已用掉的次數 ＋ 1）。",
                 look: "整列黃色高亮、白色粗字，左上角皇冠（照設計稿）。",
               },
               {
-                status: "locked",
+                sample: "locked",
                 when: "還沒輪到的筆。",
                 look: "一般樣式。",
               },
               {
-                status: "pending",
+                sample: "pending",
                 when: "這一筆勾券送出了，充值還不知道成不成功。",
                 look: "變灰（已用掉，照既有）。",
               },
               {
-                status: "success",
+                sample: "success",
                 when: "這一筆入帳成功、獎金已發出。₱X＝實際發出的獎金。",
                 look: "變灰。只有圖示和金額，沒有文字。",
               },
               {
-                status: "failed",
+                sample: "failed",
                 when: "這一筆券已用掉，但沒領到獎（充值失敗、同 IP 超限等）。",
                 look: "變灰。",
               },

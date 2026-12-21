@@ -1,0 +1,134 @@
+import type { ReactNode } from "react"
+
+/**
+ * 總覽表一格的記號：
+ * on → 看得到
+ * off → 看不到
+ * unknown → 規格沒有寫明
+ */
+export type SpecMark = "on" | "off" | "unknown"
+
+/** 右側畫面可以切過去的一個情境 */
+export type SpecScene<Scene extends string = string> = {
+  value: Scene
+  label: string
+  /** 不放進欄頭的情境鈕，只能從規則點過去 */
+  isHidden?: boolean
+}
+
+/** 照先後順序的一個步驟 */
+export type SpecStep<Scene extends string = string> = {
+  label: string
+  /** 這一步對應的畫面 */
+  scene: Scene
+  lines: string[]
+  /** 這條規則的調整來由 */
+  note?: string
+}
+
+/** 一題的一個選項 */
+export type SpecOption<Scene extends string = string> = {
+  value: string
+  label: string
+  /** 選了會怎樣 */
+  text?: string
+  /** 選了之後的畫面 */
+  scene?: Scene
+  /** 我們建議的選項 */
+  isSuggested?: boolean
+}
+
+/**
+ * 規格內容的一塊，文字裡的 [[4.3.5]] 是參照：
+ * text → 一段話
+ * notes → 幾條補充
+ * conditions → 要全部滿足的條件
+ * table → 規則表，帶 scene 的列可以點了看畫面
+ * matrix → 總覽表：情況 × 元素
+ * template → 文案模板，{名稱} 是變數
+ * statuses → 狀態圖例，sample 對應頁面傳進來的樣本
+ * steps → 照先後順序走的步驟
+ * choice → 要讀者決定的一題，選了畫面跟著換
+ */
+export type SpecBlock<Scene extends string = string> =
+  | { type: "text"; text: string }
+  | { type: "notes"; items: string[] }
+  | { type: "conditions"; lead: string; items: string[] }
+  | {
+      type: "table"
+      head: string[]
+      rows: { cells: string[]; scene?: Scene; note?: string }[]
+    }
+  | {
+      type: "matrix"
+      head: string[]
+      rows: {
+        label: string
+        scene?: Scene
+        /** 記號、結果、補充 */
+        cells: [SpecMark, string, string?][]
+      }[]
+    }
+  | {
+      type: "template"
+      lead: string
+      lines: string[]
+      vars: { names: string[]; text: string }[]
+      example: string
+      foot?: string
+    }
+  | {
+      type: "statuses"
+      items: { sample: string; when: string; look: string }[]
+    }
+  | { type: "steps"; items: SpecStep<Scene>[] }
+  | {
+      type: "choice"
+      /** 整頁唯一，記這一題選了什麼 */
+      id: string
+      /** 一個小節有好幾題時，這一題在問什麼 */
+      title?: string
+      options: SpecOption<Scene>[]
+    }
+
+/** 要讀者決定的一題 */
+export type SpecChoiceBlock = Extract<SpecBlock, { type: "choice" }>
+
+/** 規格的一個小節 */
+export type SpecItem<Scene extends string = string> = {
+  /** 小節編號 */
+  no: string
+  title: string
+  /** 已上線、本期不變動 */
+  isLegacy?: boolean
+  blocks: SpecBlock<Scene>[]
+}
+
+/** 規格的一個章節 */
+export type SpecSection<Scene extends string = string> = {
+  /** 章節編號 */
+  no: string
+  title: string
+  /** 章節名稱下的小字 */
+  change: string
+  summary: string
+  items: SpecItem<Scene>[]
+}
+
+/** 規格內容各處共用的狀態與操作 */
+export type SpecContextValue = {
+  /** 右側畫面目前的情境，手動操作過就是 null */
+  sceneKey: string | null
+  /** 點了帶畫面的規則 → 畫面換成那個情境 */
+  onPick: (scene: string) => void
+  /** 點參照 → 跳到那個小節 */
+  onJump: (no: string) => void
+  /** 這一頁有的小節編號 */
+  localRefs: Set<string>
+  /** 狀態圖例的樣本 */
+  samples: Record<string, ReactNode>
+  /** 每一題選了哪個選項 */
+  answers: Record<string, string>
+  /** 選某一題的選項，再點一次取消 */
+  onAnswer: (id: string, value: string) => void
+}

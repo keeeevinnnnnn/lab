@@ -4,7 +4,6 @@ import type {
   DailySpecState,
   DailySpecStatus,
 } from "./types"
-import type { SyntheticEvent } from "react"
 
 /** 第 1 筆的獎勵配置，狀態圖例也拿它當樣本 */
 // prettier-ignore
@@ -56,21 +55,9 @@ const STATUS_RANK: Record<DailySpecStatus, number> = {
 const HOUR_MS = 3_600_000
 const DAY_MS = 24 * HOUR_MS
 
-/** 文字裡的參照 [[4.3.5]] */
-export const DAILY_SPEC_REF_PATTERN = /\[\[([\d.]+)\]\]/
-/** 文案模板裡的變數 {名稱} */
-export const DAILY_SPEC_VAR_PATTERN = /\{([^}]+)\}/
-
-/** 參照指的是不是這一頁有的小節 */
-export const isDailySpecLocalRef = (no: string) => no.startsWith("4.")
-
-/** 既有規則表每一列開頭的小節編號，給參照跳過來用 */
-export const getDailySpecRowNo = (cell: string) =>
-  cell.match(/^\d\.\d\.\d/)?.[0]
-
-/** 點了列裡面的小元件 → 不算點了那一列 */
-export const stopDailySpecClick = (event: SyntheticEvent) =>
-  event.stopPropagation()
+/** 狀態圖例要畫的每一種狀態 */
+// prettier-ignore
+export const DAILY_SPEC_STATUSES: DailySpecStatus[] = ["next", "locked", "pending", "success", "failed"]
 
 /** 取某個情境的畫面狀態 */
 export const getDailySpecSceneState = (

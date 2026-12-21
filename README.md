@@ -69,6 +69,7 @@ eslint、prettier、stylelint 的設定照抄 webview-pages，拿掉了管 store
   - `timeline.ts`：時間軸軌道
   - `constants.ts`：參數預設值與滑桿定義
 - `src/components/MotionPreview`：整頁動效預覽的共用外殼（播放、拖時間軸、調參、三欄版面），每個預覽頁都用它
+- `src/components/SpecPage`：規格書頁的共用外殼（章節導覽、規則連畫面、內容積木、複製決定），每份規格書頁都用它
 - `src/components/MotionButton`：帶按壓回饋的按鈕
 - `src/constant/ease.ts`：進場曲線常量
 - `src/model/ui/useModal.tsx`：彈窗封裝

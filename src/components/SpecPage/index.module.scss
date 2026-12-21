@@ -1,5 +1,5 @@
-// 規格書示意頁外殼：顏色與字體取全站變數；給桌機看的工具頁，尺寸一律 px
-.dailySpec {
+// 規格書頁外殼：顏色與字體取全站變數；給桌機看的工具頁，尺寸一律 px
+.specPage {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -22,7 +22,7 @@
 
   :global {
     // 章節導覽
-    .dailySpec-nav {
+    .specPage-nav {
       display: flex;
       flex-direction: column;
       order: -2;
@@ -37,14 +37,14 @@
     }
 
     // 標題上方小字
-    .dailySpec-kicker {
+    .specPage-kicker {
       font-size: 11px;
       color: var(--ui-text-3);
       letter-spacing: 0.08em;
     }
 
     // 大標題
-    .dailySpec-title {
+    .specPage-title {
       margin-block: 6px 4px;
       font-size: 26px;
       font-weight: 800;
@@ -55,14 +55,14 @@
       background-clip: text;
     }
 
-    .dailySpec-lead {
+    .specPage-lead {
       margin: 0;
       font-size: var(--ui-body-size);
       color: var(--ui-text-2);
     }
 
     // 章節清單
-    .dailySpec-chapters {
+    .specPage-chapters {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
@@ -74,7 +74,7 @@
     }
 
     // 一個章節
-    .dailySpec-chapter {
+    .specPage-chapter {
       position: relative;
       display: flex;
       gap: 12px;
@@ -95,7 +95,7 @@
     }
 
     // 選中底
-    .dailySpec-chapterBg {
+    .specPage-chapterBg {
       position: absolute;
       inset: 0;
       background: var(--ui-demo-bg);
@@ -104,7 +104,7 @@
     }
 
     // 章節編號
-    .dailySpec-chapterNo {
+    .specPage-chapterNo {
       position: relative;
       flex: none;
       width: 38px;
@@ -117,7 +117,7 @@
       background-clip: text;
     }
 
-    .dailySpec-chapterText {
+    .specPage-chapterText {
       position: relative;
       display: flex;
       flex-direction: column;
@@ -125,19 +125,19 @@
       min-width: 0;
     }
 
-    .dailySpec-chapterName {
+    .specPage-chapterName {
       font-size: var(--ui-body-size);
       font-weight: 700;
     }
 
-    .dailySpec-chapterChange {
+    .specPage-chapterChange {
       font-size: 11px;
       color: var(--ui-text-3);
       letter-spacing: 0.08em;
     }
 
     // 規格內容
-    .dailySpec-main {
+    .specPage-main {
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -153,8 +153,44 @@
       }
     }
 
+    // 決定列：浮在內容底部
+    .specPage-answers {
+      position: sticky;
+      bottom: 12px;
+      z-index: 1;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 10px 10px 20px;
+      background: var(--ui-glass-bg);
+      border: 1px solid var(--ui-glass-line);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-glass-shadow);
+      backdrop-filter: var(--ui-glass-filter);
+
+      .specPage-btn {
+        margin-left: auto;
+      }
+    }
+
+    // 決定了幾題
+    .specPage-answersCount {
+      font-size: var(--ui-body-size);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .specPage-answersHint {
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+
+      @media (width < 720px) {
+        display: none;
+      }
+    }
+
     // 側邊欄：單欄時是一張卡排在內容前面，三欄時貼右、上下頂滿
-    .dailySpec-sidebar {
+    .specPage-sidebar {
       position: relative;
       order: -1;
       min-width: 0;
@@ -187,7 +223,7 @@
     }
 
     // 側邊欄的捲動區
-    .dailySpec-sidebarScroll {
+    .specPage-sidebarScroll {
       padding: 0 12px 16px;
 
       @media (width >= 1200px) {
@@ -200,7 +236,7 @@
     }
 
     // 欄頭：三欄時固定在側邊欄頂端
-    .dailySpec-top {
+    .specPage-top {
       padding-block: 16px;
 
       @media (width >= 1200px) {
@@ -220,13 +256,13 @@
       }
     }
 
-    .dailySpec-topTitle {
+    .specPage-topTitle {
       margin: 0;
       font-size: var(--ui-subtitle-size);
       font-weight: var(--ui-subtitle-weight);
     }
 
-    .dailySpec-topSub {
+    .specPage-topSub {
       display: block;
       margin-block: 2px 14px;
       font-size: 11px;
@@ -235,22 +271,22 @@
     }
 
     // 情境
-    .dailySpec-scenes,
-    .dailySpec-actions {
+    .specPage-scenes,
+    .specPage-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
     // 操作
-    .dailySpec-actions {
+    .specPage-actions {
       padding-top: 12px;
       margin-top: 12px;
       border-top: 1px solid var(--ui-glass-line);
     }
 
     // 膠囊按鈕
-    .dailySpec-btn {
+    .specPage-btn {
       flex: none;
       height: 32px;
       padding-inline: 14px;

@@ -1,16 +1,9 @@
-import {
-  DAILY_SPEC_SAMPLE,
-  DAILY_SPEC_VAR_PATTERN,
-  getDailySpecRowNo,
-} from "../../constants"
-import type {
-  DailySpecBlock,
-  DailySpecSceneKey,
-  DailySpecSection,
-} from "../../types"
+import { getSpecRowNo, SPEC_VAR_PATTERN } from "../../constants"
+import { useSpec } from "../../context"
+import type { SpecBlock, SpecSection } from "../../types"
+import Choice from "../Choice"
 import History from "../History"
 import Rich from "../Rich"
-import StatusRow from "../StatusRow"
 import Steps from "../Steps"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
@@ -19,18 +12,17 @@ import { memo, type ReactNode } from "react"
 
 type SceneRowProps = {
   /** 這一列對應的畫面，沒有就不能點 */
-  scene?: DailySpecSceneKey
-  /** 右側畫面目前的情境，手動操作過就是 null */
-  sceneKey: DailySpecSceneKey | null
-  /** 點了帶畫面的規則 */
-  onPick: (value: DailySpecSceneKey) => void
+  scene?: string
   /** 這一列的小節編號，給參照跳過來用 */
   no?: string
   children: ReactNode
 }
 
 /** 規則表的一列：帶畫面的可以點，最右邊多一顆看畫面的小鈕 */
-const SceneRow = ({ scene, sceneKey, onPick, no, children }: SceneRowProps) => {
+const SceneRow = ({ scene, no, children }: SceneRowProps) => {
+  /** 右側畫面目前的情境 & 換畫面 */
+  const { sceneKey, onPick } = useSpec()
+
   /** 點這一列 → 畫面換成它的情境 */
   const handleClick = useMemoizedFn(() => {
     if (scene) onPick(scene)
@@ -59,21 +51,18 @@ const SceneRow = ({ scene, sceneKey, onPick, no, children }: SceneRowProps) => {
 
 type BlockProps = {
   /** 規格內容的一塊 */
-  block: DailySpecBlock
-  /** 右側畫面目前的情境，手動操作過就是 null */
-  sceneKey: DailySpecSceneKey | null
-  /** 點了帶畫面的規則 */
-  onPick: (value: DailySpecSceneKey) => void
-  /** 點了這一頁有的小節 */
-  onJump: (no: string) => void
+  block: SpecBlock
 }
 
 /** 規格內容的一塊，照種類畫 */
-const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
+const Block = ({ block }: BlockProps) => {
+  /** 狀態圖例的樣本 */
+  const { samples } = useSpec()
+
   if (block.type === "text")
     return (
       <p className="specSection-text">
-        <Rich text={block.text} onJump={onJump} />
+        <Rich text={block.text} />
       </p>
     )
 
@@ -82,7 +71,7 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
       <ul className="specSection-notes">
         {block.items.map((note) => (
           <li key={note} className="specSection-text">
-            <Rich text={note} onJump={onJump} />
+            <Rich text={note} />
           </li>
         ))}
       </ul>
@@ -97,7 +86,7 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
             <li key={text} className="specSection-step">
               <span className="specSection-stepNo">{i + 1}</span>
               <span>
-                <Rich text={text} onJump={onJump} />
+                <Rich text={text} />
               </span>
             </li>
           ))}
@@ -113,7 +102,7 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
         <div className="specSection-code">
           {block.lines.map((line) => (
             <div key={line}>
-              {line.split(DAILY_SPEC_VAR_PATTERN).map((part, i) =>
+              {line.split(SPEC_VAR_PATTERN).map((part, i) =>
                 i % 2 ? (
                   <span key={i} className="specSection-var">
                     {part}
@@ -136,7 +125,7 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
               ))}
             </span>
             <span className="specSection-text">
-              <Rich text={item.text} onJump={onJump} />
+              <Rich text={item.text} />
             </span>
           </div>
         ))}
@@ -149,8 +138,8 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
     return (
       <div className="specSection-statuses">
         {block.items.map((item) => (
-          <div key={item.status} className="specSection-statusItem">
-            <StatusRow row={{ ...DAILY_SPEC_SAMPLE, status: item.status }} />
+          <div key={item.sample} className="specSection-statusItem">
+            {samples[item.sample]}
             <div className="specSection-statusText">
               <span>{item.when}</span>
               <span className="specSection-statusLook">{item.look}</span>
@@ -160,15 +149,9 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
       </div>
     )
 
-  if (block.type === "steps")
-    return (
-      <Steps
-        items={block.items}
-        sceneKey={sceneKey}
-        onPick={onPick}
-        onJump={onJump}
-      />
-    )
+  if (block.type === "steps") return <Steps items={block.items} />
+
+  if (block.type === "choice") return <Choice block={block} />
 
   if (block.type === "matrix")
     return (
@@ -184,12 +167,7 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
           </thead>
           <tbody>
             {block.rows.map((row) => (
-              <SceneRow
-                key={row.label}
-                scene={row.scene}
-                sceneKey={sceneKey}
-                onPick={onPick}
-              >
+              <SceneRow key={row.label} scene={row.scene}>
                 <td>{row.label}</td>
                 {row.cells.map(([mark, text, sub], i) => (
                   <td key={i}>
@@ -232,13 +210,11 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
             <SceneRow
               key={row.cells[0]}
               scene={row.scene}
-              sceneKey={sceneKey}
-              onPick={onPick}
-              no={getDailySpecRowNo(row.cells[0] ?? "")}
+              no={getSpecRowNo(row.cells[0] ?? "")}
             >
               {row.cells.map((cell, i) => (
                 <td key={i}>
-                  <Rich text={cell} onJump={onJump} />
+                  <Rich text={cell} />
                   {row.note && i === row.cells.length - 1 && (
                     <History note={row.note} />
                   )}
@@ -254,17 +230,11 @@ const Block = ({ block, sceneKey, onPick, onJump }: BlockProps) => {
 
 type SectionProps = {
   /** 這一章的內容 */
-  section: DailySpecSection
-  /** 右側畫面目前的情境，手動操作過就是 null */
-  sceneKey: DailySpecSceneKey | null
-  /** 點了帶畫面的規則 */
-  onPick: (value: DailySpecSceneKey) => void
-  /** 點了這一頁有的小節 */
-  onJump: (no: string) => void
+  section: SpecSection
 }
 
 /** 規格的一章：卡頭 → 每個小節一塊面板，既有規則預設收著 */
-const Section = memo(({ section, sceneKey, onPick, onJump }: SectionProps) => (
+const Section = memo(({ section }: SectionProps) => (
   <section className={styles.specSection} data-no={section.no}>
     {/* 卡頭：編號 → 名稱 & 小字 */}
     <header className="specSection-head">
@@ -275,7 +245,7 @@ const Section = memo(({ section, sceneKey, onPick, onJump }: SectionProps) => (
       </div>
     </header>
     <p className="specSection-summary">
-      <Rich text={section.summary} onJump={onJump} />
+      <Rich text={section.summary} />
     </p>
 
     {section.items.map((item) => {
@@ -306,13 +276,7 @@ const Section = memo(({ section, sceneKey, onPick, onJump }: SectionProps) => (
 
           <div className="specSection-body">
             {item.blocks.map((block, index) => (
-              <Block
-                key={index}
-                block={block}
-                sceneKey={sceneKey}
-                onPick={onPick}
-                onJump={onJump}
-              />
+              <Block key={index} block={block} />
             ))}
           </div>
         </Panel>

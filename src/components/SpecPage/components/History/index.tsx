@@ -1,4 +1,4 @@
-import { stopDailySpecClick } from "../../constants"
+import { stopSpecClick } from "../../constants"
 import { memo } from "react"
 
 type HistoryProps = {
@@ -8,7 +8,7 @@ type HistoryProps = {
 
 /** 調整紀錄：預設收著，點了才展開 */
 const History = memo(({ note }: HistoryProps) => (
-  <details className="specSection-history" onClick={stopDailySpecClick}>
+  <details className="specSection-history" onClick={stopSpecClick}>
     <summary>有調整</summary>
     <span>{note}</span>
   </details>

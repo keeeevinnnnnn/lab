@@ -18,10 +18,3 @@ export const DAILY_SPEC_VALUE_SWAP: MotionProps = {
     opacity: { duration: 0.2, ease: "linear" },
   },
 }
-
-/** 章節導覽的選中底滑到新的一項 */
-export const DAILY_SPEC_NAV_MOVE: Transition = {
-  type: "spring",
-  duration: 0.3,
-  bounce: 0,
-}

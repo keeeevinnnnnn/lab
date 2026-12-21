@@ -4,6 +4,77 @@
   flex-direction: column;
 
   :global {
+    // 卡頭
+    .demoCard-head {
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      padding-block: 6rem 10rem;
+      padding-inline: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        padding-block: 6px 12px;
+        padding-inline: 12px;
+      }
+    }
+
+    // 大編號
+    .demoCard-no {
+      flex: none;
+      font-size: 26rem;
+      font-weight: var(--ui-number-weight);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: transparent;
+      letter-spacing: -0.02em;
+      background: var(--ui-number-ink);
+      background-clip: text;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: var(--ui-number-size);
+      }
+    }
+
+    // 標題與分類
+    .demoCard-headText {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 2px;
+      }
+    }
+
+    // 標題
+    .demoCard-title {
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 15rem;
+      font-weight: var(--ui-subtitle-weight);
+      color: var(--ui-text);
+      white-space: nowrap;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: var(--ui-subtitle-size);
+      }
+    }
+
+    // 分類
+    .demoCard-category {
+      font-size: 10rem;
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 11px;
+      }
+    }
+
     // 展示區
     .demoCard-stage {
       display: flex;
@@ -15,14 +86,14 @@
       font-weight: var(--ui-font-demo-weight);
       color: #1c1c1e;
       background: var(--ui-demo-bg);
-      border: 1px solid var(--ui-line);
       border-radius: 14rem;
+      box-shadow: var(--ui-demo-shadow);
 
       // 桌機固定高度，內容超過就在框內捲動
       @media (min-width: $breakpoint-desktop) {
         flex: none;
         gap: 20px;
-        height: 380px;
+        height: 504px;
         padding: 24px;
         overflow: hidden auto;
         scrollbar-color: var(--ui-control) transparent;
@@ -78,51 +149,6 @@
 
       @media (min-width: $breakpoint-desktop) {
         margin-top: 16px;
-      }
-    }
-
-    // 標題與判準
-    .demoCard-info {
-      padding-block: 12rem 6rem;
-      padding-inline: 6rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        padding-block: 16px 8px;
-        padding-inline: 8px;
-      }
-    }
-
-    // 標題
-    .demoCard-title {
-      margin: 0;
-      font-size: 15rem;
-      font-weight: var(--ui-subtitle-weight);
-      color: var(--ui-text);
-
-      @media (min-width: $breakpoint-desktop) {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: var(--ui-subtitle-size);
-        white-space: nowrap;
-      }
-    }
-
-    // 判準
-    .demoCard-desc {
-      margin-block: 4rem 0;
-      font-size: 13rem;
-      line-height: 19rem;
-      color: var(--ui-text-2);
-
-      @media (min-width: $breakpoint-desktop) {
-        display: -webkit-box;
-        height: 88px;
-        margin-block: 6px 0;
-        overflow: hidden;
-        -webkit-line-clamp: 4;
-        font-size: var(--ui-body-size);
-        line-height: 22px;
-        -webkit-box-orient: vertical;
       }
     }
   }

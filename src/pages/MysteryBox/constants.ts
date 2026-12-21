@@ -1,17 +1,9 @@
-import type {
-  MysteryBoxConfig,
-  MysteryBoxControl,
-  MysteryBoxControlGroup,
-  MysteryBoxGroup,
-} from "./types"
-import { cloneDeep, get, set } from "lodash"
-import type { CSSProperties } from "react"
+import type { MysteryBoxGroup } from "./types"
+import type { PreviewControlGroup } from "@/components/MotionPreview"
 
 /** 場景設計稿尺寸（px） */
 export const MYSTERY_BOX_STAGE_WIDTH = 390
 export const MYSTERY_BOX_STAGE_HEIGHT = 844
-/** 三欄並排的最小視窗寬度（px），跟樣式檔的斷點同值 */
-export const MYSTERY_BOX_WIDE_WIDTH = 1200
 /** 時間軸畫出來的長度（ms），循環動效在這之後照樣一直播 */
 export const MYSTERY_BOX_WINDOW_MS = 8000
 /** 場景裡標題閃電與獎金按鈕的數量，算時間軸用 */
@@ -153,17 +145,17 @@ export const MYSTERY_BOX_DEFAULT_ENABLED: Record<MysteryBoxGroup, boolean> = {
   sweep: true,
 }
 
-/** 播放倍率 */
-export const MYSTERY_BOX_RATE_OPTIONS: { value: number; label: string }[] = [
-  { value: 1, label: "1×" },
-  { value: 0.5, label: "0.5×" },
-  { value: 0.25, label: "0.25×" },
-  { value: 0.1, label: "0.1×" },
+/** 四組循環動效，照這個順序建立 */
+export const MYSTERY_BOX_LOOP_GROUPS: MysteryBoxGroup[] = [
+  "lights",
+  "ticker",
+  "boxes",
+  "sweep",
 ]
 
 /** 參數面板：一張卡一組動效，path 是它在參數物件裡的位置 */
 // prettier-ignore
-export const MYSTERY_BOX_CONTROL_GROUPS: MysteryBoxControlGroup[] = [
+export const MYSTERY_BOX_CONTROL_GROUPS: PreviewControlGroup[] = [
   {
     value: "intro",
     title: "進場",
@@ -220,109 +212,3 @@ export const MYSTERY_BOX_CONTROL_GROUPS: MysteryBoxControlGroup[] = [
     ],
   },
 ]
-
-/** 面板上所有滑桿 */
-export const MYSTERY_BOX_CONTROLS = MYSTERY_BOX_CONTROL_GROUPS.flatMap(
-  (group) => group.controls,
-)
-
-/** 貼上參數那格的三種提示 */
-export const MYSTERY_BOX_PASTE_GUIDE =
-  "分享調好的效果：點「複製參數」→ 把文字傳給對方 → 對方貼到上面這格。"
-export const MYSTERY_BOX_PASTE_EMPTY =
-  "沒有認到可用的參數。請貼上從「複製參數」得到的整段文字。"
-
-/** 貼上那格下方的提示：還沒貼 → 用法；沒認到 → 提醒；認到 → 套用了幾項 */
-export const getMysteryBoxPasteHint = (applied: number | null) => {
-  if (applied === null) return MYSTERY_BOX_PASTE_GUIDE
-  if (!applied) return MYSTERY_BOX_PASTE_EMPTY
-  return `已套用 ${applied} 項，畫面已重播。數字變黑的是與預設不同的。`
-}
-
-/** 時間軸軌道列高（px），跟樣式檔同值 */
-export const MYSTERY_BOX_TIMELINE_ROW_HEIGHT = 28
-/** 時間軸刻度：每 2 秒一個數字 */
-export const MYSTERY_BOX_TIMELINE_TICKS = Array.from(
-  { length: MYSTERY_BOX_WINDOW_MS / 2000 },
-  (_, i) => i * 2000,
-)
-/** 時間軸格線：每 1 秒一條 */
-export const MYSTERY_BOX_TIMELINE_GRID = Array.from(
-  { length: MYSTERY_BOX_WINDOW_MS / 1000 + 1 },
-  (_, i) => i * 1000,
-)
-
-/** 毫秒 → 在時間軸上的橫向位置 */
-export const getMysteryBoxTimelineLeft = (ms: number) =>
-  `${(Math.min(Math.max(ms, 0), MYSTERY_BOX_WINDOW_MS) / MYSTERY_BOX_WINDOW_MS) * 100}%`
-
-/** 滑桿左側已走過的那一段塗黑到哪 */
-export const getMysteryBoxFillStyle = (
-  value: number,
-  control: MysteryBoxControl,
-): CSSProperties & { "--fill": string } => ({
-  "--fill": `${((value - control.min) / (control.max - control.min)) * 100}%`,
-})
-
-/** 單位前面要空一格的 */
-const SPACED_UNITS = ["ms", "px/s", "週期"]
-
-/** 讀某根滑桿目前的值 */
-export const readMysteryBoxValue = (
-  config: MysteryBoxConfig,
-  control: MysteryBoxControl,
-): number => get(config, control.path)
-
-/** 改某根滑桿的值 → 回傳新的參數物件 */
-export const writeMysteryBoxValue = (
-  config: MysteryBoxConfig,
-  control: MysteryBoxControl,
-  value: number,
-): MysteryBoxConfig => set(cloneDeep(config), control.path, value)
-
-/** 滑桿右側的讀數：數值 & 單位 */
-export const formatMysteryBoxValue = (value: number, unit: string) =>
-  `${value}${SPACED_UNITS.includes(unit) ? " " : ""}${unit}`
-
-/**
- * 把目前所有滑桿的值寫成一段文字，一行一個「路徑: 數值」，組與組之間空一行。
- * 用在「複製參數」，貼回貼上那格可以還原（parseMysteryBoxConfigText）
- */
-export const formatMysteryBoxConfigText = (config: MysteryBoxConfig) =>
-  MYSTERY_BOX_CONTROL_GROUPS.map((group) =>
-    group.controls
-      .map(
-        (control) =>
-          `${control.path}: ${readMysteryBoxValue(config, control)}  // ${control.label}（${control.unit}）`,
-      )
-      .join("\n"),
-  ).join("\n\n")
-
-/**
- * 把「複製參數」得到的文字讀回來 → 回傳套用後的參數物件與套用了幾項。
- * 用在貼上參數那格
- * - 只認面板上有滑桿的路徑，認不得的行略過
- * - 數值超出滑桿範圍會夾回範圍內
- */
-export const parseMysteryBoxConfigText = (
-  config: MysteryBoxConfig,
-  text: string,
-): { config: MysteryBoxConfig; applied: number } => {
-  let next = config
-  let applied = 0
-  for (const line of text.split("\n")) {
-    const match = line.match(/^\s*([\w.]+)\s*[:=]\s*(-?\d+(?:\.\d+)?)/)
-    const control = MYSTERY_BOX_CONTROLS.find((c) => c.path === match?.[1])
-    if (!match || !control) continue
-    const value = Math.min(control.max, Math.max(control.min, Number(match[2])))
-    next = writeMysteryBoxValue(next, control, value)
-    applied += 1
-  }
-  return { config: next, applied }
-}
-
-/** 手機畫面的縮放比例：三欄時跟著視窗高度，單欄時跟著視窗寬度，最大 1 */
-export const getMysteryBoxStageScale = () =>
-  window.innerWidth >= MYSTERY_BOX_WIDE_WIDTH
-    ? Math.min((window.innerHeight - 64) / MYSTERY_BOX_STAGE_HEIGHT, 1)
-    : Math.min((window.innerWidth - 40) / MYSTERY_BOX_STAGE_WIDTH, 1)

@@ -1,11 +1,10 @@
 import {
-  getMysteryBoxTimelineLeft as pct,
-  MYSTERY_BOX_TIMELINE_GRID,
-  MYSTERY_BOX_TIMELINE_ROW_HEIGHT,
-  MYSTERY_BOX_TIMELINE_TICKS,
-  MYSTERY_BOX_WINDOW_MS,
+  getPreviewTimelineGrid,
+  getPreviewTimelineLeft,
+  getPreviewTimelineTicks,
+  PREVIEW_TIMELINE_ROW_HEIGHT,
 } from "../../constants"
-import type { MysteryBoxGroup, MysteryBoxTrack } from "../../types"
+import type { PreviewTrack } from "../../types"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
@@ -19,9 +18,11 @@ import {
 
 type TimelineProps = {
   /** 軌道 */
-  tracks: MysteryBoxTrack[]
-  /** 四組循環各自開或關 */
-  enabled: Record<MysteryBoxGroup, boolean>
+  tracks: PreviewTrack[]
+  /** 各組循環開或關 */
+  enabled: Record<string, boolean>
+  /** 時間軸畫出來的長度（ms） */
+  windowMs: number
   /** 進場結束的時刻（ms），不播進場時不傳 */
   introEnd?: number
   /** 播放頭，位置由頁面每一幀直接寫 */
@@ -32,7 +33,14 @@ type TimelineProps = {
 
 /** 時間軸：刻度 → 每個元素一條軌道 → 可拖的播放頭 */
 const Timeline = memo(
-  ({ tracks, enabled, introEnd, headRef, onScrub }: TimelineProps) => {
+  ({
+    tracks,
+    enabled,
+    windowMs,
+    introEnd,
+    headRef,
+    onScrub,
+  }: TimelineProps) => {
     /** 每條軌道的黑條：同一條軌道有多條細軌時，黑條變細並上下排開 */
     const rows = useMemo(
       () =>
@@ -40,27 +48,30 @@ const Timeline = memo(
           const lanes = Math.max(...track.segs.map((seg) => seg[2] ?? 0)) + 1
           const height = lanes > 1 ? 3 : 6
           const top =
-            (MYSTERY_BOX_TIMELINE_ROW_HEIGHT -
-              (lanes * height + (lanes - 1) * 2)) /
+            (PREVIEW_TIMELINE_ROW_HEIGHT - (lanes * height + (lanes - 1) * 2)) /
             2
           return {
             ...track,
             bars: track.segs.map(([start, end, lane = 0]) => ({
-              left: pct(start),
-              width: `calc(${pct(end)} - ${pct(start)})`,
+              left: getPreviewTimelineLeft(start, windowMs),
+              width: `calc(${getPreviewTimelineLeft(end, windowMs)} - ${getPreviewTimelineLeft(start, windowMs)})`,
               top: top + lane * (height + 2),
               height,
             })),
           }
         }),
-      [tracks],
+      [tracks, windowMs],
     )
+    /** 刻度 */
+    const ticks = useMemo(() => getPreviewTimelineTicks(windowMs), [windowMs])
+    /** 格線 */
+    const grid = useMemo(() => getPreviewTimelineGrid(windowMs), [windowMs])
 
     /** 指標位置 → 毫秒 */
     const scrub = useMemoizedFn((event: PointerEvent<HTMLDivElement>) => {
       const box = event.currentTarget.getBoundingClientRect()
       const ratio = (event.clientX - box.left) / box.width
-      onScrub(Math.min(Math.max(ratio, 0), 1) * MYSTERY_BOX_WINDOW_MS)
+      onScrub(Math.min(Math.max(ratio, 0), 1) * windowMs)
     })
     /** 按下 → 之後移出範圍也繼續跟著指標 */
     const handlePointerDown = useMemoizedFn(
@@ -82,11 +93,11 @@ const Timeline = memo(
         <div className="timeline-row timeline-row--axis">
           <span />
           <div className="timeline-lane">
-            {MYSTERY_BOX_TIMELINE_TICKS.map((ms) => (
+            {ticks.map((ms) => (
               <span
                 key={ms}
                 className="timeline-tick"
-                style={{ left: pct(ms) }}
+                style={{ left: getPreviewTimelineLeft(ms, windowMs) }}
               >
                 {ms / 1000}s
               </span>
@@ -132,15 +143,18 @@ const Timeline = memo(
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
         >
-          {MYSTERY_BOX_TIMELINE_GRID.map((ms) => (
+          {grid.map((ms) => (
             <span
               key={ms}
               className="timeline-grid"
-              style={{ left: pct(ms) }}
+              style={{ left: getPreviewTimelineLeft(ms, windowMs) }}
             />
           ))}
           {introEnd !== undefined && (
-            <span className="timeline-mark" style={{ left: pct(introEnd) }} />
+            <span
+              className="timeline-mark"
+              style={{ left: getPreviewTimelineLeft(introEnd, windowMs) }}
+            />
           )}
           <span ref={headRef} className="timeline-head" />
         </div>

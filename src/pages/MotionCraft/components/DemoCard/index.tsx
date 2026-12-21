@@ -1,11 +1,21 @@
 import styles from "./index.module.scss"
 import clsx from "clsx"
-import { memo, type ReactNode } from "react"
+import { createContext, memo, type ReactNode, useContext } from "react"
+
+type DemoCardMeta = {
+  /** 編號 */
+  no: string
+  /** 分類名稱 */
+  categoryLabel: string
+}
+
+/** 頁面給每張卡的編號與分類 */
+export const DemoCardMetaContext = createContext<DemoCardMeta | null>(null)
 
 type DemoCardProps = {
   /** 卡片標題 */
   title: string
-  /** 一句判準 */
+  /** 一句判準，滑鼠停在標題上時顯示 */
   desc: string
   /** 展示區上方工具列（重播鈕、tab 列） */
   toolbar?: ReactNode
@@ -28,24 +38,34 @@ const DemoCol = memo(({ label, children }: DemoColProps) => (
   </div>
 ))
 
-/** demo 卡內容：展示區（工具列 → 各欄）→ 標題 → 判準 */
+/** demo 卡內容：卡頭（大編號 → 標題 & 分類）→ 展示區（工具列 → 各欄） */
 const DemoCardBase = memo(
-  ({ title, desc, toolbar, className, children }: DemoCardProps) => (
-    <section className={clsx(styles.demoCard, className)}>
-      {/* 展示區：工具列 → 各欄 */}
-      <div className="demoCard-stage">
-        {toolbar && <div className="demoCard-toolbar">{toolbar}</div>}
-        <div className="demoCard-grid">{children}</div>
-      </div>
-      {/* 標題 & 判準 */}
-      <div className="demoCard-info">
-        <h2 className="demoCard-title">{title}</h2>
-        <p className="demoCard-desc" title={desc}>
-          {desc}
-        </p>
-      </div>
-    </section>
-  ),
+  ({ title, desc, toolbar, className, children }: DemoCardProps) => {
+    /** 編號與分類 */
+    const meta = useContext(DemoCardMetaContext)
+
+    return (
+      <section className={clsx(styles.demoCard, className)}>
+        {/* 卡頭：大編號 → 標題 & 分類 */}
+        <header className="demoCard-head">
+          {meta && <span className="demoCard-no">{meta.no}</span>}
+          <div className="demoCard-headText">
+            <h2 className="demoCard-title" title={desc}>
+              {title}
+            </h2>
+            {meta && (
+              <span className="demoCard-category">{meta.categoryLabel}</span>
+            )}
+          </div>
+        </header>
+        {/* 展示區：工具列 → 各欄 */}
+        <div className="demoCard-stage">
+          {toolbar && <div className="demoCard-toolbar">{toolbar}</div>}
+          <div className="demoCard-grid">{children}</div>
+        </div>
+      </section>
+    )
+  },
 )
 
 const DemoCard = Object.assign(DemoCardBase, { Col: DemoCol })

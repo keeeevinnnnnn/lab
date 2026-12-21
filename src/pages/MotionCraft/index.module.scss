@@ -127,7 +127,7 @@
       flex-direction: column;
       min-width: 0;
       padding: 6rem;
-      background: var(--ui-card-bg);
+      background: var(--ui-bezel-bg);
       border: 1px solid transparent;
       border-radius: 18rem;
       box-shadow: var(--ui-card-shadow);
@@ -135,39 +135,6 @@
       @media (min-width: $breakpoint-desktop) {
         padding: 8px;
         border-radius: 24px;
-      }
-    }
-
-    // 卡頭
-    .motionCraft-cardHead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-block: 6rem 10rem;
-      padding-inline: 8rem;
-      font-size: 12rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        padding-block: 8px 12px;
-        padding-inline: 12px;
-        font-size: var(--ui-label-size);
-      }
-    }
-
-    // 編號
-    .motionCraft-cardNo {
-      font-variant-numeric: tabular-nums;
-      color: var(--ui-text-3);
-    }
-
-    // 分類
-    .motionCraft-cardCategory {
-      font-size: 15rem;
-      font-weight: var(--ui-subtitle-weight);
-      color: var(--ui-text);
-
-      @media (min-width: $breakpoint-desktop) {
-        font-size: var(--ui-subtitle-size);
       }
     }
   }

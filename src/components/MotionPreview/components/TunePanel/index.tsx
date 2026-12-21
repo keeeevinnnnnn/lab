@@ -1,19 +1,12 @@
 import {
-  formatMysteryBoxConfigText,
-  formatMysteryBoxValue,
-  getMysteryBoxFillStyle,
-  getMysteryBoxPasteHint,
-  MYSTERY_BOX_CONTROL_GROUPS,
-  MYSTERY_BOX_DEFAULT_CONFIG,
-  parseMysteryBoxConfigText,
-  readMysteryBoxValue,
+  formatPreviewConfigText,
+  formatPreviewValue,
+  getPreviewFillStyle,
+  getPreviewPasteHint,
+  PREVIEW_INTRO_GROUP,
+  readPreviewValue,
 } from "../../constants"
-import type {
-  MysteryBoxConfig,
-  MysteryBoxControl,
-  MysteryBoxControlGroup,
-  MysteryBoxGroup,
-} from "../../types"
+import type { PreviewControl, PreviewControlGroup } from "../../types"
 import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn, useTimeout } from "ahooks"
@@ -30,24 +23,26 @@ type CopyButtonProps = {
 }
 
 type TunePanelProps = {
+  /** 參數卡，一張卡一組動效 */
+  groups: PreviewControlGroup[]
   /** 目前的參數 */
-  config: MysteryBoxConfig
-  /** 四組循環各自開或關 */
-  enabled: Record<MysteryBoxGroup, boolean>
+  config: object
+  /** 預設的參數，讀數跟它不同時變黑 */
+  defaultConfig: object
+  /** 各組循環開或關 */
+  enabled: Record<string, boolean>
   /** 時間表文字 */
   timeTable: string
   /** 拖滑桿 → 改一個值 */
-  onSlide: (
-    group: MysteryBoxControlGroup["value"],
-    control: MysteryBoxControl,
-    value: number,
-  ) => void
+  onSlide: (group: string, control: PreviewControl, value: number) => void
   /** 滑桿放手 */
-  onSlideEnd: (group: MysteryBoxControlGroup["value"]) => void
+  onSlideEnd: () => void
   /** 點開關 → 開或關一組循環 */
-  onToggle: (group: MysteryBoxGroup) => void
-  /** 貼上參數或重置 → 整份參數換掉 */
-  onApplyConfig: (config: MysteryBoxConfig) => void
+  onToggle: (group: string) => void
+  /** 貼上文字 → 套用認得的參數 → 回傳套用了幾項 */
+  onPaste: (text: string) => number
+  /** 點重置 → 參數回到預設 */
+  onReset: () => void
 }
 
 /** 複製按鈕：點擊後短暫顯示結果 */
@@ -74,16 +69,19 @@ const CopyButton = memo(({ label, className, getText }: CopyButtonProps) => {
   )
 })
 
-/** 參數面板：貼上參數 → 五張參數卡 → 時間表 */
+/** 參數面板：貼上參數 → 參數卡 → 時間表 */
 const TunePanel = memo(
   ({
+    groups,
     config,
+    defaultConfig,
     enabled,
     timeTable,
     onSlide,
     onSlideEnd,
     onToggle,
-    onApplyConfig,
+    onPaste,
+    onReset,
   }: TunePanelProps) => {
     /** 貼上那格的文字 */
     const [pasted, setPasted] = useState("")
@@ -91,64 +89,67 @@ const TunePanel = memo(
     const [applied, setApplied] = useState<number | null>(null)
 
     /** 貼上那格下方的提示 */
-    const pasteHint = getMysteryBoxPasteHint(applied)
+    const pasteHint = getPreviewPasteHint(applied)
 
-    /** 貼上文字 → 讀出參數 → 有認到才套用 */
+    /** 貼上文字 → 套用認得的參數 */
     const handlePaste = useMemoizedFn(
       (event: ChangeEvent<HTMLTextAreaElement>) => {
         const text = event.target.value
         setPasted(text)
         if (!text.trim()) return setApplied(null)
-        const parsed = parseMysteryBoxConfigText(config, text)
-        setApplied(parsed.applied)
-        if (parsed.applied) onApplyConfig(parsed.config)
+        setApplied(onPaste(text))
       },
     )
     /** 點重置 → 清掉貼上的文字 → 參數回到預設 */
     const handleReset = useMemoizedFn(() => {
       setPasted("")
       setApplied(null)
-      onApplyConfig(structuredClone(MYSTERY_BOX_DEFAULT_CONFIG))
+      onReset()
     })
     const getConfigText = useMemoizedFn(() =>
-      formatMysteryBoxConfigText(config),
+      formatPreviewConfigText(groups, config),
     )
     const getTimeTable = useMemoizedFn(() => timeTable)
 
     return (
       <div className={styles.tunePanel}>
-        {/* 貼上參數：輸入格 → 提示 → 複製 & 重置 */}
-        <textarea
-          className="tunePanel-paste"
-          rows={2}
-          spellCheck={false}
-          placeholder="把複製的參數貼到這裡，自動套用"
-          value={pasted}
-          onChange={handlePaste}
-        />
-        <p
-          className={clsx(
-            "tunePanel-pasteHint",
-            applied !== null &&
-              `tunePanel-pasteHint--${applied ? "ok" : "bad"}`,
-          )}
-        >
-          {pasteHint}
-        </p>
-        <div className="tunePanel-tools">
-          <CopyButton
-            className="tunePanel-btn"
-            label="複製參數"
-            getText={getConfigText}
+        {/* 欄頭：名稱 & 小字 → 貼上參數（輸入格 → 提示 → 複製 & 重置） */}
+        <div className="tunePanel-top">
+          <h2 className="tunePanel-title">參數</h2>
+          <span className="tunePanel-sub">循環邊拖邊看 · 進場放手後重播</span>
+          <textarea
+            className="tunePanel-paste"
+            rows={2}
+            spellCheck={false}
+            placeholder="把複製的參數貼到這裡，自動套用"
+            value={pasted}
+            onChange={handlePaste}
           />
-          <MotionButton className="tunePanel-btn" onClick={handleReset}>
-            重置參數
-          </MotionButton>
+          <p
+            className={clsx(
+              "tunePanel-pasteHint",
+              applied !== null &&
+                `tunePanel-pasteHint--${applied ? "ok" : "bad"}`,
+            )}
+          >
+            {pasteHint}
+          </p>
+          <div className="tunePanel-tools">
+            <CopyButton
+              className="tunePanel-btn"
+              label="複製參數"
+              getText={getConfigText}
+            />
+            <MotionButton className="tunePanel-btn" onClick={handleReset}>
+              重置參數
+            </MotionButton>
+          </div>
         </div>
 
         {/* 參數卡：標題 & 開關 → 說明 → 滑桿 */}
-        {MYSTERY_BOX_CONTROL_GROUPS.map((group) => {
-          const loopGroup = group.value === "intro" ? null : group.value
+        {groups.map((group) => {
+          const loopGroup =
+            group.value === PREVIEW_INTRO_GROUP ? null : group.value
           const isOff = !!loopGroup && !enabled[loopGroup]
           return (
             <section
@@ -171,10 +172,9 @@ const TunePanel = memo(
               <p className="tunePanel-cardDesc">{group.desc}</p>
               <div className="tunePanel-controls">
                 {group.controls.map((control) => {
-                  const value = readMysteryBoxValue(config, control)
+                  const value = readPreviewValue(config, control)
                   const isChanged =
-                    value !==
-                    readMysteryBoxValue(MYSTERY_BOX_DEFAULT_CONFIG, control)
+                    value !== readPreviewValue(defaultConfig, control)
                   return (
                     <label key={control.path} className="tunePanel-control">
                       <span>{control.label}</span>
@@ -185,7 +185,7 @@ const TunePanel = memo(
                         max={control.max}
                         step={control.step}
                         value={value}
-                        style={getMysteryBoxFillStyle(value, control)}
+                        style={getPreviewFillStyle(value, control)}
                         onChange={(event) =>
                           onSlide(
                             group.value,
@@ -193,8 +193,8 @@ const TunePanel = memo(
                             Number(event.target.value),
                           )
                         }
-                        onPointerUp={() => onSlideEnd(group.value)}
-                        onKeyUp={() => onSlideEnd(group.value)}
+                        onPointerUp={onSlideEnd}
+                        onKeyUp={onSlideEnd}
                       />
                       <output
                         className={clsx(
@@ -202,7 +202,7 @@ const TunePanel = memo(
                           isChanged && "tunePanel-value--changed",
                         )}
                       >
-                        {formatMysteryBoxValue(value, control.unit)}
+                        {formatPreviewValue(value, control.unit)}
                       </output>
                     </label>
                   )

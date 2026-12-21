@@ -4,21 +4,16 @@ import {
   MYSTERY_BOX_PILL_COUNT,
   MYSTERY_BOX_WINDOW_MS,
 } from "./constants"
-import type {
-  MysteryBoxConfig,
-  MysteryBoxSegment,
-  MysteryBoxTrack,
-} from "./types"
-
-/** 時間表欄與欄之間的全形空格 */
-const GAP = "　"
-
-/** 毫秒 → 兩位小數的秒 */
-const sec = (ms: number) => (ms / 1000).toFixed(2)
+import type { MysteryBoxConfig } from "./types"
+import {
+  formatPreviewSeconds as sec,
+  type PreviewSegment as MysteryBoxSegment,
+  type PreviewTrack as MysteryBoxTrack,
+} from "@/components/MotionPreview"
 
 /**
  * 時間軸的軌道：每一條的區間都由參數算出來，跟動畫用的是同一組數字。
- * 用在時間軸（Timeline）與時間表（formatMysteryBoxTimeTable）
+ * 用在預覽頁的時間軸與時間表
  */
 export const buildMysteryBoxTracks = (
   config: MysteryBoxConfig,
@@ -104,40 +99,4 @@ export const buildMysteryBoxTracks = (
     },
   )
   return tracks
-}
-
-/**
- * 時間表：把軌道列成純文字，進場逐段列「起 → 訖 名稱（曲線）」，循環各一句。
- * 用在參數面板最下面的時間表與「複製時間表」
- */
-export const formatMysteryBoxTimeTable = (
-  tracks: MysteryBoxTrack[],
-  config: MysteryBoxConfig,
-  withIntro: boolean,
-) => {
-  const lines: string[] = []
-  for (const track of tracks) {
-    if (track.group === "循環" && withIntro)
-      lines.push(
-        [sec(getMysteryBoxIntroEnd(config)), "進場結束，之後只剩循環"].join(
-          GAP,
-        ),
-      )
-    if (track.group) lines.push(`${lines.length ? "\n" : ""}【${track.group}】`)
-    if (track.text) {
-      lines.push([track.name, track.text].join(GAP))
-      continue
-    }
-    track.segs.forEach(([start, end], i) => {
-      const no = track.segs.length > 1 ? ` ${i + 1}` : ""
-      lines.push(
-        [
-          `${sec(start)} → ${sec(end)}`,
-          `${track.name}${no}`,
-          `（${track.ease}）`,
-        ].join(GAP),
-      )
-    })
-  }
-  return lines.join("\n")
 }

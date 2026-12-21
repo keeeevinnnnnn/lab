@@ -1,5 +1,10 @@
 import { MYSTERY_BOX_STAGE_WIDTH } from "./constants"
-import type { MysteryBoxConfig, MysteryBoxGroup } from "./types"
+import type { MysteryBoxConfig } from "./types"
+import {
+  type PreviewBuild,
+  type PreviewBuildContext,
+  PREVIEW_INTRO_GROUP,
+} from "@/components/MotionPreview"
 import { EASE } from "@/constant/ease"
 
 /**
@@ -7,9 +12,6 @@ import { EASE } from "@/constant/ease"
  * 只動 transform 與 opacity，一律用 element.animate() 交給瀏覽器播；
  * 這樣時間軸才能靠設定每個動畫的播放進度來拖動。
  */
-
-/** 動畫分組：四組循環加上進場 */
-export type MysteryBoxAnimationGroup = MysteryBoxGroup | "intro"
 
 /** 一條播報膠囊的起跑延遲與一趟時長，換文案時用 */
 export type MysteryBoxTickerItem = {
@@ -20,16 +22,7 @@ export type MysteryBoxTickerItem = {
 }
 
 /** 建立動畫時需要的東西 */
-export type MysteryBoxBuildContext = {
-  /** 場景根元素 */
-  stage: HTMLElement
-  /** 目前的參數 */
-  config: MysteryBoxConfig
-  /** 這一輪有沒有播進場 */
-  withIntro: boolean
-  /** 登記一個動畫，並對齊主時鐘 */
-  track: (group: MysteryBoxAnimationGroup, animation: Animation) => void
-}
+type MysteryBoxBuildContext = PreviewBuildContext<MysteryBoxConfig>
 
 /** 進場位移曲線 */
 const INTRO_EASE = `cubic-bezier(${EASE.power3Out.join(", ")})`
@@ -455,4 +448,21 @@ export const buildIntro = ({
       easing: "linear",
     })
   })
+}
+
+/**
+ * 建立某一組動效的所有動畫，給預覽頁的播放控制呼叫。
+ * 中獎播報另外回傳「跟著時刻換文案」的動作
+ */
+export const buildMysteryBoxGroup: PreviewBuild<MysteryBoxConfig> = (
+  group,
+  context,
+) => {
+  if (group === "lights") return buildLights(context)
+  if (group === "boxes") return buildBoxes(context)
+  if (group === "sweep") return buildSweep(context)
+  if (group === PREVIEW_INTRO_GROUP) return buildIntro(context)
+  if (group !== "ticker") return
+  const items = buildTicker(context)
+  return (ms, config) => syncMysteryBoxTicker(items, config, ms)
 }

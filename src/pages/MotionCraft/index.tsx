@@ -1,4 +1,5 @@
 import { FILTER_INDICATOR_TRANSITION } from "./animations"
+import { DemoCardMetaContext } from "./components/DemoCard"
 import { DEMO_CATEGORY_TABS } from "./constants"
 import { MOTION_CRAFT_DEMO_COUNTS, MOTION_CRAFT_DEMOS } from "./demos"
 import styles from "./index.module.scss"
@@ -19,7 +20,12 @@ const MotionCraft = () => {
     () =>
       MOTION_CRAFT_DEMOS.map((demo, index) => ({
         ...demo,
-        no: String(index + 1).padStart(2, "0"),
+        meta: {
+          no: String(index + 1).padStart(2, "0"),
+          categoryLabel:
+            DEMO_CATEGORY_TABS.find((tab) => tab.value === demo.category)
+              ?.label ?? "",
+        },
       })).filter((demo) => category === "all" || demo.category === category),
     [category],
   )
@@ -67,18 +73,9 @@ const MotionCraft = () => {
         <div className="motionCraft-grid">
           {visibleDemos.map((demo) => (
             <article key={demo.name} className="motionCraft-card">
-              {/* 編號 & 分類 */}
-              <div className="motionCraft-cardHead">
-                <span className="motionCraft-cardNo">{demo.no}</span>
-                <span className="motionCraft-cardCategory">
-                  {
-                    DEMO_CATEGORY_TABS.find(
-                      (tab) => tab.value === demo.category,
-                    )?.label
-                  }
-                </span>
-              </div>
-              <demo.Component />
+              <DemoCardMetaContext.Provider value={demo.meta}>
+                <demo.Component />
+              </DemoCardMetaContext.Provider>
             </article>
           ))}
         </div>

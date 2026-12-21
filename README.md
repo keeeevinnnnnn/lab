@@ -66,7 +66,9 @@ eslint、prettier、stylelint 的設定照抄 webview-pages，拿掉了管 store
 - `src/pages/MysteryBox`：MysteryBox 動效預覽
   - `components/Scene`：活動頁畫面
   - `animations.ts`：關鍵影格
-  - `engine.ts`：播放與拖動
+  - `timeline.ts`：時間軸軌道
+  - `constants.ts`：參數預設值與滑桿定義
+- `src/components/MotionPreview`：整頁動效預覽的共用外殼（播放、拖時間軸、調參、三欄版面），每個預覽頁都用它
 - `src/components/MotionButton`：帶按壓回饋的按鈕
 - `src/constant/ease.ts`：進場曲線常量
 - `src/model/ui/useModal.tsx`：彈窗封裝

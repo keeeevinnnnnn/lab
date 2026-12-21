@@ -1,31 +1,22 @@
-import {
-  buildBoxes,
-  buildIntro,
-  buildLights,
-  buildSweep,
-  buildTicker,
-  syncMysteryBoxTicker,
-  type MysteryBoxAnimationGroup,
-  type MysteryBoxBuildContext,
-  type MysteryBoxTickerItem,
-} from "./animations"
-import type { MysteryBoxConfig, MysteryBoxGroup } from "./types"
+import { PREVIEW_INTRO_GROUP } from "./constants"
+import type { PreviewBuild, PreviewFrameSync } from "./types"
 
-type MysteryBoxEngineOptions = {
+type PreviewEngineOptions<Config> = {
   /** 一開始的參數 */
-  config: MysteryBoxConfig
-  /** 一開始四組循環各自開或關 */
-  enabled: Record<MysteryBoxGroup, boolean>
+  config: Config
+  /** 一開始各組循環開或關 */
+  enabled: Record<string, boolean>
   /** 要不要播進場 */
   withIntro: boolean
   /** 一開始是否在播 */
   playing: boolean
+  /** 循環動效有哪幾組，照這個順序建立 */
+  loopGroups: string[]
+  /** 建立某一組動效的所有動畫 */
+  build: PreviewBuild<Config>
   /** 畫面時刻變了（播放中每一幀、拖動、重播）→ 回報目前毫秒數 */
   onTime: (ms: number) => void
 }
-
-/** 四組循環動效 */
-const LOOP_GROUPS: MysteryBoxGroup[] = ["lights", "ticker", "boxes", "sweep"]
 
 /** 只播一次且已經播完的動畫，再叫它播放會從頭重來 */
 const isOver = (animation: Animation) => {
@@ -33,8 +24,8 @@ const isOver = (animation: Animation) => {
   return Number(animation.currentTime) >= Number(endTime)
 }
 
-/** 等場景裡的圖片與字體就緒：按鈕寬度跟字體有關，要等字體到了才量得準 */
-export const waitForMysteryBoxAssets = (stage: HTMLElement) =>
+/** 等場景裡的圖片與字體就緒：有些尺寸跟字體有關，要等字體到了才量得準 */
+export const waitForPreviewAssets = (stage: HTMLElement) =>
   Promise.all([
     document.fonts.ready,
     ...Array.from(stage.querySelectorAll("img"), (img) =>
@@ -52,70 +43,63 @@ export const waitForMysteryBoxAssets = (stage: HTMLElement) =>
  * 拖動時間軸：
  * 把每個動畫的播放進度設成同一個毫秒數，畫面就是那一刻的樣子。
  */
-export const createMysteryBoxEngine = (
+export const createPreviewEngine = <Config>(
   stage: HTMLElement,
-  options: MysteryBoxEngineOptions,
+  options: PreviewEngineOptions<Config>,
 ) => {
   /** 各組動畫，暫停、重播、開關都靠它 */
-  const registry: Record<MysteryBoxAnimationGroup, Set<Animation>> = {
-    lights: new Set(),
-    ticker: new Set(),
-    boxes: new Set(),
-    sweep: new Set(),
-    intro: new Set(),
-  }
-  const { withIntro, onTime } = options
+  const registry = new Map<string, Set<Animation>>()
+  /** 各組跟著時刻更新的動作 */
+  const syncs = new Map<string, PreviewFrameSync<Config>>()
+  const { withIntro, loopGroups, build, onTime } = options
   let { config, enabled, playing } = options
   let rate = 1
   let clock: Animation | null = null
-  let tickerItems: MysteryBoxTickerItem[] = []
   let frameId = 0
 
   const now = () => Number(clock?.currentTime) || 0
 
   const everyAnimation = () => [
     ...(clock ? [clock] : []),
-    ...Object.values(registry).flatMap((set) => [...set]),
+    ...[...registry.values()].flatMap((set) => [...set]),
   ]
 
-  /** 換播報文案 → 回報時刻 */
+  /** 跑各組跟著時刻更新的動作 → 回報時刻 */
   const paint = () => {
-    syncMysteryBoxTicker(tickerItems, config, now())
+    syncs.forEach((sync) => sync(now(), config))
     onTime(now())
   }
 
-  /** 播放中每一幀：回報時刻給時間軸，並看播報要不要換文案 */
+  /** 播放中每一幀：回報時刻給時間軸 */
   const tick = () => {
     if (!playing) return
     paint()
     frameId = requestAnimationFrame(tick)
   }
 
-  const track: MysteryBoxBuildContext["track"] = (group, animation) => {
-    registry[group].add(animation)
+  const track = (group: string, animation: Animation) => {
+    const set = registry.get(group) ?? new Set<Animation>()
+    registry.set(group, set.add(animation))
     animation.playbackRate = rate
     animation.currentTime = now()
     if (!playing) animation.pause()
   }
 
-  const clearGroup = (group: MysteryBoxAnimationGroup) => {
-    registry[group].forEach((animation) => animation.cancel())
-    registry[group].clear()
+  const clearGroup = (group: string) => {
+    registry.get(group)?.forEach((animation) => animation.cancel())
+    registry.delete(group)
+    syncs.delete(group)
   }
 
-  const buildGroup = (group: MysteryBoxAnimationGroup) => {
-    const context = { stage, config, withIntro, track }
-    if (group === "lights") buildLights(context)
-    if (group === "ticker") tickerItems = buildTicker(context)
-    if (group === "boxes") buildBoxes(context)
-    if (group === "sweep") buildSweep(context)
-    if (group === "intro") buildIntro(context)
+  const buildGroup = (group: string) => {
+    const sync = build(group, { stage, config, withIntro, track })
+    if (sync) syncs.set(group, sync)
   }
 
   /** 重建進場：同一個元素上後建立的動畫優先，進場要蓋在循環上面，所以每次都排最後 */
   const rebuildIntro = () => {
-    clearGroup("intro")
-    if (withIntro) buildGroup("intro")
+    clearGroup(PREVIEW_INTRO_GROUP)
+    if (withIntro) buildGroup(PREVIEW_INTRO_GROUP)
   }
 
   /** 播放或暫停 */
@@ -131,13 +115,13 @@ export const createMysteryBoxEngine = (
 
   /** 全部從頭再來，播放狀態不變 */
   const restartAll = () => {
-    LOOP_GROUPS.forEach(clearGroup)
+    loopGroups.forEach(clearGroup)
     clock?.cancel()
     clock = new Animation(new KeyframeEffect(null, null, { duration: 1e9 }))
     clock.playbackRate = rate
     clock.play()
     if (!playing) clock.pause()
-    LOOP_GROUPS.forEach((group) => enabled[group] && buildGroup(group))
+    loopGroups.forEach((group) => enabled[group] && buildGroup(group))
     rebuildIntro()
     paint()
   }
@@ -147,17 +131,17 @@ export const createMysteryBoxEngine = (
     restartAll,
 
     /** 換參數，下次重建動畫時生效 */
-    setConfig: (next: MysteryBoxConfig) => {
+    setConfig: (next: Config) => {
       config = next
     },
 
-    /** 換四組循環的開關，下次重建動畫時生效 */
-    setEnabled: (next: Record<MysteryBoxGroup, boolean>) => {
+    /** 換各組循環的開關，下次重建動畫時生效 */
+    setEnabled: (next: Record<string, boolean>) => {
       enabled = next
     },
 
     /** 只重建某一組循環，其他組照常播 */
-    restartGroup: (group: MysteryBoxGroup) => {
+    restartGroup: (group: string) => {
       clearGroup(group)
       if (enabled[group]) buildGroup(group)
       rebuildIntro()
@@ -196,4 +180,6 @@ export const createMysteryBoxEngine = (
   }
 }
 
-export type MysteryBoxEngine = ReturnType<typeof createMysteryBoxEngine>
+export type PreviewEngine<Config> = ReturnType<
+  typeof createPreviewEngine<Config>
+>

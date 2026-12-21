@@ -1,5 +1,14 @@
 .pressDemo {
   :global {
+    // 四欄排成兩列
+    .demoCard-grid {
+      flex-wrap: wrap;
+    }
+
+    .demoCard-col {
+      flex: 1 1 40%;
+    }
+
     // 平面按鈕
     .pressDemo-btn {
       width: 100%;
@@ -27,6 +36,82 @@
         @media (min-width: $breakpoint-desktop) {
           box-shadow: 0 4px 0 #1b3bb8;
         }
+      }
+    }
+
+    // 整張可點的大卡
+    .pressDemo-poster {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      justify-content: center;
+      width: 100%;
+      height: 52rem;
+      padding-inline: 12rem;
+      color: #fff;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: linear-gradient(120deg, #1f2c6b 0%, #3860f5 100%);
+      border: none;
+      border-radius: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 3px;
+        height: 64px;
+        padding-inline: 16px;
+        border-radius: 12px;
+      }
+    }
+
+    // 大卡標題
+    .pressDemo-posterTitle {
+      font-size: 13rem;
+      font-weight: 700;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+      }
+    }
+
+    // 大卡附註
+    .pressDemo-posterNote {
+      font-size: 10rem;
+      opacity: 0.7;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 12px;
+      }
+    }
+
+    // 裁切容器
+    .pressDemo-clip {
+      display: flex;
+      gap: 1px;
+      height: 52rem;
+      overflow: hidden;
+      background: #c9d3ff;
+      border-radius: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 64px;
+        border-radius: 12px;
+      }
+    }
+
+    // 容器內貼邊的按鈕
+    .pressDemo-clipBtn {
+      flex: 1;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      outline: none;
+      background: #3860f5;
+      border: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
       }
     }
   }

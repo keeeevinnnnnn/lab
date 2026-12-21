@@ -18,9 +18,15 @@
       border: 1px solid var(--ui-line);
       border-radius: 14rem;
 
+      // 桌機固定高度，內容超過就在框內捲動
       @media (min-width: $breakpoint-desktop) {
+        flex: none;
         gap: 20px;
+        height: 380px;
         padding: 24px;
+        overflow: hidden auto;
+        scrollbar-color: var(--ui-control) transparent;
+        scrollbar-width: thin;
         border-radius: 18px;
       }
     }
@@ -31,8 +37,11 @@
       flex: 1;
       gap: 14rem;
 
+      // 桌機在固定高度的展示區裡垂直置中，超過時自動貼頂
       @media (min-width: $breakpoint-desktop) {
+        flex: none;
         gap: 24px;
+        margin-block: auto;
       }
     }
 
@@ -91,7 +100,10 @@
       color: var(--ui-text);
 
       @media (min-width: $breakpoint-desktop) {
+        overflow: hidden;
+        text-overflow: ellipsis;
         font-size: var(--ui-subtitle-size);
+        white-space: nowrap;
       }
     }
 
@@ -103,9 +115,14 @@
       color: var(--ui-text-2);
 
       @media (min-width: $breakpoint-desktop) {
+        display: -webkit-box;
+        height: 88px;
         margin-block: 6px 0;
+        overflow: hidden;
+        -webkit-line-clamp: 4;
         font-size: var(--ui-body-size);
         line-height: 22px;
+        -webkit-box-orient: vertical;
       }
     }
   }

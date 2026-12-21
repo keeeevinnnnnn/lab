@@ -9,8 +9,6 @@ export const DEMO_CATEGORY_TABS: {
   label: string
 }[] = [
   { value: "all", label: "全部" },
-  { value: "feedback", label: "互動回饋" },
-  { value: "principle", label: "動畫原理" },
   { value: "list", label: "列表與表格" },
   { value: "flow", label: "狀態與流程" },
 ]

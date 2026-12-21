@@ -40,7 +40,9 @@ const DemoCardBase = memo(
       {/* 標題 & 判準 */}
       <div className="demoCard-info">
         <h2 className="demoCard-title">{title}</h2>
-        <p className="demoCard-desc">{desc}</p>
+        <p className="demoCard-desc" title={desc}>
+          {desc}
+        </p>
       </div>
     </section>
   ),

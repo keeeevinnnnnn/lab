@@ -51,6 +51,12 @@ export const POCKET_CARD_VARIANTS: Variants = {
 /** 平面按鈕按壓：向內縮 0.97，Emil Kowalski 的 :active scale 配方 */
 export const PRESS_SCALE_TAP: TargetAndTransition = { scale: 0.97 }
 
+/** 整張可點的大卡按壓：越大幅度越小，縮到 0.98 */
+export const PRESS_CARD_TAP: TargetAndTransition = { scale: 0.98 }
+
+/** 裁切容器內貼邊的按鈕按壓：只往內縮，不會被容器邊切到 */
+export const PRESS_CLIPPED_TAP: TargetAndTransition = { scale: 0.96 }
+
 /** 彈層配方：起點 0.93、原點綁觸發鈕（左上），退場比進場短 */
 export const POPOVER_FROM_TRIGGER: MotionProps = {
   initial: { opacity: 0, scale: 0.93 },

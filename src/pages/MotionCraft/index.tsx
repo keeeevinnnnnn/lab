@@ -1,5 +1,5 @@
 import { FILTER_INDICATOR_TRANSITION } from "./animations"
-import { DEMO_CATEGORY_TABS, MOTION_CRAFT_REFERENCES } from "./constants"
+import { DEMO_CATEGORY_TABS } from "./constants"
 import { MOTION_CRAFT_DEMO_COUNTS, MOTION_CRAFT_DEMOS } from "./demos"
 import styles from "./index.module.scss"
 import type { DemoCategory } from "./types"
@@ -32,40 +32,6 @@ const MotionCraft = () => {
   return (
     <div className={styles.motionCraft}>
       <div className="motionCraft-inner">
-        {/* 頁頭：浮水印標題 → 標語 */}
-        <header className="motionCraft-header">
-          <h1 className="motionCraft-title">MOTION CRAFT</h1>
-          <p className="motionCraft-slogan">
-            常用互動動效配方
-            <br />
-            每張卡都能直接按、直接看
-          </p>
-        </header>
-
-        {/* 參考站：分組標題 → 站名 & 說明 */}
-        <section className="motionCraft-refs">
-          {MOTION_CRAFT_REFERENCES.map((refGroup) => (
-            <div key={refGroup.group} className="motionCraft-refsGroup">
-              <h2 className="motionCraft-refsTitle">{refGroup.group}</h2>
-              <ul className="motionCraft-refsList">
-                {refGroup.links.map((link) => (
-                  <li key={link.url} className="motionCraft-refsItem">
-                    <a
-                      className="motionCraft-refsLink"
-                      href={link.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {link.label}
-                    </a>
-                    <span className="motionCraft-refsNote">{link.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
-
         {/* 分類篩選 */}
         <nav className="motionCraft-filter">
           {DEMO_CATEGORY_TABS.map((tab) => {

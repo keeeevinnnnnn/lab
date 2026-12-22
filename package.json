@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:report": "vite build --config vite.report.config.ts",
+    "build:report:industry": "VITE_REPORT_EDITION=industry vite build --config vite.report.config.ts",
     "preview": "vite preview",
     "tsc": "tsc -b",
     "lint": "eslint src",
@@ -20,10 +22,13 @@
     "@fontsource-variable/manrope": "^5.3.2",
     "ahooks": "3.8.1",
     "clsx": "^2.1.1",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
     "framer-motion": "11.11.10",
     "is-mobile": "^5.0.0",
     "lodash": "^4.17.21",
     "normalize.css": "^8.0.1",
+    "opencc-js": "^1.4.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.0"
@@ -33,6 +38,8 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@trivago/prettier-plugin-sort-imports": "^4.3.0",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
     "@types/lodash": "^4.17.13",
     "@types/node": "^24.0.0",
     "@types/react": "18.3.12",
@@ -50,10 +57,12 @@
     "stylelint-config-recess-order": "^7.6.0",
     "stylelint-config-standard-scss": "^17.0.0",
     "stylelint-order": "^7.0.1",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.59.2",
-    "vite": "8.1.5"
+    "vite": "8.1.5",
+    "vite-plugin-singlefile": "^2.3.4"
   },
   "volta": {
     "node": "24.18.0",

@@ -5,3 +5,5 @@ dist
 .idea
 CLAUDE.local.md
 .claude
+src/pages/IgamingReport
+dist-report

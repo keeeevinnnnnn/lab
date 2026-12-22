@@ -1,0 +1,837 @@
+// 報表內容的積木與圖表，掛在外殼的 :global 區塊裡
+@mixin report-content {
+  // 線條圖示
+  .report-icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // 披露、推算、判斷
+  .report-tag {
+    display: inline-block;
+    padding: 0 6px;
+    margin-inline: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 17px;
+    vertical-align: 1px;
+    color: var(--ui-text-2);
+    white-space: nowrap;
+    background: var(--ui-chip);
+    border-radius: 5px;
+
+    &--d {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px var(--ui-control);
+    }
+
+    &--j {
+      color: var(--ui-tag-ask-text);
+      background: var(--ui-tag-ask-bg);
+    }
+  }
+
+  // 出處標籤
+  .report-chip {
+    display: inline-block;
+    padding: 0 5px;
+    margin-inline: 2px;
+    font-family: var(--ui-font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 16px;
+    vertical-align: 1px;
+    color: var(--ui-data-step-4);
+    cursor: pointer;
+    outline: none;
+    background: var(--ui-data-mark);
+    border: none;
+    border-radius: 5px;
+
+    &:hover,
+    &--on {
+      color: var(--ui-on-accent);
+      background: var(--ui-data-step-4);
+    }
+  }
+
+  // 重點
+  .report-mark {
+    padding: 1px 3px;
+    font-weight: 700;
+    color: inherit;
+    background: var(--ui-data-mark);
+    border-radius: 4px;
+  }
+
+  .report-up {
+    font-weight: 700;
+    color: var(--ui-data-up);
+  }
+
+  .report-down {
+    font-weight: 700;
+    color: var(--ui-data-down);
+  }
+
+  // 頁面連結
+  .report-link {
+    color: var(--ui-data-step-4);
+    text-decoration: underline;
+    text-decoration-color: var(--ui-control);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease-out;
+
+    &:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+
+  // 出處分級
+  .report-tier {
+    display: inline-block;
+    min-width: 20px;
+    padding: 0 5px;
+    font-family: var(--ui-font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    color: var(--ui-tag-ink-text);
+    text-align: center;
+    background: var(--ui-tag-ink-bg);
+    border-radius: 5px;
+  }
+
+  // 頁首
+  .report-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 860px;
+  }
+
+  // 頁碼
+  .report-headNo {
+    font-size: 44px;
+    font-weight: 200;
+    line-height: 1;
+    color: transparent;
+    background: var(--ui-number-ink);
+    background-clip: text;
+  }
+
+  .report-headTitle {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: transparent;
+    letter-spacing: -0.01em;
+    background: var(--ui-title-ink);
+    background-clip: text;
+  }
+
+  // 導言
+  .report-headLede {
+    font-size: var(--ui-subtitle-size);
+    line-height: 1.75;
+    color: var(--ui-text-2);
+  }
+
+  // 小節
+  .report-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px 28px;
+
+    &--rail {
+      grid-template-columns: minmax(0, 1fr) 264px;
+    }
+  }
+
+  // 小節名稱
+  .report-sectionTitle {
+    display: flex;
+    grid-column: 1 / -1;
+    gap: 9px;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 800;
+
+    .report-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--ui-data-step-3);
+    }
+  }
+
+  // 正文
+  .report-sectionBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    font-size: 15px;
+    line-height: 1.8;
+
+    > p {
+      max-width: 780px;
+    }
+  }
+
+  // 旁註欄
+  .report-rail {
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-self: start;
+
+    // 排在正文下面
+    &--below {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px 28px;
+    }
+  }
+
+  // 旁註
+  .report-note {
+    padding-left: 12px;
+    font-size: var(--ui-label-size);
+    line-height: 1.7;
+    color: var(--ui-text-2);
+    border-left: 2px solid var(--ui-control);
+
+    &--key {
+      border-left-color: var(--ui-data-blue);
+    }
+
+    &--warn {
+      border-left-color: var(--ui-data-warn);
+    }
+  }
+
+  // 旁註種類
+  .report-noteKind {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ui-text);
+
+    .report-icon {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  // 圖框
+  .report-figure {
+    padding: 14px;
+    margin: 0;
+    background: var(--ui-bezel-bg);
+    border: 1px solid transparent;
+    border-radius: var(--ui-radius-card);
+    box-shadow: var(--ui-card-shadow);
+  }
+
+  .report-figureHead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+    padding: 2px 6px 12px;
+    line-height: 1.4;
+  }
+
+  // 圖號
+  .report-figureNo {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ui-text-3);
+    letter-spacing: 0.06em;
+  }
+
+  .report-figureTitle {
+    font-size: var(--ui-subtitle-size);
+    font-weight: var(--ui-subtitle-weight);
+  }
+
+  .report-figureUnit {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ui-text-2);
+  }
+
+  // 白色展示區
+  .report-figureStage {
+    padding: 18px 18px 14px;
+    background: var(--ui-demo-bg);
+    border-radius: var(--ui-radius-stage);
+    box-shadow: var(--ui-demo-shadow);
+  }
+
+  .report-figureLead {
+    max-width: 760px;
+    margin-bottom: 12px;
+    font-size: var(--ui-body-size);
+    line-height: 1.7;
+    color: var(--ui-text-2);
+  }
+
+  // 並排的小圖
+  .report-figureTwo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .report-figurePart {
+    min-width: 0;
+  }
+
+  // 小圖名稱
+  .report-figureCap {
+    margin-bottom: 6px;
+    font-size: var(--ui-label-size);
+    font-weight: 700;
+  }
+
+  // 出處列
+  .report-figureFoot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    align-items: center;
+    padding: 10px 6px 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ui-text-2);
+  }
+
+  // 資料表開關
+  .report-figureBtn {
+    padding: 4px 12px;
+    margin-left: auto;
+    font: inherit;
+    font-weight: 700;
+    color: var(--ui-text);
+    cursor: pointer;
+    outline: none;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius-pill);
+    transition: border-color 0.2s ease-out;
+
+    &:hover {
+      border-color: var(--ui-text-3);
+    }
+  }
+
+  // 展開的資料表
+  .report-figureTable {
+    overflow: hidden;
+
+    .report-tableWrap {
+      margin-top: 10px;
+    }
+  }
+
+  // 表格外框
+  .report-tableWrap {
+    overflow-x: auto;
+    background: var(--ui-demo-bg);
+    border-radius: var(--ui-radius-stage);
+    box-shadow: var(--ui-demo-shadow);
+  }
+
+  .report-table {
+    width: 100%;
+    font-size: var(--ui-body-size);
+    line-height: 1.65;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 10px 14px;
+      vertical-align: top;
+      text-align: left;
+      border-bottom: 1px solid var(--ui-line);
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ui-text-2);
+      white-space: nowrap;
+      background: var(--ui-stage);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    &--small {
+      font-size: var(--ui-label-size);
+
+      th,
+      td {
+        padding: 6px 12px;
+      }
+    }
+  }
+
+  // 數字欄
+  .report-cell--num {
+    text-align: right !important;
+    white-space: nowrap;
+  }
+
+  .report-cell--nowrap {
+    white-space: nowrap;
+  }
+
+  // 強調列
+  .report-row--em td {
+    font-weight: 700;
+
+    &:first-child {
+      box-shadow: inset 3px 0 0 var(--ui-data-step-3);
+    }
+  }
+
+  // 游標指著的列
+  .report-row--on td {
+    background: var(--ui-data-mark);
+  }
+
+  .report-table .report-cell--nowrap .report-chip {
+    margin-block: 0;
+  }
+
+  // 關鍵數字
+  .report-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+  }
+
+  .report-kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    background: var(--ui-demo-bg);
+    border-radius: var(--ui-radius-stage);
+    box-shadow: var(--ui-demo-shadow);
+  }
+
+  .report-kpiLabel {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ui-text-2);
+  }
+
+  // 大數字
+  .report-kpiValue {
+    font-size: 30px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+
+    small {
+      margin-left: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ui-text-2);
+      letter-spacing: 0;
+    }
+  }
+
+  .report-kpiNote {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ui-text-2);
+  }
+
+  // 統計列
+  .report-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px 24px;
+  }
+
+  .report-stat {
+    padding-top: 10px;
+    font-size: var(--ui-label-size);
+    line-height: 1.65;
+    color: var(--ui-text-2);
+    border-top: 2px solid var(--ui-text);
+  }
+
+  .report-statValue {
+    display: block;
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--ui-text);
+
+    small {
+      margin-left: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ui-text-2);
+    }
+  }
+
+  // 編號要點
+  .report-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .report-point {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--ui-demo-bg);
+    border-radius: var(--ui-radius-stage);
+    box-shadow: var(--ui-demo-shadow);
+  }
+
+  // 大編號
+  .report-pointNo {
+    flex: none;
+    width: 26px;
+    font-size: 30px;
+    font-weight: 200;
+    line-height: 1.1;
+    color: transparent;
+    background: var(--ui-number-ink);
+    background-clip: text;
+  }
+
+  .report-pointTitle {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .report-pointText {
+    margin-top: 4px;
+    font-size: var(--ui-body-size);
+    line-height: 1.75;
+    color: var(--ui-text-2);
+  }
+
+  // 卡片格
+  .report-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+
+  .report-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    color: var(--ui-text);
+    text-decoration: none;
+    background: var(--ui-demo-bg);
+    border-radius: var(--ui-radius-stage);
+    box-shadow: var(--ui-demo-shadow);
+
+    &--link {
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+
+  .report-cardTitle {
+    position: relative;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: var(--ui-body-size);
+    font-weight: 700;
+    line-height: 1.5;
+
+    .report-icon {
+      color: var(--ui-data-step-3);
+    }
+  }
+
+  .report-cardText {
+    position: relative;
+    font-size: var(--ui-label-size);
+    line-height: 1.7;
+    color: var(--ui-text-2);
+  }
+
+  // 圖例
+  .report-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    color: var(--ui-text-2);
+
+    > span {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+  }
+
+  // 圖例色塊
+  .report-legendMark {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    background: var(--ui-text-3);
+    border-radius: 3px;
+
+    &--line {
+      height: 2px;
+      border-radius: 1px;
+    }
+
+    &--hatch {
+      background: repeating-linear-gradient(
+        45deg,
+        var(--ui-text-2) 0 2px,
+        var(--ui-control) 2px 5px
+      );
+    }
+
+    &--hollow {
+      background: var(--ui-demo-bg);
+      border: 2px solid var(--ui-text-2);
+      border-radius: 50%;
+    }
+  }
+
+  // 圖的外框
+  .report-chart {
+    width: 100%;
+  }
+
+  .report-chartSvg {
+    display: block;
+    overflow: visible;
+
+    text {
+      font-size: 11.5px;
+      fill: var(--ui-text-2);
+    }
+
+    path,
+    g {
+      transform-box: fill-box;
+    }
+  }
+
+  .report-chartGrid {
+    stroke: var(--ui-line);
+    stroke-width: 1;
+  }
+
+  // 零線
+  .report-chartAxis {
+    stroke: var(--ui-control);
+    stroke-width: 1;
+  }
+
+  // 圖上的數字
+  .report-chartSvg .report-chartValue {
+    font-size: 11.5px;
+    font-weight: 700;
+    fill: var(--ui-text);
+  }
+
+  // 柱頂標記
+  .report-chartSvg .report-chartFlag {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ui-data-step-4);
+  }
+
+  .report-chartSvg .report-chartCat--small {
+    font-size: 10px;
+  }
+
+  // 區間帶
+  .report-chartBand {
+    fill: var(--ui-data-mark);
+  }
+
+  // 參考線
+  .report-chartRef {
+    stroke: var(--ui-text-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+
+  // 對位線
+  .report-chartCross {
+    pointer-events: none;
+    opacity: 0;
+    stroke: var(--ui-control);
+    stroke-width: 1;
+    transition: opacity 0.12s ease-out;
+  }
+
+  .report-chartHover:hover .report-chartCross {
+    opacity: 1;
+  }
+
+  // 提示裡的一列
+  .report-tipRow {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+  }
+
+  .report-tipSwatch {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 50%);
+  }
+
+  .report-tipMore {
+    padding-top: 4px;
+    margin-top: 4px;
+    border-top: 1px solid rgb(255 255 255 / 20%);
+    opacity: 0.85;
+  }
+
+  // 橫條圖
+  .report-hbar {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .report-hbarRow {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr) 96px;
+    gap: 12px;
+    align-items: center;
+    font-size: var(--ui-label-size);
+  }
+
+  .report-hbarName {
+    line-height: 1.4;
+
+    small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ui-text-2);
+    }
+  }
+
+  // 橫條軌道
+  .report-hbarTrack {
+    position: relative;
+    height: 16px;
+  }
+
+  .report-hbarZero {
+    position: absolute;
+    top: -3px;
+    bottom: -3px;
+    width: 1px;
+    background: var(--ui-control);
+  }
+
+  .report-hbarFill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 0 4px 4px 0;
+
+    &--neg {
+      border-radius: 4px 0 0 4px;
+    }
+
+    &--derived {
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgb(255 255 255 / 55%) 0 2px,
+        transparent 2px 5px
+      );
+    }
+  }
+
+  .report-hbarValue {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  // 佔比條
+  .report-seg {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .report-segRow {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    font-size: var(--ui-label-size);
+    line-height: 1.4;
+  }
+
+  // 佔比條裁切框
+  .report-segClip {
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .report-segBar {
+    display: flex;
+    gap: 2px;
+    height: 30px;
+  }
+
+  // 佔比的一段
+  .report-segPart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2px;
+    overflow: hidden;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--ui-on-accent);
+    white-space: nowrap;
+
+    &--mute {
+      color: var(--ui-text);
+    }
+  }
+}

@@ -4,7 +4,7 @@ import NiceModal from "@ebay/nice-modal-react"
 import "@fontsource-variable/chiron-goround-tc"
 import "@fontsource-variable/inter"
 import "@fontsource-variable/manrope"
-import { lazy, memo, Suspense } from "react"
+import { lazy, memo, Suspense, type ComponentType } from "react"
 import { HashRouter, Route, Routes } from "react-router-dom"
 
 /** 規格書示意頁 */
@@ -15,6 +15,15 @@ const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
 /** 周卡改版待確認事項 */
 const WeeklyCardDeposit = lazy(() => import("@/pages/WeeklyCardDeposit"))
+
+/** 只放在本機、不進倉庫的頁面：資料夾在才找得到 */
+const localPages = import.meta.glob<{ default: ComponentType }>(
+  "./pages/IgamingReport/index.tsx",
+)
+/** 菲律賓 iGaming 行業報告的載入函數，線上沒有這個資料夾時是 undefined */
+const loadIgamingReport = localPages["./pages/IgamingReport/index.tsx"]
+/** 菲律賓 iGaming 行業報告，只在本機有 */
+const IgamingReport = loadIgamingReport ? lazy(loadIgamingReport) : null
 
 /** 應用入口：hash 路由（GitHub Pages 只照實體檔回應），每頁各自懶載入 */
 const App = memo(() => {
@@ -33,6 +42,12 @@ const App = memo(() => {
               path="/weekly-card-deposit"
               element={<WeeklyCardDeposit />}
             />
+            {IgamingReport && (
+              <Route
+                path="/igaming-report/:page?"
+                element={<IgamingReport />}
+              />
+            )}
           </Routes>
         </Suspense>
       </HashRouter>

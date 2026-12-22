@@ -1,0 +1,419 @@
+@use "./content" as content;
+@use "./blocks" as blocks;
+
+// 報表頁外殼：顏色與字體取全站變數；給桌機看的工具頁，尺寸一律 px
+// 兩欄並排：導覽 → 內容
+.reportPage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 272px minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-text);
+  background: var(--ui-page-bg);
+
+  :global {
+    // 導覽
+    .reportPage-nav {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-block: 32px 20px;
+      padding-inline: 24px 8px;
+    }
+
+    // 標題上方小字
+    .reportPage-kicker {
+      font-size: 11px;
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+    }
+
+    // 大標題
+    .reportPage-title {
+      margin-block: 6px 4px;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: transparent;
+      letter-spacing: -0.01em;
+      white-space: pre-line;
+      background: var(--ui-title-ink);
+      background-clip: text;
+    }
+
+    .reportPage-lead {
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+    }
+
+    // 密級這類標示
+    .reportPage-mark {
+      align-self: flex-start;
+      padding: var(--ui-tag-padding);
+      margin-top: 8px;
+      font-size: var(--ui-tag-size);
+      font-weight: var(--ui-tag-weight);
+      color: var(--ui-tag-ask-text);
+      letter-spacing: var(--ui-tag-spacing);
+      background: var(--ui-tag-ask-bg);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    // 印出來的頁首
+    .reportPage-printHead {
+      display: none;
+    }
+
+    // 分組清單
+    .reportPage-groups {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      padding-block: 4px 12px;
+      padding-right: 8px;
+      margin-top: 18px;
+      margin-right: -4px;
+      overflow-y: auto;
+      scrollbar-color: var(--ui-control) transparent;
+      scrollbar-width: thin;
+      isolation: isolate;
+    }
+
+    .reportPage-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    // 分組名稱
+    .reportPage-groupName {
+      padding-left: 10px;
+      margin-bottom: 2px;
+      font-size: 11px;
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+    }
+
+    // 導覽的一頁
+    .reportPage-item {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding: 4px 10px;
+      color: var(--ui-text-2);
+      text-decoration: none;
+      border-radius: 12px;
+      transition: color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-text);
+        text-decoration: none;
+      }
+
+      &--active {
+        color: var(--ui-text);
+      }
+    }
+
+    // 選中底
+    .reportPage-itemBg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--ui-demo-bg);
+      border-radius: inherit;
+      box-shadow: var(--ui-demo-shadow);
+    }
+
+    // 頁碼
+    .reportPage-itemNo {
+      position: relative;
+      flex: none;
+      width: 22px;
+      font-size: 15px;
+      font-weight: 300;
+      color: transparent;
+      background: var(--ui-number-ink);
+      background-clip: text;
+    }
+
+    .reportPage-itemName {
+      position: relative;
+      font-size: var(--ui-label-size);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    // 導覽底部
+    .reportPage-foot {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      padding-right: 16px;
+    }
+
+    .reportPage-footText {
+      font-size: 12px;
+      color: var(--ui-text-3);
+    }
+
+    // 簡繁切換
+    .reportPage-langs {
+      display: flex;
+      padding: 3px;
+      background: var(--ui-chip);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    .reportPage-lang {
+      position: relative;
+      padding: 4px 12px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ui-text-2);
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      transition: color 0.2s ease-out;
+
+      &--active {
+        color: var(--ui-on-accent);
+      }
+    }
+
+    .reportPage-langBg {
+      position: absolute;
+      inset: 0;
+      background: var(--ui-ink-bg);
+      border-radius: inherit;
+      box-shadow: var(--ui-ink-shadow);
+    }
+
+    .reportPage-langText {
+      position: relative;
+    }
+
+    // 內容的捲動區
+    .reportPage-main {
+      position: relative;
+      min-width: 0;
+      overflow-y: auto;
+      scrollbar-color: var(--ui-control) transparent;
+      scrollbar-width: thin;
+    }
+
+    // 一頁的內容
+    .reportPage-content {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      max-width: 1240px;
+      padding-block: 40px 96px;
+      padding-inline: 28px 44px;
+      margin-inline: auto;
+    }
+
+    // 上一頁、下一頁
+    .reportPage-pager {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1px solid var(--ui-line);
+    }
+
+    .reportPage-pagerLink {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 48%;
+      color: var(--ui-text);
+      text-decoration: none;
+
+      small {
+        font-size: 12px;
+        color: var(--ui-text-3);
+      }
+
+      b {
+        font-size: var(--ui-subtitle-size);
+        font-weight: 700;
+        transition: color 0.2s ease-out;
+      }
+
+      &:hover {
+        text-decoration: none;
+
+        b {
+          color: var(--ui-data-step-4);
+        }
+      }
+
+      &--next {
+        align-items: flex-end;
+        margin-left: auto;
+        text-align: right;
+      }
+    }
+
+    // 出處浮層
+    .reportPage-pop {
+      position: fixed;
+      z-index: 60;
+      width: 300px;
+      padding: 12px 14px;
+      font-size: var(--ui-label-size);
+      line-height: 1.55;
+      background: var(--ui-card-bg);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      box-shadow:
+        var(--ui-card-shadow),
+        0 20px 40px -20px rgb(13 27 58 / 35%);
+    }
+
+    .reportPage-popMeta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ui-text-2);
+    }
+
+    .reportPage-popTitle {
+      margin-block: 6px 10px;
+      font-weight: 700;
+    }
+
+    .reportPage-popActions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      color: var(--ui-text-2);
+    }
+
+    .reportPage-popGo {
+      padding: 0;
+      font: inherit;
+      color: var(--ui-data-step-4);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+    }
+
+    // 返回鈕
+    .reportPage-back {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      z-index: 40;
+    }
+
+    .reportPage-backBtn {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 18px 9px 14px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      color: var(--ui-on-accent);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-ink-bg);
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-ink-shadow);
+    }
+
+    // 滑鼠停留的提示
+    .reportPage-tip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 70;
+      max-width: 280px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ui-on-accent);
+      pointer-events: none;
+      background: var(--ui-accent);
+      border-radius: 10px;
+      box-shadow: 0 10px 28px -12px rgb(13 27 58 / 60%);
+    }
+
+    @include content.report-content;
+    @include blocks.report-blocks;
+  }
+
+  // 列印：只印內容，整頁攤開
+  @media print {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: none;
+
+    :global {
+      .reportPage-nav,
+      .reportPage-pager,
+      .reportPage-pop,
+      .reportPage-back,
+      .reportPage-tip,
+      .report-figureBtn {
+        display: none;
+      }
+
+      .reportPage-main {
+        overflow: visible;
+      }
+
+      .reportPage-printHead {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        font-size: var(--ui-label-size);
+        font-weight: 700;
+        color: var(--ui-text-2);
+      }
+
+      .reportPage-content {
+        max-width: none;
+        padding: 0;
+      }
+
+      .report-chips--sticky,
+      .report-rulesHead,
+      .report-rail {
+        position: static;
+      }
+
+      .report-figure,
+      .report-card,
+      .report-note,
+      .report-swotQuad,
+      tr {
+        break-inside: avoid;
+      }
+
+      .report-sectionTitle {
+        break-after: avoid;
+      }
+    }
+  }
+}

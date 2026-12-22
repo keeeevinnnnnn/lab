@@ -152,6 +152,32 @@
     inset 0 0 0 1px rgb(51 72 127 / 14%), inset 0 1px 0 #fff,
     0 4px 10px -4px rgb(13 27 58 / 28%);
 
+  // 資料色：圖表裡分辨「是哪一條線、哪一類」的顏色，順序固定不輪替
+  --ui-data-blue: #2f6bff;
+  --ui-data-orange: #e8853a;
+  --ui-data-aqua: #12a594;
+  --ui-data-red: #e5484d;
+  --ui-data-violet: #7a5cf0;
+  --ui-data-green: #3d9a50;
+  --ui-data-mute: #a8b1c2;
+
+  // 資料色階：由低到高的五階，給評分與熱力表
+  --ui-data-step-1: #8ea9fb;
+  --ui-data-step-2: #6a8bf0;
+  --ui-data-step-3: #4a6fdd;
+  --ui-data-step-4: #2f52b8;
+  --ui-data-step-5: #16307a;
+
+  // 漲跌與輕重：文字用得上的深度
+  --ui-data-up: #1a7f4b;
+  --ui-data-down: #c93a3a;
+  --ui-data-good: #2fa56a;
+  --ui-data-warn: #f0a534;
+  --ui-data-crit: #dc4a4a;
+
+  // 重點字底下的一道螢光
+  --ui-data-mark: rgb(47 107 255 / 16%);
+
   // 琥珀標籤：要讀者回覆的事
   --ui-tag-ask-text: #6b3d00;
   --ui-tag-ask-bg: linear-gradient(180deg, #ffd98a, #ffb938);

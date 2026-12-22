@@ -26,7 +26,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 這三種充值方式要不要隱藏。",
             },
             {
@@ -71,7 +71,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 選一種做法：置灰不能點，或直接不顯示。",
             },
             {
@@ -101,7 +101,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 給一段提示文案。\n· 決定按鈕帶會員去哪。",
             },
             {
@@ -131,7 +131,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 這三樣要不要一起隱藏。\n· 周卡這筆存款，渠道返利還給不給。",
             },
             {
@@ -161,7 +161,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 按鈕要不要改成回周卡頁。\n· 要改的話，按鈕上的文案。",
             },
             {
@@ -191,7 +191,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 周卡模式下，這兩個彈窗要不要跳過。",
             },
             {
@@ -222,7 +222,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 這兩種會員要怎麼買周卡。",
             },
             {
@@ -266,7 +266,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 認證完要自動回到周卡的存款頁，還是讓會員自己回周卡頁再點一次。",
             },
           ],
@@ -287,7 +287,7 @@ export const WEEKLY_CARD_DEPOSIT_SECTIONS: SpecSection<WeeklyCardDepositSceneKey
             },
             {
               type: "text",
-              tag: { label: "要你回覆", tone: "ask" },
+              tag: { label: "待產品決定", tone: "ask" },
               text: "· 要不要擋。\n· 要擋的話，擋下來時顯示什麼。",
             },
           ],

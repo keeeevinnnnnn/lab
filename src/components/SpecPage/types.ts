@@ -34,7 +34,7 @@ export type SpecOption<Scene extends string = string> = {
   text?: string
   /** 選了之後的畫面 */
   scene?: Scene
-  /** 我們建議的選項 */
+  /** 提供給產品參考的選項 */
   isSuggested?: boolean
 }
 

@@ -46,7 +46,7 @@ const Choice = memo(({ block }: ChoiceProps) => {
             <i className="specChoice-dot" />
             <span className="specChoice-label">{option.label}</span>
             {option.isSuggested && (
-              <span className="specChoice-suggest">建議</span>
+              <span className="specChoice-suggest">參考做法</span>
             )}
             {option.scene && (
               <span className="specSection-play">

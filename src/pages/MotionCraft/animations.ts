@@ -621,5 +621,23 @@ export const TABLE_PAGE_PUSH_ROW: Variants = {
   }),
 }
 
+/** 懸底按鈕收起與出現：往下沉出畫面，出現比收起慢一點 */
+export const STICKY_CTA_DOCK_VARIANTS: Variants = {
+  hidden: {
+    y: "120%",
+    opacity: 0,
+    transition: { duration: 0.2, ease: "easeIn" },
+  },
+  shown: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.35,
+      ease: EASE.power3Out,
+      opacity: { duration: 0.15, ease: "linear" },
+    },
+  },
+}
+
 /** 假表格編排父層：只負責把 enter / settled 傳下去 */
 export const TABLE_DEMO_VARIANTS: Variants = { enter: {}, settled: {} }

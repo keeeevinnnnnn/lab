@@ -1,7 +1,7 @@
 import type { ListRecipeKey, TableEnterKey } from "./animations"
 import type { CheckInState } from "./components/CheckInStrip/animations"
 import type { EaseDemoKey } from "./components/EaseDemo/animations"
-import type { DemoCategory, MockRankRow } from "./types"
+import type { DemoCategory, MockRankRow, StickyCtaVariant } from "./types"
 
 /** demo 分類篩選，all 為全部 */
 export const DEMO_CATEGORY_TABS: {
@@ -463,6 +463,31 @@ export const TABLE_ENTER_OPTIONS: { value: TableEnterKey; label: string }[] = [
   { value: "roll", label: "C 數值接力" },
   { value: "blindRoll", label: "D 捲簾 + 數值" },
 ]
+
+/** 懸底按鈕的五種做法 */
+// prettier-ignore
+export const STICKY_CTA_OPTIONS: { value: StickyCtaVariant; label: string; note: string }[] = [
+  { value: "bar", label: "A 實心底欄", note: "內容只在底欄上方捲動，不會跑到按鈕後面" },
+  { value: "fade", label: "B 漸層底欄", note: "半透明底蓋在內容上，內容淡進底欄裡" },
+  { value: "glass", label: "C 毛玻璃按鈕", note: "沒有底欄，內容從按鈕後面滑過去" },
+  { value: "glassUp", label: "D 往回滑才出現", note: "往下看時按鈕收起，往回滑或到底才出現" },
+  { value: "inline", label: "E 頁內按鈕接手", note: "頁面裡那顆滑出畫面後，懸底的才出現" },
+]
+
+/** 懸底按鈕假頁面的七天獎勵 */
+// prettier-ignore
+export const STICKY_CTA_DAYS: { day: number; credit: number; points: number }[] = [
+  { day: 1, credit: 50, points: 50 },
+  { day: 2, credit: 50, points: 50 },
+  { day: 3, credit: 80, points: 80 },
+  { day: 4, credit: 100, points: 100 },
+  { day: 5, credit: 120, points: 120 },
+  { day: 6, credit: 150, points: 150 },
+  { day: 7, credit: 200, points: 200 },
+]
+
+/** 捲動超過這個距離才算換方向（px） */
+export const STICKY_CTA_SCROLL_THRESHOLD = 6
 
 /** 換頁假載入時長（ms） */
 export const TABLE_PAGE_LOADING_MS = 500

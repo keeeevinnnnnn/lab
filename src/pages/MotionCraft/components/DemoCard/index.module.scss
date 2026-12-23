@@ -89,15 +89,13 @@
       border-radius: 14rem;
       box-shadow: var(--ui-demo-shadow);
 
-      // 桌機固定高度，內容超過就在框內捲動
+      // 桌機固定高度
       @media (min-width: $breakpoint-desktop) {
         flex: none;
         gap: 20px;
-        height: 504px;
+        height: 640px;
         padding: 24px;
-        overflow: hidden auto;
-        scrollbar-color: var(--ui-control) transparent;
-        scrollbar-width: thin;
+        overflow: hidden;
         border-radius: 18px;
       }
     }

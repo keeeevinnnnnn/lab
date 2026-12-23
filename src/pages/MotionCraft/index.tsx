@@ -30,10 +30,11 @@ const MotionCraft = () => {
     [category],
   )
 
-  /** 點分類 → 篩選 */
-  const handleCategory = useMemoizedFn((value: DemoCategory | "all") =>
-    setCategory(value),
-  )
+  /** 點分類 → 回到頁首 → 篩選 */
+  const handleCategory = useMemoizedFn((value: DemoCategory | "all") => {
+    window.scrollTo(0, 0)
+    setCategory(value)
+  })
 
   return (
     <div className={styles.motionCraft}>

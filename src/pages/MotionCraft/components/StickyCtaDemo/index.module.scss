@@ -1,0 +1,264 @@
+.stickyCtaDemo {
+  :global {
+    // 工具列
+    .stickyCtaDemo-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    // 做法選項
+    .stickyCtaDemo-option {
+      height: 36px;
+      padding-inline: 14px;
+      font-size: 13px;
+      color: #6e6e73;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 18px;
+
+      &--active {
+        font-weight: 600;
+        color: #fff;
+        background: #1c1c1e;
+      }
+    }
+
+    // 假手機
+    .stickyCtaDemo-phone {
+      position: relative;
+      height: 440px;
+      overflow: hidden;
+      background: #eaf2ff;
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 1px rgb(20 40 90 / 10%);
+    }
+
+    // 捲動區
+    .stickyCtaDemo-scroll {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px 14px 96px;
+      overflow: hidden auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    // 實心底欄讓位
+    .stickyCtaDemo-phone--bar .stickyCtaDemo-scroll {
+      bottom: 80px;
+      padding-bottom: 14px;
+    }
+
+    // 主視覺
+    .stickyCtaDemo-hero {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      gap: 4px;
+      justify-content: center;
+      height: 96px;
+      padding-inline: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #2f7bff 0%, #5aa9ff 100%);
+      border-radius: 14px;
+    }
+
+    .stickyCtaDemo-heroTitle {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .stickyCtaDemo-heroSub {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    // 存款卡
+    .stickyCtaDemo-offer {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 16px;
+      background: linear-gradient(180deg, #ffe9b8 0%, #fff6e2 100%);
+      border-radius: 14px;
+    }
+
+    .stickyCtaDemo-offerTitle {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #c8321e;
+    }
+
+    .stickyCtaDemo-offerText {
+      font-size: 12px;
+      color: #5b4a2a;
+    }
+
+    // 頁內按鈕
+    .stickyCtaDemo-inline {
+      display: flex;
+      margin-top: 10px;
+    }
+
+    // 七天獎勵
+    .stickyCtaDemo-days {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 14px;
+    }
+
+    .stickyCtaDemo-daysTitle {
+      padding-block: 4px 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f4fbf;
+      text-align: center;
+    }
+
+    // 單日
+    .stickyCtaDemo-day {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 2px 10px;
+      align-items: center;
+      padding: 8px 10px;
+      font-size: 12px;
+      background: #eef4ff;
+      border-radius: 10px;
+    }
+
+    .stickyCtaDemo-dayTag {
+      grid-row: span 2;
+      padding-block: 5px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      background: #2f7bff;
+      border-radius: 999px;
+    }
+
+    .stickyCtaDemo-dayName {
+      font-weight: 600;
+      color: #2b3550;
+    }
+
+    .stickyCtaDemo-dayValue {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #1c1c1e;
+      text-align: right;
+    }
+
+    // 大獎
+    .stickyCtaDemo-prizes {
+      display: flex;
+      flex: none;
+      gap: 10px;
+    }
+
+    .stickyCtaDemo-prize {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      align-items: center;
+      padding-block: 12px;
+      background: #fff3d6;
+      border-radius: 12px;
+    }
+
+    .stickyCtaDemo-prizeName {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7a5a1c;
+    }
+
+    .stickyCtaDemo-prizeValue {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #c8321e;
+    }
+
+    // 說明
+    .stickyCtaDemo-terms {
+      flex: none;
+      margin: 0;
+      font-size: 12px;
+      line-height: 18px;
+      color: #5b6478;
+    }
+
+    // 懸底容器
+    .stickyCtaDemo-dock {
+      position: absolute;
+      inset: auto 0 0;
+      display: flex;
+      padding: 16px 20px 20px;
+      pointer-events: none;
+    }
+
+    // 實心底欄
+    .stickyCtaDemo-phone--bar .stickyCtaDemo-dock {
+      height: 80px;
+      padding-block: 14px;
+      background: #16275c;
+      box-shadow: 0 -6px 16px rgb(20 40 90 / 18%);
+    }
+
+    // 漸層底欄
+    .stickyCtaDemo-phone--fade .stickyCtaDemo-dock {
+      padding-top: 36px;
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0%) 0%,
+        rgb(255 255 255 / 82%) 38%,
+        rgb(255 255 255 / 94%) 100%
+      );
+    }
+
+    // 按鈕
+    .stickyCtaDemo-btn {
+      flex: 1;
+      height: 44px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      pointer-events: auto;
+      cursor: pointer;
+      outline: none;
+      background: linear-gradient(180deg, #4a93ff 0%, #1f63f0 100%);
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 6px 14px rgb(31 99 240 / 28%);
+    }
+
+    // 毛玻璃按鈕
+    .stickyCtaDemo-phone--glass .stickyCtaDemo-btn--dock,
+    .stickyCtaDemo-phone--glassUp .stickyCtaDemo-btn--dock {
+      background: rgb(31 99 240 / 58%);
+      border: 1px solid rgb(255 255 255 / 45%);
+      box-shadow:
+        0 8px 24px rgb(20 40 90 / 22%),
+        inset 0 1px 0 rgb(255 255 255 / 40%);
+      backdrop-filter: blur(14px) saturate(1.6);
+    }
+  }
+}

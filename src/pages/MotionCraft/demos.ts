@@ -6,6 +6,7 @@ import PanelDemo from "./components/PanelDemo"
 import PocketDemo from "./components/PocketDemo"
 import PoolDemo from "./components/PoolDemo"
 import StaggerDemo from "./components/StaggerDemo"
+import StickyCtaDemo from "./components/StickyCtaDemo"
 import TableEnterDemo from "./components/TableEnterDemo"
 import TablePageDemo from "./components/TablePageDemo"
 import type { DemoCategory } from "./types"
@@ -24,6 +25,7 @@ export const MOTION_CRAFT_DEMOS: { name: string; category: DemoCategory; Compone
   { name: "checkIn", category: "flow", Component: CheckInDemo },
   { name: "missionList", category: "flow", Component: MissionListDemo },
   { name: "pool", category: "flow", Component: PoolDemo },
+  { name: "stickyCta", category: "flow", Component: StickyCtaDemo },
 ]
 
 /** 各分類 demo 數，all 為全部 */

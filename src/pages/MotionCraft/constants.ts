@@ -464,6 +464,19 @@ export const TABLE_ENTER_OPTIONS: { value: TableEnterKey; label: string }[] = [
   { value: "blindRoll", label: "D 捲簾 + 數值" },
 ]
 
+/** 網址上指定卡片的參數名 */
+export const MOTION_CRAFT_CARD_PARAM = "card"
+
+/** 讀網址上指定的卡片，沒有就回空字串 */
+export const getMotionCraftCardFromUrl = () =>
+  new URLSearchParams(window.location.hash.split("?")[1] ?? "").get(
+    MOTION_CRAFT_CARD_PARAM,
+  ) ?? ""
+
+/** 把目前的卡片寫進網址，不新增瀏覽紀錄 */
+export const setMotionCraftCardToUrl = (name: string) =>
+  window.history.replaceState(null, "", `#/?${MOTION_CRAFT_CARD_PARAM}=${name}`)
+
 /** 懸底按鈕的五種做法 */
 // prettier-ignore
 export const STICKY_CTA_OPTIONS: { value: StickyCtaVariant; label: string; note: string }[] = [

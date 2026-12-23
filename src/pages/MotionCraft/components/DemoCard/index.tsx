@@ -15,7 +15,7 @@ export const DemoCardMetaContext = createContext<DemoCardMeta | null>(null)
 type DemoCardProps = {
   /** 卡片標題 */
   title: string
-  /** 一句判準，滑鼠停在標題上時顯示 */
+  /** 一句判準 */
   desc: string
   /** 展示區上方工具列（重播鈕、tab 列） */
   toolbar?: ReactNode
@@ -38,7 +38,7 @@ const DemoCol = memo(({ label, children }: DemoColProps) => (
   </div>
 ))
 
-/** demo 卡內容：卡頭（大編號 → 標題 & 分類）→ 展示區（工具列 → 各欄） */
+/** demo 一列：左邊說明 → 右邊展示區（工具列 → 各欄） */
 const DemoCardBase = memo(
   ({ title, desc, toolbar, className, children }: DemoCardProps) => {
     /** 編號與分類 */
@@ -46,17 +46,14 @@ const DemoCardBase = memo(
 
     return (
       <section className={clsx(styles.demoCard, className)}>
-        {/* 卡頭：大編號 → 標題 & 分類 */}
+        {/* 說明：大編號 → 標題 → 一句判準 → 分類 */}
         <header className="demoCard-head">
           {meta && <span className="demoCard-no">{meta.no}</span>}
-          <div className="demoCard-headText">
-            <h2 className="demoCard-title" title={desc}>
-              {title}
-            </h2>
-            {meta && (
-              <span className="demoCard-category">{meta.categoryLabel}</span>
-            )}
-          </div>
+          <h2 className="demoCard-title">{title}</h2>
+          <p className="demoCard-desc">{desc}</p>
+          {meta && (
+            <span className="demoCard-category">{meta.categoryLabel}</span>
+          )}
         </header>
         {/* 展示區：工具列 → 各欄 */}
         <div className="demoCard-stage">

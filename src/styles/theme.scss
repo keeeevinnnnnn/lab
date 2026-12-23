@@ -200,4 +200,19 @@
   --ui-tag-ask-bg: linear-gradient(180deg, #ffd98a, #ffb938);
   --ui-tag-ask-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%), 0 4px 10px -4px rgb(214 137 0 / 55%);
+
+  // 暗房：首頁專用的深色底
+  --ui-night-bg: #0a0c11;
+  --ui-night-text: #fff;
+  --ui-night-text-2: #8b94a5;
+  --ui-night-text-3: #5d6677;
+  --ui-night-text-4: #444c5a;
+  --ui-night-line: rgb(255 255 255 / 7%);
+  --ui-night-chip: rgb(255 255 255 / 6%);
+  --ui-night-accent: #4f6dff;
+  --ui-night-accent-text: #6f8bff;
+  --ui-night-accent-line: rgb(111 139 255 / 40%);
+  --ui-night-box-shadow:
+    0 0 0 1px rgb(255 255 255 / 8%), 0 30px 80px -20px rgb(80 110 255 / 35%),
+    0 0 120px -30px rgb(255 255 255 / 18%);
 }

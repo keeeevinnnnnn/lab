@@ -1,79 +1,65 @@
 .motionCraft {
   min-height: 100vh;
-  padding-block: 12rem 40rem;
-  padding-inline: 16rem;
-  color: var(--ui-text);
-  background: var(--ui-page-bg);
-
-  @media (min-width: $breakpoint-desktop) {
-    padding-block: 24px 96px;
-    padding-inline: 40px;
-  }
+  color: var(--ui-night-text);
+  background: var(--ui-night-bg);
 
   :global {
-    // 內容欄
-    .motionCraft-inner {
+    // 索引欄
+    .motionCraft-rail {
+      position: fixed;
+      inset: 0 auto 0 0;
       display: flex;
       flex-direction: column;
-      gap: 20rem;
+      width: 300px;
+      padding: 36px 28px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      border-right: 1px solid var(--ui-night-line);
+    }
 
-      @media (min-width: $breakpoint-desktop) {
-        gap: 32px;
-        max-width: 1640px;
-        margin-inline: auto;
-      }
+    // 站名
+    .motionCraft-brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .motionCraft-brandSub {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ui-night-text-3);
+      letter-spacing: 0.18em;
     }
 
     // 分類篩選
     .motionCraft-filter {
-      position: sticky;
-      top: 8rem;
-      z-index: 10;
       display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-self: center;
-      justify-content: center;
-      padding: 4rem;
-      background: var(--ui-glass-bg);
-      border: 1px solid var(--ui-glass-line);
-      border-radius: 20rem;
-      box-shadow: var(--ui-glass-shadow);
-      backdrop-filter: var(--ui-glass-filter);
-
-      @media (min-width: $breakpoint-desktop) {
-        top: 16px;
-        gap: 4px;
-        padding: 5px;
-        border-radius: 999px;
-      }
+      flex: none;
+      padding: 3px;
+      margin-block: 32px 28px;
+      background: var(--ui-night-chip);
+      border-radius: 10px;
     }
 
     // 篩選項
     .motionCraft-filterItem {
       position: relative;
-      display: flex;
-      align-items: flex-start;
-      height: 32rem;
-      padding-inline: 14rem;
-      font-size: 13rem;
-      font-weight: 500;
-      color: var(--ui-text-2);
+      flex: 1 1 auto;
+      height: 34px;
+      padding-inline: 8px;
+      font-size: 12px;
+      color: var(--ui-night-text-2);
+      white-space: nowrap;
       cursor: pointer;
       outline: none;
       background: transparent;
       border: none;
-      border-radius: 999px;
+      border-radius: 8px;
       transition: color 0.2s ease-out;
 
-      @media (min-width: $breakpoint-desktop) {
-        height: 40px;
-        padding-inline: 18px;
-        font-size: 15px;
-      }
-
       &--active {
-        color: var(--ui-on-accent);
+        font-weight: 700;
+        color: var(--ui-night-bg);
       }
     }
 
@@ -81,60 +67,134 @@
     .motionCraft-filterIndicator {
       position: absolute;
       inset: 0;
-      background: var(--ui-ink-bg);
+      background: var(--ui-night-text);
       border-radius: inherit;
-      box-shadow: var(--ui-ink-shadow);
     }
 
     // 篩選名
     .motionCraft-filterLabel {
       position: relative;
-      align-self: center;
     }
 
-    // 數量
-    .motionCraft-filterCount {
+    // 索引清單
+    .motionCraft-index {
       position: relative;
-      top: 6rem;
-      margin-left: 2rem;
-      font-size: 9rem;
-      font-variant-numeric: tabular-nums;
-      opacity: 0.6;
-
-      @media (min-width: $breakpoint-desktop) {
-        top: 8px;
-        margin-left: 3px;
-        font-size: 11px;
-      }
-    }
-
-    // 卡片格
-    .motionCraft-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        align-items: start;
-      }
-    }
-
-    // 卡片
-    .motionCraft-card {
       display: flex;
       flex-direction: column;
-      min-width: 0;
-      padding: 6rem;
-      background: var(--ui-bezel-bg);
-      border: 1px solid transparent;
-      border-radius: 18rem;
-      box-shadow: var(--ui-card-shadow);
+    }
 
-      @media (min-width: $breakpoint-desktop) {
-        padding: 8px;
-        border-radius: 24px;
+    // 目前標記
+    .motionCraft-indexMarker {
+      position: absolute;
+      top: 9px;
+      left: -16px;
+      width: 3px;
+      height: 20px;
+      background: var(--ui-night-accent);
+      border-radius: 2px;
+      transform: translateY(var(--marker-y, 0));
+      transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    // 分類名
+    .motionCraft-indexGroup {
+      margin-block: 18px 6px;
+      font-size: 11px;
+      color: var(--ui-night-text-4);
+      letter-spacing: 0.14em;
+
+      &:first-of-type {
+        margin-top: 0;
+      }
+    }
+
+    // 索引項
+    .motionCraft-indexItem {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      padding: 9px 12px;
+      margin-inline: -12px;
+      font-size: 14px;
+      color: var(--ui-night-text-3);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      transition:
+        color 0.2s ease-out,
+        background-color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-night-text-2);
+      }
+
+      &--active,
+      &--active:hover {
+        color: var(--ui-night-text);
+        background: var(--ui-night-chip);
+      }
+    }
+
+    // 索引編號
+    .motionCraft-indexNo {
+      flex: none;
+      width: 20px;
+      font-size: 13px;
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-night-text-4);
+      transition: color 0.2s ease-out;
+    }
+
+    .motionCraft-indexItem--active .motionCraft-indexNo {
+      color: var(--ui-night-accent-text);
+    }
+
+    // 索引名
+    .motionCraft-indexName {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 20px;
+      white-space: nowrap;
+    }
+
+    // 第幾件
+    .motionCraft-position {
+      position: fixed;
+      top: 32px;
+      right: 32px;
+      z-index: 1;
+      font-size: 13px;
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-night-text-3);
+      letter-spacing: 0.1em;
+
+      b {
+        font-weight: 600;
+        color: var(--ui-night-text);
+      }
+    }
+
+    // 內容欄
+    .motionCraft-main {
+      padding-bottom: 40vh;
+      margin-left: 300px;
+    }
+
+    // 一件
+    .motionCraft-row {
+      padding-block: 72px;
+      padding-right: 88px;
+      padding-left: 72px;
+      border-bottom: 1px solid var(--ui-night-line);
+      transition: opacity 0.35s ease-out;
+
+      &--dim {
+        opacity: 0.32;
       }
     }
   }

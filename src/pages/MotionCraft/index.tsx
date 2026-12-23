@@ -1,19 +1,34 @@
 import { FILTER_INDICATOR_TRANSITION } from "./animations"
 import { DemoCardMetaContext } from "./components/DemoCard"
-import { DEMO_CATEGORY_TABS } from "./constants"
+import {
+  DEMO_CATEGORY_TABS,
+  getMotionCraftCardFromUrl,
+  setMotionCraftCardToUrl,
+} from "./constants"
 import { MOTION_CRAFT_DEMO_COUNTS, MOTION_CRAFT_DEMOS } from "./demos"
 import styles from "./index.module.scss"
 import type { DemoCategory } from "./types"
 import MotionButton from "@/components/MotionButton"
-import { useMemoizedFn } from "ahooks"
+import { SHELL_ENTER_LEFT, SHELL_ENTER_MAIN } from "@/constant/shellMotion"
+import { useMemoizedFn, useMount } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
-import { useMemo, useState } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState } from "react"
 
-/** 動效配方展示頁：一張卡一個效果，可按分類篩選 */
+/** 動效樣品頁：左邊索引 → 右邊一件一列 */
 const MotionCraft = () => {
   /** 當前分類 */
   const [category, setCategory] = useState<DemoCategory | "all">("all")
+  /** 畫面中央的那一件 */
+  const [activeName, setActiveName] = useState(
+    () => getMotionCraftCardFromUrl() || MOTION_CRAFT_DEMOS[0].name,
+  )
+  /** 每一列 */
+  const rowMapRef = useRef<Record<string, HTMLElement | null>>({})
+  /** 索引的每一項 */
+  const indexMapRef = useRef<Record<string, HTMLElement | null>>({})
+  /** 索引清單 */
+  const indexListRef = useRef<HTMLDivElement>(null)
 
   /** 當前分類下的 demo，編號照全頁順序 */
   const visibleDemos = useMemo(
@@ -30,16 +45,59 @@ const MotionCraft = () => {
     [category],
   )
 
+  /** 目前這一件的編號 */
+  const activeNo =
+    visibleDemos.find((demo) => demo.name === activeName)?.meta.no ?? "--"
+
+  // 網址指定了某一件 → 直接捲到它
+  useMount(() => {
+    const name = getMotionCraftCardFromUrl()
+    if (name) rowMapRef.current[name]?.scrollIntoView({ block: "start" })
+  })
+
+  // 哪一列壓到畫面中線，哪一列就是目前這一件
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.find((entry) => entry.isIntersecting)
+        if (hit) setActiveName((hit.target as HTMLElement).dataset.name ?? "")
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    )
+    Object.values(rowMapRef.current).forEach(
+      (row) => row && observer.observe(row),
+    )
+    return () => observer.disconnect()
+  }, [visibleDemos])
+
+  // 目前這一件換了 → 寫進網址，索引標記移到對應那一項
+  useEffect(() => {
+    const item = indexMapRef.current[activeName]
+    if (!item) return
+    setMotionCraftCardToUrl(activeName)
+    indexListRef.current?.style.setProperty("--marker-y", `${item.offsetTop}px`)
+  }, [activeName, visibleDemos])
+
   /** 點分類 → 回到頁首 → 篩選 */
   const handleCategory = useMemoizedFn((value: DemoCategory | "all") => {
     window.scrollTo(0, 0)
     setCategory(value)
   })
+  /** 點索引 → 捲到那一件 */
+  const handleJump = useMemoizedFn((name: string) =>
+    rowMapRef.current[name]?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    }),
+  )
 
   return (
     <div className={styles.motionCraft}>
-      <div className="motionCraft-inner">
-        {/* 分類篩選 */}
+      {/* 索引欄：站名 → 分類篩選 → 每一件 */}
+      <motion.aside className="motionCraft-rail" {...SHELL_ENTER_LEFT}>
+        <span className="motionCraft-brand">動效樣品</span>
+        <span className="motionCraft-brandSub">MOTION CRAFT</span>
+
         <nav className="motionCraft-filter">
           {DEMO_CATEGORY_TABS.map((tab) => {
             const isActive = tab.value === category
@@ -61,26 +119,69 @@ const MotionCraft = () => {
                     transition={FILTER_INDICATOR_TRANSITION}
                   />
                 )}
-                <span className="motionCraft-filterLabel">{tab.label}</span>
-                <sup className="motionCraft-filterCount">
-                  {MOTION_CRAFT_DEMO_COUNTS[tab.value]}
-                </sup>
+                <span className="motionCraft-filterLabel">
+                  {tab.label} {MOTION_CRAFT_DEMO_COUNTS[tab.value]}
+                </span>
               </MotionButton>
             )
           })}
         </nav>
 
-        {/* demo 卡片格 */}
-        <div className="motionCraft-grid">
-          {visibleDemos.map((demo) => (
-            <article key={demo.name} className="motionCraft-card">
-              <DemoCardMetaContext.Provider value={demo.meta}>
-                <demo.Component />
-              </DemoCardMetaContext.Provider>
-            </article>
+        <div className="motionCraft-index" ref={indexListRef}>
+          {/* 目前這一件的標記 */}
+          <span className="motionCraft-indexMarker" />
+          {visibleDemos.map((demo, index) => (
+            <Fragment key={demo.name}>
+              {/* 分類名 */}
+              {demo.category !== visibleDemos[index - 1]?.category && (
+                <span className="motionCraft-indexGroup">
+                  {demo.meta.categoryLabel}
+                </span>
+              )}
+              <button
+                type="button"
+                className={clsx(
+                  "motionCraft-indexItem",
+                  demo.name === activeName && "motionCraft-indexItem--active",
+                )}
+                ref={(node) => {
+                  indexMapRef.current[demo.name] = node
+                }}
+                onClick={() => handleJump(demo.name)}
+              >
+                <span className="motionCraft-indexNo">{demo.meta.no}</span>
+                <span className="motionCraft-indexName">{demo.title}</span>
+              </button>
+            </Fragment>
           ))}
         </div>
-      </div>
+      </motion.aside>
+
+      {/* 目前第幾件 */}
+      <span className="motionCraft-position">
+        <b>{activeNo}</b> / {String(MOTION_CRAFT_DEMOS.length).padStart(2, "0")}
+      </span>
+
+      {/* 每一件 */}
+      <motion.main className="motionCraft-main" {...SHELL_ENTER_MAIN}>
+        {visibleDemos.map((demo) => (
+          <article
+            key={demo.name}
+            className={clsx(
+              "motionCraft-row",
+              demo.name !== activeName && "motionCraft-row--dim",
+            )}
+            data-name={demo.name}
+            ref={(node) => {
+              rowMapRef.current[demo.name] = node
+            }}
+          >
+            <DemoCardMetaContext.Provider value={demo.meta}>
+              <demo.Component />
+            </DemoCardMetaContext.Provider>
+          </article>
+        ))}
+      </motion.main>
     </div>
   )
 }

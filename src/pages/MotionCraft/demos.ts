@@ -12,20 +12,20 @@ import TablePageDemo from "./components/TablePageDemo"
 import type { DemoCategory } from "./types"
 import type { ComponentType } from "react"
 
-/** 頁面上的 demo 清單，順序即編號 */
+/** 頁面上的 demo 清單，順序即編號；name 用在網址，title 給索引用，跟卡片標題一字不差 */
 // prettier-ignore
-export const MOTION_CRAFT_DEMOS: { name: string; category: DemoCategory; Component: ComponentType }[] = [
-  { name: "compareTable", category: "list", Component: CompareTableDemo },
-  { name: "stagger", category: "list", Component: StaggerDemo },
-  { name: "tableEnter", category: "list", Component: TableEnterDemo },
-  { name: "cardList", category: "list", Component: CardListDemo },
-  { name: "tablePage", category: "list", Component: TablePageDemo },
-  { name: "pocket", category: "flow", Component: PocketDemo },
-  { name: "panel", category: "flow", Component: PanelDemo },
-  { name: "checkIn", category: "flow", Component: CheckInDemo },
-  { name: "missionList", category: "flow", Component: MissionListDemo },
-  { name: "pool", category: "flow", Component: PoolDemo },
-  { name: "stickyCta", category: "flow", Component: StickyCtaDemo },
+export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCategory; Component: ComponentType }[] = [
+  { name: "compareTable", title: "比較表重點欄揭曉", category: "list", Component: CompareTableDemo },
+  { name: "stagger", title: "列表進場編排", category: "list", Component: StaggerDemo },
+  { name: "tableEnter", title: "表格進場", category: "list", Component: TableEnterDemo },
+  { name: "cardList", title: "卡片列表進場", category: "list", Component: CardListDemo },
+  { name: "tablePage", title: "表格換頁", category: "list", Component: TablePageDemo },
+  { name: "pocket", title: "建立後放大成整頁，關閉時散成沙", category: "flow", Component: PocketDemo },
+  { name: "panel", title: "面板互換", category: "flow", Component: PanelDemo },
+  { name: "checkIn", title: "簽到進程", category: "flow", Component: CheckInDemo },
+  { name: "missionList", title: "聖誕任務列表", category: "flow", Component: MissionListDemo },
+  { name: "pool", title: "獎池九宮格列表", category: "flow", Component: PoolDemo },
+  { name: "stickyCta", title: "懸底按鈕", category: "flow", Component: StickyCtaDemo },
 ]
 
 /** 各分類 demo 數，all 為全部 */

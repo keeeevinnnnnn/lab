@@ -110,6 +110,7 @@ const PanelDemo = memo(() => {
       className={styles.panelDemo}
       title="面板互換"
       desc="退場要有空間語意：新內容從前進方向推入、舊內容往同方向退出，退場比進場短。底色不跟著淡入淡出，新底色蓋在舊底色上，切換時畫面不會變暗。"
+      note="底不動，內容進右出左"
       toolbar={
         <div className="panelDemo-tabs">
           {PANEL_TABS.map((tab) => {
@@ -138,7 +139,7 @@ const PanelDemo = memo(() => {
         </div>
       }
     >
-      <DemoCard.Col label="底不動 · 內容進右出左">
+      <DemoCard.Col>
         <SlideStage
           active={active}
           direction={direction}

@@ -1,0 +1,58 @@
+import { getMotionCraftDemoMeta, MOTION_CRAFT_DEMOS } from "../../demos"
+import { DemoCardMetaContext } from "../DemoCard"
+import styles from "./index.module.scss"
+import Spotlight from "@/components/Spotlight"
+import { SHELL_ENTER_MAIN } from "@/constant/shellMotion"
+import { motion } from "framer-motion"
+import { useMemo } from "react"
+import { Link, Navigate, useParams } from "react-router-dom"
+
+/** 單件頁：只看一件樣品，給收到連結的人用 */
+const CardPage = () => {
+  /** 網址上的名字 */
+  const { name } = useParams()
+
+  /** 這一件排第幾 */
+  const index = MOTION_CRAFT_DEMOS.findIndex((demo) => demo.name === name)
+  /** 這一件 */
+  const demo = MOTION_CRAFT_DEMOS[index]
+  /** 給卡片的編號與分類 */
+  const meta = useMemo(
+    () => (index < 0 ? null : getMotionCraftDemoMeta(index, true)),
+    [index],
+  )
+
+  // 找不到這一件 → 回全部
+  if (!demo) return <Navigate to="/" replace />
+
+  return (
+    <div className={styles.cardPage}>
+      {/* 頂列：站名 → 看全部 */}
+      <header className="cardPage-top">
+        <span className="cardPage-brand">
+          <span className="cardPage-kicker">MOTION CRAFT</span>
+          動效樣品
+        </span>
+        <Link className="cardPage-all" to="/" state={{ card: demo.name }}>
+          <Spotlight />
+          <span className="cardPage-allLabel">
+            看全部 {MOTION_CRAFT_DEMOS.length} 件
+          </span>
+        </Link>
+      </header>
+
+      {/* 這一件 */}
+      <motion.main
+        key={demo.name}
+        className="cardPage-main"
+        {...SHELL_ENTER_MAIN}
+      >
+        <DemoCardMetaContext.Provider value={meta}>
+          <demo.Component />
+        </DemoCardMetaContext.Provider>
+      </motion.main>
+    </div>
+  )
+}
+
+export default CardPage

@@ -7,7 +7,6 @@ import {
   LIST_VIEWPORT,
   type ListItemCustom,
   type ListRecipe,
-  type ListRecipeKey,
 } from "../../animations"
 import {
   LIST_COUNT_OPTIONS,
@@ -17,9 +16,7 @@ import {
 import useDemoVariant from "../../hooks/useDemoVariant"
 import DemoCard from "../DemoCard"
 import styles from "./index.module.scss"
-import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn } from "ahooks"
-import clsx from "clsx"
 import { motion, type MotionProps } from "framer-motion"
 import { memo, useState } from "react"
 
@@ -111,51 +108,31 @@ const CardListDemo = memo(() => {
   /** 點重播 → 兩欄重掛載 */
   const handleReplay = useMemoizedFn(() => setRound((prev) => prev + 1))
   /** 點候選 → 換右欄並重播 */
-  const handleRecipe = useMemoizedFn((value: ListRecipeKey) => {
+  const handleRecipe = useMemoizedFn((value: string) => {
     changeVariant(value)
     setRound((prev) => prev + 1)
   })
   /** 點張數 → 換列表長度並重播 */
   const handleCount = useMemoizedFn((value: number) => setCount(value))
 
+  /** 旁欄的操作：張數 */
+  const controls = LIST_COUNT_OPTIONS.map((option) => ({
+    label: option.label,
+    isActive: option.value === count,
+    onClick: () => handleCount(option.value),
+  }))
+
   return (
     <DemoCard
       className={styles.cardListDemo}
       title="卡片列表進場"
       variant={recipeKey}
-      variantLabel={recipeLabel}
+      variantOptions={LIST_RECIPE_OPTIONS}
+      onVariantChange={handleRecipe}
       desc="左欄是現狀（XBomb 任務卡），右欄切換疊牌攤開與跟隨重疊。切到 30 張：牌疊只疊首屏看得到的張數（這裡 4 張），之後每張從上一張底下滑出一格，一路接到最後一張，張數再多速度也一樣。"
-      toolbar={
-        <div className="cardListDemo-toolbar">
-          {LIST_RECIPE_OPTIONS.map((option) => (
-            <MotionButton
-              key={option.value}
-              className={clsx(
-                "cardListDemo-option",
-                option.value === recipeKey && "cardListDemo-option--active",
-              )}
-              onClick={() => handleRecipe(option.value)}
-            >
-              {option.label}
-            </MotionButton>
-          ))}
-          {LIST_COUNT_OPTIONS.map((option) => (
-            <MotionButton
-              key={option.value}
-              className={clsx(
-                "cardListDemo-option",
-                option.value === count && "cardListDemo-option--active",
-              )}
-              onClick={() => handleCount(option.value)}
-            >
-              {option.label}
-            </MotionButton>
-          ))}
-          <MotionButton className="cardListDemo-replay" onClick={handleReplay}>
-            重播
-          </MotionButton>
-        </div>
-      }
+      controls={controls}
+      isStageReplay
+      onReplay={handleReplay}
     >
       <DemoCard.Col label="現狀 · XBomb 任務卡">
         {/* 重播輪次與張數變了就整個列表重掛載 */}

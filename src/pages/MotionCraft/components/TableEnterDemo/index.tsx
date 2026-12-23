@@ -1,7 +1,6 @@
 import {
   TABLE_DEMO_VARIANTS,
   TABLE_RECIPES,
-  type TableEnterKey,
   type TableRecipe,
 } from "../../animations"
 import {
@@ -12,10 +11,7 @@ import {
 import useDemoVariant from "../../hooks/useDemoVariant"
 import DemoCard from "../DemoCard"
 import MockTable from "../MockTable"
-import styles from "./index.module.scss"
-import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn } from "ahooks"
-import clsx from "clsx"
 import { motion } from "framer-motion"
 import { memo, useState } from "react"
 
@@ -75,51 +71,30 @@ const TableEnterDemo = memo(() => {
   /** 重播輪次 */
   const [round, setRound] = useState(0)
   /** 當前候選 */
-  const {
-    variant: recipeKey,
-    variantLabel: recipeLabel,
-    changeVariant,
-  } = useDemoVariant(TABLE_ENTER_OPTIONS, "rows")
+  const { variant: recipeKey, changeVariant } = useDemoVariant(
+    TABLE_ENTER_OPTIONS,
+    "rows",
+  )
 
   /** 點重播 → 表格重掛載 */
   const handleReplay = useMemoizedFn(() => setRound((prev) => prev + 1))
   /** 點候選 → 換編排並重播 */
-  const handleRecipe = useMemoizedFn((value: TableEnterKey) => {
+  const handleRecipe = useMemoizedFn((value: string) => {
     changeVariant(value)
     setRound((prev) => prev + 1)
   })
 
   return (
     <DemoCard
-      className={styles.tableEnterDemo}
       title="表格進場"
       variant={recipeKey}
-      variantLabel={recipeLabel}
+      variantOptions={TABLE_ENTER_OPTIONS}
+      onVariantChange={handleRecipe}
       desc="A 逐列亮起，節奏照規範下限；B 表身整塊從表頭底下拉下來；C 列整批快速亮起，投注額逐列從 0 滾上來當主角；D 捲簾拉下時每列一露出數字就開始滾。"
-      toolbar={
-        <div className="tableEnterDemo-toolbar">
-          {TABLE_ENTER_OPTIONS.map((option) => (
-            <MotionButton
-              key={option.value}
-              className={clsx(
-                "tableEnterDemo-option",
-                option.value === recipeKey && "tableEnterDemo-option--active",
-              )}
-              onClick={() => handleRecipe(option.value)}
-            >
-              {option.label}
-            </MotionButton>
-          ))}
-          <MotionButton
-            className="tableEnterDemo-replay"
-            onClick={handleReplay}
-          >
-            重播
-          </MotionButton>
-        </div>
-      }
+      isStageReplay
+      onReplay={handleReplay}
     >
-      <DemoCard.Col label={recipeLabel}>
+      <DemoCard.Col>
         <RankBoard
           key={`${round}-${recipeKey}`}
           recipe={TABLE_RECIPES[recipeKey]}

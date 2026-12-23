@@ -1,58 +1,5 @@
 .missionListDemo {
   :global {
-    // 工具列
-    .missionListDemo-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        gap: 8px;
-      }
-    }
-
-    // 模擬投注鈕
-    .missionListDemo-bet {
-      height: 28rem;
-      padding-inline: 12rem;
-      font-size: 11rem;
-      font-weight: 600;
-      color: #fff;
-      cursor: pointer;
-      outline: none;
-      background: #1c1c1e;
-      border: none;
-      border-radius: 14rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        height: 36px;
-        padding-inline: 16px;
-        font-size: 13px;
-        border-radius: 18px;
-      }
-    }
-
-    // 重播鈕
-    .missionListDemo-replay {
-      height: 28rem;
-      padding-inline: 12rem;
-      font-size: 11rem;
-      font-weight: 600;
-      color: #1c1c1e;
-      cursor: pointer;
-      outline: none;
-      background: #f2f2f4;
-      border: none;
-      border-radius: 14rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        height: 36px;
-        padding-inline: 16px;
-        font-size: 13px;
-        border-radius: 18px;
-      }
-    }
-
     // 看板 → 循環任務 → 任務列表，也是入帳飛行的定位上下文
     .missionListDemo-content {
       position: relative;

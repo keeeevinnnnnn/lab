@@ -1,0 +1,63 @@
+.cardPage {
+  min-height: 100vh;
+  color: var(--ui-night-text);
+  background: var(--ui-night-bg);
+
+  :global {
+    // 頂列
+    .cardPage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      padding-inline: 40px;
+      border-bottom: 1px solid var(--ui-night-line);
+    }
+
+    // 站名
+    .cardPage-brand {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 18px;
+      font-weight: 800;
+      color: transparent;
+      background: var(--ui-night-title-ink);
+      background-clip: text;
+    }
+
+    .cardPage-kicker {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ui-night-text-3);
+      letter-spacing: 0.08em;
+    }
+
+    // 看全部
+    .cardPage-all {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding-inline: 18px;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ui-night-text);
+      text-decoration: none;
+      background: var(--ui-night-select-bg);
+      border-radius: 999px;
+      box-shadow: var(--ui-night-select-shadow);
+    }
+
+    .cardPage-allLabel {
+      position: relative;
+    }
+
+    // 這一件
+    .cardPage-main {
+      padding-block: 64px 96px;
+      padding-inline: 40px;
+    }
+  }
+}

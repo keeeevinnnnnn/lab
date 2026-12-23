@@ -40,8 +40,9 @@ const PocketDemo = memo(() => {
       className={styles.pocketDemo}
       title="建立後放大成整頁，關閉時散成沙"
       desc="按建立，等結果的那段畫面全暗，小卡從暗處淡出來、停一拍再放大撐滿，適合領獎與揭曉。關閉時先縮回小卡，再由左到右掃過散掉；沙粒是顆粒遮罩的近似做法，不是真粒子，掃過那 1 秒會逐幀重繪。"
+      note="建立 → 關閉"
     >
-      <DemoCard.Col label="建立 → 關閉">
+      <DemoCard.Col>
         <div className="pocketDemo-stage">
           {/* 表單：標題 → 建立鈕 */}
           {!cardVisible && (

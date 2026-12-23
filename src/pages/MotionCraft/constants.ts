@@ -464,37 +464,56 @@ export const TABLE_ENTER_OPTIONS: { value: TableEnterKey; label: string }[] = [
   { value: "blindRoll", label: "D 捲簾 + 數值" },
 ]
 
-/** 網址上指定卡片的參數名 */
+/** 舊連結上指定卡片的參數名，現在只用來轉到單件頁 */
 export const MOTION_CRAFT_CARD_PARAM = "card"
 
 /** 網址上指定版本的參數名 */
 export const MOTION_CRAFT_VARIANT_PARAM = "v"
 
-/** 網址 # 後面的參數 */
-const getMotionCraftParams = () =>
-  new URLSearchParams(window.location.hash.split("?")[1] ?? "")
+/** 單件頁的路由，有版本就帶上 */
+export const getMotionCraftCardPath = (name: string, variant?: string | null) =>
+  `/card/${name}${variant ? `?${MOTION_CRAFT_VARIANT_PARAM}=${variant}` : ""}`
 
-/** 讀網址上指定的卡片，沒有就回空字串 */
-export const getMotionCraftCardFromUrl = () =>
-  getMotionCraftParams().get(MOTION_CRAFT_CARD_PARAM) ?? ""
-
-/** 讀網址上替某一張卡片指定的版本，網址指的不是這張就回空字串 */
-export const getMotionCraftVariantFromUrl = (name: string) =>
-  getMotionCraftCardFromUrl() === name
-    ? (getMotionCraftParams().get(MOTION_CRAFT_VARIANT_PARAM) ?? "")
-    : ""
-
-/** 卡片在網址 # 後面的那一段，有版本就帶上 */
-const getMotionCraftCardHash = (name: string, variant?: string) =>
-  `#/?${MOTION_CRAFT_CARD_PARAM}=${name}${variant ? `&${MOTION_CRAFT_VARIANT_PARAM}=${variant}` : ""}`
-
-/** 某一張卡片的完整網址 */
+/** 某一張卡片的完整網址，打開是單件頁 */
 export const getMotionCraftCardUrl = (name: string, variant?: string) =>
-  `${window.location.origin}${window.location.pathname}${getMotionCraftCardHash(name, variant)}`
+  `${window.location.origin}${window.location.pathname}#${getMotionCraftCardPath(name, variant)}`
 
-/** 把目前的卡片寫進網址，不新增瀏覽紀錄 */
-export const setMotionCraftCardToUrl = (name: string, variant?: string) =>
-  window.history.replaceState(null, "", getMotionCraftCardHash(name, variant))
+/** 點索引跳到別件時，超過這個距離就先直接切到附近，只捲最後一小段 */
+export const MOTION_CRAFT_JUMP_NEAR = 480
+
+/** 目前這一件露在畫面裡的部分低於這個比例才換下一件（跟它自己的高度、視窗高度取小的那個比） */
+export const MOTION_CRAFT_HOLD_RATIO = 0.4
+
+/**
+ * 捲動後目前該是哪一件。
+ * 目前這一件還佔著畫面就不換，剩不到四成才換成露出最多的那一件
+ */
+export const pickMotionCraftActive = (
+  rows: { name: string; top: number; bottom: number }[],
+  current: string,
+  viewportHeight: number,
+) => {
+  const shown = (row: { top: number; bottom: number }) =>
+    Math.max(0, Math.min(row.bottom, viewportHeight) - Math.max(row.top, 0))
+  const held = rows.find((row) => row.name === current)
+  const holdLine =
+    Math.min(viewportHeight, (held?.bottom ?? 0) - (held?.top ?? 0)) *
+    MOTION_CRAFT_HOLD_RATIO
+  if (held && shown(held) >= holdLine) return current
+  return rows.reduce(
+    (best, row) => (shown(row) > shown(best) ? row : best),
+    rows[0] ?? { name: current, top: 0, bottom: 0 },
+  ).name
+}
+
+/** 點索引後多久還沒收到捲動結束，就當作到了（毫秒） */
+export const MOTION_CRAFT_JUMP_TIMEOUT_MS = 1200
+
+/** 索引相鄰兩項的間距：項高 56 + 間隔 4，樣式檔的數字要一起改 */
+export const MOTION_CRAFT_INDEX_STEP = 60
+
+/** 複製後提示停留多久（毫秒） */
+export const DEMO_CARD_COPIED_MS = 1600
 
 /** 懸底按鈕的五種做法 */
 // prettier-ignore

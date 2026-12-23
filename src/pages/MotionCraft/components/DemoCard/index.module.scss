@@ -1,8 +1,44 @@
 .demoCard {
+  --demo-zoom: 1;
+  --demo-stage: calc(48px + 408px * var(--demo-zoom));
+  --demo-head-gap: 16px;
+
   display: grid;
-  grid-template-columns: 280px 456px minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: 260px var(--demo-stage) minmax(0, 400px);
+  gap: 40px;
   align-items: start;
+
+  // 寬螢幕
+  @media (width >= 1700px) {
+    --demo-zoom: 1.15;
+
+    grid-template-columns: 280px var(--demo-stage) minmax(0, 400px);
+    gap: 48px;
+  }
+
+  // 單件頁
+  &--single {
+    --demo-zoom: 1.15;
+
+    grid-template-columns: 296px var(--demo-stage) 360px;
+    gap: 56px;
+    justify-content: center;
+
+    @media (width >= 1700px) and (height >= 1000px) {
+      --demo-zoom: 1.25;
+      --demo-head-gap: 24px;
+
+      grid-template-columns: 324px var(--demo-stage) 380px;
+      gap: 64px;
+    }
+  }
+
+  // 要在框裡捲的長件，視窗不夠高就不放大
+  &--long {
+    @media (height < 1000px) {
+      --demo-zoom: 1;
+    }
+  }
 
   :global {
     // 左邊說明
@@ -12,6 +48,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      padding-right: var(--demo-head-gap);
     }
 
     // 大編號
@@ -43,22 +80,12 @@
       color: var(--ui-night-text-3);
     }
 
-    // 分類
-    .demoCard-category {
-      padding: 5px 9px;
-      margin-top: 24px;
-      font-size: 12px;
-      color: var(--ui-night-accent-text);
-      border: 1px solid var(--ui-night-accent-line);
-      border-radius: 6px;
-    }
-
     // 展示區
     .demoCard-stage {
       display: flex;
       flex-direction: column;
       gap: 20px;
-      max-height: 720px;
+      max-height: calc(720px * var(--demo-zoom));
       padding: 24px;
       overflow: hidden auto;
       font-family: var(--ui-font-demo);
@@ -69,6 +96,31 @@
       background: var(--ui-demo-bg);
       border-radius: 18px;
       box-shadow: var(--ui-night-box-shadow);
+
+      // 點了重播
+      &--replay {
+        cursor: pointer;
+      }
+
+      // 下面還有內容
+      &::after {
+        position: sticky;
+        bottom: -24px;
+        z-index: 20;
+        flex: none;
+        height: 72px;
+        margin-top: -92px;
+        pointer-events: none;
+        content: "";
+        background: linear-gradient(
+          180deg,
+          rgb(255 255 255 / 0%),
+          var(--ui-demo-bg) 80%
+        );
+        opacity: 0;
+        animation: demo-card-more linear both;
+        animation-timeline: scroll(nearest block);
+      }
     }
 
     // 旁欄
@@ -77,49 +129,240 @@
       top: 72px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
       align-items: flex-start;
     }
 
+    // 操作列
+    .demoCard-ops {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    // 一顆操作
+    .demoCard-op {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      height: 38px;
+      padding-inline: 16px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ui-night-text-2);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-night-select-bg);
+      border: 1px solid var(--ui-night-line);
+      border-radius: 999px;
+      box-shadow: var(--ui-night-select-shadow);
+      transition: color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-night-text);
+      }
+
+      // 重播
+      &--replay {
+        padding-left: 13px;
+        font-weight: 700;
+        color: var(--ui-night-text);
+      }
+    }
+
+    // 重播圖示
+    .demoCard-opIcon {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: var(--ui-night-accent-text);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    // 幾選一
+    .demoCard-seg {
+      position: relative;
+      display: flex;
+      height: 38px;
+      padding: 3px;
+      background: var(--ui-night-panel-bg);
+      border: 1px solid var(--ui-night-line);
+      border-radius: 999px;
+    }
+
+    // 幾選一選中底
+    .demoCard-segMarker {
+      position: absolute;
+      inset: 3px auto 3px 3px;
+      width: calc((100% - 6px) / var(--seg-count, 1));
+      background: var(--ui-night-select-bg);
+      border-radius: 999px;
+      box-shadow: var(--ui-night-select-shadow);
+      transform: translateX(calc(var(--seg-index, 0) * 100%));
+      transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    // 幾選一的一項
+    .demoCard-segItem {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 64px;
+      padding-inline: 12px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ui-night-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      transition: color 0.2s ease-out;
+
+      &:hover,
+      &--active {
+        color: var(--ui-night-text);
+      }
+
+      &--active {
+        font-weight: 700;
+      }
+    }
+
+    // 操作提示
+    .demoCard-opHint {
+      margin-left: 4px;
+      font-size: 12px;
+      color: var(--ui-night-text-3);
+    }
+
+    // 旁欄小標
     .demoCard-sideLabel {
       font-size: 11px;
       color: var(--ui-night-text-3);
       letter-spacing: 0.14em;
 
-      &--gap {
-        margin-top: 18px;
+      &:not(:first-child) {
+        margin-top: 22px;
       }
     }
 
-    // 目前版本
-    .demoCard-sideVariant {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ui-night-text);
+    // 這一版的說明
+    .demoCard-note {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ui-night-text-2);
+
+      &:not(:first-child) {
+        margin-top: 12px;
+      }
+    }
+
+    // 版本清單
+    .demoCard-variants {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      padding: 4px;
+      margin-top: 10px;
+      background: var(--ui-night-panel-bg);
+      border: 1px solid var(--ui-night-line);
+      border-radius: 14px;
+    }
+
+    // 版本選中底
+    .demoCard-variantMarker {
+      position: absolute;
+      inset: 4px 4px auto;
+      height: 40px;
+      background: var(--ui-night-select-bg);
+      border-radius: 10px;
+      box-shadow: var(--ui-night-select-shadow);
+      transform: translateY(calc(var(--variant-index, 0) * 40px));
+      transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    // 一個版本
+    .demoCard-variant {
+      position: relative;
+      flex: none;
+      height: 40px;
+      padding-inline: 12px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ui-night-text-2);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      transition: color 0.2s ease-out;
+
+      &:hover,
+      &--active {
+        color: var(--ui-night-text);
+      }
+
+      &--active {
+        font-weight: 700;
+      }
     }
 
     // 提示詞
     .demoCard-prompt {
+      position: relative;
       align-self: stretch;
-      max-height: 260px;
+      max-height: 300px;
       padding: 12px 14px;
-      margin: 0;
+      margin: 10px 0 0;
       overflow: hidden auto;
       font-family: inherit;
-      font-size: 12px;
-      line-height: 1.7;
+      font-size: 13px;
+      line-height: 1.75;
       color: var(--ui-night-text-2);
       white-space: pre-wrap;
-      scrollbar-color: var(--ui-night-text-4) transparent;
-      scrollbar-width: thin;
-      background: var(--ui-night-chip);
+      scrollbar-width: none;
+      background: var(--ui-night-panel-bg);
       border: 1px solid var(--ui-night-line);
       border-radius: 12px;
+
+      // 下面還有內容
+      &::after {
+        position: sticky;
+        bottom: -12px;
+        display: block;
+        height: 48px;
+        margin-inline: -14px;
+        margin-top: -48px;
+        pointer-events: none;
+        content: "";
+        background: linear-gradient(
+          180deg,
+          rgb(31 34 41 / 0%),
+          var(--ui-night-panel-bg) 85%
+        );
+        opacity: 0;
+        animation: demo-card-more linear both;
+        animation-timeline: scroll(nearest block);
+      }
     }
 
-    // 複製連結
+    // 兩顆複製鈕
+    .demoCard-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    // 複製鈕
     .demoCard-copy {
-      height: 34px;
+      min-width: 88px;
+      height: 36px;
       padding-inline: 14px;
       font: inherit;
       font-size: 13px;
@@ -137,6 +380,7 @@
 
       &--main,
       &--main:hover {
+        min-width: 104px;
         font-weight: 700;
         color: var(--ui-night-bg);
         background: var(--ui-night-text);
@@ -144,11 +388,20 @@
       }
     }
 
+    // 複製說明
+    .demoCard-sideNote {
+      margin: 12px 0 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ui-night-text-4);
+    }
+
     // 展示欄容器
     .demoCard-grid {
       display: flex;
       flex: none;
       gap: 24px;
+      zoom: var(--demo-zoom);
     }
 
     // 單欄
@@ -173,8 +426,32 @@
     }
 
     // 欄內容
-    .demoCard-colBody {
+    .demoCard-colLabel + .demoCard-colBody {
       margin-top: 16px;
     }
+  }
+
+  // 單件頁的提示詞整段攤開
+  &--single :global(.demoCard-prompt) {
+    max-height: none;
+    font-size: 14px;
+  }
+
+  // 單件頁的展示區不超出視窗
+  &--single :global(.demoCard-stage) {
+    max-height: min(calc(720px * var(--demo-zoom)), calc(100vh - 184px));
+  }
+}
+
+// 捲到底才淡掉
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(demo-card-more) {
+  0%,
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
   }
 }

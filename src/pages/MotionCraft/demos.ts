@@ -9,6 +9,7 @@ import StaggerDemo from "./components/StaggerDemo"
 import StickyCtaDemo from "./components/StickyCtaDemo"
 import TableEnterDemo from "./components/TableEnterDemo"
 import TablePageDemo from "./components/TablePageDemo"
+import { DEMO_CATEGORY_TABS } from "./constants"
 import type { DemoCategory } from "./types"
 import type { ComponentType } from "react"
 
@@ -27,6 +28,21 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "pool", title: "獎池九宮格列表", category: "flow", Component: PoolDemo },
   { name: "stickyCta", title: "懸底按鈕", category: "flow", Component: StickyCtaDemo },
 ]
+
+/** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */
+const MOTION_CRAFT_LONG_DEMOS = ["missionList", "pool"]
+
+/** 某一件給卡片用的資料：網址名字、編號、分類名稱、是不是單件頁 */
+export const getMotionCraftDemoMeta = (index: number, isSingle: boolean) => ({
+  name: MOTION_CRAFT_DEMOS[index].name,
+  no: String(index + 1).padStart(2, "0"),
+  categoryLabel:
+    DEMO_CATEGORY_TABS.find(
+      (tab) => tab.value === MOTION_CRAFT_DEMOS[index].category,
+    )?.label ?? "",
+  isSingle,
+  isLong: MOTION_CRAFT_LONG_DEMOS.includes(MOTION_CRAFT_DEMOS[index].name),
+})
 
 /** 各分類 demo 數，all 為全部 */
 export const MOTION_CRAFT_DEMO_COUNTS = MOTION_CRAFT_DEMOS.reduce<

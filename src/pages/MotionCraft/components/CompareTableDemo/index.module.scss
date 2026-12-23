@@ -1,26 +1,5 @@
 .compareDemo {
   :global {
-    // 重播鈕
-    .compareDemo-replay {
-      height: 30rem;
-      padding-inline: 14rem;
-      font-size: 12rem;
-      font-weight: 600;
-      color: #1c1c1e;
-      cursor: pointer;
-      outline: none;
-      background: #f2f2f4;
-      border: none;
-      border-radius: 8rem;
-
-      @media (min-width: $breakpoint-desktop) {
-        height: 38px;
-        padding-inline: 18px;
-        font-size: 14px;
-        border-radius: 10px;
-      }
-    }
-
     // 比較表
     .compareDemo-table {
       display: flex;

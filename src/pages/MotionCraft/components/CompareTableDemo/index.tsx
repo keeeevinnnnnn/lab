@@ -9,7 +9,6 @@ import {
 } from "./animations"
 import { COMPARE_ROWS } from "./constants"
 import styles from "./index.module.scss"
-import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
@@ -118,13 +117,11 @@ const CompareTableDemo = memo(() => {
       className={styles.compareDemo}
       title="比較表重點欄揭曉"
       desc="兩欄比較表。項目名稱一起出現，普通欄的記號由上到下快速帶過；停一拍後重點欄的標題彈出，底從標題等速往下長，下緣經過哪一列，那一列的勾才從下方浮上來。時間都花在想讓人看的那一欄。"
-      toolbar={
-        <MotionButton className="compareDemo-replay" onClick={handleReplay}>
-          重播
-        </MotionButton>
-      }
+      note="普通欄快速帶過，重點欄逐列揭曉"
+      isStageReplay
+      onReplay={handleReplay}
     >
-      <DemoCard.Col label="普通欄快速帶過 · 重點欄逐列揭曉">
+      <DemoCard.Col>
         <CompareTable round={round} />
       </DemoCard.Col>
     </DemoCard>

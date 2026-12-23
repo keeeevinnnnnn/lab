@@ -1,15 +1,23 @@
-import { getMotionCraftCardUrl } from "../../constants"
+import { DEMO_CARD_COPIED_MS, getMotionCraftCardUrl } from "../../constants"
 import {
   buildMotionCraftPrompt,
   MOTION_CRAFT_PROMPT_BODIES,
   MOTION_CRAFT_PROMPT_DEFAULT,
 } from "../../prompts"
+import {
+  DEMO_COPY_HOVER,
+  DEMO_REPLAY_SPIN,
+  DEMO_SIDE_SWAP,
+  DEMO_VARIANT_TAP,
+} from "./animations"
 import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn, useTimeout } from "ahooks"
 import clsx from "clsx"
+import { motion } from "framer-motion"
 import {
   createContext,
+  type CSSProperties,
   memo,
   type ReactNode,
   useContext,
@@ -23,60 +31,111 @@ type DemoCardMeta = {
   no: string
   /** 分類名稱 */
   categoryLabel: string
+  /** 是不是單件頁 */
+  isSingle: boolean
+  /** 內容比展示區高、要在框裡捲 */
+  isLong: boolean
 }
 
 /** 頁面給每張卡的編號與分類 */
 export const DemoCardMetaContext = createContext<DemoCardMeta | null>(null)
+
+type DemoControl = {
+  /** 鈕上的字 */
+  label: string
+  /** 是不是目前選中的那一顆，不分選中的操作不給 */
+  isActive?: boolean
+  onClick: () => void
+}
 
 type DemoCardProps = {
   /** 卡片標題 */
   title: string
   /** 一句判準 */
   desc: string
-  /** 展示區上方工具列（重播鈕、tab 列） */
+  /** 展示區上方工具列：只放被展示的介面自己的操作（頁籤、翻頁） */
   toolbar?: ReactNode
+  /** 這一版在做什麼，一句話 */
+  note?: string
+  /** 重播，給了旁欄才有重播鈕 */
+  onReplay?: () => void
+  /** 點展示區也重播，展示區裡有可以按的東西就不開 */
+  isStageReplay?: boolean
+  /** 重播以外的操作（張數、模擬投注） */
+  controls?: DemoControl[]
   /** 目前看的版本，沒有分版本就不給 */
   variant?: string
-  /** 目前版本的名稱 */
-  variantLabel?: string
+  /** 這一件的所有版本 */
+  variantOptions?: { value: string; label: string }[]
+  /** 在旁欄選了某一版 */
+  onVariantChange?: (value: string) => void
   /** 外層 module class，各 demo 自己的 BEM 掛在這下面 */
   className?: string
   children: ReactNode
 }
 
 type DemoColProps = {
-  /** 欄位標籤 */
-  label: string
+  /** 欄位標籤，並排兩欄要分辨時才給 */
+  label?: string
   children: ReactNode
 }
 
 /** 展示欄：標籤 → 內容 */
 const DemoCol = memo(({ label, children }: DemoColProps) => (
   <div className="demoCard-col">
-    <span className="demoCard-colLabel">{label}</span>
+    {label && <span className="demoCard-colLabel">{label}</span>}
     <div className="demoCard-colBody">{children}</div>
   </div>
 ))
 
-/** demo 一列：左邊說明 → 右邊展示區（工具列 → 各欄） */
+/** demo 一列：左邊說明 → 中間展示區（工具列 → 各欄）→ 右邊旁欄 */
 const DemoCardBase = memo(
   ({
     title,
     desc,
     toolbar,
+    note,
+    onReplay,
+    isStageReplay,
+    controls,
     variant,
-    variantLabel,
+    variantOptions,
+    onVariantChange,
     className,
     children,
   }: DemoCardProps) => {
-    /** 編號與分類 */
+    /** 編號與所在的頁 */
     const meta = useContext(DemoCardMetaContext)
     /** 剛複製過的是哪一個，空字串表示沒有 */
     const [copied, setCopied] = useState<"" | "link" | "prompt">("")
+    /** 重播了幾次 */
+    const [replayCount, setReplayCount] = useState(0)
 
     // 複製後過一下恢復原本的字
-    useTimeout(() => setCopied(""), copied ? 1600 : undefined)
+    useTimeout(() => setCopied(""), copied ? DEMO_CARD_COPIED_MS : undefined)
 
+    /** 目前這一版排第幾 */
+    const variantIndex = Math.max(
+      variantOptions?.findIndex((option) => option.value === variant) ?? 0,
+      0,
+    )
+    /** 目前版本的名稱 */
+    const variantLabel = variantOptions?.[variantIndex]?.label
+    /** 幾選一的操作（張數） */
+    const choices =
+      controls?.filter((item) => item.isActive !== undefined) ?? []
+    /** 按一下就做的操作（模擬投注） */
+    const actions =
+      controls?.filter((item) => item.isActive === undefined) ?? []
+    /** 版本清單與幾選一的選中底位置 */
+    const cssVars = {
+      "--variant-index": variantIndex,
+      "--seg-index": Math.max(
+        choices.findIndex((item) => item.isActive),
+        0,
+      ),
+      "--seg-count": choices.length,
+    } as CSSProperties
     /** 這一版的網址 */
     const url = meta ? getMotionCraftCardUrl(meta.name, variant) : ""
     /** 這一版的效果描述 */
@@ -84,63 +143,171 @@ const DemoCardBase = memo(
       MOTION_CRAFT_PROMPT_BODIES[meta?.name ?? ""]?.[
         variant ?? MOTION_CRAFT_PROMPT_DEFAULT
       ] ?? ""
-    /** 給 PM 的提示詞 */
-    const prompt = promptBody
-      ? buildMotionCraftPrompt({ title, variantLabel, body: promptBody, url })
-      : ""
 
+    /** 重播 → 圖示跟著轉一圈 */
+    const handleReplay = useMemoizedFn(() => {
+      setReplayCount((prev) => prev + 1)
+      onReplay?.()
+    })
     /** 點複製連結 → 把這一版的網址放進剪貼簿 */
     const handleCopyLink = useMemoizedFn(async () => {
       await navigator.clipboard.writeText(url)
       setCopied("link")
     })
-    /** 點複製提示詞 → 把提示詞放進剪貼簿 */
+    /** 點複製提示詞 → 把完整的提示詞放進剪貼簿 */
     const handleCopyPrompt = useMemoizedFn(async () => {
-      await navigator.clipboard.writeText(prompt)
+      await navigator.clipboard.writeText(
+        buildMotionCraftPrompt({ title, variantLabel, body: promptBody, url }),
+      )
       setCopied("prompt")
     })
 
     return (
-      <section className={clsx(styles.demoCard, className)}>
-        {/* 說明：大編號 → 標題 → 一句判準 → 分類 */}
+      <section
+        className={clsx(
+          styles.demoCard,
+          meta?.isSingle && styles["demoCard--single"],
+          meta?.isLong && styles["demoCard--long"],
+          className,
+        )}
+        style={cssVars}
+      >
+        {/* 說明：大編號 → 標題 → 一句判準 */}
         <header className="demoCard-head">
           {meta && <span className="demoCard-no">{meta.no}</span>}
           <h2 className="demoCard-title">{title}</h2>
           <p className="demoCard-desc">{desc}</p>
-          {meta && (
-            <span className="demoCard-category">{meta.categoryLabel}</span>
-          )}
         </header>
         {/* 展示區：工具列 → 各欄 */}
-        <div className="demoCard-stage">
+        <div
+          className={clsx(
+            "demoCard-stage",
+            isStageReplay && "demoCard-stage--replay",
+          )}
+          onClick={isStageReplay ? handleReplay : undefined}
+        >
           {toolbar && <div className="demoCard-toolbar">{toolbar}</div>}
           <div className="demoCard-grid">{children}</div>
         </div>
-        {/* 旁欄：目前這一版 → 複製連結 → 提示詞 */}
+        {/* 旁欄：操作 → 版本清單 → 這一版的說明 → 提示詞 → 複製提示詞 & 複製連結 */}
         {meta && (
           <aside className="demoCard-side">
-            <span className="demoCard-sideLabel">
-              {variantLabel ? "目前這一版" : "分享這一件"}
-            </span>
-            {variantLabel && (
-              <span className="demoCard-sideVariant">{variantLabel}</span>
+            {(onReplay || controls) && (
+              <div className="demoCard-ops">
+                {onReplay && (
+                  <MotionButton
+                    className="demoCard-op demoCard-op--replay"
+                    whileHover={DEMO_COPY_HOVER}
+                    onClick={handleReplay}
+                  >
+                    <motion.svg
+                      className="demoCard-opIcon"
+                      viewBox="0 0 16 16"
+                      animate={{ rotate: replayCount * -360 }}
+                      transition={DEMO_REPLAY_SPIN}
+                    >
+                      <path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" />
+                      <path d="M4.9 1.9v2.8H2.1" />
+                    </motion.svg>
+                    重播
+                  </MotionButton>
+                )}
+                {/* 幾選一的操作 */}
+                {choices.length > 0 && (
+                  <div className="demoCard-seg">
+                    <span className="demoCard-segMarker" />
+                    {choices.map((control) => (
+                      <MotionButton
+                        key={control.label}
+                        className={clsx(
+                          "demoCard-segItem",
+                          control.isActive && "demoCard-segItem--active",
+                        )}
+                        whileTap={DEMO_VARIANT_TAP}
+                        onClick={control.onClick}
+                      >
+                        {control.label}
+                      </MotionButton>
+                    ))}
+                  </div>
+                )}
+                {actions.map((control) => (
+                  <MotionButton
+                    key={control.label}
+                    className="demoCard-op"
+                    onClick={control.onClick}
+                  >
+                    {control.label}
+                  </MotionButton>
+                ))}
+                {isStageReplay && (
+                  <span className="demoCard-opHint">點畫面也能重播</span>
+                )}
+              </div>
             )}
-            <MotionButton className="demoCard-copy" onClick={handleCopyLink}>
-              {copied === "link" ? "已複製" : "複製連結"}
-            </MotionButton>
-            {prompt && (
+            {variantOptions && (
               <>
-                <span className="demoCard-sideLabel demoCard-sideLabel--gap">
-                  寫進規格書的提示詞
+                <span className="demoCard-sideLabel">
+                  選一版 · 共 {variantOptions.length} 版
                 </span>
-                <pre className="demoCard-prompt">{prompt}</pre>
+                <div className="demoCard-variants">
+                  {/* 選中底 */}
+                  <span className="demoCard-variantMarker" />
+                  {variantOptions.map((option) => (
+                    <MotionButton
+                      key={option.value}
+                      className={clsx(
+                        "demoCard-variant",
+                        option.value === variant && "demoCard-variant--active",
+                      )}
+                      whileTap={DEMO_VARIANT_TAP}
+                      onClick={() => onVariantChange?.(option.value)}
+                    >
+                      {option.label}
+                    </MotionButton>
+                  ))}
+                </div>
+              </>
+            )}
+            {note && (
+              <motion.p
+                key={variant}
+                className="demoCard-note"
+                {...DEMO_SIDE_SWAP}
+              >
+                {note}
+              </motion.p>
+            )}
+            {promptBody && (
+              <>
+                <span className="demoCard-sideLabel">使用者會看到</span>
+                <motion.pre
+                  key={variant}
+                  className="demoCard-prompt"
+                  {...DEMO_SIDE_SWAP}
+                >
+                  {promptBody}
+                </motion.pre>
+              </>
+            )}
+            <div className="demoCard-actions">
+              {promptBody && (
                 <MotionButton
                   className="demoCard-copy demoCard-copy--main"
+                  whileHover={DEMO_COPY_HOVER}
                   onClick={handleCopyPrompt}
                 >
                   {copied === "prompt" ? "已複製" : "複製提示詞"}
                 </MotionButton>
-              </>
+              )}
+              <MotionButton className="demoCard-copy" onClick={handleCopyLink}>
+                {copied === "link" ? "已複製" : "複製連結"}
+              </MotionButton>
+            </div>
+            {promptBody && (
+              <p className="demoCard-sideNote">
+                複製提示詞時，會自動附上給 AI 的說明與這一版的連結。
+              </p>
             )}
           </aside>
         )}

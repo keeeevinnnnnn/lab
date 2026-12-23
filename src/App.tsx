@@ -13,6 +13,10 @@ const BiometricLogin = lazy(() => import("@/pages/BiometricLogin"))
 const DailySpec = lazy(() => import("@/pages/DailySpec"))
 /** 動效配方展示頁 */
 const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
+/** 動效樣品的單件頁 */
+const MotionCraftCard = lazy(
+  () => import("@/pages/MotionCraft/components/CardPage"),
+)
 /** MysteryBox 動效預覽 */
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
 /** 周卡改版待確認事項 */
@@ -38,6 +42,7 @@ const App = memo(() => {
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<MotionCraft />} />
+            <Route path="/card/:name" element={<MotionCraftCard />} />
             <Route path="/mystery-box" element={<MysteryBox />} />
             <Route path="/daily-spec" element={<DailySpec />} />
             <Route

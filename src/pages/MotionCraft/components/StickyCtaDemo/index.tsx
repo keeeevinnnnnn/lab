@@ -127,10 +127,7 @@ const Phone = memo(({ variant }: PhoneProps) => {
 /** 懸底按鈕：五種做法切換 */
 const StickyCtaDemo = memo(() => {
   /** 當前做法 */
-  const { variant, variantLabel, changeVariant } = useDemoVariant(
-    STICKY_CTA_OPTIONS,
-    "bar",
-  )
+  const { variant, changeVariant } = useDemoVariant(STICKY_CTA_OPTIONS, "bar")
 
   /** 當前做法的說明 */
   const note =
@@ -141,26 +138,12 @@ const StickyCtaDemo = memo(() => {
       className={styles.stickyCtaDemo}
       title="懸底按鈕"
       variant={variant}
-      variantLabel={variantLabel}
+      variantOptions={STICKY_CTA_OPTIONS}
+      onVariantChange={changeVariant}
       desc="A 實心底欄把內容與按鈕分成兩塊；B 半透明漸層底蓋在內容上；C 只有一顆毛玻璃按鈕，內容從後面滑過；D 往下看時收起、往回滑才出現；E 頁面裡那顆滑走後懸底的才接手。"
-      toolbar={
-        <div className="stickyCtaDemo-toolbar">
-          {STICKY_CTA_OPTIONS.map((option) => (
-            <MotionButton
-              key={option.value}
-              className={clsx(
-                "stickyCtaDemo-option",
-                option.value === variant && "stickyCtaDemo-option--active",
-              )}
-              onClick={() => changeVariant(option.value)}
-            >
-              {option.label}
-            </MotionButton>
-          ))}
-        </div>
-      }
+      note={note}
     >
-      <DemoCard.Col label={note}>
+      <DemoCard.Col>
         <Phone key={variant} variant={variant} />
       </DemoCard.Col>
     </DemoCard>

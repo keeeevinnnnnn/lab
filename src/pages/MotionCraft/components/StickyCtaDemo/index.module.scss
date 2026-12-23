@@ -1,31 +1,5 @@
 .stickyCtaDemo {
   :global {
-    // 工具列
-    .stickyCtaDemo-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    // 做法選項
-    .stickyCtaDemo-option {
-      height: 36px;
-      padding-inline: 14px;
-      font-size: 13px;
-      color: #6e6e73;
-      cursor: pointer;
-      outline: none;
-      background: #f2f2f4;
-      border: none;
-      border-radius: 18px;
-
-      &--active {
-        font-weight: 600;
-        color: #fff;
-        background: #1c1c1e;
-      }
-    }
-
     // 假手機
     .stickyCtaDemo-phone {
       position: relative;

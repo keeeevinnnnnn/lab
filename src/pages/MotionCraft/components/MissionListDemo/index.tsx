@@ -265,11 +265,14 @@ const MissionListDemo = memo(() => {
     if (el) animate(el, BOARD_PUNCH_KEYFRAMES, { duration: 0.3 })
   })
 
-  /** 量元素中心，相對面板 */
-  const measureCenter = (rect: DOMRect, panelRect: DOMRect) => ({
-    x: rect.left - panelRect.left + rect.width / 2,
-    y: rect.top - panelRect.top + rect.height / 2,
-  })
+  /** 量元素中心，相對面板；面板被等比放大時換回放大前的尺寸 */
+  const measureCenter = (rect: DOMRect, panelRect: DOMRect) => {
+    const zoom = panelRef.current?.currentCSSZoom ?? 1
+    return {
+      x: (rect.left - panelRect.left + rect.width / 2) / zoom,
+      y: (rect.top - panelRect.top + rect.height / 2) / zoom,
+    }
+  }
 
   /** 彈窗關閉 → 看板在畫面裡就讓兩顆 chip 從彈窗位置飛進去再入帳；看板在畫面外或量不到位置就直接入帳 */
   const handleClaimed = useMemoizedFn(
@@ -332,26 +335,24 @@ const MissionListDemo = memo(() => {
     setBetTotal((prev) => prev + CYCLE_BET_STEP),
   )
 
+  /** 旁欄的操作 */
+  const controls = [
+    {
+      label: `模擬投注 +${formatThousand(CYCLE_BET_STEP, 0)}`,
+      onClick: handleBet,
+    },
+  ]
+
   return (
     <DemoCard
       className={styles.missionListDemo}
       title="聖誕任務列表"
       desc="Content 的組件順序：看板（整張底圖，絕對定位今日已領彩金、PAROL 與簽到進程）、循環任務、任務列表。看板與循環任務是同一款浮出水面、錯拍 0.15，殼浮起大半後簽到進程才逐格點亮、循環任務的條才長；列表等點亮波浪掃到今天那一刻才疊牌攤開。點 LV 3 的 CLAIM 開箱揭曉，關窗那一刻彈窗裡的 ₱ 與 🏮 兩顆 chip 不跟著淡掉、脫離彈窗飛進看板對應欄位，到達才滾數字加 punch；看板滾出畫面時不飛、直接入帳。充值任務綠底、投注任務酒紅底；按模擬投注看循環任務滿一輪的歸零續長。"
-      toolbar={
-        <div className="missionListDemo-toolbar">
-          <MotionButton className="missionListDemo-bet" onClick={handleBet}>
-            模擬投注 +{formatThousand(CYCLE_BET_STEP, 0)}
-          </MotionButton>
-          <MotionButton
-            className="missionListDemo-replay"
-            onClick={handleReplay}
-          >
-            重播
-          </MotionButton>
-        </div>
-      }
+      note="看板 → 循環任務 → 任務列表"
+      controls={controls}
+      onReplay={handleReplay}
     >
-      <DemoCard.Col label="看板 → 循環任務 → 任務列表">
+      <DemoCard.Col>
         {/* 重播就整塊重掛載 */}
         <div key={round} ref={panelRef} className="missionListDemo-content">
           <RewardBoard

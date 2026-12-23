@@ -2,7 +2,6 @@ import { CRAFT_ITEM_VARIANTS, CRAFT_LIST_VARIANTS } from "../../animations"
 import { STAGGER_CARD_LABELS } from "../../constants"
 import DemoCard from "../DemoCard"
 import styles from "./index.module.scss"
-import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn } from "ahooks"
 import { motion } from "framer-motion"
 import { memo, useState } from "react"
@@ -47,13 +46,11 @@ const StaggerDemo = memo(() => {
       className={styles.staggerDemo}
       title="列表進場編排"
       desc="結構抄 motion-primitives 的父層 variants，參數換我們的：位移給足 48、power3Out 長尾、淡入分軌、stagger 與時長比 1/7。"
-      toolbar={
-        <MotionButton className="staggerDemo-replay" onClick={handleReplay}>
-          重播
-        </MotionButton>
-      }
+      note="stagger 0.12 · y 48 · 分軌"
+      isStageReplay
+      onReplay={handleReplay}
     >
-      <DemoCard.Col label="stagger 0.12 · y 48 · 分軌">
+      <DemoCard.Col>
         <CardList round={round} />
       </DemoCard.Col>
     </DemoCard>

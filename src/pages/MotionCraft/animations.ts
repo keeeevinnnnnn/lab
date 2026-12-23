@@ -7,13 +7,6 @@ import type {
   Variants,
 } from "framer-motion"
 
-/** 分類篩選選中底：在選項間滑動 */
-export const FILTER_INDICATOR_TRANSITION: Transition = {
-  type: "spring",
-  duration: 0.3,
-  bounce: 0,
-}
-
 /** 箭頭鈕 hover 填色：同色系較亮的圓從正中心撐滿整顆按鈕，移開縮回比展開短 */
 export const HOVER_FILL_VARIANTS: Variants = {
   rest: { scale: 0, transition: { duration: 0.2, ease: "easeIn" } },

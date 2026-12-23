@@ -1,4 +1,5 @@
 import { DemoCardMetaContext } from "./components/DemoCard"
+import ThemeToggle from "./components/ThemeToggle"
 import {
   DEMO_CATEGORY_TABS,
   getMotionCraftCardPath,
@@ -186,9 +187,12 @@ const MotionCraft = () => {
     <div className={styles.motionCraft} style={cssVars}>
       {/* 索引欄：站名 → 分類篩選 → 每一件 */}
       <motion.aside className="motionCraft-rail" {...SHELL_ENTER_LEFT}>
-        <span className="motionCraft-kicker">MOTION CRAFT</span>
+        <span className="motionCraft-kicker">LAB</span>
         <h1 className="motionCraft-brand">動效樣品</h1>
-        <p className="motionCraft-lead">一件一個效果，可以直接按</p>
+        {/* 深淺切換 */}
+        <div className="motionCraft-theme">
+          <ThemeToggle />
+        </div>
 
         <nav className="motionCraft-filter">
           {/* 選中底 */}

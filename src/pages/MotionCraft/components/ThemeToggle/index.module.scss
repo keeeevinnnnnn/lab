@@ -1,0 +1,79 @@
+.themeToggle {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 36px;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  background: var(--ui-lab-chip);
+  border: 1px solid var(--ui-lab-line);
+  border-radius: 999px;
+
+  // 深色：撥片在月亮那邊
+  &.dark {
+    :global {
+      .themeToggle-thumb {
+        transform: translateX(32px);
+      }
+
+      .themeToggle-icon--moon {
+        stroke: var(--ui-lab-accent-text);
+        transform: scale(1);
+      }
+    }
+  }
+
+  // 淺色：撥片在太陽那邊
+  &.light {
+    :global {
+      .themeToggle-icon--sun {
+        stroke: var(--ui-lab-accent-text);
+        transform: scale(1) rotate(0deg);
+      }
+    }
+  }
+
+  :global {
+    // 撥片
+    .themeToggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 30px;
+      height: 30px;
+      background: var(--ui-lab-select-bg);
+      border-radius: 50%;
+      box-shadow:
+        var(--ui-lab-select-shadow),
+        0 0 0 1px var(--ui-lab-accent-line);
+      transition: transform 0.32s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    // 圖示
+    .themeToggle-icon {
+      position: absolute;
+      top: 9px;
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: var(--ui-lab-text-3);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition:
+        transform 0.32s cubic-bezier(0.165, 0.84, 0.44, 1),
+        stroke 0.2s ease-out;
+
+      &--sun {
+        left: 9px;
+        transform: scale(0.82) rotate(-40deg);
+      }
+
+      &--moon {
+        left: 41px;
+        transform: scale(0.82);
+      }
+    }
+  }
+}

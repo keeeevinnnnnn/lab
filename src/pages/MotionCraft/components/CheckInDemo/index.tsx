@@ -16,7 +16,7 @@ const CheckInDemo = memo(() => {
     <DemoCard
       title="簽到進程"
       desc="橫向滾動的一排日格，今天是主角。進場順著「已簽到哪」從左掃到今天、滾動跟著走；兩端箭頭一格一格看。點今天開九宮格抽獎：Draw 空轉等結果、結果回來減速停在中獎格、Collect 接結果彈窗、Claim 關窗後獎翻進今天這格再蓋章。"
-      note="逐格點亮"
+      note="從第一天一格一格亮到今天"
       onReplay={handleReplay}
     >
       <DemoCard.Col>

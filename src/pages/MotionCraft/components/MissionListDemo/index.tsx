@@ -348,7 +348,7 @@ const MissionListDemo = memo(() => {
       className={styles.missionListDemo}
       title="聖誕任務列表"
       desc="Content 的組件順序：看板（整張底圖，絕對定位今日已領彩金、PAROL 與簽到進程）、循環任務、任務列表。看板與循環任務是同一款浮出水面、錯拍 0.15，殼浮起大半後簽到進程才逐格點亮、循環任務的條才長；列表等點亮波浪掃到今天那一刻才疊牌攤開。點 LV 3 的 CLAIM 開箱揭曉，關窗那一刻彈窗裡的 ₱ 與 🏮 兩顆 chip 不跟著淡掉、脫離彈窗飛進看板對應欄位，到達才滾數字加 punch；看板滾出畫面時不飛、直接入帳。充值任務綠底、投注任務酒紅底；按模擬投注看循環任務滿一輪的歸零續長。"
-      note="看板 → 循環任務 → 任務列表"
+      note="三塊依序出現，領獎後獎勵飛回看板"
       controls={controls}
       onReplay={handleReplay}
     >

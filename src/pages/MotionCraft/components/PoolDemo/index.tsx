@@ -18,7 +18,7 @@ const PoolDemo = memo(() => {
       className={styles.poolDemo}
       title="獎池九宮格列表"
       desc="第二個 tab：一個獎池一個容器，九宮格直接在列表裡，下方 1 / 5 / 10 抽。進場天女散花：中間格先蓋章現身，其餘 8 格從中間底下散到各自格位；抽獎是亮格隨機跳等結果、跳慢停在中獎格、多抽逐格點名加次數徽章。每個容器滾到才播。"
-      note="獎池列表，每個容器一組九宮格"
+      note="每個獎池一組九宮格，捲到才散開"
       onReplay={handleReplay}
     >
       <DemoCard.Col>

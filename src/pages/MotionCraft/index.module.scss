@@ -1,46 +1,61 @@
 .motionCraft {
   min-height: 100vh;
-  color: var(--ui-night-text);
-  background: var(--ui-night-bg);
+  color: var(--ui-lab-text);
+  background: var(--ui-lab-bg);
+  isolation: isolate;
+
+  // 底的光暈
+  &::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background: var(--ui-lab-glow);
+  }
 
   :global {
     // 索引欄
     .motionCraft-rail {
       position: fixed;
       inset: 0 auto 0 0;
+      z-index: 1;
       display: flex;
       flex-direction: column;
-      width: 300px;
+      width: 292px;
       padding-block: 36px 28px;
-      padding-inline: 28px 16px;
+      padding-inline: 24px 12px;
       overflow-y: auto;
       scrollbar-width: none;
+      background: var(--ui-lab-rail-bg);
+      box-shadow: var(--ui-lab-rail-shadow);
     }
 
     // 標題上方小字
     .motionCraft-kicker {
       font-size: 11px;
-      color: var(--ui-night-text-3);
+      color: var(--ui-lab-text-3);
       letter-spacing: 0.08em;
     }
 
     // 站名
     .motionCraft-brand {
       align-self: flex-start;
-      margin-block: 6px 4px;
+      margin-block: 6px 0;
       font-size: 26px;
       font-weight: 800;
       line-height: 1.25;
       color: transparent;
       letter-spacing: -0.01em;
-      background: var(--ui-night-title-ink);
+      background: var(--ui-lab-title-ink);
       background-clip: text;
     }
 
-    .motionCraft-lead {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ui-night-text-2);
+    // 深淺切換
+    .motionCraft-theme {
+      position: absolute;
+      top: 50px;
+      right: 12px;
     }
 
     // 分類篩選
@@ -50,7 +65,7 @@
       flex: none;
       padding: 3px;
       margin-block: 24px 16px;
-      background: var(--ui-night-chip);
+      background: var(--ui-lab-chip);
       border-radius: 999px;
     }
 
@@ -61,7 +76,7 @@
       height: 32px;
       padding: 0;
       font-size: 12px;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       white-space: nowrap;
       cursor: pointer;
       outline: none;
@@ -72,7 +87,7 @@
 
       &--active {
         font-weight: 700;
-        color: var(--ui-night-bg);
+        color: var(--ui-lab-bg);
       }
     }
 
@@ -81,7 +96,7 @@
       position: absolute;
       inset: 3px auto 3px 3px;
       width: calc((100% - 6px) / 3);
-      background: var(--ui-night-text);
+      background: var(--ui-lab-text);
       border-radius: inherit;
       transform: translateX(calc(var(--filter-index, 0) * 100%));
       transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -100,9 +115,9 @@
       position: absolute;
       inset: 0 0 auto;
       height: 56px;
-      background: var(--ui-night-select-bg);
+      background: var(--ui-lab-select-bg);
       border-radius: 16px;
-      box-shadow: var(--ui-night-select-shadow);
+      box-shadow: var(--ui-lab-select-shadow);
       transform: translateY(var(--marker-y, 0));
       transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
@@ -117,7 +132,7 @@
       height: 56px;
       padding-inline: 12px;
       font: inherit;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       text-align: left;
       cursor: pointer;
       outline: none;
@@ -127,7 +142,7 @@
       transition: color 0.2s ease-out;
 
       &--active {
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
     }
 
@@ -142,7 +157,7 @@
       line-height: 1;
       color: transparent;
       letter-spacing: -0.02em;
-      background: var(--ui-night-number-ink);
+      background: var(--ui-lab-number-ink);
       background-clip: text;
     }
 
@@ -165,7 +180,7 @@
 
     .motionCraft-indexSub {
       font-size: 11px;
-      color: var(--ui-night-text-3);
+      color: var(--ui-lab-text-3);
       letter-spacing: 0.08em;
     }
 
@@ -178,12 +193,12 @@
       font-size: 13px;
       font-weight: 300;
       font-variant-numeric: tabular-nums;
-      color: var(--ui-night-text-3);
+      color: var(--ui-lab-text-3);
       letter-spacing: 0.1em;
 
       b {
         font-weight: 600;
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
     }
 
@@ -191,14 +206,21 @@
     .motionCraft-main {
       padding-bottom: 40vh;
       margin-left: 300px;
-      border-left: 1px solid var(--ui-night-line);
     }
 
     // 一件
     .motionCraft-row {
       padding-block: 72px;
       padding-inline: 48px;
-      border-bottom: 1px solid var(--ui-night-line);
+      border-bottom: 1px solid var(--ui-lab-line);
+      border-image: linear-gradient(
+          90deg,
+          transparent,
+          var(--ui-lab-line) 48px,
+          var(--ui-lab-line) calc(100% - 48px),
+          transparent
+        )
+        1;
       transition: opacity 0.35s ease-out;
 
       &--dim {

@@ -1,24 +1,25 @@
 .demoCard {
   --demo-zoom: 1;
   --demo-stage: calc(48px + 408px * var(--demo-zoom));
-  --demo-head-gap: 16px;
+  --demo-head-gap: 0px;
 
   display: grid;
-  grid-template-columns: 260px var(--demo-stage) minmax(0, 400px);
-  gap: 40px;
+  grid-template-columns: 244px var(--demo-stage) minmax(0, 400px);
+  column-gap: 48px;
   align-items: start;
 
   // 寬螢幕
   @media (width >= 1700px) {
     --demo-zoom: 1.15;
 
-    grid-template-columns: 280px var(--demo-stage) minmax(0, 400px);
-    gap: 48px;
+    grid-template-columns: 264px var(--demo-stage) minmax(0, 400px);
+    column-gap: 80px;
   }
 
   // 單件頁
   &--single {
     --demo-zoom: 1.15;
+    --demo-head-gap: 16px;
 
     grid-template-columns: 296px var(--demo-stage) 360px;
     gap: 56px;
@@ -57,7 +58,7 @@
       font-weight: 200;
       font-variant-numeric: tabular-nums;
       line-height: 0.8;
-      color: var(--ui-night-text);
+      color: var(--ui-lab-text);
       letter-spacing: -0.05em;
     }
 
@@ -67,7 +68,7 @@
       font-size: 28px;
       font-weight: 700;
       line-height: 1.25;
-      color: var(--ui-night-text);
+      color: var(--ui-lab-text);
       letter-spacing: 0.01em;
     }
 
@@ -77,7 +78,7 @@
       margin: 14px 0 0;
       font-size: 14px;
       line-height: 1.7;
-      color: var(--ui-night-text-3);
+      color: var(--ui-lab-text-3);
     }
 
     // 展示區
@@ -87,15 +88,19 @@
       gap: 20px;
       max-height: calc(720px * var(--demo-zoom));
       padding: 24px;
+      margin: -8px;
       overflow: hidden auto;
       font-family: var(--ui-font-demo);
       font-weight: var(--ui-font-demo-weight);
       color: #1c1c1e;
       scrollbar-color: var(--ui-control) transparent;
       scrollbar-width: thin;
-      background: var(--ui-demo-bg);
-      border-radius: 18px;
-      box-shadow: var(--ui-night-box-shadow);
+      background:
+        linear-gradient(var(--ui-demo-bg), var(--ui-demo-bg)) padding-box,
+        var(--ui-lab-tray) border-box;
+      border: 8px solid transparent;
+      border-radius: 26px;
+      box-shadow: var(--ui-lab-box-shadow);
 
       // 點了重播
       &--replay {
@@ -149,24 +154,24 @@
       padding-inline: 16px;
       font: inherit;
       font-size: 13px;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       cursor: pointer;
       outline: none;
-      background: var(--ui-night-select-bg);
-      border: 1px solid var(--ui-night-line);
+      background: var(--ui-lab-select-bg);
+      border: 1px solid var(--ui-lab-line);
       border-radius: 999px;
-      box-shadow: var(--ui-night-select-shadow);
+      box-shadow: var(--ui-lab-select-shadow);
       transition: color 0.2s ease-out;
 
       &:hover {
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
 
       // 重播
       &--replay {
         padding-left: 13px;
         font-weight: 700;
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
     }
 
@@ -175,7 +180,7 @@
       width: 15px;
       height: 15px;
       fill: none;
-      stroke: var(--ui-night-accent-text);
+      stroke: var(--ui-lab-accent-text);
       stroke-width: 1.6;
       stroke-linecap: round;
       stroke-linejoin: round;
@@ -187,8 +192,8 @@
       display: flex;
       height: 38px;
       padding: 3px;
-      background: var(--ui-night-panel-bg);
-      border: 1px solid var(--ui-night-line);
+      background: var(--ui-lab-panel-bg);
+      border: 1px solid var(--ui-lab-line);
       border-radius: 999px;
     }
 
@@ -197,9 +202,9 @@
       position: absolute;
       inset: 3px auto 3px 3px;
       width: calc((100% - 6px) / var(--seg-count, 1));
-      background: var(--ui-night-select-bg);
+      background: var(--ui-lab-select-bg);
       border-radius: 999px;
-      box-shadow: var(--ui-night-select-shadow);
+      box-shadow: var(--ui-lab-select-shadow);
       transform: translateX(calc(var(--seg-index, 0) * 100%));
       transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
@@ -212,7 +217,7 @@
       padding-inline: 12px;
       font: inherit;
       font-size: 13px;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       white-space: nowrap;
       cursor: pointer;
       outline: none;
@@ -223,7 +228,7 @@
 
       &:hover,
       &--active {
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
 
       &--active {
@@ -235,13 +240,13 @@
     .demoCard-opHint {
       margin-left: 4px;
       font-size: 12px;
-      color: var(--ui-night-text-3);
+      color: var(--ui-lab-text-3);
     }
 
     // 旁欄小標
     .demoCard-sideLabel {
       font-size: 11px;
-      color: var(--ui-night-text-3);
+      color: var(--ui-lab-text-3);
       letter-spacing: 0.14em;
 
       &:not(:first-child) {
@@ -251,13 +256,35 @@
 
     // 這一版的說明
     .demoCard-note {
+      position: relative;
+      align-self: flex-start;
+      padding-block: 2px;
+      padding-left: 16px;
       margin: 0;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ui-night-text-2);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: transparent;
+      letter-spacing: 0.01em;
+      background: var(--ui-lab-title-ink);
+      background-clip: text;
 
       &:not(:first-child) {
-        margin-top: 12px;
+        margin-top: 18px;
+      }
+
+      // 左緣細線
+      &::before {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 2px;
+        content: "";
+        background: linear-gradient(
+          180deg,
+          var(--ui-lab-accent-text),
+          transparent
+        );
+        border-radius: 999px;
       }
     }
 
@@ -269,8 +296,8 @@
       align-self: stretch;
       padding: 4px;
       margin-top: 10px;
-      background: var(--ui-night-panel-bg);
-      border: 1px solid var(--ui-night-line);
+      background: var(--ui-lab-panel-bg);
+      border: 1px solid var(--ui-lab-line);
       border-radius: 14px;
     }
 
@@ -279,9 +306,9 @@
       position: absolute;
       inset: 4px 4px auto;
       height: 40px;
-      background: var(--ui-night-select-bg);
+      background: var(--ui-lab-select-bg);
       border-radius: 10px;
-      box-shadow: var(--ui-night-select-shadow);
+      box-shadow: var(--ui-lab-select-shadow);
       transform: translateY(calc(var(--variant-index, 0) * 40px));
       transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
@@ -294,7 +321,7 @@
       padding-inline: 12px;
       font: inherit;
       font-size: 14px;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       text-align: left;
       cursor: pointer;
       outline: none;
@@ -305,7 +332,7 @@
 
       &:hover,
       &--active {
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
 
       &--active {
@@ -324,11 +351,11 @@
       font-family: inherit;
       font-size: 13px;
       line-height: 1.75;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       white-space: pre-wrap;
       scrollbar-width: none;
-      background: var(--ui-night-panel-bg);
-      border: 1px solid var(--ui-night-line);
+      background: var(--ui-lab-panel-bg);
+      border: 1px solid var(--ui-lab-line);
       border-radius: 12px;
 
       // 下面還有內容
@@ -343,8 +370,8 @@
         content: "";
         background: linear-gradient(
           180deg,
-          rgb(31 34 41 / 0%),
-          var(--ui-night-panel-bg) 85%
+          transparent,
+          var(--ui-lab-panel-bg) 85%
         );
         opacity: 0;
         animation: demo-card-more linear both;
@@ -366,24 +393,24 @@
       padding-inline: 14px;
       font: inherit;
       font-size: 13px;
-      color: var(--ui-night-text-2);
+      color: var(--ui-lab-text-2);
       cursor: pointer;
       outline: none;
-      background: var(--ui-night-chip);
-      border: 1px solid var(--ui-night-line);
+      background: var(--ui-lab-chip);
+      border: 1px solid var(--ui-lab-line);
       border-radius: 999px;
       transition: color 0.2s ease-out;
 
       &:hover {
-        color: var(--ui-night-text);
+        color: var(--ui-lab-text);
       }
 
       &--main,
       &--main:hover {
         min-width: 104px;
         font-weight: 700;
-        color: var(--ui-night-bg);
-        background: var(--ui-night-text);
+        color: var(--ui-lab-bg);
+        background: var(--ui-lab-text);
         border-color: transparent;
       }
     }
@@ -393,7 +420,7 @@
       margin: 12px 0 0;
       font-size: 12px;
       line-height: 1.6;
-      color: var(--ui-night-text-4);
+      color: var(--ui-lab-text-4);
     }
 
     // 展示欄容器

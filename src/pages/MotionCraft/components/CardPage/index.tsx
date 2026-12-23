@@ -1,5 +1,6 @@
 import { getMotionCraftDemoMeta, MOTION_CRAFT_DEMOS } from "../../demos"
 import { DemoCardMetaContext } from "../DemoCard"
+import ThemeToggle from "../ThemeToggle"
 import styles from "./index.module.scss"
 import Spotlight from "@/components/Spotlight"
 import { SHELL_ENTER_MAIN } from "@/constant/shellMotion"
@@ -30,15 +31,19 @@ const CardPage = () => {
       {/* 頂列：站名 → 看全部 */}
       <header className="cardPage-top">
         <span className="cardPage-brand">
-          <span className="cardPage-kicker">MOTION CRAFT</span>
+          <span className="cardPage-kicker">LAB</span>
           動效樣品
         </span>
-        <Link className="cardPage-all" to="/" state={{ card: demo.name }}>
-          <Spotlight />
-          <span className="cardPage-allLabel">
-            看全部 {MOTION_CRAFT_DEMOS.length} 件
-          </span>
-        </Link>
+        {/* 深淺切換 & 看全部 */}
+        <div className="cardPage-actions">
+          <ThemeToggle />
+          <Link className="cardPage-all" to="/" state={{ card: demo.name }}>
+            <Spotlight />
+            <span className="cardPage-allLabel">
+              看全部 {MOTION_CRAFT_DEMOS.length} 件
+            </span>
+          </Link>
+        </div>
       </header>
 
       {/* 這一件 */}

@@ -46,7 +46,7 @@ const StaggerDemo = memo(() => {
       className={styles.staggerDemo}
       title="列表進場編排"
       desc="結構抄 motion-primitives 的父層 variants，參數換我們的：位移給足 48、power3Out 長尾、淡入分軌、stagger 與時長比 1/7。"
-      note="stagger 0.12 · y 48 · 分軌"
+      note="一列接一列往上浮，像一道波浪"
       isStageReplay
       onReplay={handleReplay}
     >

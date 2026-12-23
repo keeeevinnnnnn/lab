@@ -105,7 +105,7 @@ const TablePageDemo = memo(() => {
       className={styles.tablePageDemo}
       title="表格換頁"
       desc="骨架先蓋住舊資料、資料到了骨架淡出，新列從前進方向錯開推入，下一頁從右、上一頁從左。"
-      note="骨架 + 方向推入"
+      note="先顯示載入中，新資料從換頁方向滑進來"
       toolbar={
         <div className="tablePageDemo-toolbar">
           <MotionButton

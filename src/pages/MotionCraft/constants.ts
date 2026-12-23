@@ -486,7 +486,9 @@ export const MOTION_CRAFT_HOLD_RATIO = 0.4
 
 /**
  * 捲動後目前該是哪一件。
- * 目前這一件還佔著畫面就不換，剩不到四成才換成露出最多的那一件
+ * 目前這一件還佔著畫面就不換，剩不到四成才換。
+ * 換給誰：還佔著畫面的幾件裡，離目前這一件最近的那一件。
+ * 不挑露出最多的：矮的那件後面接一件高的時，高的露出比較多，矮的會被跳過
  */
 export const pickMotionCraftActive = (
   rows: { name: string; top: number; bottom: number }[],
@@ -495,11 +497,21 @@ export const pickMotionCraftActive = (
 ) => {
   const shown = (row: { top: number; bottom: number }) =>
     Math.max(0, Math.min(row.bottom, viewportHeight) - Math.max(row.top, 0))
-  const held = rows.find((row) => row.name === current)
-  const holdLine =
-    Math.min(viewportHeight, (held?.bottom ?? 0) - (held?.top ?? 0)) *
-    MOTION_CRAFT_HOLD_RATIO
-  if (held && shown(held) >= holdLine) return current
+  // 還佔著畫面：露出夠多，而且頂端沒有掉到畫面下方四成裡
+  // 後面那個條件是給很高的視窗：矮的幾件整個都在畫面裡，只看露出多少的話往回捲時永遠不會放手
+  const isHeld = (row: { top: number; bottom: number }) =>
+    shown(row) >=
+      Math.min(viewportHeight, row.bottom - row.top) *
+        MOTION_CRAFT_HOLD_RATIO &&
+    row.top <= viewportHeight * (1 - MOTION_CRAFT_HOLD_RATIO)
+  const index = rows.findIndex((row) => row.name === current)
+  if (index >= 0 && isHeld(rows[index])) return current
+  const nearest = rows
+    .map((row, order) => ({ row, distance: Math.abs(order - index) }))
+    .filter(({ row }) => isHeld(row))
+    .sort((a, b) => a.distance - b.distance)[0]
+  if (nearest) return nearest.row.name
+  // 沒有任何一件佔到四成（視窗很矮）→ 退回露出最多的
   return rows.reduce(
     (best, row) => (shown(row) > shown(best) ? row : best),
     rows[0] ?? { name: current, top: 0, bottom: 0 },

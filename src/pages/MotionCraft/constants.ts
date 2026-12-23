@@ -467,15 +467,34 @@ export const TABLE_ENTER_OPTIONS: { value: TableEnterKey; label: string }[] = [
 /** 網址上指定卡片的參數名 */
 export const MOTION_CRAFT_CARD_PARAM = "card"
 
+/** 網址上指定版本的參數名 */
+export const MOTION_CRAFT_VARIANT_PARAM = "v"
+
+/** 網址 # 後面的參數 */
+const getMotionCraftParams = () =>
+  new URLSearchParams(window.location.hash.split("?")[1] ?? "")
+
 /** 讀網址上指定的卡片，沒有就回空字串 */
 export const getMotionCraftCardFromUrl = () =>
-  new URLSearchParams(window.location.hash.split("?")[1] ?? "").get(
-    MOTION_CRAFT_CARD_PARAM,
-  ) ?? ""
+  getMotionCraftParams().get(MOTION_CRAFT_CARD_PARAM) ?? ""
+
+/** 讀網址上替某一張卡片指定的版本，網址指的不是這張就回空字串 */
+export const getMotionCraftVariantFromUrl = (name: string) =>
+  getMotionCraftCardFromUrl() === name
+    ? (getMotionCraftParams().get(MOTION_CRAFT_VARIANT_PARAM) ?? "")
+    : ""
+
+/** 卡片在網址 # 後面的那一段，有版本就帶上 */
+const getMotionCraftCardHash = (name: string, variant?: string) =>
+  `#/?${MOTION_CRAFT_CARD_PARAM}=${name}${variant ? `&${MOTION_CRAFT_VARIANT_PARAM}=${variant}` : ""}`
+
+/** 某一張卡片的完整網址 */
+export const getMotionCraftCardUrl = (name: string, variant?: string) =>
+  `${window.location.origin}${window.location.pathname}${getMotionCraftCardHash(name, variant)}`
 
 /** 把目前的卡片寫進網址，不新增瀏覽紀錄 */
-export const setMotionCraftCardToUrl = (name: string) =>
-  window.history.replaceState(null, "", `#/?${MOTION_CRAFT_CARD_PARAM}=${name}`)
+export const setMotionCraftCardToUrl = (name: string, variant?: string) =>
+  window.history.replaceState(null, "", getMotionCraftCardHash(name, variant))
 
 /** 懸底按鈕的五種做法 */
 // prettier-ignore

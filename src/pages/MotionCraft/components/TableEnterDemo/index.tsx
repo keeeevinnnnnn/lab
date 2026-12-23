@@ -9,6 +9,7 @@ import {
   TABLE_DEMO_SELF,
   TABLE_ENTER_OPTIONS,
 } from "../../constants"
+import useDemoVariant from "../../hooks/useDemoVariant"
 import DemoCard from "../DemoCard"
 import MockTable from "../MockTable"
 import styles from "./index.module.scss"
@@ -74,18 +75,17 @@ const TableEnterDemo = memo(() => {
   /** 重播輪次 */
   const [round, setRound] = useState(0)
   /** 當前候選 */
-  const [recipeKey, setRecipeKey] = useState<TableEnterKey>("rows")
-
-  /** 當前候選標籤 */
-  const recipeLabel =
-    TABLE_ENTER_OPTIONS.find((option) => option.value === recipeKey)?.label ??
-    ""
+  const {
+    variant: recipeKey,
+    variantLabel: recipeLabel,
+    changeVariant,
+  } = useDemoVariant(TABLE_ENTER_OPTIONS, "rows")
 
   /** 點重播 → 表格重掛載 */
   const handleReplay = useMemoizedFn(() => setRound((prev) => prev + 1))
   /** 點候選 → 換編排並重播 */
   const handleRecipe = useMemoizedFn((value: TableEnterKey) => {
-    setRecipeKey(value)
+    changeVariant(value)
     setRound((prev) => prev + 1)
   })
 
@@ -93,6 +93,8 @@ const TableEnterDemo = memo(() => {
     <DemoCard
       className={styles.tableEnterDemo}
       title="表格進場"
+      variant={recipeKey}
+      variantLabel={recipeLabel}
       desc="A 逐列亮起，節奏照規範下限；B 表身整塊從表頭底下拉下來；C 列整批快速亮起，投注額逐列從 0 滾上來當主角；D 捲簾拉下時每列一露出數字就開始滾。"
       toolbar={
         <div className="tableEnterDemo-toolbar">

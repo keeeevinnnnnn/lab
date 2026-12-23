@@ -9,11 +9,12 @@ import { MOTION_CRAFT_DEMO_COUNTS, MOTION_CRAFT_DEMOS } from "./demos"
 import styles from "./index.module.scss"
 import type { DemoCategory } from "./types"
 import MotionButton from "@/components/MotionButton"
+import Spotlight from "@/components/Spotlight"
 import { SHELL_ENTER_LEFT, SHELL_ENTER_MAIN } from "@/constant/shellMotion"
 import { useMemoizedFn, useMount } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
-import { Fragment, useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 /** 動效樣品頁：左邊索引 → 右邊一件一列 */
 const MotionCraft = () => {
@@ -36,6 +37,7 @@ const MotionCraft = () => {
       MOTION_CRAFT_DEMOS.map((demo, index) => ({
         ...demo,
         meta: {
+          name: demo.name,
           no: String(index + 1).padStart(2, "0"),
           categoryLabel:
             DEMO_CATEGORY_TABS.find((tab) => tab.value === demo.category)
@@ -74,8 +76,11 @@ const MotionCraft = () => {
   useEffect(() => {
     const item = indexMapRef.current[activeName]
     if (!item) return
-    setMotionCraftCardToUrl(activeName)
+    if (getMotionCraftCardFromUrl() !== activeName) {
+      setMotionCraftCardToUrl(activeName)
+    }
     indexListRef.current?.style.setProperty("--marker-y", `${item.offsetTop}px`)
+    item.scrollIntoView({ block: "nearest" })
   }, [activeName, visibleDemos])
 
   /** 點分類 → 回到頁首 → 篩選 */
@@ -95,8 +100,9 @@ const MotionCraft = () => {
     <div className={styles.motionCraft}>
       {/* 索引欄：站名 → 分類篩選 → 每一件 */}
       <motion.aside className="motionCraft-rail" {...SHELL_ENTER_LEFT}>
-        <span className="motionCraft-brand">動效樣品</span>
-        <span className="motionCraft-brandSub">MOTION CRAFT</span>
+        <span className="motionCraft-kicker">MOTION CRAFT</span>
+        <h1 className="motionCraft-brand">動效樣品</h1>
+        <p className="motionCraft-lead">一件一個效果，可以直接按</p>
 
         <nav className="motionCraft-filter">
           {DEMO_CATEGORY_TABS.map((tab) => {
@@ -128,31 +134,30 @@ const MotionCraft = () => {
         </nav>
 
         <div className="motionCraft-index" ref={indexListRef}>
-          {/* 目前這一件的標記 */}
+          {/* 選中底 */}
           <span className="motionCraft-indexMarker" />
-          {visibleDemos.map((demo, index) => (
-            <Fragment key={demo.name}>
-              {/* 分類名 */}
-              {demo.category !== visibleDemos[index - 1]?.category && (
-                <span className="motionCraft-indexGroup">
+          {visibleDemos.map((demo) => (
+            <button
+              key={demo.name}
+              type="button"
+              className={clsx(
+                "motionCraft-indexItem",
+                demo.name === activeName && "motionCraft-indexItem--active",
+              )}
+              ref={(node) => {
+                indexMapRef.current[demo.name] = node
+              }}
+              onClick={() => handleJump(demo.name)}
+            >
+              <Spotlight />
+              <span className="motionCraft-indexNo">{demo.meta.no}</span>
+              <span className="motionCraft-indexText">
+                <span className="motionCraft-indexName">{demo.title}</span>
+                <span className="motionCraft-indexSub">
                   {demo.meta.categoryLabel}
                 </span>
-              )}
-              <button
-                type="button"
-                className={clsx(
-                  "motionCraft-indexItem",
-                  demo.name === activeName && "motionCraft-indexItem--active",
-                )}
-                ref={(node) => {
-                  indexMapRef.current[demo.name] = node
-                }}
-                onClick={() => handleJump(demo.name)}
-              >
-                <span className="motionCraft-indexNo">{demo.meta.no}</span>
-                <span className="motionCraft-indexName">{demo.title}</span>
-              </button>
-            </Fragment>
+              </span>
+            </button>
           ))}
         </div>
       </motion.aside>

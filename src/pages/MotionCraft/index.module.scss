@@ -11,24 +11,36 @@
       display: flex;
       flex-direction: column;
       width: 300px;
-      padding: 36px 28px;
+      padding-block: 36px 28px;
+      padding-inline: 28px 16px;
       overflow-y: auto;
       scrollbar-width: none;
-      border-right: 1px solid var(--ui-night-line);
+    }
+
+    // 標題上方小字
+    .motionCraft-kicker {
+      font-size: 11px;
+      color: var(--ui-night-text-3);
+      letter-spacing: 0.08em;
     }
 
     // 站名
     .motionCraft-brand {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
+      align-self: flex-start;
+      margin-block: 6px 4px;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: transparent;
+      letter-spacing: -0.01em;
+      background: var(--ui-night-title-ink);
+      background-clip: text;
     }
 
-    .motionCraft-brandSub {
-      margin-top: 8px;
-      font-size: 12px;
-      color: var(--ui-night-text-3);
-      letter-spacing: 0.18em;
+    .motionCraft-lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ui-night-text-2);
     }
 
     // 分類篩選
@@ -36,16 +48,16 @@
       display: flex;
       flex: none;
       padding: 3px;
-      margin-block: 32px 28px;
+      margin-block: 24px 16px;
       background: var(--ui-night-chip);
-      border-radius: 10px;
+      border-radius: 999px;
     }
 
     // 篩選項
     .motionCraft-filterItem {
       position: relative;
       flex: 1 1 auto;
-      height: 34px;
+      height: 32px;
       padding-inline: 8px;
       font-size: 12px;
       color: var(--ui-night-text-2);
@@ -54,7 +66,7 @@
       outline: none;
       background: transparent;
       border: none;
-      border-radius: 8px;
+      border-radius: 999px;
       transition: color 0.2s ease-out;
 
       &--active {
@@ -81,84 +93,81 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      gap: 4px;
     }
 
-    // 目前標記
+    // 索引選中底
     .motionCraft-indexMarker {
       position: absolute;
-      top: 9px;
-      left: -16px;
-      width: 3px;
-      height: 20px;
-      background: var(--ui-night-accent);
-      border-radius: 2px;
+      inset: 0 0 auto;
+      height: 56px;
+      background: var(--ui-night-select-bg);
+      border-radius: 16px;
+      box-shadow: var(--ui-night-select-shadow);
       transform: translateY(var(--marker-y, 0));
-      transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-    }
-
-    // 分類名
-    .motionCraft-indexGroup {
-      margin-block: 18px 6px;
-      font-size: 11px;
-      color: var(--ui-night-text-4);
-      letter-spacing: 0.14em;
-
-      &:first-of-type {
-        margin-top: 0;
-      }
+      transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
 
     // 索引項
     .motionCraft-indexItem {
+      position: relative;
       display: flex;
-      gap: 14px;
-      align-items: baseline;
-      padding: 9px 12px;
-      margin-inline: -12px;
-      font-size: 14px;
-      color: var(--ui-night-text-3);
+      flex: none;
+      gap: 12px;
+      align-items: center;
+      height: 56px;
+      padding-inline: 12px;
+      font: inherit;
+      color: var(--ui-night-text-2);
       text-align: left;
       cursor: pointer;
       outline: none;
       background: transparent;
       border: none;
-      border-radius: 8px;
-      transition:
-        color 0.2s ease-out,
-        background-color 0.2s ease-out;
+      border-radius: 16px;
+      transition: color 0.2s ease-out;
 
-      &:hover {
-        color: var(--ui-night-text-2);
-      }
-
-      &--active,
-      &--active:hover {
+      &--active {
         color: var(--ui-night-text);
-        background: var(--ui-night-chip);
       }
     }
 
     // 索引編號
     .motionCraft-indexNo {
+      position: relative;
       flex: none;
-      width: 20px;
-      font-size: 13px;
-      font-weight: 300;
+      width: 38px;
+      font-size: 22px;
+      font-weight: 200;
       font-variant-numeric: tabular-nums;
-      color: var(--ui-night-text-4);
-      transition: color 0.2s ease-out;
+      line-height: 1;
+      color: transparent;
+      letter-spacing: -0.02em;
+      background: var(--ui-night-number-ink);
+      background-clip: text;
     }
 
-    .motionCraft-indexItem--active .motionCraft-indexNo {
-      color: var(--ui-night-accent-text);
+    .motionCraft-indexText {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
     }
 
     // 索引名
     .motionCraft-indexName {
       overflow: hidden;
       text-overflow: ellipsis;
-      line-height: 20px;
+      font-size: 14px;
+      font-weight: 700;
       white-space: nowrap;
+    }
+
+    .motionCraft-indexSub {
+      font-size: 11px;
+      color: var(--ui-night-text-3);
+      letter-spacing: 0.08em;
     }
 
     // 第幾件
@@ -183,18 +192,18 @@
     .motionCraft-main {
       padding-bottom: 40vh;
       margin-left: 300px;
+      border-left: 1px solid var(--ui-night-line);
     }
 
     // 一件
     .motionCraft-row {
       padding-block: 72px;
-      padding-right: 88px;
-      padding-left: 72px;
+      padding-inline: 56px;
       border-bottom: 1px solid var(--ui-night-line);
       transition: opacity 0.35s ease-out;
 
       &--dim {
-        opacity: 0.32;
+        opacity: 0.36;
       }
     }
   }

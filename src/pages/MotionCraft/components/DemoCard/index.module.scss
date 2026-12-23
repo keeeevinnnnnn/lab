@@ -1,7 +1,7 @@
 .demoCard {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 456px;
-  gap: 72px;
+  grid-template-columns: 280px 456px minmax(0, 1fr);
+  gap: 48px;
   align-items: start;
 
   :global {
@@ -27,7 +27,7 @@
     // 標題
     .demoCard-title {
       margin: 36px 0 0;
-      font-size: 36px;
+      font-size: 28px;
       font-weight: 700;
       line-height: 1.25;
       color: var(--ui-night-text);
@@ -36,16 +36,17 @@
 
     // 一句判準
     .demoCard-desc {
+      max-width: 400px;
       margin: 14px 0 0;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.7;
-      color: var(--ui-night-text-2);
+      color: var(--ui-night-text-3);
     }
 
     // 分類
     .demoCard-category {
       padding: 5px 9px;
-      margin-top: 26px;
+      margin-top: 24px;
       font-size: 12px;
       color: var(--ui-night-accent-text);
       border: 1px solid var(--ui-night-accent-line);
@@ -68,6 +69,79 @@
       background: var(--ui-demo-bg);
       border-radius: 18px;
       box-shadow: var(--ui-night-box-shadow);
+    }
+
+    // 旁欄
+    .demoCard-side {
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .demoCard-sideLabel {
+      font-size: 11px;
+      color: var(--ui-night-text-3);
+      letter-spacing: 0.14em;
+
+      &--gap {
+        margin-top: 18px;
+      }
+    }
+
+    // 目前版本
+    .demoCard-sideVariant {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ui-night-text);
+    }
+
+    // 提示詞
+    .demoCard-prompt {
+      align-self: stretch;
+      max-height: 260px;
+      padding: 12px 14px;
+      margin: 0;
+      overflow: hidden auto;
+      font-family: inherit;
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ui-night-text-2);
+      white-space: pre-wrap;
+      scrollbar-color: var(--ui-night-text-4) transparent;
+      scrollbar-width: thin;
+      background: var(--ui-night-chip);
+      border: 1px solid var(--ui-night-line);
+      border-radius: 12px;
+    }
+
+    // 複製連結
+    .demoCard-copy {
+      height: 34px;
+      padding-inline: 14px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ui-night-text-2);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-night-chip);
+      border: 1px solid var(--ui-night-line);
+      border-radius: 999px;
+      transition: color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-night-text);
+      }
+
+      &--main,
+      &--main:hover {
+        font-weight: 700;
+        color: var(--ui-night-bg);
+        background: var(--ui-night-text);
+        border-color: transparent;
+      }
     }
 
     // 展示欄容器

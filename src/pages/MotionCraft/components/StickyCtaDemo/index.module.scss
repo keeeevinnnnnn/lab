@@ -29,7 +29,9 @@
     // 假手機
     .stickyCtaDemo-phone {
       position: relative;
+      max-width: 400px;
       height: 440px;
+      margin-inline: auto;
       overflow: hidden;
       background: #eaf2ff;
       border-radius: 16px;

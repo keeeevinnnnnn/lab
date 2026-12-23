@@ -1,0 +1,686 @@
+// 示意畫面
+.specScreen {
+  :global {
+    // 說明兩行高
+    .specScreen-captionBox {
+      min-height: 4.8em;
+      margin: 0 12px 12px;
+      font-size: var(--ui-body-size);
+      line-height: 1.6;
+    }
+
+    .specScreen-caption {
+      margin: 0;
+      color: var(--ui-text-2);
+    }
+
+    // 手機框
+    .specScreen-phone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 320px;
+      height: 580px;
+      margin-inline: auto;
+      overflow: hidden;
+      font-family: var(--ui-font-demo);
+      font-size: 13px;
+      font-weight: var(--ui-font-demo-weight);
+      font-variant-numeric: tabular-nums;
+      color: #1a1d26;
+      background: #f2f3f5;
+      border-radius: 24px;
+      box-shadow: var(--ui-demo-shadow);
+    }
+
+    // 頂欄
+    .specScreen-bar {
+      position: relative;
+      flex: none;
+      height: 44px;
+      font-size: 15px;
+      line-height: 44px;
+      text-align: center;
+      background: #fff;
+      border-bottom: 1px solid #e6e8ec;
+    }
+
+    .specScreen-back {
+      position: absolute;
+      top: 17px;
+      left: 18px;
+      width: 9px;
+      height: 9px;
+      border-bottom: 1.5px solid #1a1d26;
+      border-left: 1.5px solid #1a1d26;
+      transform: rotate(45deg);
+    }
+
+    // 設置列表
+    .specScreen-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    .specScreen-group {
+      background: #fff;
+    }
+
+    .specScreen-groupHead {
+      padding: 8px 16px;
+      font-size: 12px;
+      color: #6b7280;
+      background: #f2f3f5;
+    }
+
+    .specScreen-groupHint {
+      margin-left: 8px;
+      font-size: 10px;
+      color: #9aa1ad;
+    }
+
+    .specScreen-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      min-height: 46px;
+      padding-inline: 16px;
+
+      & + .specScreen-row {
+        border-top: 1px solid #eef0f3;
+      }
+    }
+
+    .specScreen-rowLabel {
+      flex: none;
+    }
+
+    .specScreen-rowHint {
+      font-size: 10px;
+      color: #9aa1ad;
+      white-space: nowrap;
+    }
+
+    // 新增標記
+    .specScreen-new {
+      flex: none;
+      padding: 1px 6px;
+      font-size: 10px;
+      color: #1f6fd6;
+      background: #e6f0fd;
+      border-radius: 999px;
+    }
+
+    .specScreen-rowValue {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .specScreen-arrow {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-top: 1.5px solid #9aa1ad;
+      border-right: 1.5px solid #9aa1ad;
+      transform: rotate(45deg);
+    }
+
+    // 開關
+    .specScreen-toggle {
+      position: relative;
+      flex: none;
+      width: 40px;
+      height: 22px;
+      background: #d3d7de;
+      border-radius: 999px;
+      transition: background-color 0.24s ease-out;
+
+      &--on {
+        background: #5aa700;
+      }
+    }
+
+    .specScreen-toggleKnob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.24s ease-out;
+    }
+
+    .specScreen-toggle--on .specScreen-toggleKnob {
+      transform: translateX(18px);
+    }
+
+    // 表單頁
+    .specScreen-form {
+      flex: 1;
+      padding: 14px 18px;
+      background: #fff;
+    }
+
+    .specScreen-formTitle {
+      margin-block: 14px 8px;
+      font-weight: 600;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    // 沒選中的分頁
+    .specScreen-formTab {
+      margin-left: 12px;
+      font-weight: 400;
+      opacity: 0.45;
+    }
+
+    .specScreen-formHint {
+      margin-top: 8px;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #8a919d;
+    }
+
+    .specScreen-input {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      padding-left: 10px;
+      overflow: hidden;
+      font-size: 12px;
+      color: #a3a9b4;
+      border: 1px solid #d9dde3;
+      border-radius: 4px;
+
+      &--wide {
+        width: 232px;
+        padding-right: 10px;
+        margin-top: 10px;
+      }
+    }
+
+    .specScreen-inputBtn {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding-inline: 12px;
+      color: #fff;
+      background: #1f8fd6;
+    }
+
+    .specScreen-submit {
+      height: 38px;
+      margin-top: 20px;
+      font-size: 14px;
+      line-height: 38px;
+      color: #fff;
+      text-align: center;
+      background: #1f8fd6;
+      border-radius: 4px;
+
+      &--wide {
+        width: 232px;
+        margin-top: 14px;
+      }
+    }
+
+    // 密碼六格
+    .specScreen-pwd {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .specScreen-pwdCell {
+      height: 40px;
+      font-size: 18px;
+      line-height: 44px;
+      text-align: center;
+      background: #f2f3f5;
+      border: 1px solid #e1e4e9;
+      border-radius: 4px;
+    }
+
+    // 置中頁
+    .specScreen-center {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      padding: 22px 18px 16px;
+      background: #fff;
+    }
+
+    .specScreen-logo {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      font-size: 10px;
+      color: #1f8fd6;
+      border: 1px solid #1f8fd6;
+      border-radius: 50%;
+    }
+
+    .specScreen-user {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    // 識別圖示
+    .specScreen-bio {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin-top: 30px;
+      color: #1f8fd6;
+      transition: color 0.24s ease-out;
+
+      &--large {
+        width: 108px;
+        height: 108px;
+        margin-top: 40px;
+      }
+
+      &--done {
+        color: #5aa700;
+      }
+    }
+
+    .specScreen-bioIcon {
+      width: 100%;
+      height: 100%;
+    }
+
+    .specScreen-bioText {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    // 識別小窗
+    .specScreen-prompt {
+      width: 200px;
+      margin-top: 10px;
+      text-align: center;
+      background: #f7f8fa;
+      border: 1px solid #dfe3e8;
+      border-radius: 10px;
+    }
+
+    .specScreen-promptText {
+      padding: 14px 12px;
+      font-size: 12px;
+    }
+
+    .specScreen-promptBtn {
+      padding-block: 10px;
+      color: #1f8fd6;
+
+      &:not(:first-child) {
+        border-top: 1px solid #dfe3e8;
+      }
+    }
+
+    // 兩顆連結
+    .specScreen-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      margin-top: 22px;
+      font-size: 12px;
+      color: #1f8fd6;
+    }
+
+    .specScreen-linkGap {
+      width: 1px;
+      height: 11px;
+      background: #1f8fd6;
+    }
+
+    // 服務熱線
+    .specScreen-hotline {
+      width: 100%;
+      margin-top: auto;
+      font-size: 10px;
+      color: #6b7280;
+    }
+
+    .specScreen-hotlineTitle {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      color: #1f8fd6;
+
+      &::before,
+      &::after {
+        width: 48px;
+        height: 1px;
+        content: "";
+        background: #1f8fd6;
+      }
+    }
+
+    .specScreen-hotlineItems {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 14px;
+    }
+
+    .specScreen-hotlineItem {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .specScreen-hotlineIcon {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #1f8fd6;
+      border-radius: 50%;
+    }
+
+    // 登錄方式
+    .specScreen-tabs {
+      display: flex;
+      gap: 18px;
+      width: 232px;
+      margin-top: 22px;
+      font-size: 13px;
+    }
+
+    .specScreen-tab {
+      padding-bottom: 3px;
+
+      &--active {
+        color: #1f8fd6;
+        border-bottom: 2px solid #1f8fd6;
+      }
+    }
+
+    .specScreen-remember {
+      display: flex;
+      justify-content: space-between;
+      width: 232px;
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    .specScreen-forget {
+      color: #1f8fd6;
+    }
+
+    // 手勢九點
+    .specScreen-dots {
+      display: grid;
+      grid-template-columns: repeat(3, 28px);
+      gap: 36px 46px;
+      margin-top: 30px;
+    }
+
+    .specScreen-dot {
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle, #c9ced6 0 5px, transparent 6px);
+      border: 1px solid #b9bfc8;
+      border-radius: 50%;
+    }
+
+    // 色塊頁
+    .specScreen-blank {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .specScreen-blankHero {
+      height: 120px;
+      background: #e9ecf1;
+      border-radius: 10px;
+    }
+
+    .specScreen-blankLine {
+      height: 12px;
+      background: #e9ecf1;
+      border-radius: 6px;
+
+      &--short {
+        width: 60%;
+      }
+    }
+
+    .specScreen-blankCard {
+      height: 72px;
+      background: #f2f3f5;
+      border-radius: 10px;
+    }
+
+    // 遮罩
+    .specScreen-mask {
+      position: absolute;
+      inset: 0;
+      background: rgb(0 0 0 / 40%);
+    }
+
+    // 彈窗定位
+    .specScreen-dialogBox {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .specScreen-dialog {
+      width: 256px;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    .specScreen-dialogTitle {
+      padding: 12px 16px 0;
+      font-size: 12px;
+      color: #8a919d;
+    }
+
+    .specScreen-dialogText {
+      padding: 18px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .specScreen-dialogCheck {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 0 16px 14px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .specScreen-checkbox {
+      width: 11px;
+      height: 11px;
+      border: 1px solid #9aa1ad;
+      border-radius: 2px;
+    }
+
+    .specScreen-dialogBtns {
+      display: flex;
+      border-top: 1px solid #e6e8ec;
+    }
+
+    .specScreen-dialogBtn {
+      flex: 1;
+      padding-block: 11px;
+      text-align: center;
+
+      &:last-child {
+        color: #1f8fd6;
+      }
+
+      & + .specScreen-dialogBtn {
+        border-left: 1px solid #e6e8ec;
+      }
+    }
+
+    // 貼底面板
+    .specScreen-sheet {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 14px 16px 22px;
+      background: #fff;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .specScreen-sheetTitle {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .specScreen-sheetHint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    .specScreen-option {
+      padding-block: 12px;
+      font-size: 14px;
+      text-align: center;
+      border-bottom: 1px solid #eef0f3;
+
+      &--picked::after {
+        margin-left: 8px;
+        color: #5aa700;
+        content: "✓";
+      }
+
+      &--cancel {
+        color: #8a919d;
+        border-bottom: none;
+      }
+    }
+
+    // 之後去哪
+    .specScreen-note {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 320px;
+      padding: 12px 14px;
+      margin: 12px auto 0;
+      font-size: var(--ui-label-size);
+      line-height: 1.6;
+      color: var(--ui-text-2);
+      background: var(--ui-glass-bg);
+      border: 1px dashed var(--ui-control);
+      border-radius: 14px;
+      box-shadow: var(--ui-glass-shadow);
+      backdrop-filter: var(--ui-glass-filter);
+
+      strong {
+        font-weight: var(--ui-label-weight);
+        color: var(--ui-text);
+      }
+    }
+
+    // 貼底的停靠區
+    .specScreen-noteDock {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+    }
+
+    // 管理後台
+    .specScreen-admin {
+      padding: 18px;
+      font-family: var(--ui-font-demo);
+      font-size: 12px;
+      font-weight: var(--ui-font-demo-weight);
+      color: #1a1d26;
+      background: var(--ui-demo-bg);
+      border-radius: 18px;
+      box-shadow: var(--ui-demo-shadow);
+    }
+
+    .specScreen-adminHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .specScreen-adminSave {
+      padding: 6px 22px;
+      font-size: 12px;
+      font-weight: 400;
+      color: #fff;
+      background: #1f8fd6;
+      border-radius: 4px;
+    }
+
+    .specScreen-adminRow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .specScreen-adminInput {
+      width: 64px;
+      padding: 5px 6px;
+      color: #a3a9b4;
+      border: 1px solid #c9ced6;
+      border-radius: 2px;
+
+      &--wide {
+        width: 130px;
+      }
+    }
+
+    .specScreen-adminWarn {
+      font-style: normal;
+      color: #e02020;
+    }
+
+    .specScreen-adminHint {
+      margin-top: 16px;
+      color: #9aa1ad;
+    }
+  }
+}

@@ -13,6 +13,9 @@ https://keeeevinnnnnn.github.io/lab/#
 盲盒：
 https://keeeevinnnnnn.github.io/lab/#/mystery-box
 
+指紋／面容快捷登錄規格書：
+https://keeeevinnnnnn.github.io/lab/#/biometric-login
+
 ## Motion Craft
 
 現在有 20 張卡，分四類：

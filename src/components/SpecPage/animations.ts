@@ -17,22 +17,12 @@ export const buildSpecPanelEnter = (index: number): MotionProps => {
   }
 }
 
-/** 示意畫面的說明換一句：舊的往上淡走，新的從下面接上來，兩句不重疊 */
+/** 示意畫面的說明換一句：跟畫面同一刻換字，新的一句從半透明亮回來 */
 export const SPEC_SCREEN_CAPTION_SWAP: MotionProps = {
-  initial: { opacity: 0, y: 8 },
+  initial: { opacity: 0.6 },
   animate: {
     opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.36,
-      ease: EASE.power3Out,
-      opacity: { duration: 0.18, ease: "linear" },
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -6,
-    transition: { duration: 0.1, ease: "easeIn" },
+    transition: { duration: 0.1, ease: "linear" },
   },
 }
 

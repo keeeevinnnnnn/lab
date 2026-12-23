@@ -54,6 +54,7 @@ const Steps = memo(({ items }: StepsProps) => {
               <motion.span
                 className="specSteps-bg"
                 layoutId={layoutId}
+                layoutDependency={index}
                 transition={SPEC_NAV_MOVE}
               />
             )}

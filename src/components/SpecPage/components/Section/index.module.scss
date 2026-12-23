@@ -9,6 +9,18 @@
   border-radius: 32px;
   box-shadow: var(--ui-card-shadow);
 
+  // 一章一色
+  @for $index from 0 through 6 {
+    &[data-hue="#{$index}"] {
+      background: var(--ui-chapter-bg-#{$index});
+    }
+  }
+
+  // 要回覆的章
+  &[data-tone="ask"] {
+    background: var(--ui-chapter-ask-bg);
+  }
+
   :global {
     // 卡頭
     .specSection-head {
@@ -21,12 +33,12 @@
 
     // 大編號
     .specSection-no {
-      font-size: var(--ui-number-size);
-      font-weight: var(--ui-number-weight);
+      font-size: var(--ui-chapter-number-size);
+      font-weight: 500;
       line-height: 1;
       color: transparent;
       letter-spacing: -0.02em;
-      background: var(--ui-number-ink);
+      background: var(--ui-title-ink);
       background-clip: text;
     }
 
@@ -39,7 +51,7 @@
     // 章節名稱
     .specSection-title {
       margin: 0;
-      font-size: 20px;
+      font-size: var(--ui-chapter-title-size);
       font-weight: 700;
       color: transparent;
       background: var(--ui-title-ink);

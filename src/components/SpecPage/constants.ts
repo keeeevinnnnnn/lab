@@ -3,6 +3,8 @@ import type { SyntheticEvent } from "react"
 
 /** 文字裡的參照 [[4.3.5]] */
 export const SPEC_REF_PATTERN = /\[\[([\d.]+)\]\]/
+/** 章節外框的顏色有幾個，跟 theme.scss 的 --ui-chapter-bg-* 同數 */
+export const SPEC_CHAPTER_HUE_COUNT = 7
 /** 文案模板裡的變數 {名稱} */
 export const SPEC_VAR_PATTERN = /\{([^}]+)\}/
 

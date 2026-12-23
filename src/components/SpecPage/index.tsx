@@ -214,6 +214,7 @@ const SpecPage = <Scene extends string>({
                 <motion.span
                   className="specPage-chapterBg"
                   layoutId={layoutId}
+                  layoutDependency={activeNo}
                   transition={SPEC_NAV_MOVE}
                 />
               )}
@@ -221,7 +222,14 @@ const SpecPage = <Scene extends string>({
               <span className="specPage-chapterNo">{section.no}</span>
               <span className="specPage-chapterText">
                 <span className="specPage-chapterName">{section.title}</span>
-                <span className="specPage-chapterChange">{section.change}</span>
+                <span
+                  className={clsx(
+                    "specPage-chapterChange",
+                    section.tone === "ask" && "specPage-chapterChange--ask",
+                  )}
+                >
+                  {section.change}
+                </span>
               </span>
             </MotionButton>
           ))}
@@ -231,8 +239,8 @@ const SpecPage = <Scene extends string>({
       {/* 規格內容：每一章 → 決定列 */}
       <main ref={mainRef} className="specPage-main">
         <SpecContext.Provider value={context}>
-          {sections.map((section) => (
-            <Section key={section.no} section={section} />
+          {sections.map((section, index) => (
+            <Section key={section.no} section={section} index={index} />
           ))}
         </SpecContext.Provider>
 

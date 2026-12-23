@@ -115,6 +115,17 @@
       font-size: 11px;
       color: var(--ui-text-3);
       letter-spacing: 0.08em;
+
+      // 整章要回覆
+      &--ask {
+        align-self: flex-start;
+        padding: 1px 8px;
+        margin-top: 3px;
+        font-weight: var(--ui-tag-weight);
+        color: var(--ui-tag-ask-text);
+        background: var(--ui-tag-ask-bg);
+        border-radius: var(--ui-radius-pill);
+      }
     }
 
     // 規格內容
@@ -122,7 +133,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: var(--ui-chapter-gap);
       min-width: 0;
       padding-block: 28px 80px;
       padding-inline: 12px 28px;
@@ -270,6 +281,57 @@
       padding-top: 12px;
       margin-top: 12px;
       border-top: 1px solid var(--ui-glass-line);
+    }
+
+    // 分段切換
+    .specPage-seg {
+      display: flex;
+      flex: none;
+      gap: 2px;
+      padding: 3px;
+      background: var(--ui-chip);
+      border-radius: var(--ui-radius-pill);
+      transition: opacity 0.15s ease-out;
+
+      &--off {
+        pointer-events: none;
+        opacity: 0.4;
+      }
+    }
+
+    // 分段的一格
+    .specPage-segItem {
+      position: relative;
+      height: 26px;
+      padding-inline: 16px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      transition: color 0.15s ease-out;
+
+      &--active {
+        font-weight: var(--ui-label-weight);
+        color: var(--ui-text);
+      }
+    }
+
+    // 分段選中底
+    .specPage-segBg {
+      position: absolute;
+      inset: 0;
+      background: var(--ui-demo-bg);
+      border-radius: inherit;
+      box-shadow: var(--ui-demo-shadow);
+    }
+
+    .specPage-segLabel {
+      position: relative;
     }
 
     // 膠囊按鈕

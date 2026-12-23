@@ -143,6 +143,8 @@ export type SpecSection<Scene extends string = string> = {
   /** 章節名稱下的小字 */
   change: string
   summary: string
+  /** 這一章整章要對方回覆 → 外框換成琥珀 */
+  tone?: "ask"
   items: SpecItem<Scene>[]
 }
 

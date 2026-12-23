@@ -7,6 +7,8 @@ import "@fontsource-variable/manrope"
 import { lazy, memo, Suspense, type ComponentType } from "react"
 import { HashRouter, Route, Routes } from "react-router-dom"
 
+/** 指紋／面容快捷登錄規格書 */
+const BiometricLogin = lazy(() => import("@/pages/BiometricLogin"))
 /** 規格書示意頁 */
 const DailySpec = lazy(() => import("@/pages/DailySpec"))
 /** 動效配方展示頁 */
@@ -42,6 +44,7 @@ const App = memo(() => {
               path="/weekly-card-deposit"
               element={<WeeklyCardDeposit />}
             />
+            <Route path="/biometric-login" element={<BiometricLogin />} />
             {IgamingReport && (
               <Route
                 path="/igaming-report/:page?"

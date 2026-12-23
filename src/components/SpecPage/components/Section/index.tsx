@@ -1,5 +1,9 @@
 import { buildSpecPanelEnter } from "../../animations"
-import { getSpecRowNo, SPEC_VAR_PATTERN } from "../../constants"
+import {
+  getSpecRowNo,
+  SPEC_CHAPTER_HUE_COUNT,
+  SPEC_VAR_PATTERN,
+} from "../../constants"
 import { useSpec } from "../../context"
 import type { SpecBlock, SpecSection } from "../../types"
 import Choice from "../Choice"
@@ -219,7 +223,7 @@ const Block = ({ block }: BlockProps) => {
         <tbody>
           {block.rows.map((row) => (
             <SceneRow
-              key={row.cells[0]}
+              key={row.cells.join()}
               scene={row.scene}
               no={getSpecRowNo(row.cells[0] ?? "")}
             >
@@ -250,11 +254,18 @@ const Block = ({ block }: BlockProps) => {
 type SectionProps = {
   /** 這一章的內容 */
   section: SpecSection
+  /** 第幾章，從 0 起算 */
+  index: number
 }
 
 /** 規格的一章：卡頭 → 每個小節一塊面板，既有規則預設收著 */
-const Section = memo(({ section }: SectionProps) => (
-  <section className={styles.specSection} data-no={section.no}>
+const Section = memo(({ section, index }: SectionProps) => (
+  <section
+    className={styles.specSection}
+    data-no={section.no}
+    data-hue={index % SPEC_CHAPTER_HUE_COUNT}
+    data-tone={section.tone}
+  >
     {/* 卡頭：編號 → 名稱 & 小字 */}
     <header className="specSection-head">
       <span className="specSection-no">{section.no}</span>

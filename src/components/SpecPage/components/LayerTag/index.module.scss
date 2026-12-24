@@ -1,0 +1,27 @@
+// 這一層是誰跳的
+.layerTag {
+  display: inline-block;
+  padding: var(--ui-tag-padding);
+  font-family: var(--ui-font);
+  font-size: var(--ui-tag-size);
+  font-weight: var(--ui-tag-weight);
+  letter-spacing: var(--ui-tag-spacing);
+  border-radius: var(--ui-radius-pill);
+}
+
+.app {
+  color: var(--ui-tag-ink-text);
+  background: var(--ui-tag-ink-bg);
+}
+
+.system {
+  color: var(--ui-tag-bright-text);
+  background: var(--ui-tag-bright-bg);
+}
+
+// 原文沒寫
+.unknown {
+  padding-inline: 0;
+  font-weight: 500;
+  color: var(--ui-text-3);
+}

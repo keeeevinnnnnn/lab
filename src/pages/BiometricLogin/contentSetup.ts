@@ -61,6 +61,27 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
               { cells: ["開啟", "授權開啟", "【重新開啟】安全項驗證—>指紋/面容驗證—>身份驗證（交易密碼）"] },
             ],
           },
+          {
+            type: "text",
+            text: "撥撥看：上表只寫了六種組合，其餘的原文沒寫。",
+          },
+          {
+            type: "switches",
+            // prettier-ignore
+            items: [
+              { label: "系統設置", options: ["未設置", "已設置", "關閉", "開啟"] },
+              { label: "系統授權", options: ["未授權", "已授權", "授權關閉", "授權開啟"] },
+            ],
+            // prettier-ignore
+            cases: [
+              { when: [0, 0], text: "需先系統設置，且系統授權" },
+              { when: [1, 0], text: "需系統授權" },
+              { when: [1, 1], text: "【開啟】安全項驗證—>指紋/面容驗證—>身份驗證（交易密碼）" },
+              { when: [2, 2], text: "關閉（系統關閉和授權關閉時，App自動關閉）" },
+              { when: [3, 2], text: "關閉（授權關閉時，App自動關閉）" },
+              { when: [3, 3], text: "【重新開啟】安全項驗證—>指紋/面容驗證—>身份驗證（交易密碼）" },
+            ],
+          },
         ],
       },
       {
@@ -73,6 +94,84 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
               "快捷登錄和快捷支付功能開通後僅對當前設備有效，若在A設備開啟快捷服務後，用了B設備登錄，則B設備需重新開啟，若此時換回A設備登錄，A設備未調整系統設置前提時，則A設備的快捷服務功能可以正常使用；",
               "設備本地存儲：指紋和面容信息通常是存儲在設備的安全模塊中，而不是在雲端或者與帳戶關聯的。因此，只要這些信息在舊設備上仍然有效且未被刪除，您仍然可以使用它們進行登錄。",
               "重新設置設備後的場景：如果您在新設備上重新設置了指紋和面容信息，這不會影響舊設備上已經存在的生物識別信息。舊設備上的生物識別信息將繼續可用，直到您在舊設備上刪除或者禁用這些生物識別登錄選項。",
+            ],
+          },
+        ],
+      },
+      {
+        no: "1.5",
+        title: "從頭走一遍",
+        blocks: [
+          {
+            type: "text",
+            text: "原文沒有這一節：把各章的畫面照順序串成幾條路，每一張的規則都在標的那個小節。走到原文沒寫的地方就停。",
+          },
+          {
+            type: "journey",
+            // prettier-ignore
+            items: [
+              {
+                label: "看到引導就去開",
+                stops: [
+                  { label: "登錄成功進首頁，跳出引導", scene: "guide", from: "6.1" },
+                  { label: "登錄設置", scene: "lsOff", via: "去設置", from: "5.1" },
+                  { label: "指紋ID／面容ID 還沒開，開啟失敗", scene: "lsNeedId", from: "5.1" },
+                ],
+                end: { isDone: false, text: "這個提示有沒有按鈕、按了去哪，原文沒寫；要怎麼從這裡到認證與綁定也沒寫。[[11.3]][[11.4]]" },
+              },
+              {
+                label: "開啟指紋ID／面容ID",
+                stops: [
+                  { label: "認證與綁定", scene: "setBind", from: "2.1" },
+                  { label: "確認要不要開啟", scene: "onAsk", from: "3.1" },
+                  { label: "安全驗證", scene: "onVerify", via: "立即開啟", from: "3.3" },
+                  { label: "指紋／面容驗證", scene: "onScan", from: "3.4" },
+                  { label: "驗證成功", scene: "onScanOk", from: "3.1" },
+                  { label: "輸入支付密碼", scene: "onPayPwd", via: "確定", from: "3.1" },
+                  { label: "開啟成功", scene: "onDone", from: "3.1" },
+                  { label: "回到認證與綁定，已開啟", scene: "onDoneAfter", via: "確定", from: "3.1" },
+                ],
+                end: { isDone: true, text: "指紋登錄／面容登錄要另外到登錄設置開啟。[[5.1]]" },
+              },
+              {
+                label: "開啟快捷登錄",
+                stops: [
+                  { label: "登錄設置", scene: "lsOff", from: "5.1" },
+                  { label: "做一次指紋ID／面容ID 驗證", scene: "lsVerify", from: "5.1" },
+                  { label: "開啟成功", scene: "lsOnDone", from: "5.1" },
+                  { label: "登錄設置，已開啟", scene: "lsOn", via: "確定", from: "5.1" },
+                ],
+                end: { isDone: true, text: "下次進登錄頁就是指紋登錄／面容登錄。[[7.1]]" },
+              },
+              {
+                label: "登錄成功",
+                stops: [
+                  { label: "登錄頁", scene: "lgBio", from: "7.2" },
+                  { label: "開始識別", scene: "lgPrompt", from: "7.2" },
+                  { label: "識別中", scene: "lgRetry", from: "7.2" },
+                  { label: "識別成功", scene: "lgOk", from: "7.2" },
+                ],
+                end: { isDone: true, text: "提示3s後，頁面跳轉至XX首頁。" },
+              },
+              {
+                label: "登錄一直失敗",
+                stops: [
+                  { label: "登錄頁", scene: "lgBio", from: "7.2" },
+                  { label: "開始識別", scene: "lgPrompt", from: "7.2" },
+                  { label: "超過 5 秒未識別成功", scene: "lgFail", from: "7.2" },
+                  { label: "失敗超過後台次數", scene: "lgTooMany", from: "7.2" },
+                  { label: "密碼登錄頁", scene: "lgPwd", via: "密碼登錄", from: "7.3" },
+                ],
+                end: { isDone: false, text: "超過之後什麼時候可以再用快捷登錄，原文沒寫。[[11.4]]" },
+              },
+              {
+                label: "指紋或面容資料變了",
+                stops: [
+                  { label: "打開 App，跳出風險提示", scene: "chgLogin", from: "8.1" },
+                  { label: "自動切換至密碼登錄", scene: "chgLoginAfter", via: "確定", from: "8.1" },
+                ],
+                end: { isDone: true, text: "指紋ID／面容ID 與快捷登錄都已更新為關閉，要用得重新開啟。[[3.1]]" },
+              },
             ],
           },
         ],
@@ -120,11 +219,11 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
             type: "steps",
             // prettier-ignore
             items: [
-              { label: "確認", scene: "onAsk", lines: ["打開開關，彈窗：當您授權開啟指紋ID後，XX將同步為您開通指紋登錄和支付功能。", "暫不開啟：回認證與綁定。", "立即開啟：依序判斷設備是否支持指紋ID、設備本地指紋是否已設置、是否綁定全部安全項，有一項不過就停下來。[[3.2]]"] },
+              { label: "確認", scene: "onAsk", lines: ["打開開關，彈窗：當您授權開啟指紋ID後，XX將同步為您開通指紋登錄和支付功能。", "暫不開啟：回認證與綁定。", "立即開啟：依序判斷設備是否支持指紋ID、設備本地指紋是否已設置、是否綁定全部安全項，有一項不過就停下來。[[3.2]]"], branches: [{ label: "設備不支持", scene: "onUnsupported" }, { label: "設備本地未設置", scene: "onNotEnrolled" }, { label: "安全項未綁定", scene: "onNotBound" }] },
               { label: "安全驗證", scene: "onVerify", lines: ["手機驗證、郵箱驗證和谷歌驗證至少二種，其中手機驗證必填。[[3.3]]", "驗證通過後進入指紋驗證過程；"] },
-              { label: "指紋／面容驗證", scene: "onScan", lines: ["指紋與面容在這一步的畫面與逾時規則不一樣。[[3.4]]"] },
-              { label: "驗證成功", scene: "onScanOk", lines: ["彈窗：指紋驗證成功，請完成身份驗證！", "驗證完面容後，需進行身份驗證，點擊“確定”即進入交易密碼驗證；", "面容驗證成功後，需校驗是否設置了交易密碼。[[3.2]]"] },
-              { label: "身份驗證", scene: "onPayPwd", lines: ["請輸入支付密碼，完成身份驗證。"] },
+              { label: "指紋／面容驗證", scene: "onScan", lines: ["指紋與面容在這一步的畫面與逾時規則不一樣。[[3.4]]"], branches: [{ label: "驗證失敗", scene: "onScanFail" }] },
+              { label: "驗證成功", scene: "onScanOk", lines: ["彈窗：指紋驗證成功，請完成身份驗證！", "驗證完面容後，需進行身份驗證，點擊“確定”即進入交易密碼驗證；", "面容驗證成功後，需校驗是否設置了交易密碼。[[3.2]]"], branches: [{ label: "沒有設置交易密碼", scene: "onNoPayPwd" }] },
+              { label: "身份驗證", scene: "onPayPwd", lines: ["請輸入支付密碼，完成身份驗證。"], branches: [{ label: "支付密碼錯超過 5 次", scene: "onLocked" }] },
               { label: "開啟成功", scene: "onDone", lines: ["校驗通過，彈窗：身份驗證通過，指紋ID開啟成功！您可前往設置-安全中心開啟指紋登錄和指紋支付功能", "按確定：跳轉至認證與綁定界面，同時指紋ID狀態為開啟狀態。"] },
             ],
           },

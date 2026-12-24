@@ -38,6 +38,15 @@
   // 規格書不能按的控制項淡到多少
   --ui-off-opacity: 0.4;
 
+  // 規格書右欄的過期提示
+  --ui-stale-bg: rgb(255 185 56 / 18%);
+  --ui-stale-text: #6b3d00;
+
+  // 示意畫面上可以點的鈕
+  --ui-tap-fill: rgb(112 92 255 / 9%);
+  --ui-tap-press: rgb(112 92 255 / 22%);
+  --ui-tap-none: rgb(13 27 58 / 45%);
+
   // 規格書「回到起始畫面」鈕
   --ui-reset-bg: linear-gradient(180deg, #fff, #e9edf7);
   --ui-reset-line: rgb(51 72 127 / 26%);
@@ -441,6 +450,8 @@
 
   // 不能按的控制項：深色底上淡太多會看不見
   --ui-off-opacity: 0.6;
+  --ui-stale-bg: rgb(255 185 56 / 14%);
+  --ui-stale-text: #ffd98a;
 
   // 「回到起始畫面」鈕：靛藍玻璃加一圈光
   --ui-reset-bg: linear-gradient(

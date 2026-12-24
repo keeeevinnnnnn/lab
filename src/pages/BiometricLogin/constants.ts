@@ -7,6 +7,7 @@ import type {
   BiometricLoginState,
   BiometricLoginView,
 } from "./types"
+import type { SpecSection } from "@/components/SpecPage/types"
 
 /** 兩種生物識別的叫法 */
 export const BIOMETRIC_LOGIN_NAMES: Record<BiometricLoginKind, string> = {
@@ -183,23 +184,23 @@ const buildStates = (
     setBind: { ...BASE, caption: `認證與綁定：新增「指紋ID」和「面容ID」開通入口，這裡看的是${b}。` },
     setSecurity: { ...BASE, page: "security", caption: "安全中心：新增「登錄設置」和「支付設置」，其餘層級調整，邏輯未改。" },
 
-    onAsk: { ...BASE, dialog: { text: `當您授權開啟${b}ID後，XX將同步為您開通${b}登錄和支付功能。`, buttons: ["暫不開啟", "立即開啟"] }, caption: `打開${b}ID 的開關：先問要不要開啟。` },
+    onAsk: { ...BASE, dialog: { text: `當您授權開啟${b}ID後，XX將同步為您開通${b}登錄和支付功能。`, buttons: ["暫不開啟", "立即開啟"] }, taps: { 暫不開啟: "setBind", 立即開啟: "onVerify" }, caption: `打開${b}ID 的開關：先問要不要開啟。` },
     onUnsupported: { ...BASE, dialog: { text: `抱歉，由於您的設備不支持${b}識別功能，無法開啟${b}ID。`, buttons: ["確定"] }, caption: `設備不支持${b}：提示後留在認證與綁定。` },
-    onNotEnrolled: { ...BASE, dialog: { text: `請檢查您的設備系統已設置好${b}或是否支持${b}解鎖功能`, buttons: ["確定"] }, caption: `設備支持、但手機系統裡還沒設置${b}：提示後回認證與綁定，完成設置再來。` },
-    onNotBound: { ...BASE, dialog: { text: "開啟指紋ID需要進行安全驗證，請先完成手機、郵箱和谷歌綁定！", buttons: ["確定"] }, caption: isFace ? "安全項未綁定或部分綁定。原文在面容這一版也寫「指紋ID」。" : "安全項未綁定或部分綁定：提示先去綁定。" },
+    onNotEnrolled: { ...BASE, dialog: { text: `請檢查您的設備系統已設置好${b}或是否支持${b}解鎖功能`, buttons: ["確定"] }, taps: { 確定: "setBind" }, caption: `設備支持、但手機系統裡還沒設置${b}：提示後回認證與綁定，完成設置再來。` },
+    onNotBound: { ...BASE, dialog: { text: "開啟指紋ID需要進行安全驗證，請先完成手機、郵箱和谷歌綁定！", buttons: ["確定"] }, taps: { 確定: null }, caption: isFace ? "安全項未綁定或部分綁定。原文在面容這一版也寫「指紋ID」。" : "安全項未綁定或部分綁定：提示先去綁定。" },
     onVerify: { ...BASE, page: "verify", caption: "安全驗證：手機、郵箱、谷歌至少驗證 2 項，手機必填。" },
     onScan: { ...BASE, page: "scan", scanText: isFace ? "請保持面部在屏幕中央！" : null, caption: `安全驗證通過後，進${b}驗證。` },
     onScanBusy: { ...BASE, page: "scan", scan: "busy", scanText: isFace ? "檢測到人臉，識別中" : null, caption: isFace ? "檢測到人臉，識別中。" : "指紋識別中，可以按取消關閉。" },
     onScanRetry: { ...BASE, page: "scan", scan: isFace ? "retry" : "idle", scanText: isFace ? "請保持面部在屏幕中央！" : null, dialog: isFace ? null : { text: "指紋驗證失敗，請返回重試！", buttons: ["確定"] }, caption: isFace ? "超過 5 秒沒檢測到人臉：可以再次嘗試或取消。" : "指紋超過 5 秒未識別成功：原文說明寫「指紋識別失敗，請重試（如右圖）」，右圖的彈窗是這一句。" },
-    onScanFail: { ...BASE, page: "scan", dialog: { text: `${b}驗證失敗，請返回重試！`, buttons: ["確定"] }, caption: `${b}驗證失敗：提示後返回重試。` },
-    onScanOk: { ...BASE, page: "scan", scan: "done", dialog: { text: `${b}驗證成功，請完成身份驗證！`, buttons: ["確定"] }, caption: `${b}驗證成功：按確定進交易密碼驗證。` },
+    onScanFail: { ...BASE, page: "scan", dialog: { text: `${b}驗證失敗，請返回重試！`, buttons: ["確定"] }, taps: { 確定: null }, caption: `${b}驗證失敗：提示後返回重試。` },
+    onScanOk: { ...BASE, page: "scan", scan: "done", dialog: { text: `${b}驗證成功，請完成身份驗證！`, buttons: ["確定"] }, taps: { 確定: "onPayPwd" }, caption: `${b}驗證成功：按確定進交易密碼驗證。` },
     onNoPayPwd: { ...BASE, page: "scan", scan: "done", dialog: { text: "請先設置交易密碼以完成面容ID的身份驗證！", buttons: [] }, caption: isFace ? "還沒設置交易密碼：提示先去設置。這個彈窗原文只有文字，沒有畫面與按鈕。" : "還沒設置交易密碼。原文在指紋這一版也寫「面容ID」；這個彈窗沒有畫面與按鈕。" },
     onPayPwd: { ...BASE, page: "payPwd", caption: "身份驗證：輸入支付密碼。" },
-    onDone: { ...BASE, ...pwdFilled, dialog: { text: `身份驗證通過，指紋ID開啟成功！您可前往設置-安全中心開啟${b}登錄和${b}支付功能`, buttons: ["確定"] }, note: `跳轉至認證與綁定界面，同時${b}ID狀態為開啟狀態`, caption: isFace ? "校驗通過。原文在面容這一版也寫「指紋ID開啟成功」。" : "校驗通過：指紋ID 開啟成功。" },
+    onDone: { ...BASE, ...pwdFilled, dialog: { text: `身份驗證通過，指紋ID開啟成功！您可前往設置-安全中心開啟${b}登錄和${b}支付功能`, buttons: ["確定"] }, taps: { 確定: "onDoneAfter" }, note: `跳轉至認證與綁定界面，同時${b}ID狀態為開啟狀態`, caption: isFace ? "校驗通過。原文在面容這一版也寫「指紋ID開啟成功」。" : "校驗通過：指紋ID 開啟成功。" },
     onDoneAfter: { ...idOn, caption: `回到認證與綁定，${b}ID 是開啟狀態。` },
-    onLocked: { ...BASE, ...pwdFilled, dialog: LOCKED_DIALOG, note: `跳轉至認證與綁定界面,${b}ID狀態未開啟，重試時重新走以邏輯`, caption: `支付密碼校驗錯誤且超過 5 次：${b}ID 沒開成。` },
+    onLocked: { ...BASE, ...pwdFilled, dialog: LOCKED_DIALOG, taps: { 確定: "setBind" }, note: `跳轉至認證與綁定界面,${b}ID狀態未開啟，重試時重新走以邏輯`, caption: `支付密碼校驗錯誤且超過 5 次：${b}ID 沒開成。` },
 
-    offAsk: { ...idOn, dialog: { text: `關閉${b}ID，您將不能使用${b}快捷登錄和支付功能，確定要關閉嗎？`, buttons: ["暫不關閉", "確定"] }, caption: `關掉${b}ID 的開關：先問要不要關閉。` },
+    offAsk: { ...idOn, dialog: { text: `關閉${b}ID，您將不能使用${b}快捷登錄和支付功能，確定要關閉嗎？`, buttons: ["暫不關閉", "確定"] }, taps: { 暫不關閉: "onDoneAfter", 確定: "offPayPwd" }, caption: `關掉${b}ID 的開關：先問要不要關閉。` },
     offPayPwd: { ...idOn, page: "payPwd", caption: "按確定之後，輸入支付密碼完成身份驗證。" },
     offDone: { ...idOn, ...pwdFilled, dialog: { text: isFace ? "身份驗證通過，面容ID關閉成功！" : "身份驗證通過，刷臉支付關閉成功！", buttons: ["確定"] }, note: `跳轉至支付設置界面，${b}ID狀態為關閉狀態，同時各業務支付確定恢復為支付密碼方式，登錄切換至常規登錄方式`, caption: isFace ? "校驗通過：面容ID 關閉成功。" : "校驗通過。原文在指紋這一版寫的是「刷臉支付關閉成功」。" },
     offLocked: { ...idOn, ...pwdFilled, dialog: LOCKED_DIALOG, note: `跳轉至支付設置界面,${b}ID開啟狀態不變，重試時重複以上邏輯`, caption: `支付密碼校驗錯誤且超過 5 次：${b}ID 維持開啟。` },
@@ -207,34 +208,34 @@ const buildStates = (
     lsOff: { ...loginSet, caption: "登錄設置：指紋登錄、面容登錄都還沒開。" },
     lsNeedId: { ...BASE, page: "loginSet", dialog: { text: `請先去設置-認證與綁定開啟${b}ID`, buttons: [] }, caption: `${b}ID 沒開就去開${b}登錄：開啟失敗。提示長什麼樣原文沒畫，這裡用彈窗示意。` },
     lsVerify: { ...loginSet, page: "scan", scanText: isFace ? "請保持面部在屏幕中央！" : null, caption: `${b}ID 已開啟：做一次${b}ID 驗證，沒通過就回到這一步再驗。` },
-    lsOnDone: { ...loginOn, dialog: { text: `開啟${b}登錄成功，您現在可以使用面容登錄XX了`, buttons: ["確定"] }, note: `開啟後，前端支持${b}快捷登錄方式`, caption: isFace ? "驗證通過：面容登錄開啟成功。" : "驗證通過。原文在指紋這一版寫的是「可以使用面容登錄XX了」。" },
+    lsOnDone: { ...loginOn, dialog: { text: `開啟${b}登錄成功，您現在可以使用面容登錄XX了`, buttons: ["確定"] }, taps: { 確定: "lsOn" }, note: `開啟後，前端支持${b}快捷登錄方式`, caption: isFace ? "驗證通過：面容登錄開啟成功。" : "驗證通過。原文在指紋這一版寫的是「可以使用面容登錄XX了」。" },
     lsOn: { ...loginOn, caption: `${b}登錄已開啟。` },
-    lsOffAsk: { ...loginOn, dialog: { text: `關閉${b}ID登錄，您將不能使用${b}快捷登錄功能，確定要關閉嗎？`, buttons: ["暫不關閉", "確定"] }, caption: `關掉${b}登錄的開關：先問要不要關閉。` },
+    lsOffAsk: { ...loginOn, dialog: { text: `關閉${b}ID登錄，您將不能使用${b}快捷登錄功能，確定要關閉嗎？`, buttons: ["暫不關閉", "確定"] }, taps: { 確定: "lsOffPayPwd" }, caption: `關掉${b}登錄的開關：先問要不要關閉。` },
     lsOffPayPwd: { ...loginOn, page: "payPwd", caption: "按確定之後，輸入支付密碼完成身份驗證。" },
     lsOffDone: { ...loginOn, ...pwdFilled, dialog: { text: "身份驗證通過，面容ID關閉成功！", buttons: ["確定"] }, note: "點擊“確定”跳轉至支付設置界面，指紋登錄或面容登錄狀態為關閉狀態，同時登錄切換至常規登錄方式", caption: "校驗通過。原文只在關閉指紋登錄畫了這個彈窗，文案寫的是「面容ID關閉成功」。" },
-    lsOffLocked: { ...loginOn, ...pwdFilled, dialog: LOCKED_DIALOG, note: "點擊“確定”跳轉至登錄設置界面,指紋登錄或面容登錄開啟狀態不變", caption: `支付密碼錯誤超過 5 次：${b}登錄維持開啟。` },
+    lsOffLocked: { ...loginOn, ...pwdFilled, dialog: LOCKED_DIALOG, taps: { 確定: "lsOn" }, note: "點擊“確定”跳轉至登錄設置界面,指紋登錄或面容登錄開啟狀態不變", caption: `支付密碼錯誤超過 5 次：${b}登錄維持開啟。` },
 
     prBoth: { ...loginOn, isOtherLoginOn: true, caption: "兩種快捷登錄都開啟：可以設置優先登錄方式，默認是密碼登錄。" },
     prSheet: { ...loginOn, isOtherLoginOn: true, sheet: "priority", caption: "設置登錄優先級：只能單選，第一次展開選中默認登錄方式。" },
 
-    guide: { ...BASE, page: "home", dialog: { text: "XX已支持指紋或面容登錄，您可前往我的-設置-安全中心開啟。", check: "不再提醒", buttons: ["暫不開啟", "去設置"] }, caption: "後台開啟了快捷登錄、前端還沒開：登錄成功進首頁時提醒。" },
+    guide: { ...BASE, page: "home", dialog: { text: "XX已支持指紋或面容登錄，您可前往我的-設置-安全中心開啟。", check: "不再提醒", buttons: ["暫不開啟", "去設置"] }, taps: { 去設置: "lsOff" }, caption: "後台開啟了快捷登錄、前端還沒開：登錄成功進首頁時提醒。" },
 
     lgBio: { ...bioLogin, caption: `開啟${b}登錄之後的登錄頁。點左邊任一列，看那一步的畫面；上面的按鈕可以換看指紋或面容。` },
-    lgPrompt: { ...bioLogin, scan: "busy", scanText: isFace ? "請正對手機屏幕驗證人臉" : "請驗證指紋", caption: `進登錄頁：開始${b}識別，可以按取消。` },
-    lgRetry: { ...bioLogin, scan: isFace ? "retry" : "busy", scanText: isFace ? null : "指紋驗證中…", caption: isFace ? "超過 5 秒攝像頭未捕捉到人臉：可以再次嘗試或取消。" : "指紋識別中。" },
+    lgPrompt: { ...bioLogin, scan: "busy", scanText: isFace ? "請正對手機屏幕驗證人臉" : "請驗證指紋", by: "unknown", caption: `進登錄頁：開始${b}識別，可以按取消。` },
+    lgRetry: { ...bioLogin, scan: isFace ? "retry" : "busy", scanText: isFace ? null : "指紋驗證中…", by: "unknown", caption: isFace ? "超過 5 秒攝像頭未捕捉到人臉：可以再次嘗試或取消。" : "指紋識別中。" },
     lgFail: { ...bioLogin, dialog: { text: `${b}識別失敗，請重試`, buttons: ["密碼登錄", "重試"] }, caption: "超過 5 秒未識別成功：提示識別失敗。" },
     lgOk: { ...bioLogin, scan: "done", scanText: `${b}識別完成，登錄成功！`, caption: "識別成功：展示用戶名，提示 3 秒後跳轉至 XX 首頁。" },
-    lgTooMany: { ...bioLogin, dialog: { text: `${b}識別失敗次數過多，請用密碼登錄！`, buttons: ["密碼登錄", "關閉"] }, caption: "識別失敗超過後台配置的次數：請用密碼登錄。" },
+    lgTooMany: { ...bioLogin, dialog: { text: `${b}識別失敗次數過多，請用密碼登錄！`, buttons: ["密碼登錄", "關閉"] }, taps: { 密碼登錄: "lgPwd", 關閉: "lgBio" }, caption: "識別失敗超過後台配置的次數：請用密碼登錄。" },
     lgPwd: { ...loginOn, page: "pwdLogin", caption: "密碼登錄頁：下方多一個「生物識別」。" },
     lgSwitch: { ...loginOn, isOtherLoginOn: true, page: "pwdLogin", sheet: "switch", caption: "開啟了快捷登錄時點「生物識別」：選要切換到哪一種。" },
     lgGesture: { ...loginOn, page: "gesture", caption: "驗證手勢密碼，開啟了快捷登錄：右邊是「生物識別」。" },
     lgGestureOff: { ...BASE, page: "gesture", caption: "驗證手勢密碼，未開啟快捷登錄：右邊是「切換帳號」。" },
     lgNoQuick: { ...BASE, page: "pwdLogin", dialog: { text: "XX支持指紋和面容登錄，您可以登錄後前往設置-安全中心開啟。", buttons: [] }, caption: "未開啟快捷登錄時點「生物識別」：提示登錄後去開啟。這個彈窗原文只有文字，沒有畫面與按鈕。" },
 
-    chgLogin: { ...bioLogin, dialog: { title: "設備授權風險提示：", text: `您的${b}ID發生變更，為了您帳戶安全請切換密碼登錄並重新設置！`, buttons: ["確定"] }, caption: `已開啟${b}登錄、設備上的${b}資料變了：打開 App 時提示。` },
-    chgLoginSample: { ...bioLogin, dialog: { title: "設備授權風險提示：", text: `您的${b}ID發生變更，為了您的交易安全請切換密碼登錄並重新設置！`, buttons: ["確定"] }, caption: "原文示例畫面上的寫法：「為了您的交易安全」。文字規則寫的是「為了您帳戶安全」。" },
+    chgLogin: { ...bioLogin, dialog: { title: "設備授權風險提示：", text: `您的${b}ID發生變更，為了您帳戶安全請切換密碼登錄並重新設置！`, buttons: ["確定"] }, taps: { 確定: "chgLoginAfter" }, caption: `已開啟${b}登錄、設備上的${b}資料變了：打開 App 時提示。` },
+    chgLoginSample: { ...bioLogin, dialog: { title: "設備授權風險提示：", text: `您的${b}ID發生變更，為了您的交易安全請切換密碼登錄並重新設置！`, buttons: ["確定"] }, taps: { 確定: "chgLoginAfter" }, caption: "原文示例畫面上的寫法：「為了您的交易安全」。文字規則寫的是「為了您帳戶安全」。" },
     chgLoginAfter: { ...BASE, page: "pwdLogin", caption: `按確定：關閉彈窗並自動切換至密碼登錄界面；${b}ID 與${b}登錄都已更新為關閉。` },
-    chgPay: { ...loginOn, page: "trade", dialog: { title: "設備授權風險提示：", text: `您的${b}ID發生變更，為了您的交易安全請切換交易密碼支付並重新設置！`, buttons: ["確定"] }, caption: `已開啟${b}支付、設備上的${b}資料變了：在交易安全驗證界面提示。原文畫面上另有一顆「取消」，在彈窗下方的支付驗證面板上。` },
+    chgPay: { ...loginOn, page: "trade", dialog: { title: "設備授權風險提示：", text: `您的${b}ID發生變更，為了您的交易安全請切換交易密碼支付並重新設置！`, buttons: ["確定"] }, taps: { 確定: "chgPayAfter" }, caption: `已開啟${b}支付、設備上的${b}資料變了：在交易安全驗證界面提示。原文畫面上另有一顆「取消」，在彈窗下方的支付驗證面板上。` },
     chgPayAfter: { ...BASE, page: "trade", sheet: "tradePwd", caption: "按確定：關閉彈窗並自動切換至交易密碼支付界面。" },
 
     admin: { ...BASE, page: "admin", caption: "管理後台的快捷登錄設置：指紋與面容各一個開關與一個登錯次數。" },
@@ -249,6 +250,61 @@ const STATES: Record<
 > = {
   finger: buildStates("finger"),
   face: buildStates("face"),
+}
+
+/**
+ * 全部彈窗提示：照情境的順序，從指紋版的每一張畫面取，同一句只留第一次。
+ * 用在規格內容的提示總表（content.ts）
+ */
+export const getBiometricLoginPrompts = () => {
+  const seen = new Set<string>()
+  return SCENE_LIST.flatMap(({ value }) => {
+    const { dialog } = STATES.finger[value]
+    if (!dialog || seen.has(dialog.text)) return []
+    seen.add(dialog.text)
+    return { scene: value, text: dialog.text, buttons: dialog.buttons }
+  })
+}
+
+/** 規則裡帶單位的數字：5s、5次、x次、2項 */
+const NUMBER_PATTERN = /(\d+|[xX])\s?(s|秒|次|項|種)/g
+
+/** 把一塊內容裡的每一段文字都取出來 */
+const collectStrings = (value: unknown): string[] => {
+  if (typeof value === "string") return [value]
+  if (Array.isArray(value)) return value.flatMap(collectStrings)
+  if (value && typeof value === "object")
+    return Object.entries(value).flatMap(([key, child]) =>
+      key === "type" || key === "scene" || key === "branches"
+        ? []
+        : collectStrings(child),
+    )
+  return []
+}
+
+/**
+ * 規格內容裡每一句帶數字的話：照章節順序，同一句只留第一次。
+ * 用在規格內容的數字總表（content.ts），第 11 章是引用前面的原文，不算
+ */
+export const getBiometricLoginNumbers = (
+  sections: SpecSection<BiometricLoginPickKey>[],
+) => {
+  const seen = new Set<string>()
+  return sections
+    .filter((section) => !section.tone)
+    .flatMap((section) =>
+      section.items.flatMap((item) =>
+        collectStrings(item.blocks.filter((block) => block.type !== "journey"))
+          .flatMap((text) => text.split(/[。；;\n]/))
+          .flatMap((raw) => {
+            const line = raw.replace(/\[\[[\d.]+\]\]/g, "").replace(/^· /, "")
+            const found = line.match(NUMBER_PATTERN)
+            if (!found || seen.has(line)) return []
+            seen.add(line)
+            return { no: item.no, numbers: [...new Set(found)], line }
+          }),
+      ),
+    )
 }
 
 /** 取某個情境的畫面狀態 */

@@ -1,20 +1,21 @@
-import {
-  SPEC_NAV_GROUP_FOLD,
-  SPEC_NAV_MOVE,
-  SPEC_RESET_HOVER,
-} from "./animations"
+import { SPEC_NAV_GROUP_FOLD, SPEC_NAV_MOVE } from "./animations"
+import SceneBar from "./components/SceneBar"
 import Section from "./components/Section"
 import {
   applySpecTheme,
   clearSpecTheme,
   formatSpecAnswers,
+  getSpecChapterEntry,
   getSpecChoices,
   getSpecLocalRefs,
   getSpecNavParts,
   getSpecNavRange,
+  getSpecSceneSources,
+  getSpecSource,
   readSpecLang,
   readSpecTheme,
   saveSpecLang,
+  SPEC_JUMP_DIRECT_FROM,
   SPEC_NAV_FOLD_MS,
   startSpecSimplified,
 } from "./constants"
@@ -23,6 +24,7 @@ import styles from "./index.module.scss"
 import type {
   SpecContextValue,
   SpecLang,
+  SpecPickFrom,
   SpecScene,
   SpecSection,
   SpecTheme,
@@ -96,6 +98,8 @@ const SpecPage = <Scene extends string>({
   const [theme, setTheme] = useState<SpecTheme>(readSpecTheme)
   /** 目前的文字是繁體還是簡體 */
   const [lang, setLang] = useState<SpecLang>(readSpecLang)
+  /** 右側這張畫面是從哪裡點過來的 */
+  const [origin, setOrigin] = useState<SpecPickFrom | null>(null)
   /** 導覽裡打開的分類，進頁面只開第一個 */
   const [openGroups, setOpenGroups] = useState(() =>
     sections.flatMap((section) => section.group ?? []).slice(0, 1),
@@ -185,15 +189,26 @@ const SpecPage = <Scene extends string>({
   /** 要讀者決定的題數 */
   const choiceCount = useMemo(() => getSpecChoices(sections).length, [sections])
   const answeredCount = Object.keys(answers).length
-  /** 欄頭有情境鈕可以按 */
-  const hasSceneButtons = scenes.some((scene) => !scene.isHidden)
-  /** 右側不是進頁面時的那張畫面 */
-  const canReset = defaultScene !== undefined && sceneKey !== defaultScene
+  /** 每一張畫面第一次出現在哪個小節 */
+  const sceneSources = useMemo(() => getSpecSceneSources(sections), [sections])
+  /** 右側不是進頁面時的那張畫面，而且知道是從哪裡點的 */
+  const shownOrigin =
+    sceneKey !== null && sceneKey !== defaultScene ? origin : null
+  /** 這張畫面的出處 */
+  const source = getSpecSource(sections, shownOrigin?.no)
+  /** 出處不在讀到的這一章 */
+  const isStale = source !== null && source.chapterNo !== activeNo
+  /** 讀到的那一章可以直接看的第一張畫面 */
+  const entry = isStale ? getSpecChapterEntry(sections, activeNo) : null
 
-  /** 點了帶畫面的規則 → 切到那個情境 */
-  const handlePick = useMemoizedFn((value: string) => {
+  /** 點了帶畫面的規則或示意畫面上的鈕 → 切到那個情境，記下從哪裡點的 */
+  const handlePick = useMemoizedFn((value: string, from?: SpecPickFrom) => {
     const scene = scenes.find((item) => item.value === value)
-    if (scene) onPick(scene.value)
+    if (!scene) return
+    onPick(scene.value)
+    setOrigin(
+      from ? { no: from.no ?? sceneSources.get(value), tap: from.tap } : null,
+    )
   })
 
   /** 繁體與簡體互換 */
@@ -230,9 +245,15 @@ const SpecPage = <Scene extends string>({
     const main = mainRef.current
     const target = main?.querySelector<HTMLElement>(`[data-no="${no}"]`)
     if (!main || !target) return
+    const order = sections.map((section) => section.no)
+    const from = order.indexOf(activeNo ?? "")
+    const distance = Math.abs(order.indexOf(no) - from)
     jumpingRef.current = true
-    setActiveNo(no)
-    main.scrollTo({ top: target.offsetTop - 28, behavior: "smooth" })
+    handleActivate(no)
+    main.scrollTo({
+      top: target.offsetTop - 28,
+      behavior: distance >= SPEC_JUMP_DIRECT_FROM ? "auto" : "smooth",
+    })
   })
 
   /** 點參照 → 跳到那個小節，收著的先展開 */
@@ -421,54 +442,31 @@ const SpecPage = <Scene extends string>({
       {/* 畫面側邊欄：情境與操作 → 示意畫面 */}
       <motion.aside className="specPage-sidebar" {...SHELL_ENTER_RIGHT}>
         <motion.div className="specPage-sidebarScroll" layoutScroll>
-          <div className="specPage-top">
-            <div className="specPage-topRow">
-              <h2 className="specPage-topTitle">畫面</h2>
-              {defaultScene !== undefined && (
-                <MotionButton
-                  className={clsx(
-                    "specPage-reset",
-                    canReset && "specPage-reset--on",
-                  )}
-                  whileHover={SPEC_RESET_HOVER}
-                  onClick={() => onPick(defaultScene)}
-                >
-                  ↺ 回到起始畫面
-                </MotionButton>
+          <SceneBar
+            scenes={scenes}
+            sceneKey={sceneKey}
+            defaultScene={defaultScene}
+            source={source}
+            tap={shownOrigin?.tap}
+            isStale={isStale}
+            activeNo={activeNo}
+            entry={entry}
+            actions={actions}
+            onPick={handlePick}
+            onJump={handleJumpItem}
+          />
+
+          {/* 示意畫面：出處不在讀到的這一章就變淡 */}
+          <SpecContext.Provider value={context}>
+            <div
+              className={clsx(
+                "specPage-screen",
+                isStale && "specPage-screen--stale",
               )}
+            >
+              {children}
             </div>
-            {hasSceneButtons && (
-              <span className="specPage-topSub">
-                點規則旁的「▸ 畫面」，或直接操作
-              </span>
-            )}
-
-            {/* 情境鈕：有放進欄頭的情境才顯示 */}
-            {hasSceneButtons && (
-              <div className="specPage-scenes">
-                {scenes.map(
-                  (scene) =>
-                    !scene.isHidden && (
-                      <MotionButton
-                        key={scene.value}
-                        className={clsx(
-                          "specPage-btn",
-                          scene.value === sceneKey && "specPage-btn--main",
-                        )}
-                        onClick={() => onPick(scene.value)}
-                      >
-                        {scene.label}
-                      </MotionButton>
-                    ),
-                )}
-              </div>
-            )}
-
-            {actions && <div className="specPage-actions">{actions}</div>}
-          </div>
-
-          {/* 示意畫面 */}
-          {children}
+          </SpecContext.Provider>
         </motion.div>
       </motion.aside>
     </div>

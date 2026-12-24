@@ -67,6 +67,66 @@
       line-height: 1.4;
     }
 
+    // 會停幾種
+    .specSteps-stops {
+      position: relative;
+      font-size: 11px;
+      color: var(--ui-text-3);
+      letter-spacing: 0.04em;
+
+      &--forked {
+        font-weight: 700;
+        color: var(--ui-stale-text);
+      }
+    }
+
+    // 看這一步的畫面
+    .specSteps-show {
+      padding: 0;
+      margin-left: auto;
+      font: inherit;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+    }
+
+    // 會停下來的情況
+    .specSteps-branches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--ui-line);
+    }
+
+    .specSteps-branchLead {
+      margin-right: 4px;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-3);
+    }
+
+    // 一種情況
+    .specSteps-branch {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 4px 4px 12px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-panel-bg);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    .specSteps-branchLabel {
+      text-align: left;
+    }
+
     // 目前這一步
     .specSteps-detail {
       display: flex;
@@ -81,10 +141,6 @@
       display: flex;
       gap: 10px;
       align-items: center;
-
-      .specSection-play {
-        margin-left: auto;
-      }
     }
 
     .specSteps-detailTitle {

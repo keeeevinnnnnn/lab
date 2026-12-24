@@ -12,9 +12,12 @@ import {
   SPEC_SCREEN_DIALOG_POP,
   SPEC_SCREEN_FADE,
   SPEC_SCREEN_SHEET_RISE,
+  SPEC_SCREEN_TEXT_SWAP,
 } from "@/components/SpecPage/animations"
 import Fit from "@/components/SpecPage/components/Fit"
 import Fold from "@/components/SpecPage/components/Fold"
+import LayerTag from "@/components/SpecPage/components/LayerTag"
+import Tap from "@/components/SpecPage/components/Tap"
 import clsx from "clsx"
 import { AnimatePresence, motion } from "framer-motion"
 import { memo, useMemo } from "react"
@@ -45,6 +48,8 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
             {view.caption}
           </motion.p>
         </AnimatePresence>
+        {/* 畫面上那一層是誰跳的 */}
+        {view.by && <LayerTag by={view.by} />}
       </div>
 
       {/* 管理後台：操作日誌 */}
@@ -120,7 +125,13 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
                   {dialog.title && (
                     <div className="specScreen-dialogTitle">{dialog.title}</div>
                   )}
-                  <div className="specScreen-dialogText">{dialog.text}</div>
+                  <motion.div
+                    key={dialog.text}
+                    className="specScreen-dialogText"
+                    {...SPEC_SCREEN_TEXT_SWAP}
+                  >
+                    {dialog.text}
+                  </motion.div>
                   {dialog.check && (
                     <div className="specScreen-dialogCheck">
                       <i className="specScreen-checkbox" />
@@ -130,9 +141,14 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
                   {dialog.buttons.length > 0 && (
                     <div className="specScreen-dialogBtns">
                       {dialog.buttons.map((label) => (
-                        <span key={label} className="specScreen-dialogBtn">
+                        <Tap
+                          key={label}
+                          className="specScreen-dialogBtn"
+                          to={view.taps?.[label]}
+                          label={label}
+                        >
                           {label}
-                        </span>
+                        </Tap>
                       ))}
                     </div>
                   )}

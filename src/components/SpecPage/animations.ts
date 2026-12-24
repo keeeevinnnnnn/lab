@@ -132,6 +132,12 @@ export const SPEC_SCREEN_SHEET_RISE: MotionProps = {
   exit: { y: "100%", transition: { duration: 0.2, ease: "easeIn" } },
 }
 
+/** 示意畫面的彈窗換了一句話：新的字淡入一次，外框不動 */
+export const SPEC_SCREEN_TEXT_SWAP: MotionProps = {
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.12, ease: "linear" } },
+}
+
 /** 章節導覽與步驟列的選中底滑到新的一項 */
 export const SPEC_NAV_MOVE: Transition = {
   type: "spring",

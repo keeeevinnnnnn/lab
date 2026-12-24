@@ -1,0 +1,188 @@
+// 從頭走到尾的路
+.specJourney {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  :global {
+    // 選一條路
+    .specJourney-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 3px;
+      background: var(--ui-well);
+      border-radius: 18px;
+    }
+
+    .specJourney-tab {
+      position: relative;
+      height: 30px;
+      padding-inline: 14px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      transition: color 0.15s ease-out;
+
+      &--active {
+        font-weight: var(--ui-label-weight);
+        color: var(--ui-text);
+      }
+    }
+
+    .specJourney-tabBg {
+      position: absolute;
+      inset: 0;
+      background: var(--ui-select-bg);
+      border-radius: inherit;
+      box-shadow: var(--ui-select-shadow);
+    }
+
+    .specJourney-tabLabel {
+      position: relative;
+    }
+
+    // 一張一張
+    .specJourney-trail {
+      display: flex;
+      flex-direction: column;
+      padding: 6px;
+      margin: 0;
+      list-style: none;
+      background: var(--ui-well);
+      border-radius: var(--ui-radius-stage);
+    }
+
+    .specJourney-stop,
+    .specJourney-end {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+    }
+
+    .specJourney-stop {
+      cursor: pointer;
+      transition: background-color 0.15s ease-out;
+
+      &:hover {
+        background: var(--ui-row-hover);
+      }
+
+      // 連到下一張的線
+      &::after {
+        position: absolute;
+        top: calc(50% + 13px);
+        bottom: calc(-50% + 13px);
+        left: 21px;
+        width: 1px;
+        content: "";
+        background: var(--ui-line);
+      }
+
+      &--passed .specJourney-dot {
+        color: var(--ui-text-2);
+      }
+
+      &--here {
+        background: var(--ui-select-bg);
+        box-shadow: var(--ui-select-shadow);
+
+        &:hover {
+          background: var(--ui-select-bg);
+        }
+
+        .specJourney-dot {
+          color: var(--ui-tag-ink-text);
+          background: var(--ui-tag-ink-bg);
+          border-color: transparent;
+        }
+      }
+    }
+
+    // 第幾張
+    .specJourney-dot {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-text-3);
+      background: var(--ui-panel-bg);
+      border: 1px solid var(--ui-line);
+      border-radius: 50%;
+    }
+
+    .specJourney-stopText {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: center;
+      min-width: 0;
+      font-size: var(--ui-body-size);
+      line-height: 1.6;
+    }
+
+    .specJourney-stopLabel {
+      font-weight: 700;
+    }
+
+    // 按了哪顆鈕
+    .specJourney-via {
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+    }
+
+    // 結尾
+    .specJourney-end {
+      align-items: flex-start;
+      color: var(--ui-text-2);
+
+      .specJourney-dot {
+        margin-top: 1px;
+        background: var(--ui-text-3);
+        border-color: transparent;
+      }
+
+      &--open {
+        color: var(--ui-stale-text);
+        background: var(--ui-stale-bg);
+
+        .specJourney-dot {
+          background: transparent;
+          border: 1px dashed var(--ui-stale-text);
+        }
+      }
+    }
+
+    .specJourney-endLead {
+      flex: none;
+    }
+
+    // 上下張
+    .specJourney-pager {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+
+      .specPage-btn:disabled {
+        pointer-events: none;
+        opacity: var(--ui-off-opacity);
+      }
+    }
+  }
+}

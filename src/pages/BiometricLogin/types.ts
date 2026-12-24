@@ -1,3 +1,5 @@
+import type { SpecLayer } from "@/components/SpecPage/types"
+
 /**
  * 生物識別的種類：
  * finger → 指紋
@@ -70,6 +72,10 @@ export type BiometricLoginState = {
   sheet: BiometricLoginSheet | null
   /** 按了確定之後去哪，原文寫在畫面外的 */
   note: string | null
+  /** 彈窗上的鈕按了去哪一張：只填原文寫了去處的，原文明講沒寫的填 null */
+  taps?: Record<string, BiometricLoginSceneKey | null>
+  /** 蓋在畫面上的那一層是誰跳的，有疑問的才標 */
+  by?: SpecLayer
   /** 這個畫面在示意什麼 */
   caption: string
 }

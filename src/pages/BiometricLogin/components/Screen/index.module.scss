@@ -503,6 +503,7 @@
     .specScreen-dialog {
       width: 256px;
       overflow: hidden;
+      pointer-events: auto;
       background: #fff;
       border-radius: 8px;
     }

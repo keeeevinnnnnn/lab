@@ -1,8 +1,13 @@
 import type {
+  SpecBlock,
+  SpecChapterEntry,
   SpecChoiceBlock,
   SpecLang,
+  SpecLayer,
   SpecNavPart,
+  SpecSource,
   SpecSection,
+  SpecSwitchCase,
   SpecTheme,
 } from "./types"
 import type { SyntheticEvent } from "react"
@@ -159,6 +164,92 @@ export const getSpecChoices = (sections: SpecSection[]) =>
         .map((block) => ({ item, block })),
     ),
   )
+
+/** 一塊內容連到哪些畫面，照出現的順序 */
+const getSpecBlockScenes = (block: SpecBlock): string[] => {
+  if (block.type === "table" || block.type === "matrix")
+    return block.rows.flatMap((row) => row.scene ?? [])
+  if (block.type === "compare")
+    return block.rows.flatMap((row) => row.cells.map((cell) => cell.scene))
+  if (block.type === "choice")
+    return block.options.flatMap((option) => option.scene ?? [])
+  if (block.type === "steps")
+    return block.items.flatMap((step) => [
+      step.scene,
+      ...(step.branches ?? []).map((branch) => branch.scene),
+    ])
+  return []
+}
+
+/**
+ * 每一張畫面的出處：它第一次出現在哪個小節。
+ * 用在從示意畫面上點過來、沒有小節可以報的時候
+ */
+export const getSpecSceneSources = (sections: SpecSection[]) => {
+  const sources = new Map<string, string>()
+  sections.forEach((section) =>
+    section.items.forEach((item) =>
+      item.blocks.flatMap(getSpecBlockScenes).forEach((scene) => {
+        if (!sources.has(scene)) sources.set(scene, item.no)
+      }),
+    ),
+  )
+  return sources
+}
+
+/** 用小節編號查出處，查不到就沒有 */
+export const getSpecSource = (
+  sections: SpecSection[],
+  no: string | undefined,
+): SpecSource | null => {
+  if (!no) return null
+  const section = sections.find((item) =>
+    item.items.some((child) => child.no === no),
+  )
+  const item = section?.items.find((child) => child.no === no)
+  if (!section || !item) return null
+  return { no, title: item.title, chapterNo: section.no }
+}
+
+/** 某一章可以直接看的第一張畫面，整章沒有畫面就沒有 */
+export const getSpecChapterEntry = (
+  sections: SpecSection[],
+  chapterNo: string | undefined,
+): SpecChapterEntry | null => {
+  const section = sections.find((item) => item.no === chapterNo)
+  if (!section) return null
+  const entries = section.items.flatMap((item) =>
+    item.blocks
+      .flatMap(getSpecBlockScenes)
+      .map((scene) => ({ chapterNo: section.no, scene, no: item.no })),
+  )
+  return entries[0] ?? null
+}
+
+/**
+ * 條件撥成這個組合時，原文寫的結果；沒寫就沒有。
+ * 用在可以撥的條件（Switches）
+ */
+export const findSpecSwitchCase = (
+  cases: SpecSwitchCase[],
+  picked: number[],
+): SpecSwitchCase | null =>
+  cases.find((item) =>
+    item.when.every((value, i) => value === -1 || value === picked[i]),
+  ) ?? null
+
+/** 點章節跳過去，隔幾章以上就直接到位，不一路捲過去 */
+export const SPEC_JUMP_DIRECT_FROM = 3
+
+/** 示意畫面上的鈕按下去的樣子停多久（毫秒），停完畫面才換 */
+export const SPEC_TAP_MS = 140
+
+/** 蓋在示意畫面上的那一層是誰跳的，各自顯示的字 */
+export const SPEC_LAYER_LABELS: Record<SpecLayer, string> = {
+  app: "App 彈窗",
+  system: "手機系統",
+  unknown: "原文沒寫是誰跳的",
+}
 
 /** 寬畫面縮到這個倍率以下就給「放大」鈕 */
 export const SPEC_FIT_ENLARGE_BELOW = 0.85

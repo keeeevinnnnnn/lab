@@ -24,6 +24,69 @@ export type SpecStep<Scene extends string = string> = {
   lines: string[]
   /** 這條規則的調整來由 */
   note?: string
+  /** 走到這一步會停下來的情況，各有一張畫面 */
+  branches?: { label: string; scene: Scene }[]
+}
+
+/** 一條從頭走到尾的路 */
+export type SpecJourney<Scene extends string = string> = {
+  label: string
+  /** 照順序經過的每一張畫面 */
+  stops: {
+    label: string
+    scene: Scene
+    /** 按了哪一顆鈕才到這一張 */
+    via?: string
+    /** 這一張的規則在哪個小節 */
+    from?: string
+  }[]
+  /** 這條路的結尾：走完了，或原文寫到這裡就沒有了 */
+  end: { isDone: boolean; text: string }
+}
+
+/** 可以撥的一個條件 */
+export type SpecSwitch = { label: string; options: string[] }
+
+/** 條件撥成某個組合時的結果 */
+export type SpecSwitchCase<Scene extends string = string> = {
+  /** 每個條件要撥到第幾個選項，順序對應條件；-1 是哪個都算 */
+  when: number[]
+  text: string
+  scene?: Scene
+}
+
+/** 這張畫面是從哪裡點過來的 */
+export type SpecPickFrom = {
+  /** 哪個小節的規則 */
+  no?: string
+  /** 示意畫面上按了哪一顆鈕 */
+  tap?: string
+}
+
+/**
+ * 蓋在示意畫面上的這一層是誰跳的：
+ * app → App 自己的彈窗
+ * system → 手機系統
+ * unknown → 原文沒寫
+ */
+export type SpecLayer = "app" | "system" | "unknown"
+
+/** 右欄欄頭顯示的出處 */
+export type SpecSource = {
+  /** 小節編號 */
+  no: string
+  /** 小節名稱 */
+  title: string
+  /** 所在的章 */
+  chapterNo: string
+}
+
+/** 讀到的那一章可以直接看的第一張畫面 */
+export type SpecChapterEntry = {
+  chapterNo: string
+  scene: string
+  /** 這張畫面所在的小節 */
+  no: string
 }
 
 /** 一題的一個選項 */
@@ -72,6 +135,8 @@ export type SpecCompareBlock<Scene extends string = string> = {
  * template → 文案模板，{名稱} 是變數
  * statuses → 狀態圖例，sample 對應頁面傳進來的樣本
  * steps → 照先後順序走的步驟
+ * journey → 跨章節從頭走到尾的幾條路，走到原文沒寫的地方就停
+ * switches → 幾個可以撥的條件，撥成什麼組合就顯示原文寫的結果
  * choice → 要讀者決定的一題，選了畫面跟著換
  */
 export type SpecBlock<Scene extends string = string> =
@@ -113,6 +178,13 @@ export type SpecBlock<Scene extends string = string> =
       items: { sample: string; when: string; look: string }[]
     }
   | { type: "steps"; items: SpecStep<Scene>[] }
+  | { type: "journey"; items: SpecJourney<Scene>[] }
+  | {
+      type: "switches"
+      items: SpecSwitch[]
+      /** 原文寫了結果的組合，由上往下第一個對得上的算數 */
+      cases: SpecSwitchCase<Scene>[]
+    }
   | {
       type: "choice"
       /** 整頁唯一，記這一題選了什麼 */
@@ -175,8 +247,8 @@ export type SpecLang = "tw" | "cn"
 export type SpecContextValue = {
   /** 右側畫面目前的情境，手動操作過就是 null */
   sceneKey: string | null
-  /** 點了帶畫面的規則 → 畫面換成那個情境 */
-  onPick: (scene: string) => void
+  /** 點了帶畫面的規則 → 畫面換成那個情境，順便記下從哪裡點的 */
+  onPick: (scene: string, from?: SpecPickFrom) => void
   /** 點參照 → 跳到那個小節 */
   onJump: (no: string) => void
   /** 這一頁有的小節編號 */

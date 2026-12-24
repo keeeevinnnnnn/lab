@@ -1,0 +1,27 @@
+// 示意畫面上能點的鈕
+.specTap {
+  cursor: pointer;
+  transition: background-color 0.16s ease-out;
+
+  // 滑到示意畫面才標出來
+  :global(.specPage-screen):hover & {
+    background-color: var(--ui-tap-fill);
+  }
+
+  :global(.specPage-screen) &:hover,
+  :global(.specPage-screen) &.pressed {
+    background-color: var(--ui-tap-press);
+  }
+}
+
+// 原文沒寫去哪
+.none {
+  cursor: help;
+
+  :global(.specPage-screen):hover &,
+  :global(.specPage-screen) &:hover {
+    text-decoration: underline dashed var(--ui-tap-none);
+    text-underline-offset: 4px;
+    background-color: transparent;
+  }
+}

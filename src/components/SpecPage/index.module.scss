@@ -405,13 +405,93 @@
       display: flex;
       gap: 12px;
       align-items: center;
-      justify-content: space-between;
       min-height: 28px;
+    }
+
+    // 出處
+    .specPage-source {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      min-width: 0;
+      padding: 3px 10px 3px 3px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-chip);
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      transition: color 0.16s ease-out;
+
+      &:hover {
+        color: var(--ui-text);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+
+    .specPage-sourceNo {
+      flex: none;
+      padding: var(--ui-tag-padding);
+      font-size: var(--ui-tag-size);
+      font-weight: var(--ui-tag-weight);
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-tag-ink-text);
+      letter-spacing: var(--ui-tag-spacing);
+      background: var(--ui-tag-ink-bg);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    .specPage-sourceTitle {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    // 按了哪顆鈕
+    .specPage-tapped {
+      display: block;
+      margin-top: 8px;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+    }
+
+    // 過期提示
+    .specPage-stale {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      padding: 8px 8px 8px 12px;
+      margin-top: 10px;
+      background: var(--ui-stale-bg);
+      border-radius: 12px;
+    }
+
+    .specPage-staleText {
+      flex: 1 1 200px;
+      font-size: var(--ui-label-size);
+      color: var(--ui-stale-text);
+    }
+
+    // 示意畫面的外層
+    .specPage-screen {
+      transition: opacity 0.2s ease-out;
+
+      &--stale {
+        opacity: 0.55;
+      }
     }
 
     // 回到起始畫面
     .specPage-reset {
+      flex: none;
       padding: 5px 14px;
+      margin-left: auto;
       font: inherit;
       font-size: var(--ui-label-size);
       font-weight: var(--ui-label-weight);

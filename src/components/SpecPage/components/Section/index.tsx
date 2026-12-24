@@ -4,19 +4,21 @@ import {
   SPEC_CHAPTER_HUE_COUNT,
   SPEC_VAR_PATTERN,
 } from "../../constants"
-import { useSpec } from "../../context"
-import type { SpecBlock, SpecSection } from "../../types"
+import { SpecContext, useSpec } from "../../context"
+import type { SpecBlock, SpecPickFrom, SpecSection } from "../../types"
 import Choice from "../Choice"
 import Compare from "../Compare"
 import History from "../History"
+import Journey from "../Journey"
 import Play from "../Play"
 import Rich from "../Rich"
 import Steps from "../Steps"
+import Switches from "../Switches"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
-import { memo, type ReactNode } from "react"
+import { memo, useMemo, type ReactNode } from "react"
 
 type SceneRowProps = {
   /** 這一列對應的畫面，沒有就不能點 */
@@ -164,6 +166,11 @@ const Block = ({ block }: BlockProps) => {
 
   if (block.type === "steps") return <Steps items={block.items} />
 
+  if (block.type === "journey") return <Journey items={block.items} />
+
+  if (block.type === "switches")
+    return <Switches items={block.items} cases={block.cases} />
+
   if (block.type === "choice") return <Choice block={block} />
 
   if (block.type === "compare") return <Compare block={block} />
@@ -251,6 +258,30 @@ const Block = ({ block }: BlockProps) => {
   )
 }
 
+type ItemScopeProps = {
+  /** 小節編號 */
+  no: string
+  children: ReactNode
+}
+
+/** 一個小節的範圍：裡面點了看畫面，會帶上這個小節的編號當出處 */
+const ItemScope = ({ no, children }: ItemScopeProps) => {
+  const spec = useSpec()
+  const { onPick } = spec
+
+  /** 換畫面，出處是這個小節 */
+  const handlePick = useMemoizedFn((scene: string, from?: SpecPickFrom) =>
+    onPick(scene, { ...from, no }),
+  )
+
+  const value = useMemo(
+    () => ({ ...spec, onPick: handlePick }),
+    [spec, handlePick],
+  )
+
+  return <SpecContext.Provider value={value}>{children}</SpecContext.Provider>
+}
+
 type SectionProps = {
   /** 這一章的內容 */
   section: SpecSection
@@ -306,9 +337,11 @@ const Section = memo(({ section, index }: SectionProps) => (
           </Head>
 
           <div className="specSection-body">
-            {item.blocks.map((block, index) => (
-              <Block key={index} block={block} />
-            ))}
+            <ItemScope no={item.no}>
+              {item.blocks.map((block, index) => (
+                <Block key={index} block={block} />
+              ))}
+            </ItemScope>
           </div>
         </Panel>
       )

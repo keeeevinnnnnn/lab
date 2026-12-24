@@ -101,6 +101,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
       {
         no: "1.5",
         title: "從頭走一遍",
+        isDigest: true,
         blocks: [
           {
             type: "text",
@@ -131,7 +132,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
                   { label: "開啟成功", scene: "onDone", from: "3.1" },
                   { label: "回到認證與綁定，已開啟", scene: "onDoneAfter", via: "確定", from: "3.1" },
                 ],
-                end: { isDone: true, text: "指紋登錄／面容登錄要另外到登錄設置開啟。[[5.1]]" },
+                end: { isDone: true, text: "指紋ID／面容ID 是開啟狀態。指紋登錄／面容登錄會不會跟著開、還是要再到登錄設置[[5.1]]手動開，原文前後對不上。[[11.3]]" },
               },
               {
                 label: "開啟快捷登錄",
@@ -141,7 +142,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
                   { label: "開啟成功", scene: "lsOnDone", from: "5.1" },
                   { label: "登錄設置，已開啟", scene: "lsOn", via: "確定", from: "5.1" },
                 ],
-                end: { isDone: true, text: "下次進登錄頁就是指紋登錄／面容登錄。[[7.1]]" },
+                end: { isDone: true, text: "指紋登錄／面容登錄是開啟狀態。下次打開先出快捷登錄頁還是密碼登錄頁，原文前後對不上。[[11.3]]" },
               },
               {
                 label: "登錄成功",

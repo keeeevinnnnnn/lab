@@ -14,10 +14,10 @@ const Ref = memo(({ no }: RefProps) => {
   /** 這一頁有的小節編號 & 跳過去 */
   const { localRefs, onJump } = useSpec()
 
-  /** 點參照 → 跳到那個小節 */
-  const handleClick = useMemoizedFn((event: MouseEvent) => {
+  /** 點參照 → 跳到那個小節，記下是從哪一列點的 */
+  const handleClick = useMemoizedFn((event: MouseEvent<HTMLElement>) => {
     event.stopPropagation()
-    onJump(no)
+    onJump(no, { el: event.currentTarget.closest("tr, li, p") })
   })
 
   if (!localRefs.has(no))

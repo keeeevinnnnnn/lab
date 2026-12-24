@@ -1,9 +1,9 @@
 import type {
   SpecBlock,
-  SpecChapterEntry,
   SpecChoiceBlock,
   SpecLang,
   SpecLayer,
+  SpecMark,
   SpecNavPart,
   SpecSource,
   SpecSection,
@@ -187,11 +187,21 @@ const getSpecBlockScenes = (block: SpecBlock): string[] => {
  */
 export const getSpecSceneSources = (sections: SpecSection[]) => {
   const sources = new Map<string, string>()
+  // 同一章裡先看表格這類一列一張的，步驟的畫面排後面：同一張兩邊都有時，表格那一列才找得到原句
+  const passes = [
+    (block: SpecBlock) => block.type !== "steps",
+    (block: SpecBlock) => block.type === "steps",
+  ]
   sections.forEach((section) =>
-    section.items.forEach((item) =>
-      item.blocks.flatMap(getSpecBlockScenes).forEach((scene) => {
-        if (!sources.has(scene)) sources.set(scene, item.no)
-      }),
+    passes.forEach((isWanted) =>
+      section.items.forEach((item) =>
+        item.blocks
+          .filter(isWanted)
+          .flatMap(getSpecBlockScenes)
+          .forEach((scene) => {
+            if (!sources.has(scene)) sources.set(scene, item.no)
+          }),
+      ),
     ),
   )
   return sources
@@ -211,20 +221,159 @@ export const getSpecSource = (
   return { no, title: item.title, chapterNo: section.no }
 }
 
-/** 某一章可以直接看的第一張畫面，整章沒有畫面就沒有 */
-export const getSpecChapterEntry = (
-  sections: SpecSection[],
-  chapterNo: string | undefined,
-): SpecChapterEntry | null => {
-  const section = sections.find((item) => item.no === chapterNo)
-  if (!section) return null
-  const entries = section.items.flatMap((item) =>
-    item.blocks
-      .flatMap(getSpecBlockScenes)
-      .map((scene) => ({ chapterNo: section.no, scene, no: item.no })),
-  )
-  return entries[0] ?? null
+/** 點參照跳過去，隔超過幾個畫面高就直接到位，不一路捲過去 */
+export const SPEC_REF_DIRECT_SCREENS = 1.5
+
+/** 跳到的小節，標題離內容區頂端留多少 */
+export const SPEC_REF_LAND_GAP = 96
+
+/** 跳過去之後捲離落點幾個畫面高，「回到剛才」就收掉 */
+export const SPEC_BACK_HIDE_SCREENS = 2
+
+/** 網址上記小節編號的參數，貼給別人打開就到那一節 */
+export const SPEC_AT_PARAM = "at"
+
+/** 落點亮一下 */
+export const SPEC_LAND_FLASH: Keyframe[] = [{ opacity: 0.3 }, { opacity: 1 }]
+
+/** 落點亮一下多久 */
+export const SPEC_LAND_FLASH_TIMING: KeyframeAnimationOptions = {
+  duration: 600,
+  easing: "ease-out",
 }
+
+/** 從瀏覽紀錄帶的資料裡讀出「跳過來之前在讀哪個小節」，沒有就是不是跳過來的 */
+export const readSpecJumpBack = (
+  state: unknown,
+): { no?: string } | undefined => {
+  if (typeof state !== "object" || state === null) return undefined
+  if (!("specFrom" in state)) return undefined
+  const { specFrom } = state
+  if (typeof specFrom !== "object" || specFrom === null) return undefined
+  const no = "no" in specFrom ? specFrom.no : undefined
+  return { no: typeof no === "string" ? no : undefined }
+}
+
+/** 總覽表的記號寫成字 */
+const SPEC_MARK_TEXT: Record<SpecMark, string> = {
+  on: "看得到",
+  off: "看不到",
+  unknown: "規格沒寫",
+}
+
+/** 規格文字轉成純文字：參照寫成「（見 3.2）」 */
+const toSpecPlain = (text: string) =>
+  text.replace(/\[\[([\d.]+)\]\]/g, "（見 $1）")
+
+/** 表格的一列寫成一行，格子裡的換行改成斜線 */
+const toSpecLine = (cells: string[]) =>
+  cells.map((cell) => cell.replace(/\n/g, " ／ ")).join("｜")
+
+/** 一塊內容寫成純文字，分頁與可以撥的內容全部展開 */
+const formatSpecBlock = (block: SpecBlock): string[] => {
+  if (block.type === "text")
+    return [block.tag ? `【${block.tag.label}】${block.text}` : block.text]
+  if (block.type === "notes") return block.items.map((item) => `- ${item}`)
+  if (block.type === "conditions")
+    return [block.lead, ...block.items.map((item, i) => `${i + 1}. ${item}`)]
+  if (block.type === "table")
+    return [
+      toSpecLine(block.head),
+      ...block.rows.map(
+        (row) =>
+          toSpecLine(row.cells) + (row.note ? `（調整：${row.note}）` : ""),
+      ),
+    ]
+  if (block.type === "compare")
+    return [
+      toSpecLine(block.head),
+      ...block.rows.map((row) =>
+        toSpecLine([row.label, ...row.cells.map((cell) => cell.text)]),
+      ),
+    ]
+  if (block.type === "matrix")
+    return [
+      toSpecLine(block.head),
+      ...block.rows.map((row) =>
+        toSpecLine([
+          row.label,
+          ...row.cells.map(
+            ([mark, text, sub]) =>
+              `${SPEC_MARK_TEXT[mark]} ${text}${sub ? `（${sub}）` : ""}`,
+          ),
+        ]),
+      ),
+    ]
+  if (block.type === "template")
+    return [
+      block.lead,
+      ...block.lines,
+      ...block.vars.map((item) => `${item.names.join("、")}：${item.text}`),
+      `例：${block.example}`,
+      ...(block.foot ? [block.foot] : []),
+    ]
+  if (block.type === "statuses")
+    return block.items.map((item) => `${item.when}：${item.look}`)
+  if (block.type === "steps")
+    return block.items.flatMap((step, i) => [
+      `步驟 ${i + 1}：${step.label}`,
+      ...step.lines.map((line) => `  ${line}`),
+      ...(step.branches
+        ? [
+            `  這一步會停下來的情況：${step.branches.map((branch) => branch.label).join("、")}`,
+          ]
+        : []),
+    ])
+  if (block.type === "journey")
+    return block.items.flatMap((journey) => [
+      `路線：${journey.label}`,
+      ...journey.stops.map(
+        (stop, i) =>
+          `  ${i + 1}. ${stop.via ? `按「${stop.via}」→ ` : ""}${stop.label}${stop.from ? `（見 ${stop.from}）` : ""}`,
+      ),
+      `  ${journey.end.isDone ? "走完" : "原文寫到這裡"}：${journey.end.text}`,
+    ])
+  if (block.type === "switches")
+    return [
+      ...block.cases.map((item) => {
+        const when = item.when.flatMap((value, i) =>
+          value === -1
+            ? []
+            : `${block.items[i]?.label}＝${block.items[i]?.options[value]}`,
+        )
+        return `${when.join("，")} → ${item.text}`
+      }),
+      "其餘的組合：原文沒寫",
+    ]
+  return [
+    ...(block.title ? [block.title] : []),
+    ...block.options.map(
+      (option) => `- ${option.label}${option.text ? `：${option.text}` : ""}`,
+    ),
+  ]
+}
+
+/**
+ * 整份規格寫成純文字：每一步、每一條路、每一種條件組合都展開。
+ * 用在導覽的「複製全文」，給要把規格交給 AI 讀的人。
+ * 我們整理的小節，標題後面標明不是原文
+ */
+export const formatSpecText = (title: string, sections: SpecSection[]) =>
+  [
+    `${title}（規格書全文，步驟與條件組合全部展開）`,
+    ...sections.flatMap((section) => [
+      "",
+      `# ${section.no} ${section.title}${section.tone === "ask" ? "〔整章待產品確認〕" : ""}`,
+      section.summary,
+      ...section.items.flatMap((item) => [
+        "",
+        `## ${item.isLegacy ? "" : `${item.no} `}${item.title}${item.isDigest ? "〔整理，原文沒有這一節〕" : ""}${item.isLegacy ? "〔第一期已上線，本期不變動〕" : ""}`,
+        ...item.blocks.flatMap(formatSpecBlock),
+      ]),
+    ]),
+  ]
+    .map(toSpecPlain)
+    .join("\n")
 
 /**
  * 條件撥成這個組合時，原文寫的結果；沒寫就沒有。

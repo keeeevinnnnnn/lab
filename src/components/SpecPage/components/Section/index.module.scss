@@ -244,32 +244,47 @@
     // 參照
     .specSection-ref {
       display: inline-block;
-      padding: 0 8px;
+      padding: 0;
       margin-inline: 6px 0;
       font: inherit;
       font-size: 12px;
       font-weight: var(--ui-label-weight);
       line-height: 20px;
-      vertical-align: 1px;
-      color: var(--ui-text);
+      color: var(--ui-link);
       white-space: nowrap;
+      text-decoration: underline transparent;
+      text-underline-offset: 3px;
       cursor: pointer;
       outline: none;
-      background: var(--ui-surface);
-      border: 1px solid var(--ui-line);
-      border-radius: var(--ui-radius-pill);
-      transition: background-color 0.15s ease-out;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+      transition: text-decoration-color 0.15s ease-out;
+
+      // 往那裡去
+      &::after {
+        margin-left: 2px;
+        content: "→";
+      }
 
       &:hover {
-        background: var(--ui-chip);
+        text-decoration-color: currentcolor;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+        outline-offset: 2px;
       }
 
       &--out,
       &--out:hover {
         color: var(--ui-text-3);
+        text-decoration: underline dashed var(--ui-text-3);
         cursor: default;
-        background: transparent;
-        border-style: dashed;
+
+        &::after {
+          content: none;
+        }
       }
     }
 

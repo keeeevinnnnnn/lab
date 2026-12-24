@@ -72,6 +72,55 @@
       color: var(--ui-text-2);
     }
 
+    // 複製全文
+    .specPage-copyText {
+      align-self: flex-start;
+      margin-top: 14px;
+    }
+
+    // 整理的小節
+    .specPage-digests {
+      display: flex;
+      flex-direction: column;
+      padding-left: 62px;
+      margin-top: -4px;
+    }
+
+    .specPage-digest {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding: 4px 8px;
+      margin-left: -8px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      transition:
+        color 0.15s ease-out,
+        background-color 0.15s ease-out;
+
+      &:hover {
+        color: var(--ui-text);
+        background: var(--ui-row-hover);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+
+    .specPage-digestNo {
+      flex: none;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-text-3);
+    }
+
     // 章節清單
     .specPage-chapters {
       display: flex;
@@ -325,6 +374,62 @@
       }
     }
 
+    // 回到剛才
+    .specPage-back {
+      position: sticky;
+      bottom: 24px;
+      z-index: 2;
+      height: 0;
+      margin-top: calc(-1 * var(--ui-chapter-gap));
+      pointer-events: none;
+    }
+
+    .specPage-backBox {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .specPage-backBtn {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      max-width: 100%;
+      height: 40px;
+      padding-inline: 16px 20px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      font-weight: var(--ui-label-weight);
+      color: var(--ui-on-accent);
+      white-space: nowrap;
+      pointer-events: auto;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-ink-bg);
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-ink-shadow);
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+        outline-offset: 2px;
+      }
+    }
+
+    .specPage-backArrow {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      border-bottom: 1.5px solid currentcolor;
+      border-left: 1.5px solid currentcolor;
+      transform: rotate(45deg);
+    }
+
     // 決定了幾題
     .specPage-answersCount {
       font-size: var(--ui-body-size);
@@ -420,17 +525,45 @@
       color: var(--ui-text-2);
       cursor: pointer;
       outline: none;
-      background: var(--ui-chip);
-      border: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
       border-radius: var(--ui-radius-pill);
-      transition: color 0.16s ease-out;
+      transition:
+        color 0.16s ease-out,
+        border-color 0.16s ease-out;
 
-      &:hover {
+      &:hover,
+      &--away {
         color: var(--ui-text);
+        border-color: var(--ui-text-3);
       }
 
       &:focus-visible {
         outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+
+    // 出處的方向
+    .specPage-sourceArrow {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-inline: 2px 3px;
+      border-top: 1.5px solid currentcolor;
+      border-right: 1.5px solid currentcolor;
+      transform: rotate(-135deg);
+
+      // 出處還在眼前
+      &--seen {
+        display: none;
+      }
+
+      &--up {
+        transform: translateY(2px) rotate(-45deg);
+      }
+
+      &--down {
+        transform: translateY(-2px) rotate(135deg);
       }
     }
 
@@ -458,33 +591,6 @@
       margin-top: 8px;
       font-size: var(--ui-label-size);
       color: var(--ui-text-2);
-    }
-
-    // 過期提示
-    .specPage-stale {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      align-items: center;
-      padding: 8px 8px 8px 12px;
-      margin-top: 10px;
-      background: var(--ui-stale-bg);
-      border-radius: 12px;
-    }
-
-    .specPage-staleText {
-      flex: 1 1 200px;
-      font-size: var(--ui-label-size);
-      color: var(--ui-stale-text);
-    }
-
-    // 示意畫面的外層
-    .specPage-screen {
-      transition: opacity 0.2s ease-out;
-
-      &--stale {
-        opacity: 0.55;
-      }
     }
 
     // 回到起始畫面

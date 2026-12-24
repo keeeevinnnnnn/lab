@@ -38,9 +38,16 @@
   // 規格書不能按的控制項淡到多少
   --ui-off-opacity: 0.4;
 
-  // 規格書右欄的過期提示
+  // 規格書「原文寫到這裡」的琥珀底與字
   --ui-stale-bg: rgb(255 185 56 / 18%);
   --ui-stale-text: #6b3d00;
+
+  // 規格書內文的參照連結
+  --ui-link: #2a4bb8;
+
+  // 示意畫面上圈住重點的框與外圈
+  --ui-mark-line: #2f6bff;
+  --ui-mark-halo: rgb(47 107 255 / 16%);
 
   // 示意畫面上可以點的鈕
   --ui-tap-fill: rgb(112 92 255 / 9%);
@@ -452,6 +459,9 @@
   --ui-off-opacity: 0.6;
   --ui-stale-bg: rgb(255 185 56 / 14%);
   --ui-stale-text: #ffd98a;
+  --ui-link: #a9bdff;
+  --ui-mark-line: #4d83ff;
+  --ui-mark-halo: rgb(77 131 255 / 30%);
 
   // 「回到起始畫面」鈕：靛藍玻璃加一圈光
   --ui-reset-bg: linear-gradient(

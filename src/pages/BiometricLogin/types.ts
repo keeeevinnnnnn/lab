@@ -76,6 +76,8 @@ export type BiometricLoginState = {
   taps?: Record<string, BiometricLoginSceneKey | null>
   /** 蓋在畫面上的那一層是誰跳的，有疑問的才標 */
   by?: SpecLayer
+  /** 這張畫面在講本期新增的項目，手機框外標出是哪幾列 */
+  isNewMarked?: boolean
   /** 這個畫面在示意什麼 */
   caption: string
 }

@@ -14,6 +14,11 @@ const WRITTEN: SpecSection<BiometricLoginPickKey>[] = [
 /** 每一張畫面第一次出現在哪個小節 */
 const SOURCES = getSpecSceneSources(WRITTEN)
 
+/** 某一張畫面在哪個小節：有些只以「情境:種類」的寫法出現過 */
+const getSourceNo = (scene: string) =>
+  SOURCES.get(scene) ??
+  [...SOURCES].find(([key]) => key.startsWith(`${scene}:`))?.[1]
+
 /**
  * 兩張總表，放在第 1 章最後。
  * 內容不是手寫的：提示從示意畫面的資料取，數字從各章的文字找，
@@ -22,11 +27,12 @@ const SOURCES = getSpecSceneSources(WRITTEN)
 const SUMMARY_ITEMS: SpecItem<BiometricLoginPickKey>[] = [
   {
     no: "1.6",
-    title: "全部的彈窗提示",
+    title: "彈窗提示一覽",
+    isDigest: true,
     blocks: [
       {
         type: "text",
-        text: "原文沒有這一節：把各章畫面上的彈窗提示列在一起，以指紋版為準。按鈕欄寫「原文沒畫」的，是原文只有文字、沒有畫面。",
+        text: "原文沒有這一節：把示意畫面上有的彈窗提示列在一起，以指紋版為準；沒做成畫面的提示不在這裡。按鈕欄寫「原文沒畫」的，是原文只有文字、沒有畫面。文案有疑問的整理在第 11 章，從[[11.2]]開始。",
       },
       {
         type: "table",
@@ -35,7 +41,7 @@ const SUMMARY_ITEMS: SpecItem<BiometricLoginPickKey>[] = [
           cells: [
             item.text,
             item.buttons.join("、") || "原文沒畫",
-            SOURCES.has(item.scene) ? `[[${SOURCES.get(item.scene)}]]` : "",
+            getSourceNo(item.scene) ? `[[${getSourceNo(item.scene)}]]` : "",
           ],
           scene: `${item.scene}:finger` as const,
         })),
@@ -44,11 +50,12 @@ const SUMMARY_ITEMS: SpecItem<BiometricLoginPickKey>[] = [
   },
   {
     no: "1.7",
-    title: "全部帶數字的規則",
+    title: "帶數字的規則一覽",
+    isDigest: true,
     blocks: [
       {
         type: "text",
-        text: "原文沒有這一節：把各章提到秒數、次數、項數的句子列在一起，句子照各章的寫法。",
+        text: "原文沒有這一節：把各章裡帶「幾秒、幾次、幾項、幾種」的句子列在一起，句子照各章的寫法；數字沒有緊接這幾個單位的句子不在這裡。數字有疑問的整理在第 11 章，從[[11.3]]開始。",
       },
       {
         type: "table",

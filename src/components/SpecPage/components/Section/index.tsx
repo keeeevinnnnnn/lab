@@ -5,7 +5,12 @@ import {
   SPEC_VAR_PATTERN,
 } from "../../constants"
 import { SpecContext, useSpec } from "../../context"
-import type { SpecBlock, SpecPickFrom, SpecSection } from "../../types"
+import type {
+  SpecBlock,
+  SpecJumpFrom,
+  SpecPickFrom,
+  SpecSection,
+} from "../../types"
 import Choice from "../Choice"
 import Compare from "../Compare"
 import History from "../History"
@@ -264,19 +269,24 @@ type ItemScopeProps = {
   children: ReactNode
 }
 
-/** 一個小節的範圍：裡面點了看畫面，會帶上這個小節的編號當出處 */
+/** 一個小節的範圍：裡面點了看畫面或點參照，會帶上這個小節的編號 */
 const ItemScope = ({ no, children }: ItemScopeProps) => {
   const spec = useSpec()
-  const { onPick } = spec
+  const { onPick, onJump } = spec
 
   /** 換畫面，出處是這個小節 */
   const handlePick = useMemoizedFn((scene: string, from?: SpecPickFrom) =>
     onPick(scene, { ...from, no }),
   )
 
+  /** 跳到別的小節，原本在讀的是這個小節 */
+  const handleJump = useMemoizedFn((target: string, from?: SpecJumpFrom) =>
+    onJump(target, { ...from, no }),
+  )
+
   const value = useMemo(
-    () => ({ ...spec, onPick: handlePick }),
-    [spec, handlePick],
+    () => ({ ...spec, onPick: handlePick, onJump: handleJump }),
+    [spec, handlePick, handleJump],
   )
 
   return <SpecContext.Provider value={value}>{children}</SpecContext.Provider>

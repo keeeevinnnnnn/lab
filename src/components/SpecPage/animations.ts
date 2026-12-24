@@ -26,6 +26,42 @@ export const SPEC_NAV_GROUP_FOLD: MotionProps = {
   },
 }
 
+/** 示意畫面上圈住重點的框：從外面收到位 */
+export const SPEC_SCREEN_MARK_FRAME: MotionProps = {
+  initial: { opacity: 0, scale: 1.04 },
+  animate: {
+    opacity: 1,
+    scale: 1,
+    transition: {
+      duration: 0.28,
+      ease: EASE.power3Out,
+      delay: 0.08,
+      opacity: { duration: 0.14, ease: "linear", delay: 0.08 },
+    },
+  },
+}
+
+/** 框旁邊的標籤：框到位才從框後面滑出來 */
+export const SPEC_SCREEN_MARK_TEXT: MotionProps = {
+  initial: { opacity: 0, x: -6 },
+  animate: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.2, ease: EASE.power3Out, delay: 0.24 },
+  },
+}
+
+/** 「回到剛才」鈕：往上浮出來，收掉時原地淡出 */
+export const SPEC_BACK_ENTER: MotionProps = {
+  initial: { opacity: 0, y: 8 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.24, ease: EASE.power3Out },
+  },
+  exit: { opacity: 0, transition: { duration: 0.12, ease: "linear" } },
+}
+
 /** 「回到起始畫面」鈕 hover：整顆微亮 */
 export const SPEC_RESET_HOVER: TargetAndTransition = {
   filter: "brightness(1.14)",

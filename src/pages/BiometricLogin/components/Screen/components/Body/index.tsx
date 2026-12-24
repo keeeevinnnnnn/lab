@@ -64,10 +64,13 @@ const ListPage = memo(({ view }: BodyProps) => (
           </div>
         )}
         {group.rows.map((row) => (
-          <div key={row.label} className="specScreen-row">
+          <div
+            key={row.label}
+            className="specScreen-row"
+            data-new={row.isNew || undefined}
+          >
             <span className="specScreen-rowLabel">{row.label}</span>
             {row.hint && <span className="specScreen-rowHint">{row.hint}</span>}
-            {row.isNew && <span className="specScreen-new">新增</span>}
             <span className="specScreen-rowValue">{row.value}</span>
             {row.toggle === undefined ? (
               <i className="specScreen-arrow" />

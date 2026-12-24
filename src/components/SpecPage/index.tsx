@@ -1,11 +1,16 @@
-import { SPEC_NAV_GROUP_FOLD, SPEC_NAV_MOVE } from "./animations"
+import {
+  SPEC_BACK_ENTER,
+  SPEC_NAV_GROUP_FOLD,
+  SPEC_NAV_MOVE,
+} from "./animations"
+import CopyText from "./components/CopyText"
+import NavChapter from "./components/NavChapter"
 import SceneBar from "./components/SceneBar"
 import Section from "./components/Section"
 import {
   applySpecTheme,
   clearSpecTheme,
   formatSpecAnswers,
-  getSpecChapterEntry,
   getSpecChoices,
   getSpecLocalRefs,
   getSpecNavParts,
@@ -29,6 +34,8 @@ import type {
   SpecSection,
   SpecTheme,
 } from "./types"
+import useSpecItemSeen from "./useSpecItemSeen"
+import useSpecJump from "./useSpecJump"
 import LangToggle from "@/components/LangToggle"
 import MotionButton from "@/components/MotionButton"
 import Spotlight from "@/components/Spotlight"
@@ -112,6 +119,19 @@ const SpecPage = <Scene extends string>({
   const jumpingRef = useRef(false)
   /** 章節導覽的選中底 */
   const layoutId = useId()
+  /** 每一張畫面第一次出現在哪個小節 */
+  const sceneSources = useMemo(() => getSpecSceneSources(sections), [sections])
+  /** 右側不是進頁面時的那張畫面，而且知道是從哪裡點的 */
+  const shownOrigin =
+    sceneKey !== null && sceneKey !== defaultScene ? origin : null
+  /** 這張畫面的出處 */
+  const source = getSpecSource(sections, shownOrigin?.no)
+  /** 出處那一節現在在哪 */
+  const sourceSide = useSpecItemSeen(mainRef, source?.no)
+  /** 參照跳轉：跳過去 & 回到剛才 */
+  const { back, onJump, onBack } = useSpecJump(mainRef)
+  /** 跳過來之前在讀的小節 */
+  const backSource = getSpecSource(sections, back?.no)
 
   useTimeout(() => setCopyResult(""), copyResult ? 1500 : undefined)
 
@@ -189,25 +209,18 @@ const SpecPage = <Scene extends string>({
   /** 要讀者決定的題數 */
   const choiceCount = useMemo(() => getSpecChoices(sections).length, [sections])
   const answeredCount = Object.keys(answers).length
-  /** 每一張畫面第一次出現在哪個小節 */
-  const sceneSources = useMemo(() => getSpecSceneSources(sections), [sections])
-  /** 右側不是進頁面時的那張畫面，而且知道是從哪裡點的 */
-  const shownOrigin =
-    sceneKey !== null && sceneKey !== defaultScene ? origin : null
-  /** 這張畫面的出處 */
-  const source = getSpecSource(sections, shownOrigin?.no)
-  /** 出處不在讀到的這一章 */
-  const isStale = source !== null && source.chapterNo !== activeNo
-  /** 讀到的那一章可以直接看的第一張畫面 */
-  const entry = isStale ? getSpecChapterEntry(sections, activeNo) : null
 
   /** 點了帶畫面的規則或示意畫面上的鈕 → 切到那個情境，記下從哪裡點的 */
   const handlePick = useMemoizedFn((value: string, from?: SpecPickFrom) => {
     const scene = scenes.find((item) => item.value === value)
     if (!scene) return
     onPick(scene.value)
+    // 從示意畫面上的鈕點來的 → 出處還是原本那一節
+    const tapNo = from?.tap ? shownOrigin?.no : undefined
     setOrigin(
-      from ? { no: from.no ?? sceneSources.get(value), tap: from.tap } : null,
+      from
+        ? { no: from.no ?? tapNo ?? sceneSources.get(value), tap: from.tap }
+        : null,
     )
   })
 
@@ -256,17 +269,6 @@ const SpecPage = <Scene extends string>({
     })
   })
 
-  /** 點參照 → 跳到那個小節，收著的先展開 */
-  const handleJumpItem = useMemoizedFn((no: string) => {
-    const target = mainRef.current?.querySelector<HTMLElement>(
-      `[data-item="${no}"]`,
-    )
-    if (!target) return
-    const folded = target.closest("details")
-    if (folded) folded.open = true
-    target.scrollIntoView({ block: "center", behavior: "smooth" })
-  })
-
   /** 選某一題的選項，再點一次取消 */
   const handleAnswer = useMemoizedFn((id: string, value: string) =>
     setAnswers((prev) => {
@@ -292,27 +294,18 @@ const SpecPage = <Scene extends string>({
     () => ({
       sceneKey,
       onPick: handlePick,
-      onJump: handleJumpItem,
+      onJump,
       localRefs,
       samples: samples ?? {},
       answers,
       onAnswer: handleAnswer,
     }),
-    [
-      sceneKey,
-      handlePick,
-      handleJumpItem,
-      localRefs,
-      samples,
-      answers,
-      handleAnswer,
-    ],
+    [sceneKey, handlePick, onJump, localRefs, samples, answers, handleAnswer],
   )
 
   /** 導覽裡的一個章節 */
   const renderChapter = (section: SpecSection<Scene>) => (
     <MotionButton
-      key={section.no}
       className={clsx(
         "specPage-chapter",
         section.no === activeNo && "specPage-chapter--active",
@@ -361,12 +354,17 @@ const SpecPage = <Scene extends string>({
         </div>
         <h1 className="specPage-title">{title}</h1>
         <p className="specPage-lead">{lead}</p>
+        <CopyText title={title} sections={sections} />
 
         {/* 章節：不進分類的直接列，進分類的收在分類底下 */}
         <div className="specPage-chapters">
           {navParts.map((part) => {
             const { group } = part
-            const chapters = part.sections.map(renderChapter)
+            const chapters = part.sections.map((section) => (
+              <NavChapter key={section.no} section={section} onJump={onJump}>
+                {renderChapter(section)}
+              </NavChapter>
+            ))
             if (!group) return chapters
             const isOpen = openGroups.includes(group)
             const isCurrent = part.sections.some(
@@ -437,6 +435,26 @@ const SpecPage = <Scene extends string>({
             </MotionButton>
           </div>
         )}
+
+        {/* 回到剛才：點參照跳過來之後才有 */}
+        <div className="specPage-back">
+          <AnimatePresence>
+            {back && (
+              <motion.div
+                key="back"
+                className="specPage-backBox"
+                {...SPEC_BACK_ENTER}
+              >
+                <MotionButton className="specPage-backBtn" onClick={onBack}>
+                  <i className="specPage-backArrow" />
+                  {backSource
+                    ? `回到 ${backSource.no} ${backSource.title}`
+                    : "回到剛才的位置"}
+                </MotionButton>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </main>
 
       {/* 畫面側邊欄：情境與操作 → 示意畫面 */}
@@ -447,25 +465,16 @@ const SpecPage = <Scene extends string>({
             sceneKey={sceneKey}
             defaultScene={defaultScene}
             source={source}
+            sourceSide={sourceSide}
             tap={shownOrigin?.tap}
-            isStale={isStale}
-            activeNo={activeNo}
-            entry={entry}
             actions={actions}
             onPick={handlePick}
-            onJump={handleJumpItem}
+            onJump={onJump}
           />
 
-          {/* 示意畫面：出處不在讀到的這一章就變淡 */}
+          {/* 示意畫面 */}
           <SpecContext.Provider value={context}>
-            <div
-              className={clsx(
-                "specPage-screen",
-                isStale && "specPage-screen--stale",
-              )}
-            >
-              {children}
-            </div>
+            <div className="specPage-screen">{children}</div>
           </SpecContext.Provider>
         </motion.div>
       </motion.aside>

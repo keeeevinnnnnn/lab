@@ -180,9 +180,9 @@ const buildStates = (
 
   // prettier-ignore
   return {
-    setHome: { ...BASE, page: "setting", caption: "我的-設置：新增「認證與綁定」和「安全中心」兩個板塊。" },
-    setBind: { ...BASE, caption: `認證與綁定：新增「指紋ID」和「面容ID」開通入口，這裡看的是${b}。` },
-    setSecurity: { ...BASE, page: "security", caption: "安全中心：新增「登錄設置」和「支付設置」，其餘層級調整，邏輯未改。" },
+    setHome: { ...BASE, page: "setting", isNewMarked: true, caption: "我的-設置：新增「認證與綁定」和「安全中心」兩個板塊。" },
+    setBind: { ...BASE, isNewMarked: true, caption: `認證與綁定：新增「指紋ID」和「面容ID」開通入口，這裡看的是${b}。` },
+    setSecurity: { ...BASE, page: "security", isNewMarked: true, caption: "安全中心：新增「登錄設置」和「支付設置」，其餘層級調整，邏輯未改。" },
 
     onAsk: { ...BASE, dialog: { text: `當您授權開啟${b}ID後，XX將同步為您開通${b}登錄和支付功能。`, buttons: ["暫不開啟", "立即開啟"] }, taps: { 暫不開啟: "setBind", 立即開啟: "onVerify" }, caption: `打開${b}ID 的開關：先問要不要開啟。` },
     onUnsupported: { ...BASE, dialog: { text: `抱歉，由於您的設備不支持${b}識別功能，無法開啟${b}ID。`, buttons: ["確定"] }, caption: `設備不支持${b}：提示後留在認證與綁定。` },
@@ -299,7 +299,8 @@ export const getBiometricLoginNumbers = (
           .flatMap((raw) => {
             const line = raw.replace(/\[\[[\d.]+\]\]/g, "").replace(/^· /, "")
             const found = line.match(NUMBER_PATTERN)
-            if (!found || seen.has(line)) return []
+            // 太短的是表格的列名，不是一句規則
+            if (!found || line.length < 8 || seen.has(line)) return []
             seen.add(line)
             return { no: item.no, numbers: [...new Set(found)], line }
           }),

@@ -81,12 +81,20 @@ export type SpecSource = {
   chapterNo: string
 }
 
-/** 讀到的那一章可以直接看的第一張畫面 */
-export type SpecChapterEntry = {
-  chapterNo: string
-  scene: string
-  /** 這張畫面所在的小節 */
-  no: string
+/**
+ * 出處那一節現在在哪：
+ * seen → 還看得到
+ * up → 捲到上面去了
+ * down → 在下面還沒捲到
+ */
+export type SpecItemSide = "seen" | "up" | "down"
+
+/** 點參照跳走之前，讀者原本在哪 */
+export type SpecJumpFrom = {
+  /** 原本在讀的小節 */
+  no?: string
+  /** 點的那顆參照所在的列或小節，回來時標出來 */
+  el?: Element | null
 }
 
 /** 一題的一個選項 */
@@ -204,6 +212,8 @@ export type SpecItem<Scene extends string = string> = {
   title: string
   /** 已上線、本期不變動 */
   isLegacy?: boolean
+  /** 我們整理的、原文沒有的一節：導覽列出入口，複製全文時標明不是原文 */
+  isDigest?: boolean
   blocks: SpecBlock<Scene>[]
 }
 
@@ -249,8 +259,8 @@ export type SpecContextValue = {
   sceneKey: string | null
   /** 點了帶畫面的規則 → 畫面換成那個情境，順便記下從哪裡點的 */
   onPick: (scene: string, from?: SpecPickFrom) => void
-  /** 點參照 → 跳到那個小節 */
-  onJump: (no: string) => void
+  /** 點參照 → 跳到那個小節，順便記下原本在哪 */
+  onJump: (no: string, from?: SpecJumpFrom) => void
   /** 這一頁有的小節編號 */
   localRefs: Set<string>
   /** 狀態圖例的樣本 */

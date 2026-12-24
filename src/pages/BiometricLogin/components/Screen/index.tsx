@@ -6,6 +6,7 @@ import {
 import type { BiometricLoginKind, BiometricLoginState } from "../../types"
 import AdminLog from "./components/AdminLog"
 import Body from "./components/Body"
+import NewMark from "./components/NewMark"
 import styles from "./index.module.scss"
 import {
   SPEC_SCREEN_CAPTION_SWAP,
@@ -20,7 +21,7 @@ import LayerTag from "@/components/SpecPage/components/LayerTag"
 import Tap from "@/components/SpecPage/components/Tap"
 import clsx from "clsx"
 import { AnimatePresence, motion } from "framer-motion"
-import { memo, useMemo } from "react"
+import { memo, useMemo, useRef } from "react"
 
 type ScreenProps = {
   /** 示意畫面的狀態 */
@@ -34,9 +35,11 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
   /** 整個畫面要顯示什麼 */
   const view = useMemo(() => getBiometricLoginView(state, kind), [state, kind])
   const { dialog, sheet } = view
+  /** 整個示意畫面，框外的標示相對它定位 */
+  const boxRef = useRef<HTMLDivElement>(null)
 
   return (
-    <div className={styles.specScreen}>
+    <div ref={boxRef} className={styles.specScreen}>
       {/* 這個畫面在示意什麼 */}
       <div className="specScreen-captionBox">
         <AnimatePresence mode="wait" initial={false}>
@@ -204,6 +207,11 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
             )}
           </AnimatePresence>
         </div>
+      )}
+
+      {/* 本期新增的是哪幾列，畫在手機框外 */}
+      {view.isNewMarked && (
+        <NewMark boxRef={boxRef} sceneId={`${view.page}-${view.kind}`} />
       )}
 
       {/* 按了確定之後去哪：視窗不夠高時貼在底部 */}

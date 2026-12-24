@@ -44,9 +44,9 @@
     .specSteps-bg {
       position: absolute;
       inset: 0;
-      background: var(--ui-demo-bg);
+      background: var(--ui-select-bg);
       border-radius: inherit;
-      box-shadow: var(--ui-demo-shadow);
+      box-shadow: var(--ui-select-shadow);
     }
 
     // 第幾步
@@ -73,7 +73,7 @@
       flex-direction: column;
       gap: 8px;
       padding: 14px 16px;
-      background: var(--ui-bg);
+      background: var(--ui-well);
       border-radius: var(--ui-radius-stage);
     }
 

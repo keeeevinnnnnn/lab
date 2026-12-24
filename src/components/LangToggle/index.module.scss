@@ -1,0 +1,71 @@
+// 繁簡切換
+.langToggle {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 36px;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  background: var(--ui-chip);
+  border: 1px solid var(--ui-line);
+  border-radius: 999px;
+
+  // 簡體：撥片在右邊
+  &.cn {
+    :global {
+      .langToggle-thumb {
+        transform: translateX(32px);
+      }
+
+      .langToggle-text--cn {
+        color: var(--ui-text);
+      }
+    }
+  }
+
+  &.tw {
+    :global {
+      .langToggle-text--tw {
+        color: var(--ui-text);
+      }
+    }
+  }
+
+  :global {
+    // 撥片
+    .langToggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 30px;
+      height: 30px;
+      background: var(--ui-select-bg);
+      border-radius: 50%;
+      box-shadow: var(--ui-select-shadow);
+      transition: transform 0.32s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    // 兩個字
+    .langToggle-text {
+      position: absolute;
+      top: 0;
+      width: 30px;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      line-height: 34px;
+      color: var(--ui-text-3);
+      text-align: center;
+      transition: color 0.2s ease-out;
+
+      &--tw {
+        left: 2px;
+      }
+
+      &--cn {
+        left: 34px;
+      }
+    }
+  }
+}

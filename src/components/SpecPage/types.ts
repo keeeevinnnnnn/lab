@@ -145,10 +145,33 @@ export type SpecSection<Scene extends string = string> = {
   summary: string
   /** 這一章整章要對方回覆 → 外框換成琥珀 */
   tone?: "ask"
+  /** 導覽裡歸到哪個分類（前端、後端），沒寫就不進分類 */
+  group?: string
   items: SpecItem<Scene>[]
 }
 
+/** 導覽的一段：同一個分類連著的幾章，或不進分類的幾章 */
+export type SpecNavPart<Scene extends string = string> = {
+  /** 分類名稱，沒有就是不進分類 */
+  group?: string
+  sections: SpecSection<Scene>[]
+}
+
 /** 規格內容各處共用的狀態與操作 */
+/**
+ * 規格書的主題：
+ * light → 淺色（預設）
+ * dark → 深色
+ **/
+export type SpecTheme = "light" | "dark"
+
+/**
+ * 規格書的文字：
+ * tw → 繁體（預設）
+ * cn → 簡體
+ **/
+export type SpecLang = "tw" | "cn"
+
 export type SpecContextValue = {
   /** 右側畫面目前的情境，手動操作過就是 null */
   sceneKey: string | null

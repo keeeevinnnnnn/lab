@@ -1,22 +1,31 @@
 import { THEME_TOGGLE_HOVER, THEME_TOGGLE_TAP } from "./animations"
 import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
-import useLabTheme from "@/hooks/useLabTheme"
 import clsx from "clsx"
 import { memo } from "react"
 
-/** 深淺切換：太陽是淺色、月亮是深色，撥片停在目前那一邊 */
-const ThemeToggle = memo(() => {
-  /** 目前的主題與切換 */
-  const { theme, toggleTheme } = useLabTheme()
+type ThemeToggleProps = {
+  /** 目前的主題 */
+  theme: "dark" | "light"
+  /** 換成另一個主題 */
+  onToggle: () => void
+  /**
+   * 配色跟哪一種頁面：
+   * lab → 樣品頁
+   * shell → 霧白墨藍外殼（規格書）
+   **/
+  skin?: "lab" | "shell"
+}
 
-  return (
+/** 深淺切換：太陽是淺色、月亮是深色，撥片停在目前那一邊 */
+const ThemeToggle = memo(
+  ({ theme, onToggle, skin = "lab" }: ThemeToggleProps) => (
     <MotionButton
-      className={clsx(styles.themeToggle, styles[theme])}
+      className={clsx(styles.themeToggle, styles[skin], styles[theme])}
       aria-label={theme === "dark" ? "換成淺色" : "換成深色"}
       whileHover={THEME_TOGGLE_HOVER}
       whileTap={THEME_TOGGLE_TAP}
-      onClick={toggleTheme}
+      onClick={onToggle}
     >
       {/* 撥片 */}
       <span className="themeToggle-thumb" />
@@ -36,7 +45,7 @@ const ThemeToggle = memo(() => {
         <path d="M13.4 9.6A5.6 5.6 0 0 1 6.4 2.6a5.6 5.6 0 1 0 7 7z" />
       </svg>
     </MotionButton>
-  )
-})
+  ),
+)
 
 export default ThemeToggle

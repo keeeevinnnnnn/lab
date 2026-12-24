@@ -10,6 +10,17 @@
   color: var(--ui-text);
   background: var(--ui-page-bg);
 
+  // 示意手機放大幾倍：跟著視窗寬度分三階
+  --spec-screen-scale: 1;
+
+  @media (width >= 1400px) {
+    --spec-screen-scale: 1.13;
+  }
+
+  @media (width >= 1700px) {
+    --spec-screen-scale: 1.25;
+  }
+
   :global {
     // 章節導覽
     .specPage-nav {
@@ -19,6 +30,21 @@
       padding-block: 36px 28px;
       padding-inline: 28px 12px;
       overflow-y: auto;
+    }
+
+    // 小字與深淺切換
+    .specPage-navTop {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 12px;
+    }
+
+    // 繁簡與深淺
+    .specPage-navToggles {
+      display: flex;
+      gap: 8px;
     }
 
     // 標題上方小字
@@ -54,6 +80,143 @@
       margin-block: 24px 20px;
     }
 
+    // 一個分類
+    .specPage-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    // 分類名稱那一列
+    .specPage-groupHead {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: calc(100% + 12px);
+      padding-block: 9px;
+      padding-right: 12px;
+      padding-left: 0;
+      margin-top: 12px;
+      margin-left: -12px;
+      font: inherit;
+      color: var(--ui-text);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+
+      // 滑過的淡底
+      &::before {
+        position: absolute;
+        inset: 0 0 0 12px;
+        content: "";
+        background: var(--ui-chip);
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.16s ease-out;
+      }
+
+      &:hover::before {
+        opacity: 0.7;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+
+      &:hover .specPage-groupName,
+      &--open .specPage-groupName,
+      &--here .specPage-groupName {
+        opacity: 1;
+      }
+
+      &--open .specPage-groupArrow {
+        transform: rotate(135deg);
+      }
+
+      &--open .specPage-groupRange {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      // 正在讀的章收在裡面
+      &--here .specPage-groupRange {
+        color: var(--ui-on-accent);
+        background: var(--ui-ink-bg);
+      }
+    }
+
+    // 箭頭
+    .specPage-groupArrow {
+      position: relative;
+      flex: none;
+      width: 6px;
+      height: 6px;
+      margin-inline: 1px 17px;
+      border-top: 1.5px solid var(--ui-text-2);
+      border-right: 1.5px solid var(--ui-text-2);
+      transform: rotate(45deg);
+      transition: transform 0.24s ease-out;
+    }
+
+    .specPage-groupName {
+      position: relative;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      opacity: 0.7;
+      transition: opacity 0.18s ease-out;
+    }
+
+    // 章號範圍
+    .specPage-groupRange {
+      position: relative;
+      padding: 2px 7px;
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-text-3);
+      letter-spacing: 0.02em;
+      border-radius: var(--ui-radius-pill);
+      transition:
+        opacity 0.2s ease-out,
+        transform 0.2s ease-out;
+    }
+
+    // 收合的框，左右外擴留給選中底的陰影
+    .specPage-groupFold {
+      margin-inline: -12px;
+      overflow: hidden;
+    }
+
+    .specPage-groupBody {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 12px 8px;
+
+      // 軌道
+      &::before {
+        position: absolute;
+        top: 0;
+        bottom: 10px;
+        left: 3px;
+        width: 2px;
+        content: "";
+        background: var(--ui-control);
+        border-radius: 2px;
+        transition: background-color 0.2s ease-out;
+      }
+    }
+
+    // 正在讀的章在這一類
+    .specPage-group--current .specPage-groupBody::before {
+      background: var(--ui-text-3);
+    }
+
     // 一個章節
     .specPage-chapter {
       position: relative;
@@ -79,9 +242,9 @@
     .specPage-chapterBg {
       position: absolute;
       inset: 0;
-      background: var(--ui-demo-bg);
+      background: var(--ui-select-bg);
       border-radius: inherit;
-      box-shadow: var(--ui-demo-shadow);
+      box-shadow: var(--ui-select-shadow);
     }
 
     // 章節編號
@@ -177,7 +340,7 @@
     // 側邊欄：貼右、上下頂滿
     .specPage-sidebar {
       position: relative;
-      width: min(var(--ui-sidebar-width), 38vw);
+      width: var(--ui-spec-sidebar-width);
       min-width: 0;
       height: 100%;
       background: var(--ui-sidebar-bg);
@@ -216,7 +379,7 @@
       margin-bottom: 16px;
       background: color-mix(
         in srgb,
-        #f4f6f9 var(--ui-glass-opacity),
+        var(--ui-sidebar-top) var(--ui-glass-opacity),
         transparent
       );
       border-bottom: 1px solid var(--ui-glass-line);
@@ -248,7 +411,7 @@
 
     // 回到起始畫面
     .specPage-reset {
-      padding: 3px 12px;
+      padding: 5px 14px;
       font: inherit;
       font-size: var(--ui-label-size);
       font-weight: var(--ui-label-weight);
@@ -256,9 +419,10 @@
       pointer-events: none;
       cursor: pointer;
       outline: none;
-      background: var(--ui-surface);
-      border: 1px solid var(--ui-line);
+      background: var(--ui-reset-bg);
+      border: 1px solid var(--ui-reset-line);
       border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-reset-shadow);
       opacity: 0;
       transition: opacity 0.2s ease-out;
 
@@ -295,17 +459,17 @@
 
       &--off {
         pointer-events: none;
-        opacity: 0.4;
+        opacity: var(--ui-off-opacity);
       }
     }
 
     // 分段的一格
     .specPage-segItem {
       position: relative;
-      height: 26px;
-      padding-inline: 16px;
+      height: 32px;
+      padding-inline: 22px;
       font: inherit;
-      font-size: var(--ui-label-size);
+      font-size: var(--ui-body-size);
       color: var(--ui-text-2);
       white-space: nowrap;
       cursor: pointer;
@@ -325,9 +489,9 @@
     .specPage-segBg {
       position: absolute;
       inset: 0;
-      background: var(--ui-demo-bg);
+      background: var(--ui-select-bg);
       border-radius: inherit;
-      box-shadow: var(--ui-demo-shadow);
+      box-shadow: var(--ui-select-shadow);
     }
 
     .specPage-segLabel {

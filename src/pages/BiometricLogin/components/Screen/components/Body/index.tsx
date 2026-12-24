@@ -264,6 +264,7 @@ const PAGES: Record<BiometricLoginPage, ComponentType<BodyProps> | null> = {
   home: BlankPage,
   trade: BlankPage,
   admin: null,
+  log: null,
 }
 
 /** 手機裡那一頁的內容 */

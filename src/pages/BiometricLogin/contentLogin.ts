@@ -5,6 +5,7 @@ import type { SpecSection } from "@/components/SpecPage/types"
 export const BIOMETRIC_LOGIN_LOGIN: SpecSection<BiometricLoginPickKey>[] = [
   {
     no: "6",
+    group: "前端",
     title: "註冊成功和登錄成功後的引導",
     change: "首頁彈窗",
     summary:
@@ -48,6 +49,7 @@ export const BIOMETRIC_LOGIN_LOGIN: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "7",
+    group: "前端",
     title: "登錄頁",
     change: "三種登錄方式",
     summary:
@@ -132,6 +134,7 @@ export const BIOMETRIC_LOGIN_LOGIN: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "8",
+    group: "前端",
     title: "指紋或面容資料變更",
     change: "風險提示",
     summary:
@@ -178,6 +181,7 @@ export const BIOMETRIC_LOGIN_LOGIN: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "9",
+    group: "後端",
     title: "管理後台",
     change: "快捷登錄設置",
     summary: "以上設置用於開啟或關閉XXAPP的快捷登錄功能。",
@@ -214,6 +218,7 @@ export const BIOMETRIC_LOGIN_LOGIN: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "10",
+    group: "後端",
     title: "操作日誌",
     change: "同步後台",
     summary: "前端操作同步後台操作日誌；",
@@ -227,7 +232,7 @@ export const BIOMETRIC_LOGIN_LOGIN: SpecSection<BiometricLoginPickKey>[] = [
             head: ["項目", "規則"],
             // prettier-ignore
             rows: [
-              { cells: ["事件描述", "開啟指紋id、關閉指紋id、開啟面容id、關閉面容id、開啟指紋登錄、關閉指紋登錄、開啟面容登錄、關閉面容登錄、開啟指紋支付、關閉指紋支付、開啟面容支付、關閉面容支付、設置登錄優先級、設置支付優先級;以上事項開啟或初始化或用戶操作內容的均需記錄"] },
+              { cells: ["事件描述", "開啟指紋id、關閉指紋id、開啟面容id、關閉面容id、開啟指紋登錄、關閉指紋登錄、開啟面容登錄、關閉面容登錄、開啟指紋支付、關閉指紋支付、開啟面容支付、關閉面容支付、設置登錄優先級、設置支付優先級;以上事項開啟或初始化或用戶操作內容的均需記錄"], scene: "log" },
               { cells: ["日誌記錄時間", "服務開啟操作的時間或初始化值的時間，以及用戶操作的時間；格式yymmdd hhmmss"] },
               { cells: ["操作對象", "用戶XX名(如YH000001)、初始化時為系統賦值；"] },
               { cells: ["狀態", "失敗和成功，事項在操作後值與操作前值比對，更新成功則描述為成功，更新失敗則描述為失敗。"] },

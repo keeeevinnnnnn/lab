@@ -26,6 +26,32 @@ export const BIOMETRIC_LOGIN_KIND_TABS: {
 /** 支付密碼的六格 */
 export const BIOMETRIC_LOGIN_PWD_CELLS = [0, 1, 2, 3, 4, 5]
 
+/** 後台操作日誌示意表格的設計寬度 */
+export const BIOMETRIC_LOGIN_LOG_WIDTH = 900
+
+/** 後台操作日誌的欄名 */
+export const BIOMETRIC_LOGIN_LOG_HEAD = [
+  "事件描述",
+  "日誌記錄時間",
+  "操作對象",
+  "狀態",
+  "設備",
+  "IP",
+]
+
+/** 後台操作日誌的示意資料 */
+// prettier-ignore
+export const BIOMETRIC_LOGIN_LOG_ROWS = [
+  { event: "開啟面容id", time: "261224 101502", target: "系統", isOk: true, device: "—", ip: "—" },
+  { event: "開啟指紋id", time: "261224 101522", target: "YH000001", isOk: true, device: "iPhone 15 Pro", ip: "203.0.113.24（中國，上海）" },
+  { event: "開啟指紋登錄", time: "261224 101540", target: "YH000001", isOk: true, device: "iPhone 15 Pro", ip: "203.0.113.24（中國，上海）" },
+  { event: "設置登錄優先級", time: "261224 101611", target: "YH000001", isOk: true, device: "iPhone 15 Pro", ip: "203.0.113.24（中國，上海）" },
+  { event: "開啟面容支付", time: "261224 113205", target: "YH000002", isOk: false, device: "Galaxy S24", ip: "198.51.100.7（—）" },
+  { event: "開啟面容支付", time: "261224 113248", target: "YH000002", isOk: true, device: "Galaxy S24", ip: "198.51.100.7（—）" },
+  { event: "設置支付優先級", time: "261224 113310", target: "YH000002", isOk: true, device: "Galaxy S24", ip: "198.51.100.7（—）" },
+  { event: "關閉指紋登錄", time: "261224 154733", target: "YH000001", isOk: true, device: "iPhone 15 Pro", ip: "203.0.113.24（中國，上海）" },
+]
+
 /** 手勢密碼的九個點 */
 export const BIOMETRIC_LOGIN_GESTURE_DOTS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 
@@ -86,6 +112,7 @@ const SCENE_LIST: { value: BiometricLoginSceneKey; label: string; isHidden: true
   { value: "chgPay", label: "資料變更：支付", isHidden: true },
   { value: "chgPayAfter", label: "資料變更：切到交易密碼", isHidden: true },
   { value: "admin", label: "管理後台", isHidden: true },
+  { value: "log", label: "操作日誌", isHidden: true },
 ]
 
 /** 可以切過去的畫面：每個情境，加上指定種類的兩版。都從規格內容點過去，不放進欄頭 */
@@ -211,6 +238,7 @@ const buildStates = (
     chgPayAfter: { ...BASE, page: "trade", sheet: "tradePwd", caption: "按確定：關閉彈窗並自動切換至交易密碼支付界面。" },
 
     admin: { ...BASE, page: "admin", caption: "管理後台的快捷登錄設置：指紋與面容各一個開關與一個登錯次數。" },
+    log: { ...BASE, page: "log", caption: "管理後台操作日誌的示意：欄位照 10.1 的六項排。原文沒有這張畫面，表格長相與資料都是示意。" },
   }
 }
 
@@ -244,6 +272,7 @@ const TITLES: Record<BiometricLoginPage, string> = {
   home: "首頁",
   trade: "活動詳情",
   admin: "快捷登錄設置",
+  log: "操作日誌",
 }
 
 /** 設置類頁面的內容，其他頁是空的 */

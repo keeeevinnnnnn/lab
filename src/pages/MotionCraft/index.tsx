@@ -1,5 +1,4 @@
 import { DemoCardMetaContext } from "./components/DemoCard"
-import ThemeToggle from "./components/ThemeToggle"
 import {
   DEMO_CATEGORY_TABS,
   getMotionCraftCardPath,
@@ -19,7 +18,9 @@ import styles from "./index.module.scss"
 import type { DemoCategory } from "./types"
 import MotionButton from "@/components/MotionButton"
 import Spotlight from "@/components/Spotlight"
+import ThemeToggle from "@/components/ThemeToggle"
 import { SHELL_ENTER_LEFT, SHELL_ENTER_MAIN } from "@/constant/shellMotion"
+import useLabTheme from "@/hooks/useLabTheme"
 import { useEventListener, useMemoizedFn, useMount } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
@@ -57,6 +58,8 @@ const MotionCraft = () => {
   const jumpTargetRef = useRef("")
   /** 前往途中沒收到捲動結束時的保底計時 */
   const jumpTimerRef = useRef(0)
+  /** 目前的主題與切換 */
+  const { theme, toggleTheme } = useLabTheme()
 
   /** 當前分類下的 demo，編號照全頁順序 */
   const visibleDemos = useMemo(
@@ -191,7 +194,7 @@ const MotionCraft = () => {
         <h1 className="motionCraft-brand">動效樣品</h1>
         {/* 深淺切換 */}
         <div className="motionCraft-theme">
-          <ThemeToggle />
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
 
         <nav className="motionCraft-filter">

@@ -81,6 +81,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "2",
+    group: "前端",
     title: "設置頁的層級",
     change: "新增兩個板塊",
     summary: "我的-設置底下多兩個板塊，原有的項目搬進去，邏輯未改。",
@@ -105,6 +106,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "3",
+    group: "前端",
     title: "開啟指紋ID／面容ID",
     change: "認證與綁定",
     summary:
@@ -198,6 +200,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "4",
+    group: "前端",
     title: "關閉指紋ID／面容ID",
     change: "認證與綁定",
     summary: "關掉開關要先確認，再輸入支付密碼。",
@@ -229,6 +232,7 @@ export const BIOMETRIC_LOGIN_SETUP: SpecSection<BiometricLoginPickKey>[] = [
   },
   {
     no: "5",
+    group: "前端",
     title: "登錄設置",
     change: "安全中心",
     summary:

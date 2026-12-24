@@ -1,0 +1,76 @@
+// 遮罩
+.fitModalMask {
+  background-color: var(--ui-fit-mask);
+}
+
+// 放大看的畫面
+.fitModal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  padding: 18px 20px 20px;
+  color: var(--ui-text);
+  background: var(--ui-bezel-bg);
+  border: 1px solid transparent;
+  border-radius: 24px;
+  box-shadow: var(--ui-fit-shadow);
+
+  // 頂端亮線
+  &::before {
+    position: absolute;
+    top: -1px;
+    right: 18%;
+    left: 18%;
+    height: 1px;
+    pointer-events: none;
+    content: "";
+    background: var(--ui-fit-glow);
+  }
+
+  :global {
+    .fitModal-head {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .fitModal-close {
+      display: flex;
+      flex: none;
+      gap: 8px;
+      align-items: center;
+      height: 34px;
+      padding-inline: 14px 8px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-reset-bg);
+      border: 1px solid var(--ui-reset-line);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-reset-shadow);
+    }
+
+    // 快捷鍵
+    .fitModal-key {
+      padding: 2px 7px;
+      font-family: var(--ui-font-mono);
+      font-size: 11px;
+      color: var(--ui-text-2);
+      background: var(--ui-well);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    // 內距留給畫面的陰影
+    .fitModal-scroll {
+      min-height: 0;
+      padding: 16px;
+      margin: -16px;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+  }
+}

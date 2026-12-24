@@ -1,22 +1,44 @@
-import { SPEC_NAV_MOVE } from "./animations"
+import {
+  SPEC_NAV_GROUP_FOLD,
+  SPEC_NAV_MOVE,
+  SPEC_RESET_HOVER,
+} from "./animations"
 import Section from "./components/Section"
 import {
+  applySpecTheme,
+  clearSpecTheme,
   formatSpecAnswers,
   getSpecChoices,
   getSpecLocalRefs,
+  getSpecNavParts,
+  getSpecNavRange,
+  readSpecLang,
+  readSpecTheme,
+  saveSpecLang,
+  SPEC_NAV_FOLD_MS,
+  startSpecSimplified,
 } from "./constants"
 import { SpecContext } from "./context"
 import styles from "./index.module.scss"
-import type { SpecContextValue, SpecScene, SpecSection } from "./types"
+import type {
+  SpecContextValue,
+  SpecLang,
+  SpecScene,
+  SpecSection,
+  SpecTheme,
+} from "./types"
+import LangToggle from "@/components/LangToggle"
 import MotionButton from "@/components/MotionButton"
 import Spotlight from "@/components/Spotlight"
+import ThemeToggle from "@/components/ThemeToggle"
 import { SHELL_ENTER_LEFT, SHELL_ENTER_RIGHT } from "@/constant/shellMotion"
 import { useMemoizedFn, useTimeout } from "ahooks"
 import clsx from "clsx"
-import { motion } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import {
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -70,14 +92,57 @@ const SpecPage = <Scene extends string>({
   const [answers, setAnswers] = useState<Record<string, string>>({})
   /** 複製結果，空字串是還沒按或已還原 */
   const [copyResult, setCopyResult] = useState("")
+  /** 目前的主題 */
+  const [theme, setTheme] = useState<SpecTheme>(readSpecTheme)
+  /** 目前的文字是繁體還是簡體 */
+  const [lang, setLang] = useState<SpecLang>(readSpecLang)
+  /** 導覽裡打開的分類，進頁面只開第一個 */
+  const [openGroups, setOpenGroups] = useState(() =>
+    sections.flatMap((section) => section.group ?? []).slice(0, 1),
+  )
   /** 規格內容的捲動區 */
   const mainRef = useRef<HTMLElement>(null)
+  /** 章節導覽 */
+  const navRef = useRef<HTMLElement>(null)
   /** 點了章節之後，讀者還沒自己捲動 */
   const jumpingRef = useRef(false)
   /** 章節導覽的選中底 */
   const layoutId = useId()
 
   useTimeout(() => setCopyResult(""), copyResult ? 1500 : undefined)
+
+  // 主題掛到 html，離開規格書就拿掉
+  useLayoutEffect(() => {
+    applySpecTheme(theme)
+    return clearSpecTheme
+  }, [theme])
+
+  // 選了簡體 → 載入轉換字典 → 畫面上的字換成簡體；換回繁體或離開就還原
+  useEffect(() => {
+    saveSpecLang(lang)
+    if (lang !== "cn") return
+    let stop: (() => void) | undefined
+    let isCancelled = false
+    import("opencc-js/t2cn").then(({ Converter }) => {
+      if (isCancelled) return
+      stop = startSpecSimplified(Converter({ from: "tw", to: "cn" }))
+    })
+    return () => {
+      isCancelled = true
+      stop?.()
+    }
+  }, [lang])
+
+  // 選中的章換了 → 導覽放不下時把它捲進來，分類剛展開的等展開完再對一次
+  useEffect(() => {
+    const reveal = () =>
+      navRef.current
+        ?.querySelector(".specPage-chapter--active")
+        ?.scrollIntoView({ block: "nearest", behavior: "smooth" })
+    reveal()
+    const timer = window.setTimeout(reveal, SPEC_NAV_FOLD_MS)
+    return () => window.clearTimeout(timer)
+  }, [activeNo])
 
   useEffect(() => {
     const main = mainRef.current
@@ -94,7 +159,7 @@ const SpecPage = <Scene extends string>({
           (el) => el.getBoundingClientRect().top <= line,
         )
         const current = reached[reached.length - 1] ?? chapters[0]
-        setActiveNo(current?.getAttribute("data-no") ?? undefined)
+        handleActivate(current?.getAttribute("data-no") ?? undefined)
       },
       { root: main, rootMargin: "-15% 0px -75% 0px" },
     )
@@ -113,6 +178,8 @@ const SpecPage = <Scene extends string>({
     }
   }, [])
 
+  /** 導覽照分類切成的幾段 */
+  const navParts = useMemo(() => getSpecNavParts(sections), [sections])
   /** 這一頁有的小節編號 */
   const localRefs = useMemo(() => getSpecLocalRefs(sections), [sections])
   /** 要讀者決定的題數 */
@@ -128,6 +195,35 @@ const SpecPage = <Scene extends string>({
     const scene = scenes.find((item) => item.value === value)
     if (scene) onPick(scene.value)
   })
+
+  /** 繁體與簡體互換 */
+  const handleToggleLang = useMemoizedFn(() =>
+    setLang((prev) => (prev === "cn" ? "tw" : "cn")),
+  )
+
+  /** 換成另一個主題 */
+  const handleToggleTheme = useMemoizedFn(() =>
+    setTheme((prev) => (prev === "dark" ? "light" : "dark")),
+  )
+
+  /** 讀到另一章 → 選中它，它的分類收著就打開 */
+  const handleActivate = useMemoizedFn((no: string | undefined) => {
+    if (no === activeNo) return
+    const group = sections.find((section) => section.no === no)?.group
+    setActiveNo(no)
+    if (group && !openGroups.includes(group)) {
+      setOpenGroups((prev) => [...prev, group])
+    }
+  })
+
+  /** 點分類 → 展開或收起 */
+  const handleToggleGroup = useMemoizedFn((group: string) =>
+    setOpenGroups((prev) =>
+      prev.includes(group)
+        ? prev.filter((item) => item !== group)
+        : [...prev, group],
+    ),
+  )
 
   /** 點章節 → 捲到那一章 */
   const handleJump = useMemoizedFn((no: string) => {
@@ -192,47 +288,108 @@ const SpecPage = <Scene extends string>({
     ],
   )
 
+  /** 導覽裡的一個章節 */
+  const renderChapter = (section: SpecSection<Scene>) => (
+    <MotionButton
+      key={section.no}
+      className={clsx(
+        "specPage-chapter",
+        section.no === activeNo && "specPage-chapter--active",
+      )}
+      onClick={() => handleJump(section.no)}
+    >
+      {section.no === activeNo && (
+        <motion.span
+          className="specPage-chapterBg"
+          layoutId={layoutId}
+          layoutDependency={activeNo}
+          transition={SPEC_NAV_MOVE}
+        />
+      )}
+      <Spotlight />
+      <span className="specPage-chapterNo">{section.no}</span>
+      <span className="specPage-chapterText">
+        <span className="specPage-chapterName">{section.title}</span>
+        <span
+          className={clsx(
+            "specPage-chapterChange",
+            section.tone === "ask" && "specPage-chapterChange--ask",
+          )}
+        >
+          {section.change}
+        </span>
+      </span>
+    </MotionButton>
+  )
+
   return (
     <div className={styles.specPage}>
       {/* 章節導覽：標題 → 章節 */}
-      <motion.nav className="specPage-nav" {...SHELL_ENTER_LEFT}>
-        <span className="specPage-kicker">{kicker}</span>
+      <motion.nav ref={navRef} className="specPage-nav" {...SHELL_ENTER_LEFT}>
+        {/* 小字 & 繁簡、深淺切換 */}
+        <div className="specPage-navTop">
+          <span className="specPage-kicker">{kicker}</span>
+          <div className="specPage-navToggles">
+            <LangToggle lang={lang} onToggle={handleToggleLang} />
+            <ThemeToggle
+              theme={theme}
+              skin="shell"
+              onToggle={handleToggleTheme}
+            />
+          </div>
+        </div>
         <h1 className="specPage-title">{title}</h1>
         <p className="specPage-lead">{lead}</p>
 
+        {/* 章節：不進分類的直接列，進分類的收在分類底下 */}
         <div className="specPage-chapters">
-          {sections.map((section) => (
-            <MotionButton
-              key={section.no}
-              className={clsx(
-                "specPage-chapter",
-                section.no === activeNo && "specPage-chapter--active",
-              )}
-              onClick={() => handleJump(section.no)}
-            >
-              {section.no === activeNo && (
-                <motion.span
-                  className="specPage-chapterBg"
-                  layoutId={layoutId}
-                  layoutDependency={activeNo}
-                  transition={SPEC_NAV_MOVE}
-                />
-              )}
-              <Spotlight />
-              <span className="specPage-chapterNo">{section.no}</span>
-              <span className="specPage-chapterText">
-                <span className="specPage-chapterName">{section.title}</span>
-                <span
+          {navParts.map((part) => {
+            const { group } = part
+            const chapters = part.sections.map(renderChapter)
+            if (!group) return chapters
+            const isOpen = openGroups.includes(group)
+            const isCurrent = part.sections.some(
+              (section) => section.no === activeNo,
+            )
+
+            return (
+              <div
+                key={group}
+                className={clsx(
+                  "specPage-group",
+                  isCurrent && "specPage-group--current",
+                )}
+              >
+                {/* 分類名稱 & 章號範圍 */}
+                <MotionButton
                   className={clsx(
-                    "specPage-chapterChange",
-                    section.tone === "ask" && "specPage-chapterChange--ask",
+                    "specPage-groupHead",
+                    isOpen && "specPage-groupHead--open",
+                    isCurrent && !isOpen && "specPage-groupHead--here",
                   )}
+                  onClick={() => handleToggleGroup(group)}
                 >
-                  {section.change}
-                </span>
-              </span>
-            </MotionButton>
-          ))}
+                  <i className="specPage-groupArrow" />
+                  <span className="specPage-groupName">{group}</span>
+                  <span className="specPage-groupRange">
+                    {getSpecNavRange(part.sections)}
+                  </span>
+                </MotionButton>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="body"
+                      className="specPage-groupFold"
+                      {...SPEC_NAV_GROUP_FOLD}
+                    >
+                      <div className="specPage-groupBody">{chapters}</div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )
+          })}
         </div>
       </motion.nav>
 
@@ -273,6 +430,7 @@ const SpecPage = <Scene extends string>({
                     "specPage-reset",
                     canReset && "specPage-reset--on",
                   )}
+                  whileHover={SPEC_RESET_HOVER}
                   onClick={() => onPick(defaultScene)}
                 >
                   ↺ 回到起始畫面

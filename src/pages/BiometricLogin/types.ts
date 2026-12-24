@@ -20,9 +20,10 @@ export type BiometricLoginKind = "finger" | "face"
  * home → 登錄後的首頁
  * trade → 交易頁
  * admin → 管理後台的快捷登錄設置
+ * log → 管理後台的操作日誌
  */
 // prettier-ignore
-export type BiometricLoginPage = "setting" | "bind" | "security" | "loginSet" | "verify" | "scan" | "payPwd" | "bioLogin" | "pwdLogin" | "gesture" | "home" | "trade" | "admin"
+export type BiometricLoginPage = "setting" | "bind" | "security" | "loginSet" | "verify" | "scan" | "payPwd" | "bioLogin" | "pwdLogin" | "gesture" | "home" | "trade" | "admin" | "log"
 
 /**
  * 識別進行到哪：
@@ -84,6 +85,7 @@ export type BiometricLoginState = {
  * lg* → 登錄頁
  * chg* → 指紋或面容資料變更
  * admin → 管理後台
+ * log → 後台操作日誌
  */
 export type BiometricLoginSceneKey =
   | "setHome"
@@ -137,6 +139,7 @@ export type BiometricLoginSceneKey =
   | "chgPay"
   | "chgPayAfter"
   | "admin"
+  | "log"
 
 /**
  * 規則連過去的畫面：

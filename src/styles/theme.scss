@@ -23,6 +23,40 @@
   // demo 展示區的底：demo 是照白底設計的，維持白
   --ui-demo-bg: #fff;
 
+  // 規格書的內容面板、選中底、面板裡的凹槽、表格列滑過、側邊欄欄頭；深色版各有自己的值
+  --ui-panel-bg: #fff;
+  --ui-panel-shadow: var(--ui-demo-shadow);
+  --ui-select-bg: #fff;
+  --ui-select-shadow: var(--ui-demo-shadow);
+  --ui-well: var(--ui-bg);
+  --ui-row-hover: var(--ui-bg);
+  --ui-sidebar-top: #f4f6f9;
+
+  // 規格書的側邊欄寬度：跟著視窗變寬，448 到 800
+  --ui-spec-sidebar-width: clamp(448px, calc(62vw - 372px), 800px);
+
+  // 規格書不能按的控制項淡到多少
+  --ui-off-opacity: 0.4;
+
+  // 規格書「回到起始畫面」鈕
+  --ui-reset-bg: linear-gradient(180deg, #fff, #e9edf7);
+  --ui-reset-line: rgb(51 72 127 / 26%);
+  --ui-reset-shadow:
+    inset 0 1px 0 #fff, 0 0 0 4px rgb(51 72 127 / 6%),
+    0 8px 18px -8px rgb(13 27 58 / 45%);
+
+  // 規格書放大看的彈窗：遮罩、外圈光、頂端亮線
+  --ui-fit-mask: #0d1b3a;
+  --ui-fit-shadow:
+    0 0 0 1px rgb(51 72 127 / 14%), 0 0 0 6px rgb(255 255 255 / 38%),
+    0 40px 90px -30px rgb(13 27 58 / 65%);
+  --ui-fit-glow: linear-gradient(
+    90deg,
+    transparent,
+    rgb(51 72 127 / 55%),
+    transparent
+  );
+
   // 等寬字
   --ui-font-mono: ui-monospace, "SF Mono", menlo, monospace;
 
@@ -296,4 +330,172 @@
   --ui-lab-rail-shadow:
     inset 0 1px 0 #fff, 0 0 0 1px rgb(10 18 34 / 5%),
     0 1px 2px rgb(10 18 34 / 5%), 0 18px 40px -18px rgb(13 27 58 / 34%);
+}
+
+// 規格書：深色版，html 掛 data-spec-theme="dark" 時整組換掉；預設是上面的淺色
+:root[data-spec-theme="dark"] {
+  color-scheme: dark;
+
+  // 底色
+  --ui-bg: #0f1218;
+  --ui-surface: #232937;
+  --ui-stage: #0c0e13;
+  --ui-chip: #272e3d;
+
+  // 線與控制項
+  --ui-line: #2e3545;
+  --ui-control: #3d4658;
+
+  // 文字
+  --ui-text: #f2f5fa;
+  --ui-text-2: #b9c1d0;
+  --ui-text-3: #929cb1;
+
+  // 強調：深色下反過來，亮底墨字
+  --ui-accent: #e6ebfa;
+  --ui-on-accent: #0a1222;
+
+  // 頁面底光暈
+  --ui-page-bg:
+    radial-gradient(90% 420px at 12% 0, rgb(79 109 255 / 13%), transparent 70%),
+    radial-gradient(
+      70% 360px at 100% 8%,
+      rgb(124 149 255 / 7%),
+      transparent 70%
+    ),
+    var(--ui-bg);
+
+  // 毛玻璃
+  --ui-glass-line: rgb(255 255 255 / 8%);
+  --ui-glass-shadow:
+    inset 0 -1px 0 rgb(255 255 255 / 5%), 0 8px 24px -16px rgb(0 0 0 / 80%);
+
+  // 卡片與凹下去的區塊
+  --ui-card-shadow:
+    0 1px 2px rgb(0 0 0 / 40%), 0 18px 40px -20px rgb(0 0 0 / 85%);
+  --ui-stage-bg: linear-gradient(
+    180deg,
+    rgb(10 12 18 / 18%),
+    rgb(10 12 18 / 26%)
+  );
+  --ui-stage-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%);
+  --ui-bezel-bg:
+    linear-gradient(180deg, #1a1e28, #141821) padding-box,
+    linear-gradient(180deg, #454d66, #232838) border-box;
+
+  // 章節外框：色相跟淺色版相同
+  @each $index, $hue in (0: 230, 1: 260, 2: 220, 3: 250, 4: 210, 5: 240, 6: 200)
+  {
+    --ui-chapter-bg-#{$index}:
+      linear-gradient(180deg, hsl(#{$hue}deg 38% 20%), hsl(#{$hue}deg 36% 13%))
+        padding-box,
+      linear-gradient(180deg, hsl(#{$hue}deg 40% 42%), hsl(#{$hue}deg 30% 20%))
+        border-box;
+  }
+
+  // 要對方回覆的章節
+  --ui-chapter-ask-bg:
+    linear-gradient(180deg, hsl(38deg 52% 19%), hsl(32deg 50% 11%)) padding-box,
+    linear-gradient(180deg, hsl(40deg 78% 56%), hsl(36deg 55% 26%)) border-box;
+
+  // 示意畫面：維持白底，外面一圈光
+  --ui-demo-shadow:
+    0 0 0 1px rgb(255 255 255 / 9%), 0 24px 60px -24px rgb(80 110 255 / 38%),
+    0 0 90px -30px rgb(255 255 255 / 14%);
+
+  // 內容面板：半透明，章節的顏色透進來
+  --ui-panel-bg: linear-gradient(
+    180deg,
+    rgb(10 12 18 / 50%),
+    rgb(10 12 18 / 60%)
+  );
+  --ui-panel-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%), 0 0 0 1px rgb(0 0 0 / 30%),
+    0 12px 24px -16px rgb(0 0 0 / 85%);
+
+  // 選中底
+  --ui-select-bg: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 13%),
+    rgb(255 255 255 / 6%)
+  );
+  --ui-select-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 14%), 0 10px 24px -12px rgb(0 0 0 / 70%);
+
+  // 面板裡的凹槽與表格列滑過
+  --ui-well: rgb(0 0 0 / 28%);
+  --ui-row-hover: rgb(255 255 255 / 4%);
+
+  // 放大看的彈窗
+  --ui-fit-mask: #03050a;
+  --ui-fit-shadow:
+    0 0 0 1px rgb(170 188 255 / 24%), 0 0 0 6px rgb(124 149 255 / 8%),
+    0 40px 100px -30px rgb(80 110 255 / 60%),
+    0 0 120px -40px rgb(255 255 255 / 20%);
+  --ui-fit-glow: linear-gradient(
+    90deg,
+    transparent,
+    rgb(190 204 255 / 90%),
+    transparent
+  );
+
+  // 不能按的控制項：深色底上淡太多會看不見
+  --ui-off-opacity: 0.6;
+
+  // 「回到起始畫面」鈕：靛藍玻璃加一圈光
+  --ui-reset-bg: linear-gradient(
+    180deg,
+    rgb(124 149 255 / 30%),
+    rgb(124 149 255 / 12%)
+  );
+  --ui-reset-line: rgb(170 188 255 / 55%);
+  --ui-reset-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 22%), 0 0 0 4px rgb(124 149 255 / 10%),
+    0 8px 20px -8px rgb(80 110 255 / 80%);
+
+  // 側邊欄
+  --ui-sidebar-top: #171b24;
+  --ui-sidebar-bg: linear-gradient(180deg, #171b24, #12151c);
+  --ui-sidebar-shadow:
+    inset 1px 0 0 rgb(255 255 255 / 6%), -1px 0 0 rgb(0 0 0 / 50%),
+    -28px 0 56px -36px rgb(0 0 0 / 90%);
+  --ui-sidebar-edge: linear-gradient(
+    180deg,
+    transparent,
+    rgb(214 222 255 / 30%) 30%,
+    rgb(214 222 255 / 30%) 70%,
+    transparent
+  );
+
+  // 大編號、標題與強調鈕
+  --ui-number-ink: linear-gradient(180deg, #fff, #7f8db0);
+  --ui-title-ink: linear-gradient(100deg, #fff 30%, #9fb2ff);
+  --ui-ink-bg: linear-gradient(180deg, #fff, #d3dbee);
+  --ui-ink-shadow: inset 0 1px 0 #fff, 0 4px 10px -4px rgb(0 0 0 / 70%);
+
+  // 游標追光
+  --ui-spot-glow: rgb(140 124 255 / 20%);
+  --ui-spot-edge: rgb(158 144 255 / 90%);
+
+  // 亮藍標籤
+  --ui-tag-bright-text: #fff;
+  --ui-tag-bright-bg: linear-gradient(180deg, #3d76f7, #2459e2);
+  --ui-tag-bright-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 28%), 0 4px 12px -4px rgb(47 107 255 / 70%);
+
+  // 玻璃標籤
+  --ui-tag-glass-text: #c3d0ff;
+  --ui-tag-glass-bg: linear-gradient(
+    180deg,
+    rgb(190 205 255 / 16%),
+    rgb(190 205 255 / 7%)
+  );
+  --ui-tag-glass-shadow:
+    inset 0 0 0 1px rgb(190 205 255 / 26%), inset 0 1px 0 rgb(255 255 255 / 10%);
+
+  // 琥珀標籤
+  --ui-tag-ask-text: #5c3400;
+  --ui-tag-ask-bg: linear-gradient(180deg, #ffd98a, #ffb938);
+  --ui-tag-ask-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 55%), 0 4px 12px -4px rgb(255 170 30 / 45%);
 }

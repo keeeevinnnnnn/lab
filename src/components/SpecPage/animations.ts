@@ -1,5 +1,36 @@
 import { EASE } from "@/constant/ease"
-import type { MotionProps, Transition } from "framer-motion"
+import type {
+  MotionProps,
+  TargetAndTransition,
+  Transition,
+} from "framer-motion"
+
+/** 導覽的分類：原地展開收起，下面的跟著讓位 */
+export const SPEC_NAV_GROUP_FOLD: MotionProps = {
+  initial: { height: 0, opacity: 0 },
+  animate: {
+    height: "auto",
+    opacity: 1,
+    transition: {
+      height: { duration: 0.36, ease: EASE.power3Out },
+      opacity: { duration: 0.2, ease: "linear", delay: 0.08 },
+    },
+  },
+  exit: {
+    height: 0,
+    opacity: 0,
+    transition: {
+      height: { duration: 0.24, ease: EASE.power3Out },
+      opacity: { duration: 0.12, ease: "linear" },
+    },
+  },
+}
+
+/** 「回到起始畫面」鈕 hover：整顆微亮 */
+export const SPEC_RESET_HOVER: TargetAndTransition = {
+  filter: "brightness(1.14)",
+  transition: { duration: 0.2, ease: "easeOut" },
+}
 
 /** 小節面板：捲進畫面才淡入上浮，只播一次；同一章前幾塊依序錯開 */
 export const buildSpecPanelEnter = (index: number): MotionProps => {

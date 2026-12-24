@@ -1,9 +1,10 @@
 import { getMotionCraftDemoMeta, MOTION_CRAFT_DEMOS } from "../../demos"
 import { DemoCardMetaContext } from "../DemoCard"
-import ThemeToggle from "../ThemeToggle"
 import styles from "./index.module.scss"
 import Spotlight from "@/components/Spotlight"
+import ThemeToggle from "@/components/ThemeToggle"
 import { SHELL_ENTER_MAIN } from "@/constant/shellMotion"
+import useLabTheme from "@/hooks/useLabTheme"
 import { motion } from "framer-motion"
 import { useMemo } from "react"
 import { Link, Navigate, useParams } from "react-router-dom"
@@ -12,6 +13,8 @@ import { Link, Navigate, useParams } from "react-router-dom"
 const CardPage = () => {
   /** 網址上的名字 */
   const { name } = useParams()
+  /** 目前的主題與切換 */
+  const { theme, toggleTheme } = useLabTheme()
 
   /** 這一件排第幾 */
   const index = MOTION_CRAFT_DEMOS.findIndex((demo) => demo.name === name)
@@ -36,7 +39,7 @@ const CardPage = () => {
         </span>
         {/* 深淺切換 & 看全部 */}
         <div className="cardPage-actions">
-          <ThemeToggle />
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
           <Link className="cardPage-all" to="/" state={{ card: demo.name }}>
             <Spotlight />
             <span className="cardPage-allLabel">

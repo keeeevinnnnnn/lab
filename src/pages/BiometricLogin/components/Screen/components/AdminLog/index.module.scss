@@ -1,0 +1,64 @@
+// 後台操作日誌
+.adminLog {
+  padding: 20px;
+  font-family: var(--ui-font-demo);
+  font-size: 13px;
+  font-weight: var(--ui-font-demo-weight);
+  font-variant-numeric: tabular-nums;
+  color: #606266;
+  background: var(--ui-demo-bg);
+  border-radius: 12px;
+  box-shadow: var(--ui-demo-shadow);
+
+  :global {
+    .adminLog-title {
+      margin-bottom: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1d26;
+    }
+
+    // 表格
+    .adminLog-table {
+      width: 100%;
+      border-spacing: 0;
+      border-top: 1px solid #ebeef5;
+      border-left: 1px solid #ebeef5;
+
+      th,
+      td {
+        padding: 12px 10px;
+        text-align: center;
+        white-space: nowrap;
+        border-right: 1px solid #ebeef5;
+        border-bottom: 1px solid #ebeef5;
+      }
+
+      th {
+        font-weight: 600;
+        color: #909399;
+      }
+    }
+
+    // 狀態
+    .adminLog-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
+      border: 1px solid;
+      border-radius: 4px;
+
+      &--ok {
+        color: #67c23a;
+        background: #f0f9eb;
+        border-color: #e1f3d8;
+      }
+
+      &--fail {
+        color: #f56c6c;
+        background: #fef0f0;
+        border-color: #fde2e2;
+      }
+    }
+  }
+}

@@ -1,8 +1,10 @@
 import {
+  BIOMETRIC_LOGIN_LOG_WIDTH,
   BIOMETRIC_LOGIN_PWD_CELLS,
   getBiometricLoginView,
 } from "../../constants"
 import type { BiometricLoginKind, BiometricLoginState } from "../../types"
+import AdminLog from "./components/AdminLog"
 import Body from "./components/Body"
 import styles from "./index.module.scss"
 import {
@@ -11,6 +13,7 @@ import {
   SPEC_SCREEN_FADE,
   SPEC_SCREEN_SHEET_RISE,
 } from "@/components/SpecPage/animations"
+import Fit from "@/components/SpecPage/components/Fit"
 import Fold from "@/components/SpecPage/components/Fold"
 import clsx from "clsx"
 import { AnimatePresence, motion } from "framer-motion"
@@ -44,8 +47,15 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
         </AnimatePresence>
       </div>
 
-      {view.page === "admin" ? (
-        // 管理後台：快捷登錄設置
+      {/* 管理後台：操作日誌 */}
+      {view.page === "log" && (
+        <Fit width={BIOMETRIC_LOGIN_LOG_WIDTH}>
+          <AdminLog />
+        </Fit>
+      )}
+
+      {/* 管理後台：快捷登錄設置 */}
+      {view.page === "admin" && (
         <div className="specScreen-admin">
           <div className="specScreen-adminHead">
             快捷登錄設置
@@ -76,7 +86,10 @@ const Screen = memo(({ state, kind }: ScreenProps) => {
             以上設置用於開啟或關閉XXAPP的快捷登錄功能。
           </div>
         </div>
-      ) : (
+      )}
+
+      {/* 手機 */}
+      {view.page !== "admin" && view.page !== "log" && (
         <div className="specScreen-phone">
           {/* 頂欄 */}
           <div className="specScreen-bar">

@@ -6,9 +6,30 @@
   padding: 0;
   cursor: pointer;
   outline: none;
-  background: var(--ui-lab-chip);
-  border: 1px solid var(--ui-lab-line);
+  background: var(--toggle-track);
+  border: 1px solid var(--toggle-line);
   border-radius: 999px;
+
+  // 樣品頁配色
+  &.lab {
+    --toggle-track: var(--ui-lab-chip);
+    --toggle-line: var(--ui-lab-line);
+    --toggle-thumb-bg: var(--ui-lab-select-bg);
+    --toggle-thumb-shadow:
+      var(--ui-lab-select-shadow), 0 0 0 1px var(--ui-lab-accent-line);
+    --toggle-icon: var(--ui-lab-text-3);
+    --toggle-icon-on: var(--ui-lab-accent-text);
+  }
+
+  // 外殼配色
+  &.shell {
+    --toggle-track: var(--ui-chip);
+    --toggle-line: var(--ui-line);
+    --toggle-thumb-bg: var(--ui-select-bg);
+    --toggle-thumb-shadow: var(--ui-select-shadow);
+    --toggle-icon: var(--ui-text-3);
+    --toggle-icon-on: var(--ui-text);
+  }
 
   // 深色：撥片在月亮那邊
   &.dark {
@@ -18,7 +39,7 @@
       }
 
       .themeToggle-icon--moon {
-        stroke: var(--ui-lab-accent-text);
+        stroke: var(--toggle-icon-on);
         transform: scale(1);
       }
     }
@@ -28,7 +49,7 @@
   &.light {
     :global {
       .themeToggle-icon--sun {
-        stroke: var(--ui-lab-accent-text);
+        stroke: var(--toggle-icon-on);
         transform: scale(1) rotate(0deg);
       }
     }
@@ -42,11 +63,9 @@
       left: 2px;
       width: 30px;
       height: 30px;
-      background: var(--ui-lab-select-bg);
+      background: var(--toggle-thumb-bg);
       border-radius: 50%;
-      box-shadow:
-        var(--ui-lab-select-shadow),
-        0 0 0 1px var(--ui-lab-accent-line);
+      box-shadow: var(--toggle-thumb-shadow);
       transition: transform 0.32s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
 
@@ -57,7 +76,7 @@
       width: 16px;
       height: 16px;
       fill: none;
-      stroke: var(--ui-lab-text-3);
+      stroke: var(--toggle-icon);
       stroke-width: 1.6;
       stroke-linecap: round;
       stroke-linejoin: round;

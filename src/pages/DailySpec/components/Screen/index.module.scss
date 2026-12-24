@@ -1,5 +1,8 @@
 // 示意畫面：照正式頁的樣子呈現，字體設回 demo 用的
 .specScreen {
+  max-width: 440px;
+  margin-inline: auto;
+
   :global {
     // 畫面名稱
     .specScreen-label {

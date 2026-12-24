@@ -1,0 +1,33 @@
+// 寬畫面的外框
+.specFit {
+  :global {
+    .specFit-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .specFit-btn {
+      height: 32px;
+      padding-inline: 14px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-reset-bg);
+      border: 1px solid var(--ui-reset-line);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-reset-shadow);
+    }
+
+    // 內距留給畫面的陰影
+    .specFit-scroll {
+      padding: 16px;
+      margin: -16px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+  }
+}

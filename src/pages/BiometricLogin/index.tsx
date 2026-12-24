@@ -32,6 +32,8 @@ const BiometricLogin = () => {
   const { scene } = parseBiometricLoginPick(sceneKey)
   /** 目前的畫面狀態 */
   const state = getBiometricLoginSceneState(scene, kind)
+  /** 管理後台的畫面不分指紋面容 */
+  const isBackend = state.page === "admin" || state.page === "log"
 
   /** 切到某個畫面，再點一次正在顯示的那個 → 回到進頁面時的畫面 */
   const handlePick = useMemoizedFn((value: BiometricLoginPickKey) => {
@@ -59,12 +61,7 @@ const BiometricLogin = () => {
       defaultScene={BIOMETRIC_LOGIN_DEFAULT_SCENE}
       actions={
         // 換看指紋或面容；管理後台沒有分種類
-        <div
-          className={clsx(
-            "specPage-seg",
-            state.page === "admin" && "specPage-seg--off",
-          )}
-        >
+        <div className={clsx("specPage-seg", isBackend && "specPage-seg--off")}>
           {BIOMETRIC_LOGIN_KIND_TABS.map((tab) => (
             <MotionButton
               key={tab.value}
@@ -72,7 +69,7 @@ const BiometricLogin = () => {
                 "specPage-segItem",
                 tab.value === kind && "specPage-segItem--active",
               )}
-              disabled={state.page === "admin"}
+              disabled={isBackend}
               onClick={() => handleSwitch(tab.value)}
             >
               {tab.value === kind && (

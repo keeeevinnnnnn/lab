@@ -4,6 +4,7 @@ import { createContext, useContext } from "react"
 /** 規格內容各處共用的狀態與操作 */
 export const SpecContext = createContext<SpecContextValue>({
   sceneKey: null,
+  echoKey: null,
   onPick: () => undefined,
   onJump: () => undefined,
   localRefs: new Set(),

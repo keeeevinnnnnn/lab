@@ -24,6 +24,7 @@
 
     // 選項
     .specSwitches-seg {
+      z-index: 0;
       display: flex;
       flex: none;
       gap: 2px;
@@ -56,6 +57,7 @@
     .specSwitches-optionBg {
       position: absolute;
       inset: 0;
+      z-index: -1;
       background: var(--ui-select-bg);
       border-radius: inherit;
       box-shadow: var(--ui-select-shadow);
@@ -63,6 +65,69 @@
 
     .specSwitches-optionLabel {
       position: relative;
+    }
+
+    // 組合總覽
+    .specSwitches-grid {
+      display: grid;
+      grid-template-columns: 104px repeat(var(--switch-cols), minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .specSwitches-gridHead {
+      align-self: center;
+      padding: 2px 6px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ui-text-3);
+      letter-spacing: 0.04em;
+    }
+
+    // 一種組合
+    .specSwitches-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      line-height: 1.6;
+      color: var(--ui-text-2);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
+      border-radius: 12px;
+      transition:
+        color 0.15s ease-out,
+        background-color 0.15s ease-out,
+        box-shadow 0.15s ease-out;
+
+      &:hover {
+        background: var(--ui-row-hover);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+
+      &--active,
+      &--active:hover {
+        color: var(--ui-text);
+        background: var(--ui-select-bg);
+        box-shadow: var(--ui-select-shadow);
+      }
+
+      &--none {
+        color: var(--ui-stale-text);
+      }
+    }
+
+    .specSwitches-cellText {
+      flex: 1;
     }
 
     // 結果

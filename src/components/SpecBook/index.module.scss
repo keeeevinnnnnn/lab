@@ -1,0 +1,93 @@
+// 讀本外殼：導覽與內容兩欄，沒有常駐的右欄；其餘樣式沿用 SpecPage
+.specBook {
+  grid-template-columns: 252px minmax(0, 1fr);
+
+  :global {
+    // 分類標題
+    .specBook-group {
+      position: relative;
+      display: flex;
+      gap: 18px;
+      align-items: flex-end;
+      height: 132px;
+      padding-inline: 16px;
+      padding-bottom: 6px;
+      margin-top: 28px;
+
+      // 襯在後面的大字
+      &::before {
+        position: absolute;
+        bottom: -30px;
+        left: 4px;
+        font-size: 168px;
+        font-weight: 800;
+        line-height: 1;
+        color: transparent;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        pointer-events: none;
+        content: attr(data-name);
+        background: var(--ui-group-ghost);
+        background-clip: text;
+      }
+
+      // 我們整理的那一區
+      &--notes {
+        margin-top: 72px;
+      }
+    }
+
+    .specBook-groupText {
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    // 分類名稱
+    .specBook-groupName {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: transparent;
+      letter-spacing: 0.02em;
+      background: var(--ui-title-ink);
+      background-clip: text;
+    }
+
+    // 不是規格
+    .specBook-groupTag {
+      padding: var(--ui-tag-padding);
+      font-size: var(--ui-tag-size);
+      font-weight: var(--ui-tag-weight);
+      color: var(--ui-tag-glass-text);
+      letter-spacing: var(--ui-tag-spacing);
+      background: var(--ui-tag-glass-bg);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-tag-glass-shadow);
+    }
+
+    .specBook-groupLead {
+      max-width: 68ch;
+      margin: 0;
+      font-size: var(--ui-body-size);
+      color: var(--ui-text-2);
+    }
+
+    // 章號範圍
+    .specBook-groupRange {
+      position: relative;
+      padding-bottom: 4px;
+      font-size: 11px;
+      color: var(--ui-text-3);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+  }
+}

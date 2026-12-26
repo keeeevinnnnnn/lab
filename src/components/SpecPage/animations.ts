@@ -51,37 +51,26 @@ export const SPEC_SCREEN_MARK_TEXT: MotionProps = {
   },
 }
 
-/** 「回到剛才」鈕：往上浮出來，收掉時原地淡出 */
+/** 返回條：從上緣滑下來，收的時候往上退 */
 export const SPEC_BACK_ENTER: MotionProps = {
-  initial: { opacity: 0, y: 8 },
+  initial: { opacity: 0, y: -20 },
   animate: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.24, ease: EASE.power3Out },
+    y: 8,
+    transition: {
+      duration: 0.4,
+      ease: EASE.power3Out,
+      delay: 0.2,
+      opacity: { duration: 0.2, ease: "linear", delay: 0.2 },
+    },
   },
-  exit: { opacity: 0, transition: { duration: 0.12, ease: "linear" } },
+  exit: { opacity: 0, y: -8, transition: { duration: 0.18, ease: "easeIn" } },
 }
 
 /** 「回到起始畫面」鈕 hover：整顆微亮 */
 export const SPEC_RESET_HOVER: TargetAndTransition = {
   filter: "brightness(1.14)",
   transition: { duration: 0.2, ease: "easeOut" },
-}
-
-/** 小節面板：捲進畫面才淡入上浮，只播一次；同一章前幾塊依序錯開 */
-export const buildSpecPanelEnter = (index: number): MotionProps => {
-  const delay = Math.min(index, 2) * 0.07
-  return {
-    initial: { opacity: 0, y: 40 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -6% 0px" },
-    transition: {
-      duration: 0.8,
-      ease: EASE.power3Out,
-      delay,
-      opacity: { duration: 0.3, ease: "linear", delay },
-    },
-  }
 }
 
 /** 示意畫面的說明換一句：跟畫面同一刻換字，新的一句從半透明亮回來 */

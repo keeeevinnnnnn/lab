@@ -1,58 +1,31 @@
-import {
-  SPEC_BACK_ENTER,
-  SPEC_NAV_GROUP_FOLD,
-  SPEC_NAV_MOVE,
-} from "./animations"
-import CopyText from "./components/CopyText"
-import NavChapter from "./components/NavChapter"
+import Nav from "./components/Nav"
 import SceneBar from "./components/SceneBar"
 import Section from "./components/Section"
 import {
-  applySpecTheme,
-  clearSpecTheme,
   formatSpecAnswers,
+  getSpecChapterScene,
   getSpecChoices,
   getSpecLocalRefs,
-  getSpecNavParts,
-  getSpecNavRange,
   getSpecSceneSources,
   getSpecSource,
-  readSpecLang,
-  readSpecTheme,
-  saveSpecLang,
-  SPEC_JUMP_DIRECT_FROM,
-  SPEC_NAV_FOLD_MS,
-  startSpecSimplified,
 } from "./constants"
 import { SpecContext } from "./context"
 import styles from "./index.module.scss"
 import type {
   SpecContextValue,
-  SpecLang,
   SpecPickFrom,
   SpecScene,
   SpecSection,
-  SpecTheme,
 } from "./types"
+import useSpecActive from "./useSpecActive"
 import useSpecItemSeen from "./useSpecItemSeen"
 import useSpecJump from "./useSpecJump"
-import LangToggle from "@/components/LangToggle"
+import useSpecPrefs from "./useSpecPrefs"
 import MotionButton from "@/components/MotionButton"
-import Spotlight from "@/components/Spotlight"
-import ThemeToggle from "@/components/ThemeToggle"
-import { SHELL_ENTER_LEFT, SHELL_ENTER_RIGHT } from "@/constant/shellMotion"
+import { SHELL_ENTER_RIGHT } from "@/constant/shellMotion"
 import { useMemoizedFn, useTimeout } from "ahooks"
-import clsx from "clsx"
-import { AnimatePresence, motion } from "framer-motion"
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react"
+import { motion } from "framer-motion"
+import { useMemo, useRef, useState, type ReactNode } from "react"
 
 type SpecPageProps<Scene extends string> = {
   /** 標題上方小字 */
@@ -95,30 +68,16 @@ const SpecPage = <Scene extends string>({
   actions,
   children,
 }: SpecPageProps<Scene>) => {
-  /** 讀到哪一章 */
-  const [activeNo, setActiveNo] = useState<string | undefined>(sections[0]?.no)
   /** 每一題選了哪個選項 */
   const [answers, setAnswers] = useState<Record<string, string>>({})
   /** 複製結果，空字串是還沒按或已還原 */
   const [copyResult, setCopyResult] = useState("")
-  /** 目前的主題 */
-  const [theme, setTheme] = useState<SpecTheme>(readSpecTheme)
-  /** 目前的文字是繁體還是簡體 */
-  const [lang, setLang] = useState<SpecLang>(readSpecLang)
   /** 右側這張畫面是從哪裡點過來的 */
   const [origin, setOrigin] = useState<SpecPickFrom | null>(null)
-  /** 導覽裡打開的分類，進頁面只開第一個 */
-  const [openGroups, setOpenGroups] = useState(() =>
-    sections.flatMap((section) => section.group ?? []).slice(0, 1),
-  )
   /** 規格內容的捲動區 */
   const mainRef = useRef<HTMLElement>(null)
-  /** 章節導覽 */
-  const navRef = useRef<HTMLElement>(null)
-  /** 點了章節之後，讀者還沒自己捲動 */
-  const jumpingRef = useRef(false)
-  /** 章節導覽的選中底 */
-  const layoutId = useId()
+  /** 深淺與繁簡 */
+  const prefs = useSpecPrefs()
   /** 每一張畫面第一次出現在哪個小節 */
   const sceneSources = useMemo(() => getSpecSceneSources(sections), [sections])
   /** 右側不是進頁面時的那張畫面，而且知道是從哪裡點的 */
@@ -126,84 +85,15 @@ const SpecPage = <Scene extends string>({
     sceneKey !== null && sceneKey !== defaultScene ? origin : null
   /** 這張畫面的出處 */
   const source = getSpecSource(sections, shownOrigin?.no)
+  /** 讀者是從哪個小節點出這張畫面的；跟著章節自動換的不算 */
+  const sourceNo = shownOrigin?.isAuto ? undefined : shownOrigin?.no
   /** 出處那一節現在在哪 */
   const sourceSide = useSpecItemSeen(mainRef, source?.no)
-  /** 參照跳轉：跳過去 & 回到剛才 */
-  const { back, onJump, onBack } = useSpecJump(mainRef)
-  /** 跳過來之前在讀的小節 */
-  const backSource = getSpecSource(sections, back?.no)
+  /** 參照跳轉 */
+  const { onJump } = useSpecJump(mainRef)
 
   useTimeout(() => setCopyResult(""), copyResult ? 1500 : undefined)
 
-  // 主題掛到 html，離開規格書就拿掉
-  useLayoutEffect(() => {
-    applySpecTheme(theme)
-    return clearSpecTheme
-  }, [theme])
-
-  // 選了簡體 → 載入轉換字典 → 畫面上的字換成簡體；換回繁體或離開就還原
-  useEffect(() => {
-    saveSpecLang(lang)
-    if (lang !== "cn") return
-    let stop: (() => void) | undefined
-    let isCancelled = false
-    import("opencc-js/t2cn").then(({ Converter }) => {
-      if (isCancelled) return
-      stop = startSpecSimplified(Converter({ from: "tw", to: "cn" }))
-    })
-    return () => {
-      isCancelled = true
-      stop?.()
-    }
-  }, [lang])
-
-  // 選中的章換了 → 導覽放不下時把它捲進來，分類剛展開的等展開完再對一次
-  useEffect(() => {
-    const reveal = () =>
-      navRef.current
-        ?.querySelector(".specPage-chapter--active")
-        ?.scrollIntoView({ block: "nearest", behavior: "smooth" })
-    reveal()
-    const timer = window.setTimeout(reveal, SPEC_NAV_FOLD_MS)
-    return () => window.clearTimeout(timer)
-  }, [activeNo])
-
-  useEffect(() => {
-    const main = mainRef.current
-    if (!main) return
-    const chapters = Array.from(main.querySelectorAll("[data-no]"))
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // 點章節捲過去的途中，選中的就是點的那一章
-        if (jumpingRef.current) return
-        // 有章節進出判定線 → 取開頭已經過線的最後一章，往回捲時前一章不會再進場一次，不能只看誰剛進場
-        const line = entries[0]?.rootBounds?.bottom
-        if (line === undefined) return
-        const reached = chapters.filter(
-          (el) => el.getBoundingClientRect().top <= line,
-        )
-        const current = reached[reached.length - 1] ?? chapters[0]
-        handleActivate(current?.getAttribute("data-no") ?? undefined)
-      },
-      { root: main, rootMargin: "-15% 0px -75% 0px" },
-    )
-    chapters.forEach((el) => observer.observe(el))
-    // 讀者自己捲動 → 選中的改回跟著讀到哪
-    const release = () => {
-      jumpingRef.current = false
-    }
-    const inputs = ["wheel", "touchmove", "pointerdown", "keydown"]
-    inputs.forEach((type) =>
-      window.addEventListener(type, release, { passive: true }),
-    )
-    return () => {
-      observer.disconnect()
-      inputs.forEach((type) => window.removeEventListener(type, release))
-    }
-  }, [])
-
-  /** 導覽照分類切成的幾段 */
-  const navParts = useMemo(() => getSpecNavParts(sections), [sections])
   /** 這一頁有的小節編號 */
   const localRefs = useMemo(() => getSpecLocalRefs(sections), [sections])
   /** 要讀者決定的題數 */
@@ -214,60 +104,39 @@ const SpecPage = <Scene extends string>({
   const handlePick = useMemoizedFn((value: string, from?: SpecPickFrom) => {
     const scene = scenes.find((item) => item.value === value)
     if (!scene) return
+    // 右側已經是這一張，只是從別的小節或別的列點的 → 畫面不動，出處改成這裡
+    const isElsewhere =
+      from?.no !== sourceNo || (!!from?.row && from.row !== shownOrigin?.row)
+    if (value === sceneKey && from?.no && isElsewhere) {
+      return setOrigin({ no: from.no, row: from.row })
+    }
     onPick(scene.value)
     // 從示意畫面上的鈕點來的 → 出處還是原本那一節
     const tapNo = from?.tap ? shownOrigin?.no : undefined
     setOrigin(
       from
-        ? { no: from.no ?? tapNo ?? sceneSources.get(value), tap: from.tap }
+        ? {
+            no: from.no ?? tapNo ?? sceneSources.get(value),
+            tap: from.tap,
+            row: from.row,
+          }
         : null,
     )
   })
 
-  /** 繁體與簡體互換 */
-  const handleToggleLang = useMemoizedFn(() =>
-    setLang((prev) => (prev === "cn" ? "tw" : "cn")),
-  )
-
-  /** 換成另一個主題 */
-  const handleToggleTheme = useMemoizedFn(() =>
-    setTheme((prev) => (prev === "dark" ? "light" : "dark")),
-  )
-
-  /** 讀到另一章 → 選中它，它的分類收著就打開 */
-  const handleActivate = useMemoizedFn((no: string | undefined) => {
-    if (no === activeNo) return
-    const group = sections.find((section) => section.no === no)?.group
-    setActiveNo(no)
-    if (group && !openGroups.includes(group)) {
-      setOpenGroups((prev) => [...prev, group])
-    }
+  /** 讀到另一章 → 右側換成這一章的畫面 */
+  const handleEnter = useMemoizedFn((no: string | undefined) => {
+    const section = sections.find((item) => item.no === no)
+    // 這一章沒有畫面，或右側這張本來就是從這一章點的 → 不換
+    const next = section && getSpecChapterScene(section, defaultScene)
+    const scene = scenes.find((item) => item.value === next?.scene)
+    if (!next || !scene || source?.chapterNo === no) return
+    if (scene.value !== sceneKey) onPick(scene.value)
+    setOrigin({ no: next.no, isAuto: true })
   })
 
-  /** 點分類 → 展開或收起 */
-  const handleToggleGroup = useMemoizedFn((group: string) =>
-    setOpenGroups((prev) =>
-      prev.includes(group)
-        ? prev.filter((item) => item !== group)
-        : [...prev, group],
-    ),
-  )
-
-  /** 點章節 → 捲到那一章 */
-  const handleJump = useMemoizedFn((no: string) => {
-    const main = mainRef.current
-    const target = main?.querySelector<HTMLElement>(`[data-no="${no}"]`)
-    if (!main || !target) return
-    const order = sections.map((section) => section.no)
-    const from = order.indexOf(activeNo ?? "")
-    const distance = Math.abs(order.indexOf(no) - from)
-    jumpingRef.current = true
-    handleActivate(no)
-    main.scrollTo({
-      top: target.offsetTop - 28,
-      behavior: distance >= SPEC_JUMP_DIRECT_FROM ? "auto" : "smooth",
-    })
-  })
+  /** 讀到哪一章 & 點導覽捲過去 */
+  const { activeNo, onSelect } = useSpecActive(mainRef, sections, handleEnter)
 
   /** 選某一題的選項，再點一次取消 */
   const handleAnswer = useMemoizedFn((id: string, value: string) =>
@@ -293,6 +162,9 @@ const SpecPage = <Scene extends string>({
   const context = useMemo<SpecContextValue>(
     () => ({
       sceneKey,
+      echoKey: null,
+      sourceNo,
+      sourceRow: shownOrigin?.row,
       onPick: handlePick,
       onJump,
       localRefs,
@@ -300,117 +172,32 @@ const SpecPage = <Scene extends string>({
       answers,
       onAnswer: handleAnswer,
     }),
-    [sceneKey, handlePick, onJump, localRefs, samples, answers, handleAnswer],
-  )
-
-  /** 導覽裡的一個章節 */
-  const renderChapter = (section: SpecSection<Scene>) => (
-    <MotionButton
-      className={clsx(
-        "specPage-chapter",
-        section.no === activeNo && "specPage-chapter--active",
-      )}
-      onClick={() => handleJump(section.no)}
-    >
-      {section.no === activeNo && (
-        <motion.span
-          className="specPage-chapterBg"
-          layoutId={layoutId}
-          layoutDependency={activeNo}
-          transition={SPEC_NAV_MOVE}
-        />
-      )}
-      <Spotlight />
-      <span className="specPage-chapterNo">{section.no}</span>
-      <span className="specPage-chapterText">
-        <span className="specPage-chapterName">{section.title}</span>
-        <span
-          className={clsx(
-            "specPage-chapterChange",
-            section.tone === "ask" && "specPage-chapterChange--ask",
-          )}
-        >
-          {section.change}
-        </span>
-      </span>
-    </MotionButton>
+    [
+      sceneKey,
+      sourceNo,
+      shownOrigin?.row,
+      handlePick,
+      onJump,
+      localRefs,
+      samples,
+      answers,
+      handleAnswer,
+    ],
   )
 
   return (
     <div className={styles.specPage}>
-      {/* 章節導覽：標題 → 章節 */}
-      <motion.nav ref={navRef} className="specPage-nav" {...SHELL_ENTER_LEFT}>
-        {/* 小字 & 繁簡、深淺切換 */}
-        <div className="specPage-navTop">
-          <span className="specPage-kicker">{kicker}</span>
-          <div className="specPage-navToggles">
-            <LangToggle lang={lang} onToggle={handleToggleLang} />
-            <ThemeToggle
-              theme={theme}
-              skin="shell"
-              onToggle={handleToggleTheme}
-            />
-          </div>
-        </div>
-        <h1 className="specPage-title">{title}</h1>
-        <p className="specPage-lead">{lead}</p>
-        <CopyText title={title} sections={sections} />
-
-        {/* 章節：不進分類的直接列，進分類的收在分類底下 */}
-        <div className="specPage-chapters">
-          {navParts.map((part) => {
-            const { group } = part
-            const chapters = part.sections.map((section) => (
-              <NavChapter key={section.no} section={section} onJump={onJump}>
-                {renderChapter(section)}
-              </NavChapter>
-            ))
-            if (!group) return chapters
-            const isOpen = openGroups.includes(group)
-            const isCurrent = part.sections.some(
-              (section) => section.no === activeNo,
-            )
-
-            return (
-              <div
-                key={group}
-                className={clsx(
-                  "specPage-group",
-                  isCurrent && "specPage-group--current",
-                )}
-              >
-                {/* 分類名稱 & 章號範圍 */}
-                <MotionButton
-                  className={clsx(
-                    "specPage-groupHead",
-                    isOpen && "specPage-groupHead--open",
-                    isCurrent && !isOpen && "specPage-groupHead--here",
-                  )}
-                  onClick={() => handleToggleGroup(group)}
-                >
-                  <i className="specPage-groupArrow" />
-                  <span className="specPage-groupName">{group}</span>
-                  <span className="specPage-groupRange">
-                    {getSpecNavRange(part.sections)}
-                  </span>
-                </MotionButton>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      key="body"
-                      className="specPage-groupFold"
-                      {...SPEC_NAV_GROUP_FOLD}
-                    >
-                      <div className="specPage-groupBody">{chapters}</div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            )
-          })}
-        </div>
-      </motion.nav>
+      {/* 章節導覽 */}
+      <Nav
+        kicker={kicker}
+        title={title}
+        lead={lead}
+        sections={sections}
+        activeNo={activeNo}
+        {...prefs}
+        onSelect={onSelect}
+        onJump={onJump}
+      />
 
       {/* 規格內容：每一章 → 決定列 */}
       <main ref={mainRef} className="specPage-main">
@@ -435,26 +222,6 @@ const SpecPage = <Scene extends string>({
             </MotionButton>
           </div>
         )}
-
-        {/* 回到剛才：點參照跳過來之後才有 */}
-        <div className="specPage-back">
-          <AnimatePresence>
-            {back && (
-              <motion.div
-                key="back"
-                className="specPage-backBox"
-                {...SPEC_BACK_ENTER}
-              >
-                <MotionButton className="specPage-backBtn" onClick={onBack}>
-                  <i className="specPage-backArrow" />
-                  {backSource
-                    ? `回到 ${backSource.no} ${backSource.title}`
-                    : "回到剛才的位置"}
-                </MotionButton>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
       </main>
 
       {/* 畫面側邊欄：情境與操作 → 示意畫面 */}

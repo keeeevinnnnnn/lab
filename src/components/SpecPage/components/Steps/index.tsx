@@ -19,7 +19,7 @@ type StepsProps = {
 /** 照先後順序走的步驟：步驟列 → 目前這一步的說明 → 這一步會停下來的情況 */
 const Steps = memo(({ items }: StepsProps) => {
   /** 右側畫面目前的情境 & 換畫面 */
-  const { sceneKey, onPick } = useSpec()
+  const { sceneKey, echoKey, onPick } = useSpec()
   /** 走到第幾步 */
   const [index, setIndex] = useState(0)
   /** 這一組步驟的選中底 */
@@ -96,7 +96,10 @@ const Steps = memo(({ items }: StepsProps) => {
             <strong className="specSteps-detailTitle">{step.label}</strong>
             {step.note && <History note={step.note} />}
             <MotionButton className="specSteps-show" onClick={handleShow}>
-              <Play active={step.scene === sceneKey} />
+              <Play
+                active={step.scene === sceneKey}
+                echo={step.scene === echoKey}
+              />
             </MotionButton>
           </div>
           <div className="specSection-text">
@@ -114,7 +117,10 @@ const Steps = memo(({ items }: StepsProps) => {
                   onClick={() => onPick(branch.scene)}
                 >
                   <span className="specSteps-branchLabel">{branch.label}</span>
-                  <Play active={branch.scene === sceneKey} />
+                  <Play
+                    active={branch.scene === sceneKey}
+                    echo={branch.scene === echoKey}
+                  />
                 </MotionButton>
               ))}
             </div>

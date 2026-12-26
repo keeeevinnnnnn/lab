@@ -8,6 +8,7 @@
   :global {
     // 步驟列
     .specSteps-track {
+      z-index: 0;
       display: flex;
       gap: 2px;
       padding: 4px;
@@ -44,6 +45,7 @@
     .specSteps-bg {
       position: absolute;
       inset: 0;
+      z-index: -1;
       background: var(--ui-select-bg);
       border-radius: inherit;
       box-shadow: var(--ui-select-shadow);

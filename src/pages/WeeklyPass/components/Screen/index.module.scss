@@ -1,0 +1,1312 @@
+// 示意畫面
+.wpScreen {
+  position: relative;
+
+  :global {
+    // 說明兩行高
+    .wpScreen-captionBox {
+      min-height: 4.8em;
+      margin: 0 12px 12px;
+      font-size: var(--ui-body-size);
+      line-height: 1.6;
+    }
+
+    .wpScreen-caption {
+      margin: 0;
+      color: var(--ui-text-2);
+    }
+
+    // 標註與手機並排
+    .wpScreen-stage {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    // 框外標註
+    .wpScreen-rail {
+      flex: none;
+      width: 164px;
+      height: 578px;
+      margin-top: 42px;
+      overflow: hidden;
+      zoom: var(--spec-screen-scale, 1);
+
+      @media (height <= 820px) {
+        zoom: 0.86;
+      }
+    }
+
+    .wpScreen-railTrack {
+      position: relative;
+    }
+
+    // 區塊名稱
+    .wpScreen-railLabel {
+      position: sticky;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 100%;
+      height: 26px;
+      padding: 0;
+      padding-right: 18px;
+      font-family: inherit;
+      font-size: var(--ui-label-size);
+      font-weight: var(--ui-label-weight);
+      color: var(--ui-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      transition:
+        color 0.2s ease-out,
+        opacity 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-text);
+      }
+
+      // 捲出去了，停在上緣或下緣
+      &[data-dock="up"],
+      &[data-dock="down"] {
+        opacity: 0.55;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+
+      &[data-dock="up"]::before {
+        content: "↑";
+      }
+
+      &[data-dock="down"]::before {
+        content: "↓";
+      }
+
+      &--on,
+      &--on[data-dock] {
+        color: var(--ui-tag-bright-text);
+        opacity: 1;
+
+        .wpScreen-railName {
+          background: var(--ui-tag-bright-bg);
+          box-shadow: var(--ui-tag-bright-shadow);
+        }
+      }
+    }
+
+    .wpScreen-railName {
+      padding: 2px 9px;
+      border-radius: var(--ui-radius-pill);
+    }
+
+    .wpScreen-railGap {
+      display: block;
+    }
+
+    // 區塊範圍
+    .wpScreen-railMark {
+      position: absolute;
+      right: 5px;
+      width: 8px;
+      pointer-events: none;
+      border: 2px solid var(--ui-mark-line);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      opacity: 0.3;
+      transition: opacity 0.2s ease-out;
+
+      &--on {
+        opacity: 1;
+      }
+    }
+
+    // 手機框
+    .wpScreen-phone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 320px;
+      height: 620px;
+      margin-inline: auto;
+      overflow: hidden;
+      font-family: var(--ui-font-demo);
+      font-size: 12px;
+      font-weight: var(--ui-font-demo-weight);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.35;
+      color: #1a2233;
+      zoom: var(--spec-screen-scale, 1);
+      background: #eef1f6;
+      border-radius: 24px;
+      box-shadow: var(--ui-demo-shadow);
+
+      // 矮視窗縮小
+      @media (height <= 820px) {
+        zoom: 0.86;
+      }
+    }
+
+    // 頂欄
+    .wpScreen-top {
+      position: relative;
+      flex: none;
+      height: 42px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 42px;
+      color: #fff;
+      text-align: center;
+      background: #14213d;
+    }
+
+    .wpScreen-back {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      width: 30px;
+      height: 30px;
+      font-size: 22px;
+      line-height: 28px;
+      border-radius: 8px;
+    }
+
+    .wpScreen-topSide {
+      position: absolute;
+      top: 0;
+      right: 14px;
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+
+    // 內容區
+    .wpScreen-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    // 購買頁的一塊
+    .wpScreen-part {
+      outline: 2px solid transparent;
+      outline-offset: -2px;
+      transition: outline-color 0.2s ease-out;
+
+      &--on {
+        outline-color: var(--ui-mark-line);
+      }
+    }
+
+    // 頂部 Banner
+    .wpScreen-banner {
+      position: relative;
+      padding: 14px 14px 12px;
+      color: #fff;
+      background: linear-gradient(160deg, #1f3a8a 0%, #2f6bff 100%);
+    }
+
+    .wpScreen-bannerTitle {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .wpScreen-bannerSub {
+      margin-top: 2px;
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .wpScreen-bannerRules {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgb(255 255 255 / 22%);
+      border-radius: 999px;
+    }
+
+    .wpScreen-bannerSteps {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-top: 12px;
+
+      span {
+        flex: 1;
+        padding: 6px 4px;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: #1f3a8a;
+        text-align: center;
+        background: #fff;
+        border-radius: 8px;
+      }
+
+      em {
+        font-style: normal;
+        opacity: 0.8;
+      }
+    }
+
+    // 獎勵圖示
+    .wpScreen-icon {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 800;
+      color: #fff;
+      border-radius: 9px;
+
+      &--cash {
+        background: #f08a24;
+      }
+
+      &--points {
+        background: #2f6bff;
+      }
+
+      &--spin {
+        background: #d6456b;
+      }
+
+      &--coupon {
+        background: #7a5af8;
+      }
+
+      &--bet {
+        background: #12a594;
+      }
+
+      &--gold {
+        box-shadow: 0 0 0 2px #f8d477;
+      }
+    }
+
+    // 按鈕
+    .wpScreen-btn {
+      display: block;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      white-space: nowrap;
+      background: #2f6bff;
+      border-radius: 999px;
+
+      &--off {
+        color: #8b93a3;
+        background: #d9dde6;
+      }
+
+      &--small {
+        flex: none;
+        padding: 5px 12px;
+        font-size: 11px;
+        background: #f08a24;
+      }
+
+      &--wide {
+        margin-top: 4px;
+      }
+    }
+
+    // 已入賬
+    .wpScreen-credited {
+      flex: none;
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      background: #1fa463;
+      border-radius: 999px;
+    }
+
+    // 錯過
+    .wpScreen-missed {
+      flex: none;
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #8b93a3;
+      white-space: nowrap;
+      background: #e3e6ec;
+      border-radius: 999px;
+    }
+
+    // 方案卡
+    .wpScreen-plan {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      margin: 10px;
+      background: #fff;
+      border-radius: 14px;
+    }
+
+    .wpScreen-planVip {
+      align-self: flex-start;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #8a5a00;
+      background: #ffe9b0;
+      border-radius: 999px;
+    }
+
+    .wpScreen-planPrice {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .wpScreen-planText {
+      margin: 0 0 4px;
+      font-size: 11px;
+      color: #5b6577;
+    }
+
+    // 一塊內容
+    .wpScreen-block {
+      padding: 12px;
+      margin: 10px;
+      background: #fff;
+      border-radius: 14px;
+
+      &--gold {
+        background: #fff6dc;
+      }
+
+      &--inner {
+        margin: 0;
+      }
+    }
+
+    .wpScreen-blockTitle {
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    // 七天預覽
+    .wpScreen-preview {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-block: 7px;
+
+      & + .wpScreen-preview {
+        border-top: 1px solid #eef1f6;
+      }
+
+      .wpScreen-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 10px;
+        border-radius: 6px;
+      }
+    }
+
+    .wpScreen-previewDay {
+      flex: none;
+      width: 38px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #2f6bff;
+    }
+
+    .wpScreen-previewBody {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .wpScreen-previewLine {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 10px;
+
+      span {
+        flex: none;
+        color: #5b6577;
+      }
+
+      b {
+        flex: 1;
+        min-width: 0;
+        font-weight: 700;
+        text-align: right;
+      }
+    }
+
+    // 大獎兩格
+    .wpScreen-grand {
+      display: flex;
+      gap: 8px;
+    }
+
+    .wpScreen-grandCell {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 3px 6px;
+      align-items: center;
+      min-width: 0;
+      padding: 8px;
+      background: #fff;
+      border: 1px solid #f3dc9c;
+      border-radius: 10px;
+      transition:
+        opacity 0.2s ease-out,
+        filter 0.2s ease-out;
+
+      .wpScreen-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+        border-radius: 7px;
+      }
+
+      span {
+        flex: 1;
+        min-width: 0;
+        font-size: 10px;
+        line-height: 1.2;
+        color: #8a5a00;
+      }
+
+      b {
+        flex: none;
+        width: 100%;
+        font-size: 12px;
+        font-weight: 700;
+        color: #c2410c;
+      }
+
+      .wpScreen-count,
+      .wpScreen-credited,
+      .wpScreen-missed {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        height: 18px;
+        padding-block: 0;
+        margin-top: 2px;
+      }
+
+      .wpScreen-count {
+        padding-inline: 8px;
+        font-weight: 700;
+        background: #ffe9b0;
+        border-radius: 999px;
+      }
+
+      .wpScreen-credited {
+        color: #fff;
+      }
+
+      .wpScreen-missed {
+        color: #8b93a3;
+      }
+
+      &--missed {
+        opacity: 0.6;
+        filter: grayscale(1);
+      }
+    }
+
+    // 持卡頁的卡
+    .wpScreen-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      margin: 10px;
+      background: #fff;
+      border-radius: 14px;
+    }
+
+    .wpScreen-cardName {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 17px;
+      font-weight: 800;
+      color: #c2410c;
+    }
+
+    .wpScreen-crown {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      font-size: 13px;
+      font-style: normal;
+      color: #fff;
+      background: #f5b83d;
+      border-radius: 50%;
+    }
+
+    // 天數列
+    .wpScreen-days {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+
+      &--row {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 3px;
+      }
+    }
+
+    .wpScreen-day {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      color: #1f3a8a;
+      background: #dfe8ff;
+      border: 2px solid transparent;
+      border-radius: 10px;
+
+      b {
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      small {
+        font-size: 8px;
+        font-weight: 700;
+      }
+
+      &:last-child {
+        grid-column: span 2;
+      }
+
+      &--today {
+        color: #fff;
+        background: #2f6bff;
+      }
+
+      &--future {
+        color: #9aa5ba;
+        background: #f0f3f8;
+      }
+
+      &--gold {
+        color: #8a5a00;
+        background: #ffe08a;
+      }
+
+      &--view {
+        border-color: #f08a24;
+        transform: translateY(-3px);
+
+        &::after {
+          position: absolute;
+          bottom: -9px;
+          left: 50%;
+          margin-left: -5px;
+          content: "";
+          border: 5px solid transparent;
+          border-top-color: #f08a24;
+          border-bottom: 0;
+        }
+      }
+    }
+
+    .wpScreen-days--row .wpScreen-day {
+      height: 36px;
+      border-radius: 7px;
+
+      b {
+        font-size: 12px;
+      }
+
+      small {
+        font-size: 6px;
+      }
+
+      &:last-child {
+        grid-column: auto;
+      }
+    }
+
+    .wpScreen-dayOk,
+    .wpScreen-dayMiss {
+      width: 11px;
+      height: 11px;
+      font-size: 8px;
+      font-style: normal;
+      font-weight: 800;
+      line-height: 11px;
+      color: #fff;
+      text-align: center;
+      background: #1fa463;
+      border-radius: 50%;
+    }
+
+    .wpScreen-dayMiss {
+      background: #f08a24;
+    }
+
+    // 獎勵卡
+    .wpScreen-reward {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      background: #f6f8fc;
+      border: 1px solid #e6eaf2;
+      border-radius: 12px;
+
+      &--missed .wpScreen-rewardMain {
+        opacity: 0.6;
+        filter: grayscale(1);
+      }
+
+      &--goldFrame {
+        background: #fff6dc;
+        border: 2px solid #f5b83d;
+      }
+    }
+
+    .wpScreen-rewardMain {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      &--second {
+        padding-top: 8px;
+        border-top: 1px dashed #f3dc9c;
+      }
+    }
+
+    .wpScreen-rewardText {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+
+      span {
+        font-size: 10px;
+        color: #5b6577;
+      }
+
+      b {
+        font-size: 12px;
+        font-weight: 700;
+        color: #c2410c;
+      }
+    }
+
+    // 任務那一行
+    .wpScreen-task {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      color: #3b4558;
+    }
+
+    .wpScreen-bar {
+      height: 6px;
+      overflow: hidden;
+      background: #dfe5f0;
+      border-radius: 999px;
+
+      i {
+        display: block;
+        height: 100%;
+        background: #2f6bff;
+        border-radius: 999px;
+        transition: width 0.3s ease-out;
+      }
+    }
+
+    // 條文
+    .wpScreen-mech {
+      padding: 12px;
+      margin: 10px;
+      background: #fff;
+      border-radius: 14px;
+    }
+
+    .wpScreen-mechTitle {
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #2f6bff;
+      text-align: center;
+    }
+
+    .wpScreen-mechLine {
+      margin: 0 0 5px;
+      font-size: 9.5px;
+      line-height: 1.45;
+      color: #5b6577;
+
+      b {
+        font-weight: 700;
+        color: #1a2233;
+      }
+    }
+
+    // 充值頁
+    .wpScreen-pay {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .wpScreen-payBalance {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #fff;
+      border-radius: 12px;
+
+      b {
+        font-weight: 700;
+      }
+    }
+
+    .wpScreen-paySection {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    .wpScreen-payTitle {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wpScreen-payMore {
+      padding-inline: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #2f6bff;
+      border-radius: 6px;
+    }
+
+    .wpScreen-payHint {
+      font-size: 10px;
+      color: #2f6bff;
+    }
+
+    .wpScreen-payTabs {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      color: #5b6577;
+    }
+
+    .wpScreen-payTab--active {
+      font-weight: 700;
+      color: #2f6bff;
+    }
+
+    .wpScreen-payMethods {
+      display: flex;
+      gap: 6px;
+    }
+
+    .wpScreen-payMethod {
+      position: relative;
+      flex: 1;
+      padding: 10px 4px;
+      font-size: 10px;
+      font-weight: 600;
+      text-align: center;
+      background: #f6f8fc;
+      border: 1px solid #e6eaf2;
+      border-radius: 8px;
+
+      &--active {
+        color: #2f6bff;
+        border-color: #2f6bff;
+      }
+    }
+
+    .wpScreen-payBadge {
+      position: absolute;
+      top: -6px;
+      right: -2px;
+      padding: 1px 5px;
+      font-size: 8px;
+      font-style: normal;
+      color: #fff;
+      background: #e5484d;
+      border-radius: 999px;
+    }
+
+    .wpScreen-payField {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: #5b6577;
+      background: #f6f8fc;
+      border-radius: 8px;
+
+      i {
+        font-style: normal;
+        color: #1a2233;
+      }
+    }
+
+    .wpScreen-payQuick {
+      display: flex;
+      gap: 6px;
+      padding-bottom: 8px;
+
+      span {
+        flex: 1;
+        padding: 6px 0;
+        font-size: 10px;
+        text-align: center;
+        background: #f6f8fc;
+        border-radius: 8px;
+      }
+    }
+
+    .wpScreen-payAmount {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-weight: 800;
+      border: 1px solid #2f6bff;
+      border-radius: 8px;
+      transition:
+        background-color 0.2s ease-out,
+        border-color 0.2s ease-out;
+
+      small {
+        font-size: 11px;
+      }
+
+      &--fixed {
+        background: #eef1f6;
+        border-color: #d9dde6;
+      }
+    }
+
+    // 優惠券
+    .wpScreen-coupon {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .wpScreen-check {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 18px;
+      color: transparent;
+      text-align: center;
+      border: 1px solid #b8c0cf;
+      border-radius: 5px;
+
+      &--on {
+        color: #fff;
+        background: #2f6bff;
+        border-color: #2f6bff;
+      }
+    }
+
+    .wpScreen-ticket {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      color: #1f3a8a;
+      background: #e8efff;
+      border-radius: 10px;
+
+      &--gold {
+        color: #8a5a00;
+        background: #ffe9b0;
+      }
+    }
+
+    .wpScreen-ticketLeft {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 74px;
+      padding: 8px 4px;
+      font-size: 10px;
+      border-right: 1px dashed currentcolor;
+
+      b {
+        font-size: 15px;
+        font-weight: 800;
+      }
+    }
+
+    .wpScreen-ticketRight {
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      padding: 8px 10px;
+      font-size: 9.5px;
+
+      b {
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      em {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        padding: 0 6px;
+        font-size: 9px;
+        font-style: normal;
+        border: 1px solid currentcolor;
+        border-radius: 999px;
+      }
+    }
+
+    // 首頁
+    .wpScreen-home {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .wpScreen-homeHero {
+      height: 110px;
+      background: linear-gradient(135deg, #c9d6f2 0%, #e3e9f7 100%);
+      border-radius: 14px;
+    }
+
+    .wpScreen-homeTitle {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .wpScreen-homeGrid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .wpScreen-homeTile {
+      height: 84px;
+      background: #dde3ee;
+      border-radius: 10px;
+    }
+
+    // 站內信
+    .wpScreen-msgList {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .wpScreen-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+      padding: 12px;
+      background: #fff;
+      border-radius: 12px;
+
+      &--read {
+        opacity: 0.55;
+      }
+    }
+
+    .wpScreen-msgHead {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      width: 100%;
+
+      b {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      span {
+        font-size: 10px;
+        color: #8b93a3;
+      }
+    }
+
+    .wpScreen-msgDot {
+      width: 7px;
+      height: 7px;
+      background: #e5484d;
+      border-radius: 50%;
+    }
+
+    .wpScreen-msgText {
+      margin: 0;
+      font-size: 11px;
+      color: #5b6577;
+    }
+
+    // 頂部彈窗
+    .wpScreen-toast {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      left: 8px;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 10px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgb(20 33 61 / 28%);
+    }
+
+    .wpScreen-toastBody {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+
+      b {
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      span {
+        font-size: 10px;
+        color: #5b6577;
+      }
+    }
+
+    .wpScreen-toastClose {
+      flex: none;
+      font-size: 11px;
+      font-style: normal;
+      color: #8b93a3;
+    }
+
+    // 遮罩
+    .wpScreen-mask {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: rgb(10 16 30 / 55%);
+    }
+
+    // 彈窗定位
+    .wpScreen-dialogBox {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 76px;
+      pointer-events: none;
+    }
+
+    .wpScreen-dialogPop {
+      width: 284px;
+      pointer-events: auto;
+    }
+
+    .wpScreen-dialog {
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 16px;
+    }
+
+    .wpScreen-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      font-size: 11px;
+      line-height: 24px;
+      color: #fff;
+      text-align: center;
+      background: rgb(20 33 61 / 45%);
+      border-radius: 50%;
+    }
+
+    // 彈窗上方
+    .wpScreen-dailyTop {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+      padding: 18px 30px 4px;
+      text-align: center;
+
+      &--gold {
+        padding: 16px 14px 14px;
+        color: #fff;
+        background: linear-gradient(180deg, #f5a623 0%, #f07a1a 100%);
+      }
+    }
+
+    .wpScreen-trophy {
+      font-size: 26px;
+      font-style: normal;
+      line-height: 1;
+    }
+
+    .wpScreen-dailyTitle {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .wpScreen-dailyText {
+      margin: 0;
+      font-size: 10.5px;
+      color: #5b6577;
+    }
+
+    .wpScreen-dailyGrand {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      width: 100%;
+      padding: 9px;
+      margin-top: 4px;
+      text-align: left;
+      background: #fff6dc;
+      border: 2px solid #f8d477;
+      border-radius: 12px;
+
+      span {
+        color: #8a5a00;
+      }
+    }
+
+    .wpScreen-dailyBody {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    // 條款
+    .wpScreen-terms {
+      padding: 4px 16px 16px 30px;
+      margin: 0;
+      font-size: 10.5px;
+      line-height: 1.5;
+      color: #5b6577;
+
+      li + li {
+        margin-top: 6px;
+      }
+    }
+
+    // 貼底的券列表
+    .wpScreen-sheet {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px 12px 20px;
+      background: #fff;
+      border-radius: 14px 14px 0 0;
+
+      .wpScreen-ticket {
+        flex: none;
+      }
+    }
+
+    .wpScreen-sheetTitle {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    // 接下來的補充
+    .wpScreen-note {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 320px;
+      padding: 12px 14px;
+      margin: 12px auto 0;
+      font-size: var(--ui-label-size);
+      line-height: 1.6;
+      color: var(--ui-text-2);
+      background: var(--ui-glass-bg);
+      border: 1px dashed var(--ui-control);
+      border-radius: 14px;
+      box-shadow: var(--ui-glass-shadow);
+      backdrop-filter: var(--ui-glass-filter);
+
+      strong {
+        font-weight: var(--ui-label-weight);
+        color: var(--ui-text);
+      }
+    }
+
+    // 貼底的停靠區
+    .wpScreen-noteDock {
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+    }
+  }
+}

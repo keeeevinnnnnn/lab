@@ -17,6 +17,9 @@ https://keeeevinnnnnn.github.io/lab/#/daily-spec
 周卡改版規格書：
 https://keeeevinnnnnn.github.io/lab/#/weekly-card-deposit
 
+周卡活動 v3 規格書：
+https://keeeevinnnnnn.github.io/lab/#/weekly-pass
+
 ## 指令
 
 ```bash

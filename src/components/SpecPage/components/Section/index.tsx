@@ -1,18 +1,24 @@
-import { buildSpecPanelEnter } from "../../animations"
 import {
+  getSpecRowKey,
   getSpecRowNo,
+  getSpecStackAt,
+  isSpecIndexCell,
+  isSpecShortCell,
   SPEC_CHAPTER_HUE_COUNT,
   SPEC_VAR_PATTERN,
 } from "../../constants"
 import { SpecContext, useSpec } from "../../context"
+import { getSpecIndexKey } from "../../specIndex"
 import type {
   SpecBlock,
   SpecJumpFrom,
   SpecPickFrom,
   SpecSection,
 } from "../../types"
+import Backlinks from "../Backlinks"
 import Choice from "../Choice"
 import Compare from "../Compare"
+import CopyLink from "../CopyLink"
 import History from "../History"
 import Journey from "../Journey"
 import Play from "../Play"
@@ -22,39 +28,76 @@ import Switches from "../Switches"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
-import { motion } from "framer-motion"
-import { memo, useMemo, type ReactNode } from "react"
+import { memo, useId, useMemo, type ReactNode } from "react"
 
 type SceneRowProps = {
   /** 這一列對應的畫面，沒有就不能點 */
   scene?: string
   /** 這一列的小節編號，給參照跳過來用 */
   no?: string
+  /** 這一列的名字，給指到列的參照跳過來用 */
+  rowKey?: string
   children: ReactNode
 }
 
 /** 規則表的一列：帶畫面的可以點，最右邊多一顆看畫面的小鈕 */
-const SceneRow = ({ scene, no, children }: SceneRowProps) => {
+const SceneRow = ({ scene, no, rowKey, children }: SceneRowProps) => {
   /** 右側畫面目前的情境 & 換畫面 */
-  const { sceneKey, onPick } = useSpec()
+  const { isBook, sceneKey, echoKey, sourceRow, onPick } = useSpec()
+  /** 這一列自己的代號 */
+  const rowId = useId()
+
+  /** 右側這張畫面對得上這一列 */
+  const isShown = !!scene && scene === (sceneKey ?? echoKey)
+  /** 讀者點的就是這一列；同一節不是從表格點的（步驟、示意畫面上的鈕）就每一列都算 */
+  const isActive =
+    !!scene && scene === sceneKey && (!sourceRow || sourceRow === rowId)
 
   /** 點這一列 → 畫面換成它的情境 */
   const handleClick = useMemoizedFn(() => {
-    if (scene) onPick(scene)
+    if (scene) onPick(scene, { row: rowId })
   })
 
   return (
     <tr
       data-item={no}
+      data-row={rowKey}
       className={clsx(
         scene && "specSection-row--link",
-        scene && scene === sceneKey && "specSection-row--active",
+        isActive && "specSection-row--active",
+        isBook && "specSection-row--quiet",
       )}
       onClick={scene ? handleClick : undefined}
     >
       {children}
-      <td>{scene && <Play active={scene === sceneKey} />}</td>
+      <td>{scene && <Play active={isActive} echo={isShown} />}</td>
     </tr>
+  )
+}
+
+type RowMarkProps = {
+  /** 這一列的名字 */
+  rowKey: string
+}
+
+/** 規則表的一列還有事沒定：列名下標一顆，沒有就不顯示 */
+const RowMark = ({ rowKey }: RowMarkProps) => {
+  /** 現在畫的小節 & 整份內容的索引 */
+  const { itemNo, index } = useSpec()
+  /** 指回這一列的每一句 */
+  const links = itemNo
+    ? index?.backlinks.get(getSpecIndexKey(itemNo, rowKey))
+    : undefined
+
+  if (!links?.length) return null
+
+  return (
+    <span
+      className="specSection-rowMark"
+      title={links.map((link) => `${link.name}：${link.text}`).join("\n")}
+    >
+      {links[0]?.label}
+    </span>
   )
 }
 
@@ -149,8 +192,14 @@ const Block = ({ block }: BlockProps) => {
             </span>
           </div>
         ))}
-        <p className="specSection-text">例：{block.example}</p>
-        {block.foot && <p className="specSection-text">{block.foot}</p>}
+        <p className="specSection-text">
+          <Rich text={`例：${block.example}`} />
+        </p>
+        {block.foot && (
+          <p className="specSection-text">
+            <Rich text={block.foot} />
+          </p>
+        )}
       </div>
     )
 
@@ -221,14 +270,22 @@ const Block = ({ block }: BlockProps) => {
       </div>
     )
 
+  /** 兩行排法從第幾欄開始疊，-1 是不疊 */
+  const stackAt = getSpecStackAt(block.stack, block.rows[0]?.cells[0])
+
   return (
     <div className="specSection-tableWrap">
       <table className="specSection-table">
         <thead>
           <tr>
-            {block.head.map((name) => (
-              <th key={name}>{name}</th>
-            ))}
+            {block.head.map((name, i) => {
+              if (i === stackAt + 1 && stackAt >= 0) return null
+              return (
+                <th key={name}>
+                  {i === stackAt ? `${name}／${block.head[i + 1]}` : name}
+                </th>
+              )
+            })}
             <th />
           </tr>
         </thead>
@@ -238,23 +295,44 @@ const Block = ({ block }: BlockProps) => {
               key={row.cells.join()}
               scene={row.scene}
               no={getSpecRowNo(row.cells[0] ?? "")}
+              rowKey={getSpecRowKey(row.cells[0] ?? "")}
             >
-              {row.cells.map((cell, i) => (
-                <td
-                  key={i}
-                  className={clsx(
-                    row.isSuggested && i === 0 && "specSection-cell--suggest",
-                  )}
-                >
-                  <Rich text={cell} />
-                  {row.isSuggested && i === 0 && (
-                    <span className="specSection-suggest">參考做法</span>
-                  )}
-                  {row.note && i === row.cells.length - 1 && (
-                    <History note={row.note} />
-                  )}
-                </td>
-              ))}
+              {row.cells.map((cell, i) => {
+                if (i === stackAt + 1 && stackAt >= 0) return null
+                // 兩行排法：這一欄在上，下一欄在下
+                if (i === stackAt)
+                  return (
+                    <td key={i} className="specSection-cell--stack">
+                      <span className="specSection-stackMain">
+                        <Rich text={cell} />
+                      </span>
+                      <span className="specSection-stackSub">
+                        <Rich text={row.cells[i + 1] ?? ""} />
+                      </span>
+                    </td>
+                  )
+                return (
+                  <td
+                    key={i}
+                    className={clsx(
+                      row.isSuggested && i === 0 && "specSection-cell--suggest",
+                      isSpecShortCell(cell) && "specSection-cell--short",
+                      i === 0 &&
+                        isSpecIndexCell(cell) &&
+                        "specSection-cell--index",
+                    )}
+                  >
+                    <Rich text={cell} />
+                    {i === 0 && <RowMark rowKey={getSpecRowKey(cell)} />}
+                    {row.isSuggested && i === 0 && (
+                      <span className="specSection-suggest">參考做法</span>
+                    )}
+                    {row.note && i === row.cells.length - 1 && (
+                      <History note={row.note} />
+                    )}
+                  </td>
+                )
+              })}
             </SceneRow>
           ))}
         </tbody>
@@ -272,7 +350,9 @@ type ItemScopeProps = {
 /** 一個小節的範圍：裡面點了看畫面或點參照，會帶上這個小節的編號 */
 const ItemScope = ({ no, children }: ItemScopeProps) => {
   const spec = useSpec()
-  const { onPick, onJump } = spec
+  const { sceneKey, sourceNo, onPick, onJump } = spec
+  /** 右側這張畫面是從這個小節點的 */
+  const isSource = sourceNo === no
 
   /** 換畫面，出處是這個小節 */
   const handlePick = useMemoizedFn((scene: string, from?: SpecPickFrom) =>
@@ -280,13 +360,22 @@ const ItemScope = ({ no, children }: ItemScopeProps) => {
   )
 
   /** 跳到別的小節，原本在讀的是這個小節 */
-  const handleJump = useMemoizedFn((target: string, from?: SpecJumpFrom) =>
-    onJump(target, { ...from, no }),
+  const handleJump = useMemoizedFn(
+    (target: string, from?: SpecJumpFrom, row?: string) =>
+      onJump(target, { ...from, no }, row),
   )
 
+  // 只有出處這個小節標「顯示中」，別的小節對得上同一張的只標一個點
   const value = useMemo(
-    () => ({ ...spec, onPick: handlePick, onJump: handleJump }),
-    [spec, handlePick, handleJump],
+    () => ({
+      ...spec,
+      sceneKey: isSource ? sceneKey : null,
+      echoKey: isSource ? null : sceneKey,
+      itemNo: no,
+      onPick: handlePick,
+      onJump: handleJump,
+    }),
+    [spec, isSource, sceneKey, no, handlePick, handleJump],
   )
 
   return <SpecContext.Provider value={value}>{children}</SpecContext.Provider>
@@ -297,66 +386,86 @@ type SectionProps = {
   section: SpecSection
   /** 第幾章，從 0 起算 */
   index: number
+  /** 放在這一章右半、跟著這一章捲的內容（這一章自己的示意畫面） */
+  aside?: ReactNode
 }
 
-/** 規格的一章：卡頭 → 每個小節一塊面板，既有規則預設收著 */
-const Section = memo(({ section, index }: SectionProps) => (
-  <section
-    className={styles.specSection}
-    data-no={section.no}
-    data-hue={index % SPEC_CHAPTER_HUE_COUNT}
-    data-tone={section.tone}
-  >
-    {/* 卡頭：編號 → 名稱 & 小字 */}
-    <header className="specSection-head">
-      <span className="specSection-no">{section.no}</span>
-      <div className="specSection-headText">
-        <h2 className="specSection-title">{section.title}</h2>
-        <span className="specSection-change">{section.change}</span>
-      </div>
-    </header>
-    <p className="specSection-summary">
-      <Rich text={section.summary} />
-    </p>
+/** 規格的一章：卡頭 → 每個小節一塊面板，既有規則預設收著；有右半時兩欄並排 */
+const Section = memo(({ section, index, aside }: SectionProps) => {
+  /** 每個小節一塊面板 */
+  const panels = section.items.map((item) => {
+    const Panel = item.isLegacy ? "details" : "article"
+    const Head = item.isLegacy ? "summary" : "div"
 
-    {section.items.map((item, index) => {
-      const Panel = item.isLegacy ? motion.details : motion.article
-      const Head = item.isLegacy ? "summary" : "div"
-
-      return (
-        <Panel
-          key={`${item.no}-${item.title}`}
-          className={clsx(
-            "specSection-panel",
-            item.isLegacy && "specSection-panel--legacy",
+    return (
+      <Panel
+        key={`${item.no}-${item.title}`}
+        className={clsx(
+          "specSection-panel",
+          item.isLegacy && "specSection-panel--legacy",
+        )}
+        data-item={item.isLegacy && !item.keepNo ? undefined : item.no}
+      >
+        {/* 小節名稱 */}
+        <Head className="specSection-itemHead">
+          {!item.isLegacy && (
+            <span className="specSection-itemNo">{item.no}</span>
           )}
-          data-item={item.isLegacy ? undefined : item.no}
-          {...buildSpecPanelEnter(index)}
-        >
-          {/* 小節名稱 */}
-          <Head className="specSection-itemHead">
-            {!item.isLegacy && (
-              <span className="specSection-itemNo">{item.no}</span>
-            )}
-            <h3 className="specSection-itemTitle">{item.title}</h3>
-            {item.isLegacy && (
-              <span className="specSection-itemSub">
-                第一期已上線，本期不變動
-              </span>
-            )}
-          </Head>
+          {item.isLegacy && item.keepNo && (
+            <span className="specSection-itemOldNo">{item.no}</span>
+          )}
+          <h3 className="specSection-itemTitle">{item.title}</h3>
+          {(!item.isLegacy || item.keepNo) && <CopyLink no={item.no} />}
+          {item.isLegacy && (
+            <span className="specSection-itemSub">
+              第一期已上線，本期不變動
+            </span>
+          )}
+        </Head>
 
-          <div className="specSection-body">
-            <ItemScope no={item.no}>
-              {item.blocks.map((block, index) => (
-                <Block key={index} block={block} />
-              ))}
-            </ItemScope>
-          </div>
-        </Panel>
-      )
-    })}
-  </section>
-))
+        <div className="specSection-body">
+          <ItemScope no={item.no}>
+            {item.blocks.map((block, index) => (
+              <Block key={index} block={block} />
+            ))}
+            {/* 別章指回這一節的事：有才顯示 */}
+            <Backlinks />
+          </ItemScope>
+        </div>
+      </Panel>
+    )
+  })
+
+  return (
+    <section
+      className={styles.specSection}
+      data-no={section.no}
+      data-hue={index % SPEC_CHAPTER_HUE_COUNT}
+      data-tone={section.tone}
+    >
+      {/* 卡頭：編號 → 名稱 & 小字 */}
+      <header className="specSection-head">
+        <span className="specSection-no">{section.no}</span>
+        <div className="specSection-headText">
+          <h2 className="specSection-title">{section.title}</h2>
+          <span className="specSection-change">{section.change}</span>
+        </div>
+      </header>
+      <p className="specSection-summary">
+        <Rich text={section.summary} />
+      </p>
+
+      {/* 小節：有右半時左邊小節、右邊這一章的畫面 */}
+      {aside ? (
+        <div className="specSection-cols">
+          <div className="specSection-colMain">{panels}</div>
+          <aside className="specSection-aside">{aside}</aside>
+        </div>
+      ) : (
+        panels
+      )}
+    </section>
+  )
+})
 
 export default Section

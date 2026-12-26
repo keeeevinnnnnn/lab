@@ -1,0 +1,95 @@
+// 指回這一節的事
+.specBacklinks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--ui-ask-soft);
+  border-left: 3px solid var(--ui-ask-line);
+  border-radius: 4px 10px 10px 4px;
+
+  :global {
+    // 開頭一句
+    .specBacklinks-lead {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ui-ask-ink);
+      letter-spacing: 0.04em;
+    }
+
+    .specBacklinks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    // 一句
+    .specBacklinks-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      width: 100%;
+      padding: 4px 6px;
+      margin-inline: -6px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      line-height: 20px;
+      color: var(--ui-text-2);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      transition: background-color 0.15s ease-out;
+
+      &:hover {
+        background-color: var(--ui-ask-soft);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+
+    // 標籤
+    .specBacklinks-tag {
+      flex: none;
+      padding-inline: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 18px;
+      color: var(--ui-tag-ask-text);
+      white-space: nowrap;
+      background: var(--ui-tag-ask-bg);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    // 出處
+    .specBacklinks-name {
+      flex: none;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ui-text);
+      white-space: nowrap;
+    }
+
+    // 問的話
+    .specBacklinks-text {
+      display: -webkit-box;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .specBacklinks-go {
+      flex: none;
+      color: var(--ui-text-3);
+    }
+  }
+}

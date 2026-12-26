@@ -21,6 +21,8 @@ const MotionCraftCard = lazy(
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
 /** 周卡改版待確認事項 */
 const WeeklyCardDeposit = lazy(() => import("@/pages/WeeklyCardDeposit"))
+/** 周卡活動 v3 規格書 */
+const WeeklyPass = lazy(() => import("@/pages/WeeklyPass"))
 
 /** 只放在本機、不進倉庫的頁面：資料夾在才找得到 */
 const localPages = import.meta.glob<{ default: ComponentType }>(
@@ -49,6 +51,7 @@ const App = memo(() => {
               path="/weekly-card-deposit"
               element={<WeeklyCardDeposit />}
             />
+            <Route path="/weekly-pass" element={<WeeklyPass />} />
             <Route path="/biometric-login" element={<BiometricLogin />} />
             {IgamingReport && (
               <Route

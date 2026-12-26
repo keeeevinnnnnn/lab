@@ -7,13 +7,83 @@ import type {
   SpecNavPart,
   SpecSource,
   SpecSection,
+  SpecSwitch,
   SpecSwitchCase,
   SpecTheme,
 } from "./types"
 import type { SyntheticEvent } from "react"
 
 /** 文字裡的參照 [[4.3.5]] */
-export const SPEC_REF_PATTERN = /\[\[([\d.]+)\]\]/
+export const SPEC_REF_PATTERN = /\[\[(=?[\d.]+(?:#[^\]|]+)?(?:\|[^\]]+)?)\]\]/
+
+/** 同一個記號，整段文字一次找完用 */
+export const SPEC_REF_ALL = new RegExp(SPEC_REF_PATTERN.source, "g")
+
+/** 一顆參照指到哪 */
+export type SpecRefTarget = {
+  /** 小節編號 */
+  no: string
+  /** 那一節規則表的哪一列：那一列第一格的字 */
+  row?: string
+  /** 畫面上怎麼稱呼那一列，沒寫就用列名 */
+  label?: string
+  /** 只顯示編號本身，不帶「見」：總覽表的列名用 */
+  isBare: boolean
+}
+
+/**
+ * 拆開參照記號裡的字。
+ * 3.7 → 整節
+ * 3.7#列名 → 那一節規則表的某一列
+ * 3.7#列名|短稱 → 同上，畫面上用短稱
+ * =3.1 → 只顯示編號
+ */
+export const parseSpecRef = (token: string): SpecRefTarget => {
+  const isBare = token.startsWith("=")
+  const [target = "", label] = (isBare ? token.slice(1) : token).split("|")
+  const [no = "", row] = target.split("#")
+  return { no, row, label, isBare }
+}
+
+/** 參照在畫面上的字 */
+export const getSpecRefText = ({ no, row, label, isBare }: SpecRefTarget) => {
+  if (isBare) return no
+  if (!row) return `見 ${no}`
+  return `見 ${no} ${label ?? `「${row}」`}`
+}
+
+/** 短籤上的名字最多幾個字，超過就截斷 */
+const SPEC_CHIP_MAX = 7
+
+/** 參照短籤上編號後面的名字：短稱優先，其次列名，太長就截斷；指到整節的沒有 */
+export const getSpecRefChip = ({ row, label }: SpecRefTarget) => {
+  const name = label ?? row ?? ""
+  return name.length > SPEC_CHIP_MAX ? `${name.slice(0, SPEC_CHIP_MAX)}…` : name
+}
+
+/** 一段字開頭的標點：跟前面的參照黏在一起，不讓標點自己掉到下一行 */
+export const getSpecHeadPunct = (text: string | undefined) =>
+  text?.match(/^[。，；、：）」！？]+/)?.[0] ?? ""
+
+/** 兩行排法從第幾欄開始疊，不用這種排法就是 -1；第一欄只是序號就從第二欄起 */
+export const getSpecStackAt = (stack: boolean | undefined, firstCell = "") => {
+  if (!stack) return -1
+  return isSpecIndexCell(firstCell) ? 1 : 0
+}
+
+/** 某個小節的網址，貼給別人打開就到那一節 */
+export const getSpecItemLink = (no: string) => {
+  const { origin, pathname, hash } = window.location
+  const [route] = hash.split("?")
+  return `${origin}${pathname}${route}?${SPEC_AT_PARAM}=${no}`
+}
+
+/** 規則表一列的名字：第一格去掉參照與粗體記號後的字，給參照指過來用 */
+export const getSpecRowKey = (cell: string) =>
+  cell.replace(SPEC_REF_ALL, "").replace(/\*\*/g, "").trim()
+
+/** 規格文字裡的粗體記號 **文字** */
+export const SPEC_BOLD_PATTERN = /\*\*([^*]+)\*\*/
 /** 章節外框的顏色有幾個，跟 theme.scss 的 --ui-chapter-bg-* 同數 */
 export const SPEC_CHAPTER_HUE_COUNT = 7
 /** 記住規格書主題的 localStorage 鍵，跟樣品頁分開記 */
@@ -23,9 +93,20 @@ const SPEC_THEME_KEY = "spec-theme"
 export const readSpecTheme = (): SpecTheme =>
   localStorage.getItem(SPEC_THEME_KEY) === "dark" ? "dark" : "light"
 
-/** 套用主題：寫到 html 的 data-spec-theme（theme.scss 照它換整組變數）並記住 */
+/**
+ * 套用主題：寫到 html 的 data-spec-theme（theme.scss 照它換整組變數）並記住。
+ * 換的那一刻先掛 data-spec-swap 關掉所有顏色過渡，畫完兩幀再拿掉：
+ * 不關的話每個元素各自從舊色過渡到新色，中途會閃出白塊
+ */
 export const applySpecTheme = (theme: SpecTheme) => {
-  document.documentElement.dataset.specTheme = theme
+  const root = document.documentElement
+  if (root.dataset.specTheme && root.dataset.specTheme !== theme) {
+    root.dataset.specSwap = ""
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => delete root.dataset.specSwap),
+    )
+  }
+  root.dataset.specTheme = theme
   localStorage.setItem(SPEC_THEME_KEY, theme)
 }
 
@@ -103,6 +184,13 @@ export const SPEC_VAR_PATTERN = /\{([^}]+)\}/
 export const getSpecRowNo = (cell: string) =>
   cell.match(/^\d+(?:\.\d+)+(?=\s)/)?.[0]
 
+/** 規則表的格子短到不該折行：六個字以內、沒有換行與參照 */
+export const isSpecShortCell = (cell: string) =>
+  cell.length <= 6 && !cell.includes("\n") && !cell.includes("[[")
+
+/** 規則表的第一格只是序號（1、2、3）：這一欄不用留列名的寬度 */
+export const isSpecIndexCell = (cell: string) => /^\d{1,3}$/.test(cell)
+
 /** 點了列裡面的小元件 → 不算點了那一列 */
 export const stopSpecClick = (event: SyntheticEvent) => event.stopPropagation()
 
@@ -114,7 +202,7 @@ export const getSpecLocalRefs = (sections: SpecSection[]) => {
   const refs = new Set<string>()
   sections.forEach((section) =>
     section.items.forEach((item) => {
-      if (!item.isLegacy) refs.add(item.no)
+      if (!item.isLegacy || item.keepNo) refs.add(item.no)
       item.blocks.forEach((block) => {
         if (block.type !== "table") return
         block.rows.forEach((row) => {
@@ -178,7 +266,36 @@ const getSpecBlockScenes = (block: SpecBlock): string[] => {
       step.scene,
       ...(step.branches ?? []).map((branch) => branch.scene),
     ])
+  if (block.type === "switches")
+    return block.cases.flatMap((item) => item.scene ?? [])
   return []
+}
+
+/**
+ * 讀到這一章時右側該換成哪張畫面，以及那張畫面在這一章的哪個小節。
+ * 這一章沒有任何畫面就沒有。
+ * 取法：章自己指定的 → 這一章有起始畫面就用起始畫面 → 這一章第一張
+ */
+export const getSpecChapterScene = (
+  section: SpecSection,
+  defaultScene: string | undefined,
+): { scene: string; no: string } | null => {
+  const found = section.items.flatMap((item) =>
+    item.blocks
+      .flatMap(getSpecBlockScenes)
+      .map((scene) => ({ scene, no: item.no })),
+  )
+  const first = found[0]
+  if (!first) return null
+  const wanted =
+    section.scene ??
+    (found.some((item) => item.scene === defaultScene)
+      ? defaultScene
+      : undefined) ??
+    first.scene
+  return (
+    found.find((item) => item.scene === wanted) ?? { ...first, scene: wanted }
+  )
 }
 
 /**
@@ -227,8 +344,71 @@ export const SPEC_REF_DIRECT_SCREENS = 1.5
 /** 跳到的小節，標題離內容區頂端留多少 */
 export const SPEC_REF_LAND_GAP = 96
 
-/** 跳過去之後捲離落點幾個畫面高，「回到剛才」就收掉 */
-export const SPEC_BACK_HIDE_SCREENS = 2
+/**
+ * 找某個編號在中間欄的位置：小節優先，沒有這個小節才找規則表開頭寫著這個編號的那一列。
+ * 總覽表的列名常常就是別的小節的編號，不分先後會停在總覽表
+ */
+export const findSpecItem = (main: HTMLElement, no: string) =>
+  main.querySelector<HTMLElement>(`.specSection-panel[data-item="${no}"]`) ??
+  main.querySelector<HTMLElement>(`[data-item="${no}"]`)
+
+/** 找某個小節規則表裡的一列，找不到這一列就退回那個小節 */
+export const findSpecRow = (
+  main: HTMLElement,
+  no: string,
+  row: string | null,
+) => {
+  const item = findSpecItem(main, no)
+  if (!item || !row) return item
+  const rows = Array.from(item.querySelectorAll<HTMLElement>("tr[data-row]"))
+  return rows.find((el) => el.dataset.row === row) ?? item
+}
+
+/** 瀏覽紀錄裡記「從哪裡跳過來」的欄位名 */
+export const SPEC_BACK_STATE = "specBack"
+/** 返回條在內容頂端佔掉的高度，落在章開頭時多讓這一段 */
+export const SPEC_BACK_BAR_GAP = 44
+/** 返回條上的列名最多幾個字 */
+const SPEC_BACK_ROW_MAX = 14
+
+/**
+ * 返回條上寫的「從哪裡來」：小節編號，點的是規則表的一列就加上列名。
+ * 用在參照跳轉（useSpecJump）
+ */
+export const getSpecBackLabel = (el: Element | null | undefined) => {
+  const item = el?.closest<HTMLElement>(":not(tr)[data-item]")
+  const no = item?.dataset.item ?? ""
+  const row = el?.closest<HTMLElement>("tr[data-row]")?.dataset.row ?? ""
+  const title = item?.querySelector(".specSection-itemTitle")?.textContent ?? ""
+  // 點的是章導言裡的參照 → 寫章的編號與名稱
+  const chapter = el?.closest<HTMLElement>("section[data-no]")
+  const chapterTitle = chapter?.querySelector(".specSection-title")?.textContent
+  if (!item) return `${chapter?.dataset.no ?? ""} ${chapterTitle ?? ""}`.trim()
+  if (!row) return `${no} ${title}`.trim()
+  const name =
+    row.length > SPEC_BACK_ROW_MAX ? `${row.slice(0, SPEC_BACK_ROW_MAX)}…` : row
+  return `${no}「${name}」`
+}
+
+/** 從瀏覽紀錄讀出「從哪裡跳過來」，不是跳過來的回 null */
+export const readSpecBackLabel = (state: unknown) => {
+  if (!state || typeof state !== "object" || !(SPEC_BACK_STATE in state))
+    return null
+  const label = state[SPEC_BACK_STATE]
+  return typeof label === "string" ? label : null
+}
+
+/** 落在一列時，那一列離內容區頂端是內容區高度的幾分之幾 */
+export const SPEC_ROW_LAND_RATIO = 1 / 3
+
+/** 網址上記是哪一列的參數 */
+export const SPEC_ROW_PARAM = "row"
+
+/** 標在落點那一列上的屬性，離開這筆瀏覽紀錄才拿掉 */
+export const SPEC_LANDED_ATTR = "data-landed"
+
+/** 跳到一章的第一個小節，章標題離內容區頂端留多少 */
+export const SPEC_CHAPTER_LAND_GAP = 28
 
 /** 網址上記小節編號的參數，貼給別人打開就到那一節 */
 export const SPEC_AT_PARAM = "at"
@@ -242,18 +422,6 @@ export const SPEC_LAND_FLASH_TIMING: KeyframeAnimationOptions = {
   easing: "ease-out",
 }
 
-/** 從瀏覽紀錄帶的資料裡讀出「跳過來之前在讀哪個小節」，沒有就是不是跳過來的 */
-export const readSpecJumpBack = (
-  state: unknown,
-): { no?: string } | undefined => {
-  if (typeof state !== "object" || state === null) return undefined
-  if (!("specFrom" in state)) return undefined
-  const { specFrom } = state
-  if (typeof specFrom !== "object" || specFrom === null) return undefined
-  const no = "no" in specFrom ? specFrom.no : undefined
-  return { no: typeof no === "string" ? no : undefined }
-}
-
 /** 總覽表的記號寫成字 */
 const SPEC_MARK_TEXT: Record<SpecMark, string> = {
   on: "看得到",
@@ -261,9 +429,22 @@ const SPEC_MARK_TEXT: Record<SpecMark, string> = {
   unknown: "規格沒寫",
 }
 
-/** 規格文字轉成純文字：參照寫成「（見 3.2）」 */
-const toSpecPlain = (text: string) =>
-  text.replace(/\[\[([\d.]+)\]\]/g, "（見 $1）")
+/** 規格文字轉成純文字：參照寫成「（見 3.2）」，粗體記號拿掉 */
+export const toSpecPlain = (text: string) =>
+  text
+    .replace(SPEC_REF_ALL, (_, token: string) => {
+      const target = parseSpecRef(token)
+      return target.isBare ? target.no : `（${getSpecRefText(target)}）`
+    })
+    .replace(/\*\*/g, "")
+
+/** 可以撥的條件每一種組合，各撥到第幾個選項 */
+export const getSpecSwitchCombos = (items: SpecSwitch[]): number[][] =>
+  items.reduce<number[][]>(
+    (combos, item) =>
+      combos.flatMap((combo) => item.options.map((_, i) => [...combo, i])),
+    [[]],
+  )
 
 /** 表格的一列寫成一行，格子裡的換行改成斜線 */
 const toSpecLine = (cells: string[]) =>
@@ -299,7 +480,8 @@ const formatSpecBlock = (block: SpecBlock): string[] => {
           row.label,
           ...row.cells.map(
             ([mark, text, sub]) =>
-              `${SPEC_MARK_TEXT[mark]} ${text}${sub ? `（${sub}）` : ""}`,
+              // 格子自己有字就用它的字，記號只在沒字時寫出來
+              `${text || SPEC_MARK_TEXT[mark]}${sub ? `（${sub}）` : ""}`,
           ),
         ]),
       ),
@@ -343,7 +525,12 @@ const formatSpecBlock = (block: SpecBlock): string[] => {
         )
         return `${when.join("，")} → ${item.text}`
       }),
-      "其餘的組合：原文沒寫",
+      // 每一種組合都有結果就不用寫這一句
+      ...(getSpecSwitchCombos(block.items).every((combo) =>
+        findSpecSwitchCase(block.cases, combo),
+      )
+        ? []
+        : ["其餘的組合：原文沒寫"]),
     ]
   return [
     ...(block.title ? [block.title] : []),
@@ -364,10 +551,12 @@ export const formatSpecText = (title: string, sections: SpecSection[]) =>
     ...sections.flatMap((section) => [
       "",
       `# ${section.no} ${section.title}${section.tone === "ask" ? "〔整章待產品確認〕" : ""}`,
+      ...(section.copyNote ? [`〔${section.copyNote}〕`] : []),
       section.summary,
       ...section.items.flatMap((item) => [
         "",
-        `## ${item.isLegacy ? "" : `${item.no} `}${item.title}${item.isDigest ? "〔整理，原文沒有這一節〕" : ""}${item.isLegacy ? "〔第一期已上線，本期不變動〕" : ""}`,
+        `## ${item.isLegacy && !item.keepNo ? "" : `${item.no} `}${item.title}${item.isDigest ? "〔整理，原文沒有這一節〕" : ""}${item.isLegacy ? "〔第一期已上線，本期不變動〕" : ""}`,
+        ...(item.copyNote ? [`〔${item.copyNote}〕`] : []),
         ...item.blocks.flatMap(formatSpecBlock),
       ]),
     ]),

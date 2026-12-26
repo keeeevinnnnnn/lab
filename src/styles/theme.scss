@@ -156,6 +156,9 @@
     linear-gradient(180deg, #fbf4e4, #f6ead0) padding-box,
     linear-gradient(180deg, #fff, #e6c98a) border-box;
   --ui-chapter-gap: 44px;
+
+  // 分類標題：襯在後面的大字
+  --ui-group-ghost: linear-gradient(180deg, rgb(51 72 127 / 9%), transparent);
   --ui-chapter-number-size: 52px;
   --ui-chapter-title-size: 26px;
   --ui-demo-shadow:
@@ -250,6 +253,13 @@
   --ui-tag-ask-bg: linear-gradient(180deg, #ffd98a, #ffb938);
   --ui-tag-ask-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%), 0 4px 10px -4px rgb(214 137 0 / 55%);
+
+  // 規格書：別章指回來的事（琥珀）與原地展開的原文
+  --ui-ask-line: #e0a93a;
+  --ui-ask-soft: rgb(255 185 56 / 12%);
+  --ui-ask-ink: #8a5200;
+  --ui-quote-bg: rgb(47 107 255 / 6%);
+  --ui-quote-line: rgb(47 107 255 / 45%);
 
   // 樣品頁：深色版（預設），淺色版在檔尾
   --ui-lab-bg: #0f1218;
@@ -348,8 +358,19 @@
     0 1px 2px rgb(10 18 34 / 5%), 0 18px 40px -18px rgb(13 27 58 / 34%);
 }
 
+// 規格書換主題那一刻：關掉所有過渡
+:root[data-spec-swap] * {
+  transition: none !important;
+}
+
 // 規格書：深色版，html 掛 data-spec-theme="dark" 時整組換掉；預設是上面的淺色
 :root[data-spec-theme="dark"] {
+  --ui-group-ghost: linear-gradient(
+    180deg,
+    rgb(159 178 255 / 11%),
+    transparent
+  );
+
   color-scheme: dark;
 
   // 底色
@@ -519,4 +540,9 @@
   --ui-tag-ask-bg: linear-gradient(180deg, #ffd98a, #ffb938);
   --ui-tag-ask-shadow:
     inset 0 1px 0 rgb(255 255 255 / 55%), 0 4px 12px -4px rgb(255 170 30 / 45%);
+  --ui-ask-line: rgb(255 190 80 / 60%);
+  --ui-ask-soft: rgb(255 185 56 / 10%);
+  --ui-ask-ink: #ffc766;
+  --ui-quote-bg: rgb(110 160 255 / 9%);
+  --ui-quote-line: rgb(110 160 255 / 55%);
 }

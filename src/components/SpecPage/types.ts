@@ -61,6 +61,10 @@ export type SpecPickFrom = {
   no?: string
   /** 示意畫面上按了哪一顆鈕 */
   tap?: string
+  /** 點的是規則表的哪一列 */
+  row?: string
+  /** 不是讀者點的，是讀到那一章自動換的 */
+  isAuto?: boolean
 }
 
 /**
@@ -154,6 +158,8 @@ export type SpecBlock<Scene extends string = string> =
   | {
       type: "table"
       head: string[]
+      /** 欄多又窄時：前兩欄內容疊成上下兩行（序號欄不算），其餘欄照舊排在右邊 */
+      stack?: boolean
       rows: {
         cells: string[]
         scene?: Scene
@@ -212,8 +218,12 @@ export type SpecItem<Scene extends string = string> = {
   title: string
   /** 已上線、本期不變動 */
   isLegacy?: boolean
+  /** 已上線的小節在原文有自己的編號：照樣標出來，也能被參照 */
+  keepNo?: boolean
   /** 我們整理的、原文沒有的一節：導覽列出入口，複製全文時標明不是原文 */
   isDigest?: boolean
+  /** 複製全文時寫在這一節標題下的一句，例「索引，規則以各節為準」 */
+  copyNote?: string
   blocks: SpecBlock<Scene>[]
 }
 
@@ -227,9 +237,55 @@ export type SpecSection<Scene extends string = string> = {
   summary: string
   /** 這一章整章要對方回覆 → 外框換成琥珀 */
   tone?: "ask"
+  /**
+   * 這一章會動到別的小節：在那些小節底下標一句指回來。
+   * label → 標籤上的字，例「提案定案後可能改寫」
+   * to → 會動到的小節編號
+   * 整章要對方回覆的章不用寫，它提到的每一節自動標「待確認」
+   */
+  backlink?: { label: string; to: string[] }
   /** 導覽裡歸到哪個分類（前端、後端），沒寫就不進分類 */
   group?: string
+  /** 讀到這一章時右側換成哪張畫面，沒寫就取這一章第一張 */
+  scene?: Scene
+  /** 複製全文時寫在這一章標題下的一句，例「提案，尚未定案，不是本期規格」 */
+  copyNote?: string
   items: SpecItem<Scene>[]
+}
+
+/** 規則表某一列的原文，參照原地展開時照樣帶出來 */
+export type SpecQuote = {
+  /** 那一節的編號與名稱 */
+  no: string
+  title: string
+  /** 那張表的欄名 */
+  head: string[]
+  /** 那一列每一格的字 */
+  cells: string[]
+}
+
+/** 別章指回來的一句：這一節或這一列還有事沒定 */
+export type SpecBacklink = {
+  /** 標籤上的字，例「待確認」 */
+  label: string
+  /** 是哪一節提到的 */
+  no: string
+  /** 是那一節規則表的哪一列，不是表格就沒有 */
+  row?: string
+  /** 畫面上怎麼稱呼出處，例「5.2 第 4 條」 */
+  name: string
+  /** 那一列或那一節在問什麼，照出處的原文 */
+  text: string
+}
+
+/**
+ * 整份內容算出來的索引：
+ * quotes → 每一列的原文，key 是「小節編號#列名」
+ * backlinks → 指回來的句子，key 是「小節編號」或「小節編號#列名」
+ */
+export type SpecIndex = {
+  quotes: Map<string, SpecQuote>
+  backlinks: Map<string, SpecBacklink[]>
 }
 
 /** 導覽的一段：同一個分類連著的幾章，或不進分類的幾章 */
@@ -255,14 +311,26 @@ export type SpecTheme = "light" | "dark"
 export type SpecLang = "tw" | "cn"
 
 export type SpecContextValue = {
-  /** 右側畫面目前的情境，手動操作過就是 null */
+  /** 用的是讀本外殼：參照是短籤、看畫面的鈕是圖示、列不鋪底 */
+  isBook?: boolean
+  /** 右側畫面目前的情境，手動操作過就是 null；在不是出處的小節裡一律是 null */
   sceneKey: string | null
+  /** 右側正在顯示、但不是從這個小節點的那張畫面：只標一個點 */
+  echoKey: string | null
+  /** 右側這張畫面是從哪個小節點的，沒有就是還沒點過 */
+  sourceNo?: string
+  /** 讀者點的是規則表的哪一列，不是從表格點的就沒有 */
+  sourceRow?: string
   /** 點了帶畫面的規則 → 畫面換成那個情境，順便記下從哪裡點的 */
   onPick: (scene: string, from?: SpecPickFrom) => void
   /** 點參照 → 跳到那個小節，順便記下原本在哪 */
-  onJump: (no: string, from?: SpecJumpFrom) => void
+  onJump: (no: string, from?: SpecJumpFrom, row?: string) => void
   /** 這一頁有的小節編號 */
   localRefs: Set<string>
+  /** 每一列的原文與指回來的句子，讀本外殼才有 */
+  index?: SpecIndex
+  /** 現在畫的是哪個小節 */
+  itemNo?: string
   /** 狀態圖例的樣本 */
   samples: Record<string, ReactNode>
   /** 每一題選了哪個選項 */

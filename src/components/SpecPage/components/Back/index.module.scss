@@ -1,0 +1,91 @@
+// 返回條的位置
+.specBack {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  height: 0;
+  margin-bottom: calc(-1 * var(--ui-chapter-gap));
+  pointer-events: none;
+
+  :global {
+    // 返回條
+    .specBack-bar {
+      display: flex;
+      flex: 1;
+      gap: 12px;
+      align-items: center;
+      height: 40px;
+      padding-inline: 6px;
+      pointer-events: auto;
+      background: var(--ui-glass-bg);
+      border: 1px solid var(--ui-mark-line);
+      border-radius: 14px;
+      box-shadow:
+        0 0 0 4px var(--ui-mark-halo),
+        var(--ui-glass-shadow);
+      backdrop-filter: var(--ui-glass-filter);
+    }
+
+    // 回到哪裡
+    .specBack-go {
+      display: flex;
+      flex: none;
+      gap: 8px;
+      align-items: center;
+      height: 28px;
+      padding-inline: 14px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      color: var(--ui-tag-bright-text);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-tag-bright-bg);
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-tag-bright-shadow);
+    }
+
+    .specBack-arrow {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    // 從哪裡來
+    .specBack-from {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      color: var(--ui-text);
+      white-space: nowrap;
+    }
+
+    // 關閉
+    .specBack-close {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      font: inherit;
+      font-size: 12px;
+      color: var(--ui-text-2);
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 50%;
+      transition:
+        color 0.2s ease-out,
+        background-color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-text);
+        background-color: var(--ui-chip);
+      }
+    }
+  }
+}

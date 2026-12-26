@@ -78,7 +78,12 @@
       margin-top: 14px;
     }
 
-    // 整理的小節
+    // 小節入口收合
+    .specPage-digestFold {
+      overflow: hidden;
+    }
+
+    // 小節入口
     .specPage-digests {
       display: flex;
       flex-direction: column;
@@ -372,62 +377,6 @@
       .specPage-btn {
         margin-left: auto;
       }
-    }
-
-    // 回到剛才
-    .specPage-back {
-      position: sticky;
-      bottom: 24px;
-      z-index: 2;
-      height: 0;
-      margin-top: calc(-1 * var(--ui-chapter-gap));
-      pointer-events: none;
-    }
-
-    .specPage-backBox {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .specPage-backBtn {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      max-width: 100%;
-      height: 40px;
-      padding-inline: 16px 20px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font: inherit;
-      font-size: var(--ui-label-size);
-      font-weight: var(--ui-label-weight);
-      color: var(--ui-on-accent);
-      white-space: nowrap;
-      pointer-events: auto;
-      cursor: pointer;
-      outline: none;
-      background: var(--ui-ink-bg);
-      border: none;
-      border-radius: var(--ui-radius-pill);
-      box-shadow: var(--ui-ink-shadow);
-
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
-        outline-offset: 2px;
-      }
-    }
-
-    .specPage-backArrow {
-      flex: none;
-      width: 7px;
-      height: 7px;
-      border-bottom: 1.5px solid currentcolor;
-      border-left: 1.5px solid currentcolor;
-      transform: rotate(45deg);
     }
 
     // 決定了幾題

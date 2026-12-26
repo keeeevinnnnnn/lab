@@ -1,0 +1,415 @@
+// 後台示意
+.admin {
+  padding: 20px;
+  font-family: var(--ui-font-demo);
+  font-size: 13px;
+  font-weight: var(--ui-font-demo-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: #303133;
+  background: var(--ui-demo-bg);
+  border-radius: 12px;
+  box-shadow: var(--ui-demo-shadow);
+
+  :global {
+    // 路徑
+    .admin-crumb {
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #909399;
+    }
+
+    // 步驟列
+    .admin-head {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #ebeef5;
+    }
+
+    .admin-steps {
+      display: flex;
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .admin-step {
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #909399;
+      white-space: nowrap;
+      background: #f0f2f5;
+      border-radius: 999px;
+
+      &--active {
+        color: #fff;
+        background: #409eff;
+      }
+    }
+
+    .admin-btn {
+      flex: none;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #606266;
+      white-space: nowrap;
+      border: 1px solid #dcdfe6;
+      border-radius: 4px;
+
+      &--main {
+        color: #fff;
+        background: #409eff;
+        border-color: #409eff;
+      }
+    }
+
+    .admin-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    // 正在講的那塊
+    .admin-part {
+      outline: 3px solid transparent;
+      outline-offset: 5px;
+      border-radius: 6px;
+      transition:
+        outline-color 0.2s ease-out,
+        background-color 0.2s ease-out;
+
+      &--on {
+        outline-color: var(--ui-mark-line);
+        background-color: var(--ui-mark-halo);
+      }
+    }
+
+    // 標題連同表格
+    .admin-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    // 紅字提醒
+    .admin-notice {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #f56c6c;
+      background: #fef0f0;
+      border: 1px solid #fde2e2;
+      border-radius: 4px;
+    }
+
+    // 區塊標題
+    .admin-title {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      padding-left: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #409eff;
+      border-left: 3px solid #409eff;
+
+      em {
+        font-style: normal;
+        color: #f56c6c;
+      }
+
+      small {
+        font-size: 12px;
+        font-weight: 400;
+        color: #f56c6c;
+      }
+
+      &--plain {
+        padding-left: 0;
+        color: #303133;
+        border-left: none;
+      }
+    }
+
+    // 本期有動的地方
+    .admin-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border: 2px solid var(--ui-mark-line);
+      border-radius: 8px;
+      box-shadow: 0 0 0 4px var(--ui-mark-halo);
+    }
+
+    .admin-tag {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 16px;
+      color: #fff;
+      white-space: nowrap;
+      background: var(--ui-mark-line);
+      border-radius: 999px;
+    }
+
+    // 一列欄位
+    .admin-row {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+
+      small {
+        font-size: 12px;
+        color: #909399;
+      }
+
+      &--top {
+        align-items: flex-start;
+      }
+
+      &--off {
+        opacity: 0.45;
+      }
+
+      &--new {
+        padding: 10px 12px;
+        border: 2px solid var(--ui-mark-line);
+        border-radius: 8px;
+        box-shadow: 0 0 0 4px var(--ui-mark-halo);
+      }
+    }
+
+    .admin-label {
+      flex: none;
+      min-width: 150px;
+      color: #606266;
+
+      em {
+        margin-right: 2px;
+        font-style: normal;
+        color: #f56c6c;
+      }
+    }
+
+    .admin-field {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .admin-pair {
+      display: flex;
+      gap: 16px;
+    }
+
+    .admin-inline {
+      display: flex;
+      gap: 8px;
+    }
+
+    // 輸入框
+    .admin-input {
+      display: inline-block;
+      min-width: 76px;
+      padding: 4px 10px;
+      color: #303133;
+      white-space: nowrap;
+      background: #fff;
+      border: 1px solid #dcdfe6;
+      border-radius: 4px;
+
+      &--wide {
+        display: block;
+      }
+
+      &--off {
+        color: #a8abb2;
+        background: #f5f7fa;
+      }
+
+      &--error {
+        border-color: #f56c6c;
+      }
+    }
+
+    .admin-error {
+      font-size: 12px;
+      color: #f56c6c;
+    }
+
+    // 展開的選單
+    .admin-menu {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px 12px;
+      padding: 12px;
+      border: 1px solid #e4e7ed;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+    }
+
+    // 勾選框
+    .admin-check {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+
+      &::before {
+        flex: none;
+        width: 14px;
+        height: 14px;
+        font-size: 10px;
+        line-height: 12px;
+        color: #fff;
+        text-align: center;
+        content: "";
+        border: 1px solid #dcdfe6;
+        border-radius: 2px;
+      }
+
+      &--on::before {
+        content: "✓";
+        background: #409eff;
+        border-color: #409eff;
+      }
+
+      &--off {
+        color: #c0c4cc;
+
+        &::before {
+          background: #f5f7fa;
+        }
+      }
+    }
+
+    // 單選
+    .admin-radio {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+
+      &::before {
+        width: 14px;
+        height: 14px;
+        content: "";
+        border: 1px solid #dcdfe6;
+        border-radius: 50%;
+      }
+
+      &--on::before {
+        border: 4px solid #409eff;
+      }
+
+      &--off {
+        color: #c0c4cc;
+      }
+    }
+
+    // 開關
+    .admin-toggle {
+      flex: none;
+      width: 36px;
+      height: 18px;
+      background: #dcdfe6;
+      border-radius: 999px;
+    }
+
+    // 等級頁籤
+    .admin-tabs {
+      display: flex;
+      border-bottom: 1px solid #e4e7ed;
+    }
+
+    .admin-tab {
+      flex: 1;
+      padding: 6px 0;
+      font-size: 12px;
+      color: #606266;
+      text-align: center;
+      border-right: 1px solid #e4e7ed;
+
+      &--active {
+        font-weight: 600;
+        color: #409eff;
+        border-top: 2px solid #409eff;
+      }
+    }
+
+    // 獎勵配置
+    .admin-table {
+      width: 100%;
+      border-spacing: 0;
+      border-top: 1px solid #ebeef5;
+      border-left: 1px solid #ebeef5;
+
+      th,
+      td {
+        padding: 6px 8px;
+        text-align: left;
+        border-right: 1px solid #ebeef5;
+        border-bottom: 1px solid #ebeef5;
+      }
+
+      th {
+        font-weight: 500;
+        color: #909399;
+        background: #fafafa;
+      }
+
+      .admin-input {
+        margin-right: 6px;
+      }
+
+      &--off .admin-input {
+        color: #a8abb2;
+        background: #f5f7fa;
+      }
+    }
+
+    // 預覽摘要
+    .admin-summary {
+      flex: 1;
+      min-width: 0;
+
+      p {
+        margin: 0 0 4px;
+        white-space: normal;
+      }
+    }
+
+    // 新增設定彈窗
+    .admin-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 620px;
+      padding: 18px 20px;
+      margin-inline: auto;
+      border: 1px solid #ebeef5;
+      border-radius: 8px;
+      box-shadow: 0 8px 28px rgb(0 0 0 / 10%);
+    }
+
+    .admin-modalHead {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .admin-modalFoot {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  }
+}

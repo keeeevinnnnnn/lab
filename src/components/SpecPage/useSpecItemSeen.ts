@@ -1,3 +1,4 @@
+import { findSpecItem } from "./constants"
 import type { SpecItemSide } from "./types"
 import { useEffect, useState, type RefObject } from "react"
 
@@ -17,7 +18,7 @@ const useSpecItemSeen = (
 
   useEffect(() => {
     const main = mainRef.current
-    const target = no && main?.querySelector(`[data-item="${no}"]`)
+    const target = no && main && findSpecItem(main, no)
     if (!no || !main || !target) return
     const observer = new IntersectionObserver(
       ([entry]) => {

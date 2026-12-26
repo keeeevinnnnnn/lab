@@ -15,7 +15,7 @@ type CompareProps = {
 /** 對照表：欄名 → 一個對象一列，每一版做法一格 */
 const Compare = memo(({ block }: CompareProps) => {
   /** 右側畫面目前的情境 & 換畫面 */
-  const { sceneKey, onPick } = useSpec()
+  const { sceneKey, echoKey, onPick } = useSpec()
 
   /** 做法有幾版 */
   const cssVars = { "--compare-cols": block.head.length - 1 } as CSSProperties
@@ -49,7 +49,10 @@ const Compare = memo(({ block }: CompareProps) => {
             >
               <Spotlight />
               <span className="specCompare-text">{cell.text}</span>
-              <Play active={cell.scene === sceneKey} />
+              <Play
+                active={cell.scene === sceneKey}
+                echo={cell.scene === echoKey}
+              />
             </MotionButton>
           ))}
         </Fragment>

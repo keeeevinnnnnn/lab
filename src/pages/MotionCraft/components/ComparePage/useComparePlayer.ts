@@ -51,6 +51,8 @@ const useComparePlayer = ({
   const [isPlaying, setIsPlaying] = useState(false)
   /** 有人停在中間某一刻；播完、自動退回來的不算 */
   const [isHeld, setIsHeld] = useState(false)
+  /** 開頁自動播完、也退回來了，中途沒有人動手 */
+  const [isIntroOver, setIsIntroOver] = useState(false)
   /** 頁根 */
   const rootRef = useRef<HTMLDivElement>(null)
   /** 目前毫秒數的字 */
@@ -135,6 +137,7 @@ const useComparePlayer = ({
     rewindRef.current = animate(nowRef.current, poseMs, {
       ...COMPARE_REWIND,
       onUpdate: showPose,
+      onComplete: () => setIsIntroOver(true),
     })
   })
   /** 按了重播 */
@@ -221,6 +224,7 @@ const useComparePlayer = ({
   return {
     isPlaying,
     isHeld,
+    isIntroOver,
     rootRef,
     timeRef,
     trackRef,

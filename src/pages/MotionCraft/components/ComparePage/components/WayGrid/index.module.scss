@@ -11,21 +11,19 @@
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: var(--way-gap-y) var(--way-gap-x);
+  isolation: isolate;
 
   :global {
-    // 選中框
-    .wayGrid-marker {
+    // 選中框 & 底下的光
+    .wayGrid-marker,
+    .wayGrid-glow {
       position: absolute;
       top: 0;
       left: 0;
-      z-index: 1;
       width: var(--cell-width);
       height: var(--shot-height);
       pointer-events: none;
       border-radius: 14px;
-      box-shadow:
-        0 0 0 3px var(--ui-lab-bg),
-        0 0 0 5px var(--ui-lab-accent-text);
       transform: translate(
         calc(var(--col) * (100% + var(--way-gap-x))),
         calc(var(--row) * (100% + var(--way-text) + var(--way-gap-y)))
@@ -37,8 +35,56 @@
       }
     }
 
+    .wayGrid-glow {
+      z-index: -1;
+      box-shadow: var(--ui-lab-ring-glow);
+    }
+
+    .wayGrid-marker {
+      z-index: 1;
+      box-shadow: 0 0 0 3px var(--ui-lab-bg);
+
+      // 漸層框
+      &::before {
+        position: absolute;
+        inset: -5px;
+        padding: 2px;
+        content: "";
+        background: var(--ui-lab-ring);
+        border-radius: 19px;
+        mask:
+          linear-gradient(#000 0 0) content-box exclude,
+          linear-gradient(#000 0 0);
+      }
+    }
+
+    // 角標
+    .wayGrid-tag {
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      height: 25px;
+      padding-inline: 13px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 25px;
+      color: var(--ui-lab-bg);
+      background: var(--ui-lab-accent-text);
+      border-radius: 19px 0 12px;
+
+      // 還沒選的
+      &--pick {
+        color: var(--ui-lab-text);
+        background: var(--ui-lab-panel-bg);
+        box-shadow: inset 0 0 0 2px var(--ui-lab-accent-line);
+        opacity: 0;
+        transition: opacity 0.15s ease-out;
+      }
+    }
+
     // 一種做法
     .wayGrid-cell {
+      position: relative;
       display: block;
       width: 100%;
       padding: 0;
@@ -59,8 +105,28 @@
         }
       }
 
-      &:hover .wayGrid-shot {
-        box-shadow: 0 0 0 1px var(--ui-lab-text-2);
+      // 滑過先露出選中的樣子
+      &::before {
+        position: absolute;
+        inset: 0 0 auto;
+        height: var(--shot-height);
+        content: "";
+        border-radius: 14px;
+        box-shadow:
+          0 0 0 3px var(--ui-lab-bg),
+          0 0 0 5px var(--ui-lab-accent-line);
+        opacity: 0;
+        transition: opacity 0.15s ease-out;
+      }
+
+      &:not(.wayGrid-cell--active) {
+        &:hover,
+        &:focus-visible {
+          &::before,
+          .wayGrid-tag {
+            opacity: 1;
+          }
+        }
       }
 
       &--active .wayGrid-no,

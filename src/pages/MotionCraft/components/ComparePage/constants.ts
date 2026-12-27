@@ -1,5 +1,35 @@
-import type { CompareMark } from "./types"
+import type { CompareHowTo, CompareMark } from "./types"
 import { sortBy } from "lodash"
+
+/** 操作說明，每一個對照頁都一樣 */
+export const COMPARE_HOW_TO: CompareHowTo[] = [
+  {
+    keys: [
+      {
+        value: "click",
+        label: "滑鼠",
+        icon: "M4.4 2.6v9.6l2.5-2.2 1.6 3.6 1.7-.8-1.6-3.5h3.3z",
+      },
+    ],
+    text: "點一格看整個畫面",
+  },
+  { keys: [{ value: " ", label: "空白鍵" }], text: "播放" },
+  {
+    keys: [
+      {
+        value: "ArrowLeft",
+        label: "左鍵",
+        icon: "M12.5 8h-9M7 4.2 3.2 8M3.2 8 7 11.8",
+      },
+      {
+        value: "ArrowRight",
+        label: "右鍵",
+        icon: "M3.5 8h9M9 4.2 12.8 8M12.8 8 9 11.8",
+      },
+    ],
+    text: "逐格",
+  },
+]
 
 /** 網址上停在哪一刻的參數名 */
 export const COMPARE_TIME_PARAM = "at"

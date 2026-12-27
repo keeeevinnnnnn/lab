@@ -56,6 +56,21 @@ export type CompareTiming = {
   marks: CompareMark[]
 }
 
+/** 操作說明的一項：按哪幾顆鍵會怎樣 */
+export type CompareHowTo = {
+  /** 要按的鍵 */
+  keys: {
+    /** 鍵盤事件上的名字 */
+    value: string
+    /** 鍵帽上的字；有圖的只給讀屏 */
+    label: string
+    /** 鍵帽上的圖，16 × 16 的路徑 */
+    icon?: string
+  }[]
+  /** 會怎樣 */
+  text: string
+}
+
 /** 被比較的畫面：大的 390 × 600，小的 200 × 143.33，放大縮小由外殼處理 */
 export type CompareSceneProps = {
   /** 小格 */

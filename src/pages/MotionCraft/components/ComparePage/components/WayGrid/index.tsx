@@ -31,8 +31,12 @@ const WayGrid = memo(
 
     return (
       <div className={styles.wayGrid} style={cssVars}>
-        {/* 選中框 */}
-        <span className="wayGrid-marker" />
+        {/* 選中框底下的光 */}
+        <span className="wayGrid-glow" />
+        {/* 選中框 & 角標 */}
+        <span className="wayGrid-marker">
+          <span className="wayGrid-tag">正在看</span>
+        </span>
         {ways.map((way, index) => (
           <MotionButton
             key={way.value}
@@ -47,6 +51,8 @@ const WayGrid = memo(
                 <Scene isMini />
               </span>
             </span>
+            {/* 還沒選的，滑過才出現的角標 */}
+            <span className="wayGrid-tag wayGrid-tag--pick">放大看</span>
             <span className="wayGrid-text">
               <span className="wayGrid-no">{index + 1}</span>
               <span className="wayGrid-head">

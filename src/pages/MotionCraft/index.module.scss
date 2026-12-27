@@ -23,10 +23,8 @@
       display: flex;
       flex-direction: column;
       width: 292px;
-      padding-block: 36px 28px;
       padding-inline: 24px 12px;
-      overflow-y: auto;
-      scrollbar-width: none;
+      padding-top: 36px;
       background: var(--ui-lab-rail-bg);
       box-shadow: var(--ui-lab-rail-shadow);
     }
@@ -64,7 +62,7 @@
       display: flex;
       flex: none;
       padding: 3px;
-      margin-block: 24px 16px;
+      margin-top: 24px;
       background: var(--ui-lab-chip);
       border-radius: 999px;
     }
@@ -107,18 +105,32 @@
       transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
     }
 
-    // 索引清單
+    // 索引清單，只有它會捲
     .motionCraft-index {
       position: relative;
       display: flex;
+      flex: 1;
       flex-direction: column;
       gap: 4px;
+      min-height: 0;
+      padding-block: 16px 28px;
+      padding-inline: 24px 12px;
+      margin-inline: -24px -12px;
+      overflow: hidden auto;
+      scroll-padding-block: 16px 28px;
+      scrollbar-width: none;
+      mask: linear-gradient(
+        transparent,
+        #000 16px,
+        #000 calc(100% - 28px),
+        transparent
+      );
     }
 
     // 索引選中底
     .motionCraft-indexMarker {
       position: absolute;
-      inset: 0 0 auto;
+      inset: 16px 12px auto 24px;
       height: 56px;
       background: var(--ui-lab-select-bg);
       border-radius: 16px;

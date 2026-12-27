@@ -1,0 +1,72 @@
+.howTo {
+  display: flex;
+  flex: none;
+  gap: 18px;
+  align-items: center;
+  height: 40px;
+  padding-inline: 8px 16px;
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ui-lab-text);
+  white-space: nowrap;
+  background: var(--ui-lab-accent-soft);
+  border: 1px solid var(--ui-lab-accent-line);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -12px var(--ui-lab-accent);
+
+  :global {
+    // 一項
+    .howTo-item {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    // 一顆鍵
+    .howTo-key {
+      position: relative;
+      padding-bottom: 2px;
+      font: inherit;
+
+      // 鍵的側面
+      &::before {
+        position: absolute;
+        inset: 2px 0 0;
+        content: "";
+        background: var(--ui-lab-text-3);
+        border-radius: 7px;
+      }
+    }
+
+    // 左右鍵靠近一點
+    .howTo-key + .howTo-key {
+      margin-left: -3px;
+    }
+
+    // 鍵帽
+    .howTo-cap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-width: 26px;
+      height: 24px;
+      padding-inline: 6px;
+      font-size: 12px;
+      line-height: 1;
+      color: var(--ui-lab-bg);
+      background: var(--ui-lab-text);
+      border-radius: 7px;
+    }
+
+    .howTo-icon {
+      width: 14px;
+      height: 14px;
+      fill: currentcolor;
+      stroke: currentcolor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+}

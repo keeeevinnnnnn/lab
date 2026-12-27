@@ -11,6 +11,7 @@ import {
   markDetailOpened,
 } from "../../pageMorph/useDetailReturn"
 import { buildMotionCraftDevNote } from "../../prompts"
+import { COMPARE_PHONE_RING } from "./animations"
 import CompareHead from "./components/CompareHead"
 import Segment from "./components/Segment"
 import TimeDock from "./components/TimeDock"
@@ -28,6 +29,7 @@ import styles from "./index.module.scss"
 import type { ComparePageProps } from "./types"
 import useComparePlayer from "./useComparePlayer"
 import { useEventListener, useMemoizedFn, useMount, useTimeout } from "ahooks"
+import { motion } from "framer-motion"
 import { type MouseEvent, useMemo, useState } from "react"
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom"
 
@@ -54,6 +56,8 @@ const ComparePage = ({
   const [rate, setRate] = useState(COMPARE_RATE_OPTIONS[0].value)
   /** 剛複製過的是哪一個，空字串表示沒有 */
   const [copied, setCopied] = useState<"" | "link" | "dev">("")
+  /** 點過幾次小格 */
+  const [pickCount, setPickCount] = useState(0)
 
   /** 目前看第幾種，網址沒寫就看建議的那一種 */
   const wayIndex = useMemo(() => {
@@ -93,6 +97,7 @@ const ComparePage = ({
   const {
     isPlaying,
     isHeld,
+    isIntroOver,
     rootRef,
     timeRef,
     trackRef,
@@ -130,6 +135,7 @@ const ComparePage = ({
   )
   /** 點某一格 → 左邊換成那一種；點的就是目前這一種就從頭播 */
   const handlePick = useMemoizedFn((value: string) => {
+    setPickCount((count) => count + 1)
     if (value === way.value) return replay()
     writeQuery({ [MOTION_CRAFT_VARIANT_PARAM]: value })
   })
@@ -209,11 +215,24 @@ const ComparePage = ({
       className={styles.comparePage}
       onMouseDown={handleMouseDown}
     >
-      <CompareHead name={name} count={ways.length} onBack={handleBack} />
+      <CompareHead
+        name={name}
+        count={ways.length}
+        isIntroOver={isIntroOver}
+        onBack={handleBack}
+      />
 
       <main className="comparePage-main">
         {/* 大手機：選中的那一種 */}
         <div className="comparePage-phone" data-morph="phone">
+          {/* 點了小格才有的外框 */}
+          {pickCount > 0 && (
+            <motion.span
+              key={pickCount}
+              className="comparePage-phoneRing"
+              {...COMPARE_PHONE_RING}
+            />
+          )}
           <div className="comparePage-screen" data-scene={COMPARE_PHONE}>
             <Scene onPlay={replay} />
           </div>
@@ -232,11 +251,6 @@ const ComparePage = ({
                 />
               </div>
             ))}
-            {/* 操作提示 */}
-            <span className="comparePage-hint">
-              <span className="comparePage-hintPick">點一格看整個畫面 · </span>
-              空白鍵播放 · ← → 逐格
-            </span>
           </div>
           <WayGrid
             ways={ways}

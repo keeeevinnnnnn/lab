@@ -320,6 +320,9 @@
   --ui-lab-dock-shadow: 0 -16px 32px -16px rgb(0 0 0 / 55%);
   --ui-lab-accent-soft: rgb(124 149 255 / 16%);
   --ui-lab-track: rgb(255 255 255 / 12%);
+  --ui-lab-ring: linear-gradient(135deg, #dbe3ff, #7c95ff 38%, #4f6dff);
+  --ui-lab-ring-glow:
+    0 0 0 9px var(--ui-lab-accent-soft), 0 16px 40px -2px rgb(79 109 255 / 70%);
   --ui-lab-warn: #f0b45a;
   --ui-lab-warn-soft: rgb(240 180 90 / 14%);
 }
@@ -375,6 +378,9 @@
   --ui-lab-dock-shadow: 0 -16px 32px -20px rgb(13 27 58 / 28%);
   --ui-lab-accent-soft: rgb(47 75 214 / 11%);
   --ui-lab-track: rgb(10 18 34 / 13%);
+  --ui-lab-ring: linear-gradient(135deg, #7f97ff, #3d5bf0 40%, #1f38b8);
+  --ui-lab-ring-glow:
+    0 0 0 9px var(--ui-lab-accent-soft), 0 16px 40px -2px rgb(47 75 214 / 45%);
   --ui-lab-warn: #9a5b00;
   --ui-lab-warn-soft: rgb(190 120 10 / 14%);
 }

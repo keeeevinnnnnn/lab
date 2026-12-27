@@ -194,7 +194,7 @@ const MotionCraft = () => {
 
   return (
     <div className={styles.motionCraft} style={cssVars}>
-      {/* 索引欄：站名 → 分類篩選 → 每一件 */}
+      {/* 索引欄：站名 & 分類篩選固定在頂端 → 每一件 */}
       <motion.aside
         className="motionCraft-rail"
         {...SHELL_ENTER_LEFT}

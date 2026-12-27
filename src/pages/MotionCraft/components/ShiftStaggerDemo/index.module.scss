@@ -1,0 +1,111 @@
+.shiftStaggerDemo {
+  :global {
+    // 清單
+    .shiftStaggerDemo-list {
+      --row-step: 52rem;
+
+      position: relative;
+      height: calc(var(--row-count) * var(--row-step) - 8rem);
+
+      @media (min-width: $breakpoint-desktop) {
+        --row-step: 60px;
+
+        max-width: 420px;
+        height: calc(var(--row-count) * var(--row-step) - 8px);
+      }
+    }
+
+    // 清單的一列
+    .shiftStaggerDemo-row {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      height: 44rem;
+      padding-inline: 14rem 8rem;
+      background: #f2f2f4;
+      border-radius: 10rem;
+      transform: translateY(calc(var(--row-index) * var(--row-step)));
+      transition:
+        transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1) var(--row-delay, 0ms),
+        opacity 0.2s ease-in;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        height: 52px;
+        padding-inline: 18px 10px;
+        border-radius: 12px;
+      }
+
+      // 原地淡掉
+      &--leaving {
+        opacity: 0;
+      }
+
+      // 剛搬到最下面：位置直接到，只淡入
+      &--arrived {
+        transition: opacity 0.3s linear 0.2s;
+      }
+    }
+
+    // 任務名稱
+    .shiftStaggerDemo-name {
+      flex: 1;
+      font-size: 13rem;
+      font-weight: 500;
+      color: #1c1c1e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 獎勵金額
+    .shiftStaggerDemo-amount {
+      font-size: 13rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #3860f5;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 領取鈕
+    .shiftStaggerDemo-btn {
+      width: 72rem;
+      height: 30rem;
+      font-size: 12rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      outline: none;
+      background: #3860f5;
+      border: none;
+      border-radius: 15rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 80px;
+        height: 34px;
+        font-size: 13px;
+        border-radius: 17px;
+      }
+
+      &:disabled {
+        color: #8e8e93;
+        cursor: default;
+        background: #e1e1e6;
+      }
+    }
+
+    // 領過的那幾列
+    .shiftStaggerDemo-row--claimed .shiftStaggerDemo-name,
+    .shiftStaggerDemo-row--claimed .shiftStaggerDemo-amount {
+      color: #aeaeb2;
+    }
+  }
+}

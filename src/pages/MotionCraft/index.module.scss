@@ -85,6 +85,11 @@
       border-radius: 999px;
       transition: color 0.2s ease-out;
 
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
+
       &--active {
         font-weight: 700;
         color: var(--ui-lab-bg);
@@ -140,6 +145,11 @@
       border: none;
       border-radius: 16px;
       transition: color 0.2s ease-out;
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: -2px;
+      }
 
       &--active {
         color: var(--ui-lab-text);

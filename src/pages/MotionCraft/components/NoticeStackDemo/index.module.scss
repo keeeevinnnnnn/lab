@@ -1,0 +1,145 @@
+.noticeStackDemo {
+  :global {
+    // 舞台
+    .noticeStackDemo-stage {
+      height: 290rem;
+      padding: 16rem 14rem;
+      overflow: hidden;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        max-width: 420px;
+        height: 300px;
+        padding: 18px;
+        border-radius: 14px;
+      }
+    }
+
+    // 通知疊
+    .noticeStackDemo-list {
+      --peek: 10rem;
+      --step: 0rem;
+      --shrink: 0.05;
+
+      position: relative;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        --peek: 10px;
+        --step: 0px;
+      }
+
+      // 攤開：一則一格往下排，不縮小
+      &--open {
+        --peek: 0rem;
+        --step: 64rem;
+        --shrink: 0;
+
+        @media (min-width: $breakpoint-desktop) {
+          --peek: 0px;
+          --step: 66px;
+        }
+      }
+    }
+
+    // 一則通知在疊裡的位置
+    .noticeStackDemo-item {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      transform: translateY(calc(var(--depth) * (var(--peek) + var(--step))))
+        scale(calc(1 - var(--depth) * var(--shrink)));
+      transform-origin: center bottom;
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease-out;
+
+      &--hidden {
+        opacity: 0;
+      }
+    }
+
+    // 通知本體
+    .noticeStackDemo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      justify-content: center;
+      height: 56rem;
+      padding-inline: 14rem;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      background: #fff;
+      border-radius: 12rem;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 2px;
+        height: 58px;
+        padding-inline: 16px;
+        border-radius: 14px;
+      }
+
+      // 往右飛出去
+      &--right {
+        opacity: 0;
+        transform: translateX(110%);
+        transition:
+          transform 0.3s ease-in,
+          opacity 0.3s ease-in;
+      }
+
+      // 往左飛出去
+      &--left {
+        opacity: 0;
+        transform: translateX(-110%);
+        transition:
+          transform 0.3s ease-in,
+          opacity 0.3s ease-in;
+      }
+    }
+
+    // 標題
+    .noticeStackDemo-title {
+      font-size: 13rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #1c1c1e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 說明
+    .noticeStackDemo-sub {
+      font-size: 11rem;
+      color: #6b6b70;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 12px;
+      }
+    }
+
+    // 全部滑掉之後
+    .noticeStackDemo-empty {
+      padding-top: 18rem;
+      font-size: 13rem;
+      color: #6b6b70;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        padding-top: 20px;
+        font-size: 14px;
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+// 各塊的高與左右邊都在這裡定，底下的元件跟著用
+.comparePage {
+  --head-height: 80px;
+  --dock-height: 84px;
+  --main-gap: 24px;
+
+  // 留給說明面板的高
+  --panel-min: 176px;
+
+  // 小格之間的距離 & 小格的字多高
+  --way-gap-x: 16px;
+  --way-gap-y: 20px;
+  --way-text: 50px;
+
+  // 頂列、內容、時間列的左右邊
+  --page-edge: max(40px, 50% - 820px);
+
+  // 中間能用的高
+  --main-height: calc(
+    100vh - var(--head-height) - var(--dock-height) - 2 * var(--main-gap)
+  );
+
+  // 右邊除了小格的畫面，其餘要佔的高：條件 54、兩排字、兩段距離、面板
+  --side-rest: calc(
+    54px + 2 * var(--way-text) + 2 * var(--way-gap-y) + var(--panel-min)
+  );
+
+  // 小格的畫面最高，兩排平分剩下的
+  --shot-max: calc((var(--main-height) - var(--side-rest)) / 2);
+
+  // 大手機的高，畫面照 390 × 600 等比放大
+  --phone-height: clamp(
+    480px,
+    min(var(--main-height) - 16px, 55vw - 40px),
+    800px
+  );
+  --phone-zoom: tan(atan2(var(--phone-height), 600px));
+
+  min-width: 1200px;
+  color: var(--ui-lab-text);
+  background: var(--ui-lab-bg);
+  isolation: isolate;
+
+  @media (width < 1360px) {
+    --way-gap-x: 14px;
+    --way-gap-y: 16px;
+  }
+
+  @media (width >= 1680px) {
+    --way-gap-x: 20px;
+    --way-gap-y: 24px;
+  }
+
+  // 矮視窗
+  @media (height <= 860px) {
+    --head-height: 64px;
+    --dock-height: 72px;
+    --main-gap: 16px;
+    --panel-min: 150px;
+  }
+
+  // 高視窗
+  @media (height >= 960px) {
+    --panel-min: 204px;
+  }
+
+  // 底的光暈
+  &::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background: var(--ui-lab-glow);
+  }
+
+  :global {
+    .comparePage-main {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 32px;
+      align-content: center;
+      min-height: calc(100vh - var(--head-height) - var(--dock-height));
+      padding-block: var(--main-gap);
+      padding-inline: var(--page-edge);
+
+      @media (width >= 1680px) {
+        gap: 40px;
+      }
+    }
+
+    // 大手機
+    .comparePage-phone {
+      position: sticky;
+      top: var(--main-gap);
+      align-self: start;
+      padding: 8px;
+      background: var(--ui-lab-tray);
+      border-radius: 32px;
+      box-shadow: var(--ui-lab-box-shadow);
+    }
+
+    .comparePage-screen {
+      overflow: hidden;
+      zoom: var(--phone-zoom);
+      border-radius: calc(24px / var(--phone-zoom));
+    }
+
+    // 右邊
+    .comparePage-side {
+      display: flex;
+      flex-direction: column;
+      gap: var(--way-gap-y);
+      min-width: 0;
+      container-type: inline-size;
+    }
+
+    // 條件
+    .comparePage-conditions {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: calc(16px - var(--way-gap-y));
+    }
+
+    .comparePage-condition {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .comparePage-label,
+    .comparePage-hint {
+      font-size: 12px;
+      color: var(--ui-lab-text-2);
+      white-space: nowrap;
+    }
+
+    // 操作提示
+    .comparePage-hint {
+      margin-left: auto;
+    }
+
+    // 窄視窗只留鍵盤
+    .comparePage-hintPick {
+      @media (width < 1360px) {
+        display: none;
+      }
+    }
+  }
+}

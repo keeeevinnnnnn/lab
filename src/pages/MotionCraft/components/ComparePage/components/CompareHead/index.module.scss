@@ -1,0 +1,126 @@
+// 高度 --head-height 與左右邊 --page-edge 由頁根給
+.compareHead {
+  display: flex;
+  align-items: center;
+  height: var(--head-height);
+  padding-inline: var(--page-edge);
+  border-bottom: 1px solid var(--ui-lab-line);
+
+  :global {
+    // 返回
+    .compareHead-back {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-lab-select-bg);
+      border: none;
+      border-radius: 50%;
+      box-shadow: var(--ui-lab-select-shadow);
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
+    }
+
+    .compareHead-icon {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: var(--ui-lab-text-2);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition:
+        stroke 0.2s ease-out,
+        transform 0.2s ease-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .compareHead-back:hover .compareHead-icon {
+      stroke: var(--ui-lab-text);
+      transform: translateX(-2px);
+    }
+
+    // 給讀屏的字
+    .compareHead-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    // 編號
+    .compareHead-no {
+      margin-left: 16px;
+      font-size: 32px;
+      font-weight: 200;
+      font-variant-numeric: tabular-nums;
+      line-height: 40px;
+      color: var(--ui-lab-text);
+      letter-spacing: -0.02em;
+    }
+
+    // 名稱
+    .compareHead-title {
+      margin: 0 0 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 40px;
+      color: var(--ui-lab-text);
+      letter-spacing: 0.01em;
+    }
+
+    .compareHead-sub {
+      padding-left: 14px;
+      margin-left: 14px;
+      font-size: 13px;
+      line-height: 16px;
+      color: var(--ui-lab-text-2);
+      border-left: 1px solid var(--ui-lab-line);
+    }
+
+    // 頂列右邊
+    .compareHead-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    // 看全部
+    .compareHead-all {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding-inline: 18px;
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ui-lab-text);
+      text-decoration: none;
+      background: var(--ui-lab-select-bg);
+      border-radius: 999px;
+      box-shadow: var(--ui-lab-select-shadow);
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
+    }
+
+    .compareHead-allLabel {
+      position: relative;
+    }
+  }
+}

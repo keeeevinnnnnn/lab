@@ -1,4 +1,5 @@
 import { getMotionCraftDemoMeta, MOTION_CRAFT_DEMOS } from "../../demos"
+import useDetailReturn from "../../pageMorph/useDetailReturn"
 import { DemoCardMetaContext } from "../DemoCard"
 import styles from "./index.module.scss"
 import Spotlight from "@/components/Spotlight"
@@ -15,6 +16,8 @@ const CardPage = () => {
   const { name } = useParams()
   /** 目前的主題與切換 */
   const { theme, toggleTheme } = useLabTheme()
+  /** 從對照頁回來時還原捲動與焦點 */
+  const detailReturn = useDetailReturn()
 
   /** 這一件排第幾 */
   const index = MOTION_CRAFT_DEMOS.findIndex((demo) => demo.name === name)
@@ -38,7 +41,7 @@ const CardPage = () => {
           動效樣品
         </span>
         {/* 深淺切換 & 看全部 */}
-        <div className="cardPage-actions">
+        <div className="cardPage-actions" data-morph="actions">
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
           <Link className="cardPage-all" to="/" state={{ card: demo.name }}>
             <Spotlight />
@@ -54,6 +57,7 @@ const CardPage = () => {
         key={demo.name}
         className="cardPage-main"
         {...SHELL_ENTER_MAIN}
+        initial={detailReturn ? false : SHELL_ENTER_MAIN.initial}
       >
         <DemoCardMetaContext.Provider value={meta}>
           <demo.Component />

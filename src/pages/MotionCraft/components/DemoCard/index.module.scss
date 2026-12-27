@@ -21,8 +21,10 @@
     --demo-zoom: 1.15;
     --demo-head-gap: 16px;
 
-    grid-template-columns: 296px var(--demo-stage) 360px;
-    gap: 56px;
+    grid-template-columns:
+      minmax(220px, 296px) var(--demo-stage)
+      minmax(300px, 360px);
+    gap: clamp(40px, 4vw, 56px);
     justify-content: center;
 
     @media (width >= 1700px) and (height >= 1000px) {
@@ -379,6 +381,24 @@
       }
     }
 
+    // 說明的一行
+    .demoCard-line {
+      display: block;
+      min-height: 1.75em;
+
+      // 條列
+      &--item {
+        padding-left: 0.62em;
+        text-indent: -0.62em;
+      }
+    }
+
+    // 提示詞的小標
+    .demoCard-promptTitle {
+      font-weight: 700;
+      color: var(--ui-lab-text);
+    }
+
     // 兩顆複製鈕
     .demoCard-actions {
       display: flex;
@@ -413,6 +433,11 @@
         background: var(--ui-lab-text);
         border-color: transparent;
       }
+
+      // 給開發的那一顆
+      &--dev {
+        margin-top: 14px;
+      }
     }
 
     // 複製說明
@@ -420,7 +445,67 @@
       margin: 12px 0 0;
       font-size: 12px;
       line-height: 1.6;
-      color: var(--ui-lab-text-4);
+      color: var(--ui-lab-text-2);
+    }
+
+    // 給開發，預設收著
+    .demoCard-dev {
+      align-self: stretch;
+      padding-top: 14px;
+      margin-top: 16px;
+      scroll-margin-top: 57px;
+      border-top: 1px solid var(--ui-lab-line);
+    }
+
+    // 給開發的標題
+    .demoCard-devHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--ui-lab-text-2);
+      cursor: pointer;
+      list-style: none;
+      transition: color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-lab-text);
+      }
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      // 箭頭
+      &::after {
+        width: 7px;
+        height: 7px;
+        content: "";
+        border-right: 1.5px solid currentcolor;
+        border-bottom: 1.5px solid currentcolor;
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform 0.2s ease-out;
+      }
+    }
+
+    // 展開時箭頭朝上
+    .demoCard-dev[open] .demoCard-devHead::after {
+      transform: translateY(2px) rotate(225deg);
+    }
+
+    // 鍵盤選到的那一顆
+    .demoCard-op,
+    .demoCard-segItem,
+    .demoCard-variant,
+    .demoCard-copy,
+    .demoCard-devHead {
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
     }
 
     // 展示欄容器
@@ -464,8 +549,10 @@
     font-size: 14px;
   }
 
-  // 單件頁的展示區不超出視窗
+  // 單件頁的展示區不超出視窗，右欄比較長時留在畫面上
   &--single :global(.demoCard-stage) {
+    position: sticky;
+    top: 64px;
     max-height: min(calc(720px * var(--demo-zoom)), calc(100vh - 184px));
   }
 }

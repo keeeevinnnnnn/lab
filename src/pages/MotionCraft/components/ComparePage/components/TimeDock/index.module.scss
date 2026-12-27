@@ -1,0 +1,264 @@
+// 高度 --dock-height 與左右邊 --page-edge 由頁根給
+.timeDock {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: var(--dock-height);
+  padding-inline: var(--page-edge);
+  user-select: none;
+  background: var(--ui-lab-dock-bg);
+  border-top: 1px solid var(--ui-lab-line);
+  box-shadow: var(--ui-lab-dock-shadow);
+
+  :global {
+    // 播放 & 暫停
+    .timeDock-play {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-lab-text);
+      border: none;
+      border-radius: 50%;
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 3px;
+      }
+    }
+
+    .timeDock-icon {
+      width: 18px;
+      height: 18px;
+      fill: var(--ui-lab-bg);
+    }
+
+    // 給讀屏的字
+    .timeDock-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    // 目前毫秒數
+    .timeDock-time {
+      flex: none;
+      width: 100px;
+      margin-left: 16px;
+      font-size: 30px;
+      font-weight: 200;
+      font-variant-numeric: tabular-nums;
+      line-height: 48px;
+      color: var(--ui-lab-text);
+      letter-spacing: -0.02em;
+
+      small {
+        margin-left: 4px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ui-lab-text-2);
+        letter-spacing: 0;
+      }
+    }
+
+    // 拖桿，--now 是走到哪裡（0 到 1）
+    .timeDock-track {
+      position: relative;
+      flex: 1;
+      height: 48px;
+      margin-right: 40px;
+      margin-left: 24px;
+      container-type: inline-size;
+    }
+
+    .timeDock-bar {
+      position: absolute;
+      top: 29px;
+      right: 0;
+      left: 0;
+      height: 6px;
+      overflow: hidden;
+      background: var(--ui-lab-track);
+      border-radius: 3px;
+    }
+
+    // 走過的
+    .timeDock-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--ui-lab-accent-text);
+      transform: scaleX(var(--now, 0));
+      transform-origin: left center;
+    }
+
+    // 可以拖的範圍
+    .timeDock-hit {
+      position: absolute;
+      inset: 0 -10px;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    // 重要的時刻
+    .timeDock-mark {
+      position: absolute;
+      top: -3px;
+      height: 24px;
+      padding-block: 0;
+      padding-inline: 7px;
+      font: inherit;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      line-height: 24px;
+      color: var(--ui-lab-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      transition:
+        color 0.2s ease-out,
+        background-color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-lab-text);
+        background: var(--ui-lab-chip);
+      }
+
+      b {
+        margin-right: 4px;
+        font-weight: 700;
+        color: var(--ui-lab-text);
+      }
+
+      // 拖桿上的缺口
+      &::before {
+        position: absolute;
+        top: 32px;
+        width: 5px;
+        height: 6px;
+        pointer-events: none;
+        content: "";
+        background: var(--ui-lab-dock-bg);
+      }
+
+      // 對到拖桿的線
+      &::after {
+        position: absolute;
+        top: 4px;
+        width: 1px;
+        height: 34px;
+        pointer-events: none;
+        content: "";
+        background: var(--ui-lab-text-3);
+      }
+
+      // 字在線的左邊
+      &--left {
+        border-radius: 6px 0 0 6px;
+        transform: translateX(-100%);
+
+        &::before {
+          right: -2px;
+        }
+
+        &::after {
+          right: 0;
+        }
+      }
+
+      // 字在線的右邊
+      &--right {
+        border-radius: 0 6px 6px 0;
+
+        &::before {
+          left: -2px;
+        }
+
+        &::after {
+          left: 0;
+        }
+      }
+
+      // 放不下，只留線
+      &--short {
+        width: 1px;
+        padding-inline: 0;
+        font-size: 0;
+        pointer-events: none;
+
+        b {
+          margin-right: 0;
+        }
+      }
+    }
+
+    // 拖把
+    .timeDock-head {
+      position: absolute;
+      top: 22px;
+      left: -10px;
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
+      outline: none;
+      border-radius: 50%;
+      translate: calc(var(--now, 0) * 100cqw) 0;
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 5px;
+      }
+
+      // 按住時的毫秒數
+      &::before {
+        position: absolute;
+        bottom: calc(100% + 28px);
+        left: 50%;
+        padding-inline: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 24px;
+        color: var(--ui-lab-bg);
+        white-space: nowrap;
+        content: attr(aria-valuenow) " ms";
+        background: var(--ui-lab-text);
+        border-radius: 6px;
+        opacity: 0;
+        transform: translateX(-50%);
+        transition: opacity 0.12s ease-out;
+      }
+
+      // 圓
+      &::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: var(--ui-lab-text);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 4px var(--ui-lab-dock-bg),
+          0 4px 12px rgb(0 0 0 / 40%);
+        transition: transform 0.12s ease-out;
+      }
+    }
+
+    .timeDock-hit:hover ~ .timeDock-head::after,
+    .timeDock-hit:active ~ .timeDock-head::after {
+      transform: scale(1.2);
+    }
+
+    .timeDock-hit:active ~ .timeDock-head::before {
+      opacity: 1;
+    }
+  }
+}

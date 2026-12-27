@@ -1,0 +1,174 @@
+.taskCheckDemo {
+  :global {
+    // 任務清單
+    .taskCheckDemo-list {
+      // 框填滿、勾、刪除線各自的時長與晚幾拍
+      --fill-time: 0.3s;
+      --tick-time: 0.2s;
+      --tick-delay: 0.2s;
+      --strike-time: 0.5s;
+      --strike-delay: 0.3s;
+      --undo-time: 0.2s;
+
+      display: flex;
+      flex-direction: column;
+      gap: 8rem;
+      padding: 14rem;
+      margin: 0;
+      list-style: none;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        max-width: 420px;
+        padding: 18px;
+        border-radius: 14px;
+      }
+
+      // 直接換：全部同一刻
+      &--instant {
+        --fill-time: 0s;
+        --tick-time: 0s;
+        --tick-delay: 0s;
+        --strike-time: 0s;
+        --strike-delay: 0s;
+        --undo-time: 0s;
+      }
+    }
+
+    // 一列任務
+    .taskCheckDemo-row {
+      display: flex;
+      gap: 12rem;
+      align-items: center;
+      width: 100%;
+      height: 48rem;
+      padding-inline: 14rem;
+      cursor: pointer;
+      outline: none;
+      background: #fff;
+      border: none;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        height: 52px;
+        padding-inline: 16px;
+        border-radius: 14px;
+      }
+    }
+
+    // 框
+    .taskCheckDemo-box {
+      position: relative;
+      flex: none;
+      width: 20rem;
+      height: 20rem;
+      overflow: hidden;
+      border: 2px solid #c4c4c9;
+      border-radius: 6rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 22px;
+        height: 22px;
+        border-radius: 7px;
+      }
+    }
+
+    // 框的填色
+    .taskCheckDemo-boxFill {
+      position: absolute;
+      inset: -2px;
+      background: #3860f5;
+      opacity: 0;
+      transition: opacity var(--undo-time) ease-out;
+    }
+
+    .taskCheckDemo-row--done .taskCheckDemo-boxFill {
+      opacity: 1;
+      transition: opacity var(--fill-time) ease-out;
+    }
+
+    // 勾
+    .taskCheckDemo-tick {
+      position: absolute;
+      top: 12%;
+      left: 34%;
+      width: 28%;
+      height: 52%;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      opacity: 0;
+      transform: rotate(45deg) scale(0.4);
+      transition:
+        opacity var(--undo-time) ease-out,
+        transform var(--undo-time) ease-out;
+    }
+
+    .taskCheckDemo-row--done .taskCheckDemo-tick {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+      transition:
+        opacity var(--tick-time) ease-out var(--tick-delay),
+        transform var(--tick-time) cubic-bezier(0.34, 1.56, 0.64, 1)
+          var(--tick-delay);
+    }
+
+    // 任務名稱
+    .taskCheckDemo-label {
+      position: relative;
+      font-size: 14rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      transition: opacity var(--undo-time) ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 15px;
+      }
+    }
+
+    .taskCheckDemo-row--done .taskCheckDemo-label {
+      opacity: 0.45;
+      transition: opacity var(--strike-time) ease-out var(--strike-delay);
+    }
+
+    // 刪除線
+    .taskCheckDemo-strike {
+      position: absolute;
+      top: 50%;
+      right: -3rem;
+      left: -3rem;
+      height: 2px;
+      background: #1c1c1e;
+      border-radius: 1px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--undo-time) ease-in;
+
+      @media (min-width: $breakpoint-desktop) {
+        right: -3px;
+        left: -3px;
+      }
+    }
+
+    .taskCheckDemo-row--done .taskCheckDemo-strike {
+      transform: scaleX(1);
+      transition: transform var(--strike-time) cubic-bezier(0.65, 0, 0.35, 1)
+        var(--strike-delay);
+    }
+
+    // 獎勵
+    .taskCheckDemo-reward {
+      margin-left: auto;
+      font-size: 13rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #3860f5;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+  }
+}

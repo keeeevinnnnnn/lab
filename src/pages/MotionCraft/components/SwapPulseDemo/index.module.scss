@@ -1,0 +1,85 @@
+.swapPulseDemo {
+  :global {
+    // 舞台
+    .swapPulseDemo-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 150rem;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        max-width: 420px;
+        height: 200px;
+        border-radius: 14px;
+      }
+    }
+
+    // 收藏鈕
+    .swapPulseDemo-btn {
+      display: flex;
+      gap: 8rem;
+      align-items: center;
+      height: 48rem;
+      padding-inline: 18rem 22rem;
+      cursor: pointer;
+      outline: none;
+      background: #fff;
+      border: none;
+      border-radius: 24rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        height: 56px;
+        padding-inline: 22px 26px;
+        border-radius: 28px;
+      }
+    }
+
+    // 圖示
+    .swapPulseDemo-icon {
+      position: relative;
+      width: 28rem;
+      height: 28rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    // 圖示的一面
+    .swapPulseDemo-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26rem;
+      line-height: 28rem;
+      color: #8e8e93;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 30px;
+        line-height: 32px;
+      }
+
+      &--on {
+        color: #ff3b5c;
+        opacity: 0;
+      }
+    }
+
+    // 文字
+    .swapPulseDemo-label {
+      font-size: 14rem;
+      font-weight: 600;
+      color: #1c1c1e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+      }
+    }
+  }
+}

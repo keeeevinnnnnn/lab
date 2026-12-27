@@ -310,6 +310,18 @@
   --ui-lab-rail-shadow:
     inset 0 1px 0 rgb(255 255 255 / 12%), 0 0 0 1px rgb(255 255 255 / 7%),
     0 24px 48px -24px rgb(0 0 0 / 90%);
+  --ui-lab-card-bg: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 7%),
+    rgb(255 255 255 / 3.5%)
+  );
+  --ui-lab-card-shadow: inset 0 1px 0 rgb(255 255 255 / 10%);
+  --ui-lab-dock-bg: #141821;
+  --ui-lab-dock-shadow: 0 -16px 32px -16px rgb(0 0 0 / 55%);
+  --ui-lab-accent-soft: rgb(124 149 255 / 16%);
+  --ui-lab-track: rgb(255 255 255 / 12%);
+  --ui-lab-warn: #f0b45a;
+  --ui-lab-warn-soft: rgb(240 180 90 / 14%);
 }
 
 // 樣品頁：淺色版，html 掛 data-theme="light" 時整組換掉
@@ -356,6 +368,15 @@
   --ui-lab-rail-shadow:
     inset 0 1px 0 #fff, 0 0 0 1px rgb(10 18 34 / 5%),
     0 1px 2px rgb(10 18 34 / 5%), 0 18px 40px -18px rgb(13 27 58 / 34%);
+  --ui-lab-card-bg: linear-gradient(180deg, #fff, #f8f9fc);
+  --ui-lab-card-shadow:
+    0 0 0 1px rgb(10 18 34 / 5%), 0 14px 30px -20px rgb(13 27 58 / 35%);
+  --ui-lab-dock-bg: #f5f7fb;
+  --ui-lab-dock-shadow: 0 -16px 32px -20px rgb(13 27 58 / 28%);
+  --ui-lab-accent-soft: rgb(47 75 214 / 11%);
+  --ui-lab-track: rgb(10 18 34 / 13%);
+  --ui-lab-warn: #9a5b00;
+  --ui-lab-warn-soft: rgb(190 120 10 / 14%);
 }
 
 // 規格書換主題那一刻：關掉所有過渡

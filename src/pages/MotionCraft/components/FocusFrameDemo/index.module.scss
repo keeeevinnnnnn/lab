@@ -1,0 +1,196 @@
+.focusFrameDemo {
+  :global {
+    // 名稱列與假頁面並排
+    .focusFrameDemo-layout {
+      display: flex;
+      gap: 12rem;
+      align-items: flex-start;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 20px;
+        max-width: 460px;
+      }
+    }
+
+    // 區塊名稱列
+    .focusFrameDemo-rows {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      gap: 6rem;
+      width: 96rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+        width: 128px;
+      }
+    }
+
+    // 單個區塊名稱
+    .focusFrameDemo-row {
+      height: 34rem;
+      padding-inline: 12rem;
+      font-size: 12rem;
+      font-weight: 500;
+      color: #6e6e73;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: #f2f2f4;
+      border: none;
+      border-radius: 8rem;
+      transition:
+        color 0.2s ease-out,
+        background-color 0.2s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 40px;
+        padding-inline: 14px;
+        font-size: 14px;
+        border-radius: 10px;
+      }
+
+      &--active {
+        font-weight: 600;
+        color: #fff;
+        background: #3860f5;
+      }
+    }
+
+    // 假頁面的捲動框
+    .focusFrameDemo-phone {
+      flex: 1;
+      height: 240rem;
+      overflow: hidden auto;
+      scrollbar-width: none;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 300px;
+        border-radius: 14px;
+      }
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    // 假頁面的內容
+    .focusFrameDemo-page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10rem;
+      padding-block: 14rem;
+      padding-inline: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        padding-block: 18px;
+        padding-inline: 18px;
+      }
+    }
+
+    // 單個區塊
+    .focusFrameDemo-part {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      height: calc(var(--part-height) * 1rem);
+      background: #fff;
+      border-radius: 8rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: calc(var(--part-height) * 1px);
+        border-radius: 10px;
+      }
+    }
+
+    // 區塊名稱
+    .focusFrameDemo-partLabel {
+      font-size: 12rem;
+      font-weight: 600;
+      color: #aeaeb2;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 取景框的一個角
+    .focusFrameDemo-corner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 14rem;
+      height: 14rem;
+      pointer-events: none;
+      border-color: #3860f5;
+      border-style: solid;
+      border-width: 0;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 16px;
+        height: 16px;
+      }
+
+      &--tl {
+        margin-top: -4rem;
+        margin-left: -4rem;
+        border-top-width: 2px;
+        border-left-width: 2px;
+        border-top-left-radius: 8rem;
+
+        @media (min-width: $breakpoint-desktop) {
+          margin-top: -5px;
+          margin-left: -5px;
+          border-top-left-radius: 10px;
+        }
+      }
+
+      &--tr {
+        margin-top: -4rem;
+        margin-left: -10rem;
+        border-top-width: 2px;
+        border-right-width: 2px;
+        border-top-right-radius: 8rem;
+
+        @media (min-width: $breakpoint-desktop) {
+          margin-top: -5px;
+          margin-left: -11px;
+          border-top-right-radius: 10px;
+        }
+      }
+
+      &--bl {
+        margin-top: -10rem;
+        margin-left: -4rem;
+        border-bottom-width: 2px;
+        border-left-width: 2px;
+        border-bottom-left-radius: 8rem;
+
+        @media (min-width: $breakpoint-desktop) {
+          margin-top: -11px;
+          margin-left: -5px;
+          border-bottom-left-radius: 10px;
+        }
+      }
+
+      &--br {
+        margin-top: -10rem;
+        margin-left: -10rem;
+        border-right-width: 2px;
+        border-bottom-width: 2px;
+        border-bottom-right-radius: 8rem;
+
+        @media (min-width: $breakpoint-desktop) {
+          margin-top: -11px;
+          margin-left: -11px;
+          border-bottom-right-radius: 10px;
+        }
+      }
+    }
+  }
+}

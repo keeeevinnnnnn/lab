@@ -1,0 +1,70 @@
+// 照設計稿的數字寫，手機與桌機各自換算
+@function u($size) {
+  @return calc(var(--task-unit) * #{$size});
+}
+
+.claimCoinDemo {
+  --task-unit: 0.92rem;
+
+  @media (min-width: $breakpoint-desktop) {
+    --task-unit: 1.1px;
+  }
+
+  :global {
+    // 舞台
+    .claimCoinDemo-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: u(210);
+      overflow: hidden;
+      font-family: "Inter Variable", sans-serif;
+      background: #661708 url("./images/wall.webp") center / 100% auto no-repeat;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        border-radius: 14px;
+      }
+    }
+
+    // 沒領到的提示
+    .claimCoinDemo-toast {
+      position: absolute;
+      top: u(14);
+      left: 50%;
+      padding-block: u(8);
+      padding-inline: u(12);
+      font-size: u(12);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff7dc;
+      white-space: nowrap;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(146 18 22 / 96%) 0%,
+        rgb(94 6 12 / 96%) 100%
+      );
+      border: 1px solid rgb(255 214 120 / 75%);
+      border-radius: u(10);
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      transition:
+        opacity 0.18s ease-in,
+        transform 0.18s ease-in;
+
+      @media (prefers-reduced-motion: reduce) {
+        transform: translate(-50%, 0);
+      }
+
+      &--on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        transition:
+          opacity 0.22s ease-out,
+          transform 0.22s ease-out;
+      }
+    }
+  }
+}

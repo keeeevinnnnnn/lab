@@ -1,0 +1,73 @@
+.segment {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  height: 38px;
+  padding: 3px;
+  background: var(--ui-lab-chip);
+  border: 1px solid var(--ui-lab-line);
+  border-radius: 999px;
+
+  :global {
+    // 選中底
+    .segment-marker {
+      position: absolute;
+      inset: 3px auto 3px 3px;
+      width: calc((100% - 6px) / var(--seg-count));
+      background: var(--ui-lab-select-bg);
+      border-radius: 999px;
+      box-shadow: var(--ui-lab-select-shadow);
+      transform: translateX(calc(var(--seg-index) * 100%));
+      transition: transform 0.22s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    // 一項
+    .segment-item {
+      position: relative;
+      padding-inline: 14px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ui-lab-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      transition: color 0.2s ease-out;
+
+      &:hover,
+      &--active {
+        color: var(--ui-lab-text);
+      }
+
+      &--active {
+        font-weight: 700;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
+    }
+
+    // 先照粗體佔好寬，選中時不推動旁邊
+    .segment-label {
+      display: grid;
+
+      &::after {
+        visibility: hidden;
+        height: 0;
+        overflow: hidden;
+        font-weight: 700;
+        content: attr(data-label);
+      }
+    }
+  }
+}

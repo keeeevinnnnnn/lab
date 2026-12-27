@@ -66,6 +66,11 @@
       background: var(--ui-lab-select-bg);
       border-radius: 999px;
       box-shadow: var(--ui-lab-select-shadow);
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
     }
 
     .cardPage-allLabel {

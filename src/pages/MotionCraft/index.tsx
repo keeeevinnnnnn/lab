@@ -15,6 +15,7 @@ import {
   MOTION_CRAFT_DEMOS,
 } from "./demos"
 import styles from "./index.module.scss"
+import useDetailReturn from "./pageMorph/useDetailReturn"
 import type { DemoCategory } from "./types"
 import MotionButton from "@/components/MotionButton"
 import Spotlight from "@/components/Spotlight"
@@ -40,8 +41,12 @@ const MotionCraft = () => {
   const location = useLocation()
   /** 網址上的參數 */
   const [searchParams] = useSearchParams()
+  /** 從對照頁回來時還原捲動、焦點與篩選 */
+  const detailReturn = useDetailReturn()
   /** 當前分類 */
-  const [category, setCategory] = useState<DemoCategory | "all">("all")
+  const [category, setCategory] = useState<DemoCategory | "all">(
+    detailReturn?.category ?? "all",
+  )
   /** 畫面中央的那一件 */
   const [activeName, setActiveName] = useState<string>(() =>
     MOTION_CRAFT_DEMOS.some((demo) => demo.name === location.state?.card)
@@ -66,7 +71,7 @@ const MotionCraft = () => {
     () =>
       MOTION_CRAFT_DEMOS.map((demo, index) => ({
         ...demo,
-        meta: getMotionCraftDemoMeta(index, false),
+        meta: { ...getMotionCraftDemoMeta(index, false), category },
       })).filter((demo) => category === "all" || demo.category === category),
     [category],
   )
@@ -86,8 +91,9 @@ const MotionCraft = () => {
     "--marker-y": `${activeIndex * MOTION_CRAFT_INDEX_STEP}px`,
   } as CSSProperties
 
-  // 從單件頁回來 → 直接落在那一件
+  // 從單件頁回來 → 直接落在那一件；從對照頁回來的已經還原好了
   useMount(() => {
+    if (detailReturn) return
     const row = rowMapRef.current[activeName]
     if (row) window.scrollTo(0, row.offsetTop)
   })
@@ -189,7 +195,11 @@ const MotionCraft = () => {
   return (
     <div className={styles.motionCraft} style={cssVars}>
       {/* 索引欄：站名 → 分類篩選 → 每一件 */}
-      <motion.aside className="motionCraft-rail" {...SHELL_ENTER_LEFT}>
+      <motion.aside
+        className="motionCraft-rail"
+        {...SHELL_ENTER_LEFT}
+        initial={detailReturn ? false : SHELL_ENTER_LEFT.initial}
+      >
         <span className="motionCraft-kicker">LAB</span>
         <h1 className="motionCraft-brand">動效樣品</h1>
         {/* 深淺切換 */}
@@ -250,7 +260,11 @@ const MotionCraft = () => {
       </span>
 
       {/* 每一件 */}
-      <motion.main className="motionCraft-main" {...SHELL_ENTER_MAIN}>
+      <motion.main
+        className="motionCraft-main"
+        {...SHELL_ENTER_MAIN}
+        initial={detailReturn ? false : SHELL_ENTER_MAIN.initial}
+      >
         {visibleDemos.map((demo) => (
           <article
             key={demo.name}

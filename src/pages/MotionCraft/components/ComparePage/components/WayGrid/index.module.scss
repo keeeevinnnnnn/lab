@@ -1,0 +1,140 @@
+// 格子之間的距離 --way-gap-x、--way-gap-y，字的高 --way-text，畫面最高 --shot-max 由頁根給
+.wayGrid {
+  --cell-width: calc(
+    (100cqw - (var(--cols) - 1) * var(--way-gap-x)) / var(--cols)
+  );
+
+  // 照 200 × 143.33 等比放大，放不下就裁掉上下
+  --shot-height: min(var(--cell-width) * 0.7167, max(118px, var(--shot-max)));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--way-gap-y) var(--way-gap-x);
+
+  :global {
+    // 選中框
+    .wayGrid-marker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: var(--cell-width);
+      height: var(--shot-height);
+      pointer-events: none;
+      border-radius: 14px;
+      box-shadow:
+        0 0 0 3px var(--ui-lab-bg),
+        0 0 0 5px var(--ui-lab-accent-text);
+      transform: translate(
+        calc(var(--col) * (100% + var(--way-gap-x))),
+        calc(var(--row) * (100% + var(--way-text) + var(--way-gap-y)))
+      );
+      transition: transform 0.22s cubic-bezier(0.165, 0.84, 0.44, 1);
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    // 一種做法
+    .wayGrid-cell {
+      display: block;
+      width: 100%;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+
+      &:hover,
+      &--active {
+        .wayGrid-name,
+        .wayGrid-no {
+          color: var(--ui-lab-text);
+        }
+      }
+
+      &:hover .wayGrid-shot {
+        box-shadow: 0 0 0 1px var(--ui-lab-text-2);
+      }
+
+      &--active .wayGrid-no,
+      &--active:hover .wayGrid-no {
+        font-weight: 300;
+        color: var(--ui-lab-accent-text);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 8px;
+      }
+    }
+
+    // 小畫面
+    .wayGrid-shot {
+      display: flex;
+      align-items: center;
+      height: var(--shot-height);
+      container-type: inline-size;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 0 0 1px var(--ui-lab-line);
+    }
+
+    // 縮放到剛好一格寬
+    .wayGrid-fit {
+      flex: none;
+      zoom: tan(atan2(100cqw, 200px));
+    }
+
+    // 編號 & 名稱 & 時間
+    .wayGrid-text {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      column-gap: 4px;
+      align-items: start;
+      height: calc(var(--way-text) - 8px);
+      padding-inline: 2px;
+      margin-top: 8px;
+    }
+
+    .wayGrid-no {
+      grid-row: 1 / 3;
+      font-size: 26px;
+      font-weight: 200;
+      font-variant-numeric: tabular-nums;
+      line-height: 40px;
+      color: var(--ui-lab-text-2);
+      letter-spacing: -0.02em;
+    }
+
+    .wayGrid-head {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      height: 22px;
+    }
+
+    .wayGrid-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 22px;
+      color: var(--ui-lab-text-2);
+      white-space: nowrap;
+    }
+
+    .wayGrid-time {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      line-height: 18px;
+      color: var(--ui-lab-text-2);
+      white-space: nowrap;
+    }
+  }
+}

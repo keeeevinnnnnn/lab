@@ -1,0 +1,312 @@
+// 照設計稿的數字寫，一格多大由外層的 --task-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--task-unit, 1px) * #{$size});
+}
+
+.taskCard {
+  position: relative;
+  width: u(346);
+  height: u(94);
+  padding-inline: u(10);
+  padding-top: u(9);
+  padding-bottom: u(3);
+  background: url("../../images/card.webp") center / 100% 100% no-repeat;
+  isolation: isolate;
+
+  :global {
+    // 等級 & 進度
+    .taskCard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: u(20);
+    }
+
+    // 等級
+    .taskCard-level {
+      width: u(47);
+      height: u(20);
+      background: url("../../images/level.webp") center / 100% 100% no-repeat;
+    }
+
+    // 進度
+    .taskCard-progress {
+      font-size: u(12);
+      font-style: italic;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #fff19b;
+    }
+
+    // 進度條
+    .taskCard-bar {
+      height: u(9.5);
+      margin-top: u(10);
+      background: repeating-linear-gradient(
+          -45deg,
+          #029a3a 0,
+          #029a3a u(15.5),
+          #fff9f2 u(15.5),
+          #fff9f2 u(17),
+          #fa1f27 u(17),
+          #fa1f27 u(25.3),
+          #fff9f2 u(25.3),
+          #fff9f2 u(26.87)
+        )
+        0 0 / u(38) u(38);
+      border-radius: u(9.5);
+    }
+
+    // 獎勵 & 按鈕
+    .taskCard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: u(40);
+      margin-top: u(4);
+    }
+
+    // 獎勵
+    .taskCard-reward {
+      position: relative;
+      width: u(94);
+      height: u(40);
+      background: url("../../images/reward.webp") center / 100% 100% no-repeat;
+    }
+
+    // 金額
+    .taskCard-amount {
+      position: absolute;
+      top: u(13);
+      left: u(43);
+      padding-right: u(3);
+      padding-left: u(2);
+      font-size: u(12);
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: transparent;
+      background: linear-gradient(180deg, #fefbde 25%, #f5dd98 70.45%);
+      background-clip: text;
+      filter: drop-shadow(0 1px 2px rgb(0 0 0 / 65%));
+    }
+
+    // 按鈕的位置
+    .taskCard-slot {
+      position: relative;
+      width: u(106);
+      height: u(36);
+    }
+
+    // 領取鈕
+    .taskCard-btn {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/btn-claim.webp") center / 100% 100%
+        no-repeat;
+      border: none;
+      border-radius: u(18);
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+    }
+
+    // 半顆按鈕的框
+    .taskCard-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+
+      i {
+        position: absolute;
+        top: 0;
+        width: u(106);
+        height: 100%;
+        background: url("../../images/btn-claim.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      // 多蓋過中線一點，中間才不會露縫
+      &--left {
+        right: calc(50% - #{u(0.6)});
+        left: 0;
+
+        i {
+          left: 0;
+        }
+      }
+
+      &--right {
+        right: 0;
+        left: 50%;
+
+        i {
+          right: 0;
+        }
+      }
+    }
+
+    // 整張按鈕圖
+    .taskCard-whole {
+      position: absolute;
+      inset: 0;
+      background: url("../../images/btn-claim.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 已領的按鈕
+    .taskCard-opened {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+
+      i {
+        background-image: url("../../images/btn-claimed.webp");
+      }
+    }
+
+    // 金幣的影子
+    .taskCard-shadow {
+      position: absolute;
+      bottom: u(-1);
+      left: 50%;
+      width: u(32);
+      height: u(8);
+      margin-left: u(-16);
+      background: radial-gradient(
+        closest-side,
+        rgb(30 0 0 / 62%),
+        rgb(30 0 0 / 0%)
+      );
+      opacity: 0;
+    }
+
+    // 變形中的按鈕
+    .taskCard-morph {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .taskCard-lift,
+    .taskCard-spin,
+    .taskCard-ball {
+      position: absolute;
+      inset: 0;
+    }
+
+    .taskCard-spin {
+      transform-style: preserve-3d;
+    }
+
+    // 按鈕收成的圓
+    .taskCard-ball {
+      backface-visibility: hidden;
+
+      &--front {
+        transform: translateZ(u(2));
+      }
+
+      &--back {
+        opacity: 0;
+        transform: rotateY(180deg) translateZ(u(2));
+      }
+    }
+
+    // 金幣
+    .taskCard-face {
+      position: absolute;
+      top: u(1.9);
+      left: calc(50% - #{u(16)});
+      width: u(32);
+      height: u(32);
+      background: url("../../images/coin.webp") center / 100% 100% no-repeat;
+      backface-visibility: hidden;
+
+      &--front {
+        opacity: 0;
+        transform: translateZ(u(2));
+      }
+
+      &--back {
+        transform: rotateY(180deg) translateZ(u(2));
+      }
+    }
+
+    // 金幣的厚度 & 側邊
+    .taskCard-rim,
+    .taskCard-edge {
+      position: absolute;
+      top: u(2.2);
+      height: u(31.4);
+      background: linear-gradient(180deg, #ffe08a, #f2a52e 55%, #c4731a);
+      opacity: 0;
+    }
+
+    .taskCard-rim {
+      left: calc(50% - #{u(15.7)});
+      width: u(31.4);
+      border-radius: 50%;
+      transform: translateZ(calc(var(--task-unit, 1px) * var(--z)));
+    }
+
+    .taskCard-edge {
+      left: calc(50% - #{u(1.5)});
+      width: u(3);
+      transform: rotateY(90deg);
+    }
+
+    // 已領的遮罩
+    .taskCard-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      background: rgb(105 22 8 / 50%);
+      opacity: 0;
+      mask: url("../../images/card.webp") center / 100% 100% no-repeat;
+      transition: opacity 0.25s ease-out;
+    }
+  }
+
+  // 正在領
+  &--playing {
+    :global(.taskCard-btn) {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    :global(.taskCard-morph) {
+      visibility: visible;
+    }
+
+    :global(.taskCard-shade) {
+      transition: none;
+    }
+  }
+
+  // 已領
+  &--claimed {
+    :global(.taskCard-btn) {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    :global(.taskCard-opened),
+    :global(.taskCard-shade) {
+      opacity: 1;
+      transition: none;
+    }
+  }
+}

@@ -478,6 +478,19 @@ export const getMotionCraftCardPath = (name: string, variant?: string | null) =>
 export const getMotionCraftCardUrl = (name: string, variant?: string) =>
   `${window.location.origin}${window.location.pathname}#${getMotionCraftCardPath(name, variant)}`
 
+/** 對照頁入口的三顆圓點各離線多高（px） */
+export const DETAIL_ENTRY_DOTS = [-2, -9, -5]
+
+/** 對照頁的路由，把同一件的幾種做法放在一起比 */
+export const getMotionCraftDetailPath = (name: string) => `/card/${name}/detail`
+
+/** 對照頁的完整網址，query 是目前選的做法、條件與時刻 */
+export const getMotionCraftDetailUrl = (
+  name: string,
+  query: Record<string, string>,
+) =>
+  `${window.location.origin}${window.location.pathname}#${getMotionCraftDetailPath(name)}?${new URLSearchParams(query)}`
+
 /** 點索引跳到別件時，超過這個距離就先直接切到附近，只捲最後一小段 */
 export const MOTION_CRAFT_JUMP_NEAR = 480
 

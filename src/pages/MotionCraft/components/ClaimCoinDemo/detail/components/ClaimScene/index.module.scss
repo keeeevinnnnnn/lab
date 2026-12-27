@@ -1,0 +1,139 @@
+// 照手機寬 390 畫，要放大由外層用 zoom 整塊放大
+.claimScene {
+  position: relative;
+  width: 390px;
+  height: 600px;
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+
+  :global {
+    // 整支手機
+    .claimScene-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 390px;
+      height: 600px;
+      background: #661708 url("../../../images/wall.webp") center / 100% auto;
+    }
+
+    // 看板
+    .claimScene-board {
+      position: absolute;
+      top: 60px;
+      left: 22px;
+      width: 346px;
+      height: 148px;
+      background: url("../../../images/board.webp") center / 100% 100% no-repeat;
+    }
+
+    // 看板裝飾
+    .claimScene-figure {
+      position: absolute;
+      bottom: 11px;
+      left: 13px;
+      width: 97px;
+      height: 93px;
+      background: url("../../../images/board-figure.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 看板金額
+    .claimScene-amount {
+      position: absolute;
+      top: 81px;
+      right: 25px;
+      display: grid;
+      justify-items: end;
+      transform-origin: right center;
+    }
+
+    .claimScene-amountText {
+      grid-area: 1 / 1;
+      padding-right: 3px;
+      padding-left: 2px;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 19px;
+      color: transparent;
+      background: linear-gradient(180deg, #fdf48f 25%, #ffd950 82%);
+      background-clip: text;
+
+      &--after {
+        opacity: 0;
+      }
+    }
+
+    // 任務卡的位置
+    .claimScene-card {
+      position: absolute;
+      bottom: 40px;
+      left: 22px;
+    }
+
+    // 變形那一顆由動畫決定看不看得到
+    .taskCard-morph {
+      visibility: visible;
+      opacity: 0;
+    }
+
+    .taskCard-shade {
+      transition: none;
+    }
+
+    // 沒領到的提示
+    .claimScene-toast {
+      position: absolute;
+      bottom: 150px;
+      left: 50%;
+      padding-block: 8px;
+      padding-inline: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff7dc;
+      white-space: nowrap;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(146 18 22 / 96%) 0%,
+        rgb(94 6 12 / 96%) 100%
+      );
+      border: 1px solid rgb(255 214 120 / 75%);
+      border-radius: 10px;
+      opacity: 0;
+      transform: translateX(-50%);
+    }
+  }
+
+  // 只露出領取鈕那一塊
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+
+    :global(.claimScene-view) {
+      top: -433.33px;
+      left: -190px;
+    }
+  }
+
+  // 上下翻的做法：背面與側邊換方向
+  &[data-axis="x"] {
+    :global(.taskCard-ball--back),
+    :global(.taskCard-face--back) {
+      transform: rotateX(180deg) translateZ(2px);
+    }
+
+    :global(.taskCard-edge) {
+      top: 16.4px;
+      left: 37.3px;
+      width: 31.4px;
+      height: 3px;
+      background: linear-gradient(90deg, #e09a2a, #ffe08a 50%, #e09a2a);
+      transform: rotateX(90deg);
+    }
+  }
+}

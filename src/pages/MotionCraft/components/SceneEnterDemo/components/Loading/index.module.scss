@@ -1,0 +1,261 @@
+// 設計稿寬 390，照手機畫面的寬度等比換算
+@function u($size) {
+  @return calc(var(--scene-unit) * #{$size});
+}
+
+.loading {
+  // 進度條中心，從畫面頂端算起
+  --seam: calc(50% + #{u(28.75)});
+
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+
+  :global {
+    // 上下兩半，疊 1px 不露縫；擋得住點擊
+    .loading-half {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      pointer-events: auto;
+      background: var(--loading);
+
+      &--top {
+        top: 0;
+        height: calc(var(--seam) + 1px);
+      }
+
+      &--bottom {
+        bottom: 0;
+        height: calc(100% - var(--seam));
+      }
+    }
+
+    // 整張載入畫面
+    .loading-body {
+      position: absolute;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: u(24);
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: u(711);
+    }
+
+    .loading-half--top .loading-body {
+      top: 0;
+    }
+
+    .loading-half--bottom .loading-body {
+      bottom: 0;
+    }
+
+    // 吉祥物
+    .loading-mascot {
+      width: u(100);
+      height: u(100);
+      transform-origin: 50% 100%;
+    }
+
+    .sceneArt {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    // 耳朵
+    .sceneArt-ear {
+      transform-box: view-box;
+
+      &--left {
+        transform-origin: 38% 44%;
+        animation: sceneEarLeft 2.8s ease-in-out infinite;
+      }
+
+      &--right {
+        transform-origin: 62% 44%;
+        animation: sceneEarRight 2.8s ease-in-out infinite;
+      }
+    }
+
+    // 眼皮
+    .sceneArt-eyelid {
+      opacity: 0;
+      animation: sceneWink 2.8s infinite;
+    }
+
+    // 進度條 & 百分比
+    .loading-progress {
+      display: flex;
+      flex-direction: column;
+      gap: u(6);
+      align-items: center;
+    }
+
+    // 軌道
+    .loading-track {
+      position: relative;
+      width: u(160);
+      height: u(8);
+      overflow: hidden;
+      background: #d9d9d9;
+      border-radius: u(4);
+    }
+
+    // 填充
+    .loading-fill {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(90deg, #025be8 0%, #4c9bff 100%);
+      border-radius: inherit;
+      transform: scaleX(var(--percent));
+      transform-origin: left;
+      transition: transform 0.2s ease-out;
+
+      // 掃光
+      &::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background: linear-gradient(
+          115deg,
+          transparent 35%,
+          rgb(255 255 255 / 60%) 50%,
+          transparent 65%
+        );
+        transform: translateX(-100%);
+        animation: sceneSweep 1.6s ease-in-out infinite;
+      }
+    }
+
+    // 換成活動的邊框色
+    .loading-edge {
+      position: absolute;
+      inset: 0;
+      background: var(--line);
+      transform: scaleX(0);
+    }
+
+    // 百分比
+    .loading-percent {
+      font-size: u(12);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: u(14.5);
+      color: #025be8;
+    }
+
+    // 文字
+    .loading-text {
+      font-size: u(16);
+      font-weight: 400;
+      line-height: u(22);
+      color: #6d7693;
+
+      // 點點逐拍出現
+      &::after {
+        display: inline-block;
+        content: "...";
+        animation: sceneDots 1.6s steps(4, jump-none) infinite;
+      }
+    }
+  }
+}
+
+// 左耳
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(sceneEarLeft) {
+  0%,
+  18%,
+  47%,
+  100% {
+    transform: rotate(0);
+  }
+
+  24% {
+    transform: rotate(10deg);
+  }
+
+  30% {
+    transform: rotate(-4deg);
+  }
+
+  36% {
+    transform: rotate(6deg);
+  }
+
+  42% {
+    transform: rotate(-2deg);
+  }
+}
+
+// 右耳
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(sceneEarRight) {
+  0%,
+  18%,
+  47%,
+  100% {
+    transform: rotate(0);
+  }
+
+  24% {
+    transform: rotate(-11deg);
+  }
+
+  30% {
+    transform: rotate(4deg);
+  }
+
+  36% {
+    transform: rotate(-7deg);
+  }
+
+  42% {
+    transform: rotate(2deg);
+  }
+}
+
+// 眨眼
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(sceneWink) {
+  0%,
+  10%,
+  21%,
+  100% {
+    opacity: 0;
+  }
+
+  13%,
+  17% {
+    opacity: 1;
+  }
+}
+
+// 掃光
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(sceneSweep) {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+// 點點
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(sceneDots) {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}

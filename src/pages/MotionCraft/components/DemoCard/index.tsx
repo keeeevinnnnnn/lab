@@ -1,9 +1,13 @@
 import { DEMO_CARD_COPIED_MS, getMotionCraftCardUrl } from "../../constants"
 import {
+  buildMotionCraftDevNote,
   buildMotionCraftPrompt,
+  MOTION_CRAFT_DEV_NOTES,
   MOTION_CRAFT_PROMPT_BODIES,
   MOTION_CRAFT_PROMPT_DEFAULT,
 } from "../../prompts"
+import type { DemoCategory } from "../../types"
+import DetailEntry from "../DetailEntry"
 import {
   DEMO_COPY_HOVER,
   DEMO_REPLAY_SPIN,
@@ -21,6 +25,7 @@ import {
   memo,
   type ReactNode,
   useContext,
+  useRef,
   useState,
 } from "react"
 
@@ -35,6 +40,8 @@ type DemoCardMeta = {
   isSingle: boolean
   /** 內容比展示區高、要在框裡捲 */
   isLong: boolean
+  /** 全部頁目前的篩選，單件頁沒有 */
+  category?: DemoCategory | "all"
 }
 
 /** 頁面給每張卡的編號與分類 */
@@ -88,6 +95,30 @@ const DemoCol = memo(({ label, children }: DemoColProps) => (
   </div>
 ))
 
+type SideTextProps = {
+  /** 一行一件事的說明 */
+  text: string
+}
+
+/** 旁欄一整塊說明的字，不是條列的那幾行是小標 */
+const SideText = memo(({ text }: SideTextProps) => (
+  <>
+    {text.split("\n").map((line, index) => (
+      <span
+        key={index}
+        className={clsx(
+          "demoCard-line",
+          line.startsWith("- ")
+            ? "demoCard-line--item"
+            : line && "demoCard-promptTitle",
+        )}
+      >
+        {line}
+      </span>
+    ))}
+  </>
+))
+
 /** demo 一列：左邊說明 → 中間展示區（工具列 → 各欄）→ 右邊旁欄 */
 const DemoCardBase = memo(
   ({
@@ -107,9 +138,11 @@ const DemoCardBase = memo(
     /** 編號與所在的頁 */
     const meta = useContext(DemoCardMetaContext)
     /** 剛複製過的是哪一個，空字串表示沒有 */
-    const [copied, setCopied] = useState<"" | "link" | "prompt">("")
+    const [copied, setCopied] = useState<"" | "link" | "prompt" | "dev">("")
     /** 重播了幾次 */
     const [replayCount, setReplayCount] = useState(0)
+    /** 給開發那一塊 */
+    const devRef = useRef<HTMLDetailsElement>(null)
 
     // 複製後過一下恢復原本的字
     useTimeout(() => setCopied(""), copied ? DEMO_CARD_COPIED_MS : undefined)
@@ -143,6 +176,8 @@ const DemoCardBase = memo(
       MOTION_CRAFT_PROMPT_BODIES[meta?.name ?? ""]?.[
         variant ?? MOTION_CRAFT_PROMPT_DEFAULT
       ] ?? ""
+    /** 要開發配合的做法與數字，沒有就不顯示 */
+    const devNote = MOTION_CRAFT_DEV_NOTES[meta?.name ?? ""]
 
     /** 重播 → 圖示跟著轉一圈 */
     const handleReplay = useMemoizedFn(() => {
@@ -161,6 +196,23 @@ const DemoCardBase = memo(
       )
       setCopied("prompt")
     })
+    /** 點複製給開發 → 把做法與數字放進剪貼簿 */
+    const handleCopyDev = useMemoizedFn(async () => {
+      await navigator.clipboard.writeText(
+        buildMotionCraftDevNote({ title, body: devNote, url }),
+      )
+      setCopied("dev")
+    })
+    /** 點給開發的標題 → 打開時捲到內容 */
+    const handleDevClick = useMemoizedFn(() => {
+      if (devRef.current?.open) return
+      const isStill = window.matchMedia("(prefers-reduced-motion: reduce)")
+      requestAnimationFrame(() =>
+        devRef.current?.scrollIntoView({
+          behavior: isStill.matches ? "auto" : "smooth",
+        }),
+      )
+    })
 
     return (
       <section
@@ -172,11 +224,13 @@ const DemoCardBase = memo(
         )}
         style={cssVars}
       >
-        {/* 說明：大編號 → 標題 → 一句判準 */}
+        {/* 說明：大編號 → 標題 → 一句判準 → 去對照頁 */}
         <header className="demoCard-head">
           {meta && <span className="demoCard-no">{meta.no}</span>}
           <h2 className="demoCard-title">{title}</h2>
           <p className="demoCard-desc">{desc}</p>
+          {/* 去對照頁：有對照頁的那幾件才顯示 */}
+          {meta && <DetailEntry name={meta.name} category={meta.category} />}
         </header>
         {/* 展示區：工具列 → 各欄 */}
         <div
@@ -189,7 +243,7 @@ const DemoCardBase = memo(
           {toolbar && <div className="demoCard-toolbar">{toolbar}</div>}
           <div className="demoCard-grid">{children}</div>
         </div>
-        {/* 旁欄：操作 → 版本清單 → 這一版的說明 → 提示詞 → 複製提示詞 & 複製連結 */}
+        {/* 旁欄：操作 → 版本清單 → 這一版的說明 → 提示詞 → 複製提示詞 & 複製連結 → 給開發 */}
         {meta && (
           <aside className="demoCard-side">
             {(onReplay || controls) && (
@@ -212,6 +266,16 @@ const DemoCardBase = memo(
                     重播
                   </MotionButton>
                 )}
+                {/* 按一下就做的操作 */}
+                {actions.map((control) => (
+                  <MotionButton
+                    key={control.label}
+                    className="demoCard-op"
+                    onClick={control.onClick}
+                  >
+                    {control.label}
+                  </MotionButton>
+                ))}
                 {/* 幾選一的操作 */}
                 {choices.length > 0 && (
                   <div className="demoCard-seg">
@@ -231,15 +295,6 @@ const DemoCardBase = memo(
                     ))}
                   </div>
                 )}
-                {actions.map((control) => (
-                  <MotionButton
-                    key={control.label}
-                    className="demoCard-op"
-                    onClick={control.onClick}
-                  >
-                    {control.label}
-                  </MotionButton>
-                ))}
                 {isStageReplay && (
                   <span className="demoCard-opHint">點畫面也能重播</span>
                 )}
@@ -286,7 +341,7 @@ const DemoCardBase = memo(
                   className="demoCard-prompt"
                   {...DEMO_SIDE_SWAP}
                 >
-                  {promptBody}
+                  <SideText text={promptBody} />
                 </motion.pre>
               </>
             )}
@@ -307,7 +362,25 @@ const DemoCardBase = memo(
             {promptBody && (
               <p className="demoCard-sideNote">
                 複製提示詞時，會自動附上給 AI 的說明與這一版的連結。
+                {devNote && "精確的秒數與做法在下面的「給開發」。"}
               </p>
+            )}
+            {/* 給開發：做法與數字 → 複製 */}
+            {devNote && (
+              <details ref={devRef} className="demoCard-dev">
+                <summary className="demoCard-devHead" onClick={handleDevClick}>
+                  給開發：做法與數字
+                </summary>
+                <pre className="demoCard-prompt">
+                  <SideText text={devNote} />
+                </pre>
+                <MotionButton
+                  className="demoCard-copy demoCard-copy--dev"
+                  onClick={handleCopyDev}
+                >
+                  {copied === "dev" ? "已複製" : "複製給開發"}
+                </MotionButton>
+              </details>
             )}
           </aside>
         )}

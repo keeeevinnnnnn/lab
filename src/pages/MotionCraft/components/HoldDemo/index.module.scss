@@ -1,0 +1,83 @@
+.holdDemo {
+  :global {
+    // 舞台
+    .holdDemo-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12rem;
+      align-items: center;
+      justify-content: center;
+      height: 150rem;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        max-width: 420px;
+        height: 200px;
+        border-radius: 14px;
+      }
+    }
+
+    // 按住的範圍
+    .holdDemo-press {
+      touch-action: none;
+      user-select: none;
+    }
+
+    // 按鈕
+    .holdDemo-btn {
+      position: relative;
+      width: 220rem;
+      height: 46rem;
+      overflow: hidden;
+      cursor: pointer;
+      outline: none;
+      background: #1c1c1e;
+      border: none;
+      border-radius: 23rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 260px;
+        height: 52px;
+        border-radius: 26px;
+      }
+
+      &--done {
+        cursor: default;
+      }
+    }
+
+    // 填充
+    .holdDemo-fill {
+      position: absolute;
+      inset: 0;
+      background: #3860f5;
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    // 按鈕文字
+    .holdDemo-label {
+      position: relative;
+      font-size: 14rem;
+      font-weight: 600;
+      color: #fff;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 15px;
+      }
+    }
+
+    // 提示
+    .holdDemo-hint {
+      font-size: 12rem;
+      font-weight: 500;
+      color: #8e8e93;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+  }
+}

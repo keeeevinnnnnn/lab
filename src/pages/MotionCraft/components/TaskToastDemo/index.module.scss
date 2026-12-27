@@ -1,0 +1,196 @@
+.taskToastDemo {
+  :global {
+    // 舞台
+    .taskToastDemo-stage {
+      position: relative;
+      height: 230rem;
+      overflow: hidden;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        max-width: 420px;
+        height: 280px;
+        border-radius: 14px;
+      }
+    }
+
+    // 兩顆領取鈕
+    .taskToastDemo-actions {
+      display: flex;
+      gap: 8rem;
+      justify-content: center;
+      padding-top: 44rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        padding-top: 56px;
+      }
+    }
+
+    // 領取鈕
+    .taskToastDemo-btn {
+      height: 40rem;
+      padding-inline: 16rem;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      outline: none;
+      background: #3860f5;
+      border: none;
+      border-radius: 20rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 44px;
+        padding-inline: 20px;
+        font-size: 14px;
+        border-radius: 22px;
+      }
+
+      &--ghost {
+        color: #1c1c1e;
+        background: #fff;
+      }
+    }
+
+    // 提示
+    .taskToastDemo-toast {
+      position: absolute;
+      right: 12rem;
+      bottom: 12rem;
+      left: 12rem;
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      height: 60rem;
+      padding-inline: 14rem 10rem;
+      overflow: hidden;
+      background: #1c1c1e;
+      border-radius: 14rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        right: 16px;
+        bottom: 16px;
+        left: 16px;
+        gap: 12px;
+        height: 64px;
+        padding-inline: 16px 12px;
+        border-radius: 16px;
+      }
+    }
+
+    // 狀態圖示
+    .taskToastDemo-icon {
+      flex: none;
+      width: 20rem;
+      height: 20rem;
+      border: 2px solid #34c759;
+      border-radius: 50%;
+      transition:
+        border-color 0.3s ease-out,
+        background-color 0.3s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    // 處理中：缺一角的圓在轉
+    .taskToastDemo-toast--loading .taskToastDemo-icon {
+      border-color: rgb(255 255 255 / 85%);
+      border-right-color: transparent;
+      animation: taskToastDemo-spin 0.9s linear infinite;
+    }
+
+    // 成功：實心綠
+    .taskToastDemo-toast--success .taskToastDemo-icon {
+      background: #34c759;
+    }
+
+    // 失敗：實心紅
+    .taskToastDemo-toast--error .taskToastDemo-icon {
+      background: #ff453a;
+      border-color: #ff453a;
+    }
+
+    // 標題與說明
+    .taskToastDemo-text {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    // 標題
+    .taskToastDemo-title {
+      margin: 0;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #fff;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 說明
+    .taskToastDemo-sub {
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 11rem;
+      color: rgb(255 255 255 / 60%);
+      white-space: nowrap;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 12px;
+      }
+    }
+
+    // 重試鈕
+    .taskToastDemo-retry {
+      height: 30rem;
+      padding-inline: 12rem;
+      font-size: 12rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #fff;
+      border: none;
+      border-radius: 15rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 32px;
+        padding-inline: 14px;
+        font-size: 13px;
+        border-radius: 16px;
+      }
+    }
+
+    // 倒數細條
+    .taskToastDemo-life {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: rgb(255 255 255 / 55%);
+      opacity: 0;
+      transform-origin: left center;
+    }
+
+    // 會自己收掉的才看得到細條
+    .taskToastDemo-toast--success .taskToastDemo-life {
+      opacity: 1;
+    }
+  }
+}
+
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(taskToastDemo-spin) {
+  to {
+    transform: rotate(360deg);
+  }
+}

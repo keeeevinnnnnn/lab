@@ -1,0 +1,91 @@
+.flipShadowDemo {
+  :global {
+    // 舞台
+    .flipShadowDemo-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 14rem;
+      align-items: center;
+      justify-content: center;
+      height: 180rem;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 18px;
+        max-width: 420px;
+        height: 240px;
+        border-radius: 14px;
+      }
+    }
+
+    // 硬幣的點擊區
+    .flipShadowDemo-btn {
+      width: 88rem;
+      height: 88rem;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      perspective: 600px;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 112px;
+        height: 112px;
+      }
+    }
+
+    // 硬幣
+    .flipShadowDemo-coin {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    // 硬幣的一面
+    .flipShadowDemo-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40rem;
+      font-weight: 700;
+      color: #8a5a00;
+      background: linear-gradient(135deg, #ffe08a 0%, #f5b93a 100%);
+      border: 3px solid #f0a71f;
+      border-radius: 50%;
+      backface-visibility: hidden;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 52px;
+      }
+
+      &--back {
+        color: #fff;
+        background: linear-gradient(135deg, #7b8cff 0%, #3860f5 100%);
+        border-color: #2f55e8;
+        transform: rotateY(180deg);
+      }
+    }
+
+    // 影子
+    .flipShadowDemo-shadow {
+      width: 88rem;
+      height: 12rem;
+      background: radial-gradient(
+        closest-side,
+        rgb(0 0 0 / 28%) 0%,
+        rgb(0 0 0 / 0%) 100%
+      );
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 112px;
+        height: 14px;
+      }
+    }
+  }
+}

@@ -1,0 +1,608 @@
+// 設計稿寬 390，照手機畫面的寬度等比換算
+@function u($size) {
+  @return calc(var(--scene-unit) * #{$size});
+}
+
+// 收成整數像素，動畫停下時字才不會跳半格；要置中的給 2，收成偶數
+@function snap($size, $step: 1) {
+  @return round(#{u($size)}, calc(var(--scene-pixel) * #{$step}));
+}
+
+.sceneEnterDemo {
+  --scene-unit: calc(340rem / 390);
+  --scene-pixel: calc(1px / var(--demo-zoom, 1));
+
+  // 視窗矮的時候整支手機等比縮小，整屏看得到
+  @media (min-width: $breakpoint-desktop) {
+    --scene-unit: clamp(
+      0.6px,
+      calc((100vh - 249px) / 711 / var(--demo-zoom, 1)),
+      calc(340px / 390)
+    );
+  }
+
+  :global {
+    // 手機畫面
+    .sceneEnterDemo-phone {
+      // 載入畫面的底色
+      --loading: #edeef0;
+      --text: #fff;
+      --sub: #ffd9c4;
+      --page: #5d0d12;
+      --page-end: #3f080d;
+      --banner: url("./images/banner-festive.webp");
+      --today-icon: url("./images/icon-chest.webp");
+      --claim-icon: url("./images/icon-treasure.webp");
+      --coin: url("./images/icon-coins.webp");
+      --panel: linear-gradient(180deg, #c5202a 0%, #7d0a18 100%);
+      --line: #f5c766;
+      --ribbon: linear-gradient(180deg, #ff5a42 0%, #cf1a22 100%);
+      --ribbon-line: #ffdf90;
+      --label: #ffe384;
+      --money: #ffe26a;
+      --well: #45040c;
+      --well-line: #d8434a;
+      --notice: #7a1a1c;
+      --card: linear-gradient(180deg, #cf1d24 0%, #8a0b14 100%);
+      --card-alt: linear-gradient(180deg, #14784a 0%, #07482b 100%);
+      --card-dim: rgb(30 4 10 / 42%);
+      --track: rgb(30 0 4 / 55%);
+      --fill: linear-gradient(180deg, #fff2a0 0%, #ffb42a 100%);
+      --cta: linear-gradient(180deg, #fff3a6 0%, #ffb629 100%);
+      --cta-text: #7a1b05;
+      --play: linear-gradient(180deg, #ff7a5c 0%, #dc2b2b 100%);
+      --play-line: #ffc9a0;
+      --off: rgb(0 0 0 / 28%);
+      --off-text: rgb(255 255 255 / 82%);
+      --gain: #9dffb0;
+      --shadow: rgb(40 0 6 / 45%);
+      --shade: #1c0206;
+
+      position: relative;
+      width: snap(390, 2);
+      height: u(711);
+      margin-inline: auto;
+      overflow: hidden;
+      font-family: "Inter Variable", sans-serif;
+      color: var(--text);
+      background: var(--page);
+      border-radius: u(20);
+    }
+
+    // 可捲動的整頁
+    .sceneEnterDemo-scroller {
+      position: absolute;
+      inset: 0;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      // 攤開時四周是載入畫面的底色，底跟著每一條走
+      &--folding {
+        background: var(--loading);
+
+        .sceneEnterDemo-content > .sceneEnterDemo-backdrop {
+          visibility: hidden;
+        }
+
+        .sceneEnterDemo-face {
+          transform-origin: 50% var(--face-seam);
+        }
+      }
+    }
+
+    // 整頁內容
+    .sceneEnterDemo-content {
+      position: relative;
+      padding-bottom: u(28);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    // 整頁橫切的一條，上面的疊在下面的上面，投影才落得到下一條
+    .sceneEnterDemo-face {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+
+      &--hero {
+        z-index: 13;
+        height: snap(190);
+      }
+
+      &--today {
+        z-index: 12;
+        height: snap(162);
+        padding-top: u(14);
+      }
+
+      &--notice {
+        z-index: 11;
+        height: snap(50);
+        padding-top: u(7);
+      }
+
+      &--claim {
+        height: snap(160);
+        padding-top: u(12);
+      }
+
+      &--card {
+        height: snap(104);
+        padding-top: u(4);
+      }
+    }
+
+    // 這一條背後的底，左右多留一截，往後倒時不露邊；最上面那一條往上也多留
+    .sceneEnterDemo-sheet {
+      position: absolute;
+      inset: calc(var(--face-spare, 0px) * -1) -8% -1px;
+      z-index: -1;
+      overflow: hidden;
+      background: var(--page);
+
+      .sceneEnterDemo-backdrop {
+        top: calc(var(--face-spare, 0px) - var(--face-top));
+        height: u(1400);
+      }
+    }
+
+    // 這一條的明暗，摺線往後凹的那一頭最暗
+    .sceneEnterDemo-shade {
+      position: absolute;
+      inset: calc(var(--face-spare, 0px) * -1) -8% -1px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(var(--shade-to), var(--shade), transparent);
+      opacity: 0;
+    }
+
+    // 整頁的底
+    .sceneEnterDemo-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, var(--page) 0%, var(--page-end) 100%)
+        0 0 / 100% u(1400) no-repeat var(--page-end);
+    }
+
+    // 主視覺
+    .sceneEnterDemo-banner {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: snap(390, 2);
+      height: u(295);
+      margin-left: calc(#{snap(390, 2)} / -2);
+      pointer-events: none;
+      background: var(--banner) center / 100% 100% no-repeat;
+      transform-origin: 50% u(190);
+    }
+
+    // 看板
+    .sceneEnterDemo-board {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: u(346);
+      height: u(142);
+      padding-top: u(14);
+      background: var(--panel);
+      border: 2px solid var(--line);
+      border-radius: u(14);
+      box-shadow: 0 u(6) u(14) var(--shadow);
+    }
+
+    // 看板標題
+    .sceneEnterDemo-ribbon {
+      position: absolute;
+      top: u(-11);
+      left: 50%;
+      width: u(204);
+      margin-left: u(-102);
+      font-size: u(15);
+      font-style: italic;
+      font-weight: 800;
+      line-height: u(28);
+      color: #fff;
+      text-align: center;
+      background: var(--ribbon);
+      border: 1px solid var(--ribbon-line);
+      border-radius: u(8);
+    }
+
+    // 看板圖示
+    .sceneEnterDemo-icon {
+      flex-shrink: 0;
+      width: u(116);
+      height: u(98);
+      margin-left: u(8);
+      transition: opacity 0.3s ease-out;
+
+      &--today {
+        background: var(--today-icon) center / 100% 100% no-repeat;
+      }
+
+      &--claim {
+        width: u(125);
+        height: u(95);
+        margin-left: u(4);
+        background: var(--claim-icon) center / 100% 100% no-repeat;
+      }
+
+      &--empty {
+        opacity: 0.3;
+      }
+    }
+
+    // 看板右側
+    .sceneEnterDemo-boardInfo {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: u(7);
+      align-items: center;
+      padding-inline: u(8) u(16);
+    }
+
+    // 看板小標
+    .sceneEnterDemo-boardLabel {
+      font-size: u(13.5);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--label);
+      white-space: nowrap;
+    }
+
+    // 看板金額
+    .sceneEnterDemo-amount {
+      width: 100%;
+      padding-right: u(14);
+      font-size: u(18);
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: u(28);
+      color: var(--money);
+      text-align: right;
+      background: var(--well);
+      border: 1px solid var(--well-line);
+      border-radius: u(14);
+    }
+
+    // 今日金額，右側留給斜體
+    .sceneEnterDemo-today {
+      display: inline-block;
+      padding-right: u(4);
+      margin-right: u(-4);
+      transform-origin: calc(80% - #{u(3.2)}) 50%;
+    }
+
+    // 能領多少，右側留給斜體
+    .sceneEnterDemo-cueAmount {
+      display: inline-block;
+      padding-right: u(4);
+      margin-right: u(-4);
+      transform-origin: calc(100% - #{u(4)}) 50%;
+    }
+
+    // 這次多了多少
+    .sceneEnterDemo-gain {
+      float: left;
+      padding-inline: u(14) u(4);
+      font-size: u(15);
+      font-style: italic;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--gain);
+      opacity: 0;
+    }
+
+    // 按鈕的點擊範圍
+    .sceneEnterDemo-claimAll,
+    .sceneEnterDemo-btn {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        inset: u(-9) u(-6);
+        content: "";
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 2px;
+      }
+    }
+
+    // 一鍵領取
+    .sceneEnterDemo-claimAll {
+      width: u(136);
+      padding: 0;
+      font-size: u(15);
+      font-weight: 800;
+      line-height: u(32);
+      color: var(--cta-text);
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+      background: var(--cta);
+      border: none;
+      border-radius: u(17);
+
+      &:disabled {
+        color: var(--off-text);
+        cursor: default;
+        background: var(--off);
+      }
+    }
+
+    // 重置倒數
+    .sceneEnterDemo-reset {
+      font-size: u(11);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--sub);
+    }
+
+    // 公告
+    .sceneEnterDemo-notice {
+      display: flex;
+      gap: u(8);
+      align-items: center;
+      width: u(346);
+      height: u(42);
+      padding-inline: u(12);
+      font-size: u(13);
+      font-weight: 600;
+      background: var(--notice);
+      border: 1px solid var(--well-line);
+      border-radius: u(12);
+    }
+
+    // 頭像
+    .sceneEnterDemo-avatar {
+      width: u(24);
+      height: u(24);
+      background: var(--fill);
+      border-radius: 50%;
+    }
+
+    // 帳號
+    .sceneEnterDemo-user {
+      flex: 1;
+    }
+
+    // 已領標籤
+    .sceneEnterDemo-claimed {
+      padding-inline: u(8);
+      font-size: u(11);
+      font-weight: 800;
+      line-height: u(20);
+      color: #fff;
+      background: #22834a;
+      border-radius: u(10);
+    }
+
+    // 公告金額
+    .sceneEnterDemo-noticeAmount {
+      width: u(72);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--money);
+      text-align: right;
+    }
+
+    // 任務卡列表
+    .sceneEnterDemo-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      li {
+        position: relative;
+      }
+
+      li:first-child .sceneEnterDemo-face {
+        height: snap(107);
+        padding-top: u(7);
+      }
+    }
+
+    // 任務卡
+    .sceneEnterDemo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: u(346);
+      height: u(96);
+      padding-block: u(9) u(8);
+      padding-inline: u(12);
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: u(12);
+
+      &--alt {
+        background: var(--card-alt);
+      }
+
+      &--claimed {
+        box-shadow: inset 0 0 0 u(180) var(--card-dim);
+
+        .sceneEnterDemo-level,
+        .sceneEnterDemo-topUpTag,
+        .sceneEnterDemo-progress,
+        .sceneEnterDemo-track,
+        .sceneEnterDemo-reward {
+          opacity: 0.45;
+          transition: opacity 0.3s ease-out;
+        }
+      }
+    }
+
+    // 卡片的一列
+    .sceneEnterDemo-cardRow {
+      display: flex;
+      gap: u(6);
+      align-items: center;
+    }
+
+    // 等級
+    .sceneEnterDemo-level {
+      padding-inline: u(8);
+      font-size: u(13);
+      font-style: italic;
+      font-weight: 900;
+      line-height: u(20);
+      color: var(--cta-text);
+      background: var(--cta);
+      border-radius: u(6);
+    }
+
+    // 充值任務標籤
+    .sceneEnterDemo-topUpTag {
+      font-size: u(10.5);
+      font-weight: 800;
+      color: var(--label);
+    }
+
+    // 當前與目標
+    .sceneEnterDemo-progress {
+      margin-left: auto;
+      font-size: u(12.5);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--label);
+    }
+
+    // 進度軌道
+    .sceneEnterDemo-track {
+      height: u(9);
+      overflow: hidden;
+      background: var(--track);
+      border-radius: u(5);
+    }
+
+    // 進度
+    .sceneEnterDemo-fill {
+      display: block;
+      width: calc(var(--progress) * 100%);
+      height: 100%;
+      background: var(--fill);
+      border-radius: inherit;
+    }
+
+    // 獎金
+    .sceneEnterDemo-reward {
+      display: flex;
+      gap: u(6);
+      align-items: center;
+      font-size: u(17);
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--money);
+    }
+
+    // 錢
+    .sceneEnterDemo-coins {
+      width: u(32);
+      height: u(26);
+      background: var(--coin) center / 100% 100% no-repeat;
+    }
+
+    // 按鈕
+    .sceneEnterDemo-btn {
+      width: u(104);
+      padding: 0;
+      margin-left: auto;
+      font-size: u(14);
+      font-weight: 800;
+      line-height: u(30);
+      text-align: center;
+      cursor: pointer;
+      outline: none;
+      border: none;
+      border-radius: u(16);
+
+      &:disabled {
+        cursor: default;
+      }
+
+      &--claim {
+        color: var(--cta-text);
+        background: var(--cta);
+      }
+
+      &--topUp,
+      &--play {
+        color: #fff;
+        background: var(--play);
+        box-shadow: inset 0 0 0 1px var(--play-line);
+      }
+
+      &--claimed {
+        color: var(--off-text);
+        background: var(--off);
+      }
+    }
+
+    // 飛行層
+    .sceneEnterDemo-flyLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    // 飛的錢
+    .sceneEnterDemo-fly {
+      position: absolute;
+      top: u(-13);
+      left: u(-16);
+      width: u(32);
+      height: u(26);
+      background: var(--coin) center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 頂端今日金額
+    .sceneEnterDemo-todayBar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      padding-inline: u(24);
+      font-size: u(14);
+      font-weight: 700;
+      line-height: u(46);
+      color: var(--label);
+      pointer-events: none;
+      background: var(--well);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 u(18) u(18);
+      opacity: 0;
+    }
+
+    // 頂端金額，右側留給斜體
+    .sceneEnterDemo-todayBarAmount {
+      padding-right: u(4);
+      margin-right: u(-4);
+      margin-left: auto;
+      font-size: u(20);
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--money);
+    }
+  }
+}

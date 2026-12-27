@@ -1,0 +1,72 @@
+.detailEntry {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding-right: 14px;
+  padding-left: 13px;
+  margin-top: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 15px;
+  color: var(--ui-lab-text);
+  white-space: nowrap;
+  text-decoration: none;
+  outline: none;
+  background: var(--ui-lab-select-bg);
+  border-radius: 999px;
+  box-shadow: var(--ui-lab-select-shadow);
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-lab-accent-text);
+    outline-offset: 2px;
+  }
+
+  :global {
+    // 三顆圓點
+    .detailEntry-icon {
+      position: relative;
+      width: 21px;
+      height: 16px;
+      margin-right: 9px;
+      border-bottom: 1px solid var(--ui-lab-text-3);
+
+      i {
+        position: absolute;
+        bottom: 1px;
+        width: 5px;
+        height: 5px;
+        background: var(--ui-lab-accent-text);
+        border-radius: 50%;
+
+        &:nth-child(2) {
+          left: 8px;
+        }
+
+        &:nth-child(3) {
+          left: 16px;
+        }
+      }
+    }
+
+    // 箭頭
+    .detailEntry-arrow {
+      width: 14px;
+      height: 14px;
+      margin-left: 10px;
+      fill: none;
+      stroke: var(--ui-lab-text-2);
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.18s ease-out;
+    }
+  }
+
+  &:hover :global(.detailEntry-arrow) {
+    stroke: var(--ui-lab-text);
+  }
+}

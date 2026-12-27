@@ -1,0 +1,132 @@
+// 卡片頁與對照頁之間的換頁過場，哪一塊怎麼動照元素上的 data-morph 分
+html[data-page-morph] {
+  [data-morph="actions"] {
+    view-transition-name: morph-actions;
+  }
+
+  [data-morph="phone"] {
+    view-transition-name: morph-phone;
+  }
+
+  [data-morph="side"] {
+    view-transition-name: morph-side;
+  }
+
+  [data-morph="dock"] {
+    view-transition-name: morph-dock;
+  }
+
+  // 舊畫面淡掉後露出來的底
+  &::view-transition {
+    background: var(--ui-lab-bg);
+  }
+
+  &::view-transition-old(root) {
+    animation: morph-fade-out 120ms linear both;
+  }
+
+  &::view-transition-new(root) {
+    animation: morph-fade-in 160ms linear 80ms both;
+  }
+
+  // 任務卡：走在最上層，新的那張疊在舊的上面淡進來
+  &::view-transition-group(morph-card) {
+    z-index: 1;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &::view-transition-old(morph-card) {
+    animation: none;
+  }
+
+  &::view-transition-new(morph-card) {
+    animation: morph-fade-in 120ms linear both;
+  }
+
+  // 深淺切換 & 看全部：兩頁都有就停在原位，只有一頁有才淡入淡出
+  &::view-transition-old(morph-actions) {
+    display: none;
+  }
+
+  &::view-transition-new(morph-actions) {
+    animation: none;
+  }
+
+  &::view-transition-old(morph-actions):only-child {
+    display: block;
+    animation: morph-fade-out 120ms linear both;
+  }
+
+  &::view-transition-new(morph-actions):only-child {
+    animation: morph-fade-in 160ms linear 80ms both;
+  }
+}
+
+// 進對照頁
+html[data-page-morph="in"] {
+  &::view-transition-group(morph-card) {
+    animation-duration: 360ms;
+  }
+
+  &::view-transition-new(morph-phone) {
+    animation: morph-fade-in 160ms linear 80ms both;
+  }
+
+  &::view-transition-new(morph-side) {
+    animation: morph-rise 200ms ease-out 120ms both;
+  }
+
+  &::view-transition-new(morph-dock) {
+    animation: morph-dock-up 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+// 回卡片頁
+html[data-page-morph="out"] {
+  &::view-transition-group(morph-card) {
+    animation-duration: 240ms;
+  }
+
+  // 對照頁淡完，卡片頁才淡進來
+  &::view-transition-new(root),
+  &::view-transition-new(morph-actions):only-child {
+    animation-delay: 120ms;
+  }
+
+  &::view-transition-old(morph-phone) {
+    animation: morph-fade-out 120ms linear both;
+  }
+
+  &::view-transition-old(morph-side) {
+    animation: morph-rise 120ms ease-out reverse both;
+  }
+
+  &::view-transition-old(morph-dock) {
+    animation: morph-dock-up 160ms ease-out reverse both;
+  }
+}
+
+@keyframes morph-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes morph-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes morph-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes morph-dock-up {
+  from {
+    transform: translateY(100%);
+  }
+}

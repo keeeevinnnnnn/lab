@@ -1,0 +1,73 @@
+.poolRollDemo {
+  :global {
+    // 獎池看板
+    .poolRollDemo-board {
+      display: flex;
+      flex-direction: column;
+      gap: 8rem;
+      align-items: center;
+      justify-content: center;
+      height: 150rem;
+      background: linear-gradient(135deg, #171b3a 0%, #2a2f6b 100%);
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        max-width: 420px;
+        height: 200px;
+        border-radius: 14px;
+      }
+    }
+
+    // 看板標題
+    .poolRollDemo-label {
+      font-size: 12rem;
+      font-weight: 600;
+      color: rgb(255 255 255 / 60%);
+      letter-spacing: 0.08em;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 金額
+    .poolRollDemo-amount {
+      display: flex;
+      height: 40rem;
+      font-size: 32rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 40rem;
+      color: #ffd978;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 52px;
+        font-size: 42px;
+        line-height: 52px;
+      }
+    }
+
+    // 一位數字的裁切框
+    .poolRollDemo-column {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    // 數字帶
+    .poolRollDemo-strip {
+      display: flex;
+      flex-direction: column;
+    }
+
+    // 數字帶的一格
+    .poolRollDemo-cell {
+      flex: none;
+      height: 40rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 52px;
+      }
+    }
+  }
+}

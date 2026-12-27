@@ -10,6 +10,11 @@
   border: 1px solid var(--toggle-line);
   border-radius: 999px;
 
+  &:focus-visible {
+    outline: 2px solid var(--toggle-icon-on);
+    outline-offset: 2px;
+  }
+
   // 樣品頁配色
   &.lab {
     --toggle-track: var(--ui-lab-chip);

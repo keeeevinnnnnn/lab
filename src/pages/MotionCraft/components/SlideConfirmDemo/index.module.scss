@@ -1,0 +1,114 @@
+.slideConfirmDemo {
+  :global {
+    // 舞台
+    .slideConfirmDemo-stage {
+      padding: 28rem 16rem;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        max-width: 420px;
+        padding: 40px 24px;
+        border-radius: 14px;
+      }
+    }
+
+    // 要兌換的東西
+    .slideConfirmDemo-amount {
+      margin: 0 0 16rem;
+      font-size: 15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #1c1c1e;
+      text-align: center;
+
+      @media (min-width: $breakpoint-desktop) {
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+    }
+
+    // 軌道
+    .slideConfirmDemo-track {
+      position: relative;
+      height: 52rem;
+      overflow: hidden;
+      touch-action: pan-y;
+      background: #fff;
+      border-radius: 26rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 56px;
+        border-radius: 28px;
+      }
+    }
+
+    // 填色
+    .slideConfirmDemo-fill {
+      position: absolute;
+      inset: 0;
+      background: #3860f5;
+      opacity: 0.18;
+      transform-origin: left center;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .slideConfirmDemo-track--working .slideConfirmDemo-fill,
+    .slideConfirmDemo-track--done .slideConfirmDemo-fill {
+      opacity: 1;
+    }
+
+    // 軌道上的字
+    .slideConfirmDemo-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #6b6b70;
+      pointer-events: none;
+      user-select: none;
+      transition: color 0.3s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    .slideConfirmDemo-track--working .slideConfirmDemo-label,
+    .slideConfirmDemo-track--done .slideConfirmDemo-label {
+      color: #fff;
+    }
+
+    .slideConfirmDemo-track--failed .slideConfirmDemo-label {
+      color: #d93025;
+    }
+
+    // 把手
+    .slideConfirmDemo-handle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 52rem;
+      height: 52rem;
+      touch-action: none;
+      cursor: grab;
+      background: #3860f5;
+      border: 4rem solid #fff;
+      border-radius: 50%;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 56px;
+        height: 56px;
+        border-width: 4px;
+      }
+    }
+
+    .slideConfirmDemo-track--done .slideConfirmDemo-handle {
+      cursor: default;
+      background: #34c759;
+    }
+  }
+}

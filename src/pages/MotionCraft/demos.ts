@@ -1,14 +1,33 @@
+import CaptionFoldDemo from "./components/CaptionFoldDemo"
 import CardListDemo from "./components/CardListDemo"
 import CheckInDemo from "./components/CheckInDemo"
+import ClaimCoinDemo from "./components/ClaimCoinDemo"
 import CompareTableDemo from "./components/CompareTableDemo"
+import DwellDemo from "./components/DwellDemo"
+import FlipShadowDemo from "./components/FlipShadowDemo"
+import FocusFrameDemo from "./components/FocusFrameDemo"
+import HoldDemo from "./components/HoldDemo"
+import LevelEnterDemo from "./components/LevelEnterDemo"
 import MissionListDemo from "./components/MissionListDemo"
+import NoticeStackDemo from "./components/NoticeStackDemo"
 import PanelDemo from "./components/PanelDemo"
 import PocketDemo from "./components/PocketDemo"
 import PoolDemo from "./components/PoolDemo"
+import PoolRollDemo from "./components/PoolRollDemo"
+import RecheckDemo from "./components/RecheckDemo"
+import SceneEnterDemo from "./components/SceneEnterDemo"
+import ScrollFadeDemo from "./components/ScrollFadeDemo"
+import ShiftStaggerDemo from "./components/ShiftStaggerDemo"
+import SlideConfirmDemo from "./components/SlideConfirmDemo"
+import SpotPressDemo from "./components/SpotPressDemo"
 import StaggerDemo from "./components/StaggerDemo"
 import StickyCtaDemo from "./components/StickyCtaDemo"
+import SwapPulseDemo from "./components/SwapPulseDemo"
 import TableEnterDemo from "./components/TableEnterDemo"
 import TablePageDemo from "./components/TablePageDemo"
+import TaskCheckDemo from "./components/TaskCheckDemo"
+import TaskIslandDemo from "./components/TaskIslandDemo"
+import TaskToastDemo from "./components/TaskToastDemo"
 import { DEMO_CATEGORY_TABS } from "./constants"
 import type { DemoCategory } from "./types"
 import type { ComponentType } from "react"
@@ -27,10 +46,34 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "missionList", title: "聖誕任務列表", category: "flow", Component: MissionListDemo },
   { name: "pool", title: "獎池九宮格列表", category: "flow", Component: PoolDemo },
   { name: "stickyCta", title: "懸底按鈕", category: "flow", Component: StickyCtaDemo },
+  { name: "dwell", title: "停留時間畫出來", category: "flow", Component: DwellDemo },
+  { name: "focusFrame", title: "取景框在目標之間滑", category: "flow", Component: FocusFrameDemo },
+  { name: "poolRoll", title: "逐位滾輪換值", category: "flow", Component: PoolRollDemo },
+  { name: "scrollFade", title: "捲動區邊緣漸隱", category: "flow", Component: ScrollFadeDemo },
+  { name: "hold", title: "按住才確認", category: "flow", Component: HoldDemo },
+  { name: "flipShadow", title: "翻面的影子", category: "flow", Component: FlipShadowDemo },
+  { name: "shiftStagger", title: "補位按距離錯拍", category: "list", Component: ShiftStaggerDemo },
+  { name: "spotPress", title: "追光卡按下回饋", category: "flow", Component: SpotPressDemo },
+  { name: "captionFold", title: "說明跟著主體收放", category: "flow", Component: CaptionFoldDemo },
+  { name: "swapPulse", title: "縮到最小時換面", category: "flow", Component: SwapPulseDemo },
+  { name: "taskToast", title: "同一則提示走完過程", category: "flow", Component: TaskToastDemo },
+  { name: "recheck", title: "資格一條一條重新檢查", category: "flow", Component: RecheckDemo },
+  { name: "slideConfirm", title: "滑到底才確認", category: "flow", Component: SlideConfirmDemo },
+  { name: "noticeStack", title: "通知疊成一疊", category: "list", Component: NoticeStackDemo },
+  { name: "taskIsland", title: "背景處理中的膠囊", category: "flow", Component: TaskIslandDemo },
+  { name: "taskCheck", title: "任務完成打勾", category: "flow", Component: TaskCheckDemo },
+  { name: "levelEnter", title: "活動頁整頁進場", category: "list", Component: LevelEnterDemo },
+  { name: "sceneEnter", title: "載入接整頁進場", category: "flow", Component: SceneEnterDemo },
+  { name: "claimCoin", title: "領取鈕變金幣", category: "flow", Component: ClaimCoinDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */
-const MOTION_CRAFT_LONG_DEMOS = ["missionList", "pool"]
+const MOTION_CRAFT_LONG_DEMOS = [
+  "missionList",
+  "pool",
+  "levelEnter",
+  "sceneEnter",
+]
 
 /** 某一件給卡片用的資料：網址名字、編號、分類名稱、是不是單件頁 */
 export const getMotionCraftDemoMeta = (index: number, isSingle: boolean) => ({

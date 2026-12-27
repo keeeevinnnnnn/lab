@@ -1,0 +1,119 @@
+.spotPressDemo {
+  :global {
+    // 兩張卡並排
+    .spotPressDemo-cards {
+      display: flex;
+      gap: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 14px;
+        max-width: 460px;
+      }
+    }
+
+    // 追光卡
+    .spotPressDemo-card {
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 6rem;
+      justify-content: flex-end;
+      height: 120rem;
+      padding-block: 14rem;
+      padding-inline: 14rem;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 6px;
+        height: 150px;
+        padding-block: 18px;
+        padding-inline: 18px;
+        border-radius: 14px;
+      }
+
+      &--0 {
+        background: #1d2a6b;
+      }
+
+      &--1 {
+        background: #4a1d6b;
+      }
+    }
+
+    // 光團的位置
+    .spotPressDemo-spot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      transform: translate(var(--spot-x, 0), var(--spot-y, 0));
+    }
+
+    // 光團
+    .spotPressDemo-glow {
+      position: absolute;
+      top: -90rem;
+      left: -90rem;
+      width: 180rem;
+      height: 180rem;
+      background: radial-gradient(
+        closest-side,
+        rgb(255 255 255 / 55%) 0%,
+        rgb(255 255 255 / 0%) 100%
+      );
+      opacity: 0;
+      transition:
+        transform 0.4s ease-out,
+        opacity 0.4s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        top: -110px;
+        left: -110px;
+        width: 220px;
+        height: 220px;
+      }
+    }
+
+    // 滑鼠在卡上：光團出現
+    .spotPressDemo-card:hover .spotPressDemo-glow {
+      opacity: 0.5;
+    }
+
+    // 按著：脹大兩成、亮度 1.7 倍，進得快
+    .spotPressDemo-card--pressed:hover .spotPressDemo-glow {
+      opacity: 0.85;
+      transform: scale(1.2);
+      transition-duration: 0.1s;
+    }
+
+    // 標題
+    .spotPressDemo-title {
+      position: relative;
+      font-size: 15rem;
+      font-weight: 700;
+      color: #fff;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 17px;
+      }
+    }
+
+    // 副標
+    .spotPressDemo-sub {
+      position: relative;
+      font-size: 12rem;
+      font-weight: 500;
+      color: rgb(255 255 255 / 70%);
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+  }
+}

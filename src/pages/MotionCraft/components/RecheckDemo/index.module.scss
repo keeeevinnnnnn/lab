@@ -1,0 +1,221 @@
+.recheckDemo {
+  :global {
+    // 資格面板
+    .recheckDemo-panel {
+      padding: 14rem;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        max-width: 420px;
+        padding: 18px;
+        border-radius: 14px;
+      }
+    }
+
+    // 標題列
+    .recheckDemo-head {
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      height: 40rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        height: 44px;
+      }
+    }
+
+    // 標題與說明
+    .recheckDemo-headText {
+      flex: 1;
+      min-width: 0;
+    }
+
+    // 標題
+    .recheckDemo-title {
+      margin: 0;
+      font-size: 15rem;
+      font-weight: 700;
+      color: #d93025;
+      transition: color 0.3s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 16px;
+      }
+    }
+
+    .recheckDemo-panel--ready .recheckDemo-title {
+      color: #1a8f3c;
+    }
+
+    // 還剩幾條
+    .recheckDemo-sub {
+      margin: 0;
+      font-size: 12rem;
+      font-variant-numeric: tabular-nums;
+      color: #6b6b70;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    // 按鈕
+    .recheckDemo-btn {
+      flex: none;
+      height: 34rem;
+      padding-inline: 14rem;
+      font-size: 12rem;
+      font-weight: 600;
+      color: #1c1c1e;
+      cursor: pointer;
+      outline: none;
+      background: #fff;
+      border: none;
+      border-radius: 17rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 36px;
+        padding-inline: 16px;
+        font-size: 13px;
+        border-radius: 18px;
+      }
+
+      &--go {
+        color: #fff;
+        background: #1a8f3c;
+      }
+    }
+
+    // 進度條的軌道
+    .recheckDemo-track {
+      height: 4rem;
+      margin-block: 12rem;
+      overflow: hidden;
+      background: rgb(217 48 37 / 22%);
+      border-radius: 2rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        height: 4px;
+        margin-block: 14px;
+        border-radius: 2px;
+      }
+    }
+
+    // 進度條
+    .recheckDemo-fill {
+      display: block;
+      height: 100%;
+      background: #34c759;
+      transform: scaleX(var(--pass-ratio));
+      transform-origin: left center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    // 條件清單
+    .recheckDemo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 8px;
+      }
+    }
+
+    // 一條條件
+    .recheckDemo-item {
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      height: 40rem;
+      padding-inline: 12rem;
+      background: #fff;
+      border-radius: 10rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        height: 44px;
+        padding-inline: 14px;
+        border-radius: 12px;
+      }
+    }
+
+    // 狀態圓點
+    .recheckDemo-dot {
+      flex: none;
+      width: 14rem;
+      height: 14rem;
+      background: #d93025;
+      border: 2px solid #d93025;
+      border-radius: 50%;
+      transition:
+        background-color 0.3s ease-out,
+        border-color 0.3s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    .recheckDemo-item--passed .recheckDemo-dot {
+      background: #34c759;
+      border-color: #34c759;
+    }
+
+    // 正在查：缺一角的圓在轉
+    .recheckDemo-item--running .recheckDemo-dot {
+      background: transparent;
+      border-color: #3860f5;
+      border-right-color: transparent;
+      animation: recheckDemo-spin 0.9s linear infinite;
+    }
+
+    // 條件名稱
+    .recheckDemo-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #1c1c1e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 沒過的原因
+    .recheckDemo-reason {
+      font-size: 12rem;
+      font-variant-numeric: tabular-nums;
+      color: #d93025;
+      transition:
+        color 0.3s ease-out,
+        opacity 0.2s ease-out;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+
+    .recheckDemo-item--passed .recheckDemo-reason {
+      color: #1a8f3c;
+    }
+
+    .recheckDemo-item--running .recheckDemo-reason {
+      opacity: 0.4;
+    }
+  }
+}
+
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(recheckDemo-spin) {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,197 @@
+.taskIslandDemo {
+  :global {
+    // 舞台
+    .taskIslandDemo-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 8rem;
+      align-items: center;
+      height: 280rem;
+      padding-top: 20rem;
+      background: #f2f2f4;
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        max-width: 420px;
+        height: 300px;
+        padding-top: 24px;
+        border-radius: 14px;
+      }
+    }
+
+    // 膠囊
+    .taskIslandDemo-pill {
+      position: relative;
+      display: flex;
+      gap: 8rem;
+      align-items: center;
+      width: 250rem;
+      height: 40rem;
+      padding-inline: 14rem 8rem;
+      overflow: hidden;
+      cursor: pointer;
+      outline: none;
+      background: #1c1c1e;
+      border: none;
+      border-radius: 20rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+        width: 280px;
+        height: 44px;
+        padding-inline: 16px 10px;
+        border-radius: 22px;
+      }
+
+      &--idle {
+        cursor: default;
+      }
+    }
+
+    // 膠囊裡會換的那一段
+    .taskIslandDemo-pillBody {
+      display: flex;
+      flex: 1;
+      gap: 8rem;
+      align-items: center;
+      min-width: 0;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 10px;
+      }
+    }
+
+    // 狀態圓點：處理中是缺一角的圓在轉
+    .taskIslandDemo-dot {
+      flex: none;
+      width: 14rem;
+      height: 14rem;
+      border: 2px solid #8fa8ff;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: taskIslandDemo-spin 0.9s linear infinite;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 16px;
+        height: 16px;
+      }
+
+      // 完成：實心綠
+      &--done {
+        background: #34c759;
+        border-color: #34c759;
+        animation: none;
+      }
+    }
+
+    // 最新一筆的名稱
+    .taskIslandDemo-pillText {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    .taskIslandDemo-pill--idle .taskIslandDemo-pillText {
+      color: rgb(255 255 255 / 55%);
+    }
+
+    // 還有幾筆
+    .taskIslandDemo-more {
+      flex: none;
+      min-width: 24rem;
+      padding-inline: 6rem;
+      font-size: 11rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 24rem;
+      color: #fff;
+      background: rgb(255 255 255 / 18%);
+      border-radius: 12rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        min-width: 24px;
+        padding-inline: 7px;
+        font-size: 12px;
+        line-height: 24px;
+        border-radius: 12px;
+      }
+    }
+
+    // 展開的清單
+    .taskIslandDemo-panel {
+      display: flex;
+      flex-direction: column;
+      width: 250rem;
+      padding: 6rem 14rem;
+      margin: 0;
+      list-style: none;
+      background: #fff;
+      border-radius: 14rem;
+      box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+      transform-origin: center top;
+
+      @media (min-width: $breakpoint-desktop) {
+        width: 280px;
+        padding: 6px 16px;
+        border-radius: 16px;
+      }
+    }
+
+    // 清單的一列
+    .taskIslandDemo-row {
+      display: flex;
+      gap: 10rem;
+      align-items: center;
+      height: 40rem;
+
+      @media (min-width: $breakpoint-desktop) {
+        gap: 12px;
+        height: 42px;
+      }
+    }
+
+    // 清單裡處理中的圓點換成深色
+    .taskIslandDemo-row .taskIslandDemo-dot:not(.taskIslandDemo-dot--done) {
+      border-color: #3860f5;
+      border-right-color: transparent;
+    }
+
+    // 任務名稱
+    .taskIslandDemo-rowName {
+      flex: 1;
+      min-width: 0;
+      font-size: 13rem;
+      font-weight: 600;
+      color: #1c1c1e;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 14px;
+      }
+    }
+
+    // 任務狀態
+    .taskIslandDemo-rowState {
+      font-size: 12rem;
+      color: #6b6b70;
+
+      @media (min-width: $breakpoint-desktop) {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(taskIslandDemo-spin) {
+  to {
+    transform: rotate(360deg);
+  }
+}

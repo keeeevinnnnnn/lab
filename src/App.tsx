@@ -17,6 +17,10 @@ const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
 const MotionCraftCard = lazy(
   () => import("@/pages/MotionCraft/components/CardPage"),
 )
+/** 動效樣品的對照頁：同一件的幾種做法一起比 */
+const MotionCraftDetail = lazy(
+  () => import("@/pages/MotionCraft/components/DetailPage"),
+)
 /** MysteryBox 動效預覽 */
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
 /** 周卡改版待確認事項 */
@@ -45,6 +49,7 @@ const App = memo(() => {
           <Routes>
             <Route path="/" element={<MotionCraft />} />
             <Route path="/card/:name" element={<MotionCraftCard />} />
+            <Route path="/card/:name/detail" element={<MotionCraftDetail />} />
             <Route path="/mystery-box" element={<MysteryBox />} />
             <Route path="/daily-spec" element={<DailySpec />} />
             <Route

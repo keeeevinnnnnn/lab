@@ -1,0 +1,132 @@
+.wayPanel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: var(--ui-lab-card-bg);
+  border: 1px solid var(--ui-lab-line);
+  border-radius: 20px;
+  box-shadow: var(--ui-lab-card-shadow);
+
+  // 矮視窗
+  @media (height <= 860px) {
+    gap: 8px;
+    padding: 14px 20px;
+  }
+
+  // 高視窗整塊放大
+  @media (height >= 960px) {
+    zoom: 1.15;
+  }
+
+  :global {
+    .wayPanel-top {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .wayPanel-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    // 名稱
+    .wayPanel-title {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 26px;
+      color: var(--ui-lab-text);
+    }
+
+    // 只在標點後換行
+    .wayPanel-desc,
+    .wayPanel-text {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    // 怎麼動
+    .wayPanel-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 22px;
+      color: var(--ui-lab-text-2);
+
+      @media (height <= 860px) {
+        margin-top: 0;
+      }
+    }
+
+    // 複製
+    .wayPanel-actions {
+      display: flex;
+      flex: none;
+      gap: 8px;
+    }
+
+    .wayPanel-copy {
+      min-width: 126px;
+      height: 36px;
+      padding-inline: 14px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--ui-lab-text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-lab-chip);
+      border: 1px solid var(--ui-lab-line);
+      border-radius: 999px;
+      transition: color 0.2s ease-out;
+
+      &:hover {
+        color: var(--ui-lab-text);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-lab-accent-text);
+        outline-offset: 2px;
+      }
+    }
+
+    // 挑的時候要知道的
+    .wayPanel-points {
+      display: grid;
+      grid-template-columns: repeat(var(--point-count), minmax(0, 1fr));
+      column-gap: 28px;
+      padding-top: 12px;
+      margin: 0;
+      border-top: 1px solid var(--ui-lab-line);
+
+      @media (height <= 860px) {
+        column-gap: 20px;
+        padding-top: 8px;
+      }
+    }
+
+    .wayPanel-label {
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--ui-lab-text-2);
+    }
+
+    .wayPanel-text {
+      margin: 2px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ui-lab-text);
+
+      @media (height <= 860px) {
+        margin-top: 0;
+        line-height: 18px;
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { CLAIM_TOAST_MS } from "./constants"
 import { readClaimFaces } from "./faces"
 import type { ClaimPlan } from "./plans"
 import {
@@ -23,8 +24,6 @@ const LIFTED_Y = 8
 const SHADOW_FULL_Y = 9
 /** 離地多高時影子縮到最小 */
 const SHADOW_FAR_Y = 60
-/** 提示淡入或淡出要多久（ms） */
-const TOAST_MS = 180
 /** 入帳時金額跳一下要多久（ms） */
 const PULSE_MS = 380
 
@@ -258,9 +257,9 @@ const animateClaimed = (
 /** 沒領到：按鈕開始打開時提示淡入，播完前淡掉 */
 const animateToast = ({ play }: ClaimPlayer, { leaveAt, endAt }: ClaimPlan) => {
   const toast: ClaimKey[] = [
-    [leaveAt - 40, 0],
-    [leaveAt - 40 + TOAST_MS, 1],
-    [endAt - TOAST_MS, 1],
+    [leaveAt, 0],
+    [leaveAt + CLAIM_TOAST_MS, 1],
+    [endAt - CLAIM_TOAST_MS, 1],
     [endAt, 0],
   ]
   const read = readClaimTrack(toast)

@@ -188,15 +188,44 @@
         }
       }
 
-      // 放不下，只留線
+      // 字放不下的
       &--short {
-        width: 1px;
+        width: 13px;
         padding-inline: 0;
-        font-size: 0;
-        pointer-events: none;
+        border-radius: 6px;
+        transform: translateX(-6px);
+
+        &::before {
+          right: auto;
+          left: 4px;
+        }
+
+        &::after {
+          right: auto;
+          left: 6px;
+        }
+
+        // 滑過才出現
+        .timeDock-markText {
+          position: absolute;
+          bottom: calc(100% + 3px);
+          left: 50%;
+          padding-inline: 8px;
+          color: var(--ui-lab-bg);
+          pointer-events: none;
+          background: var(--ui-lab-text);
+          border-radius: 6px;
+          opacity: 0;
+          transform: translateX(-50%);
+          transition: opacity 0.12s ease-out;
+        }
 
         b {
-          margin-right: 0;
+          color: inherit;
+        }
+
+        &:hover .timeDock-markText {
+          opacity: 1;
         }
       }
     }

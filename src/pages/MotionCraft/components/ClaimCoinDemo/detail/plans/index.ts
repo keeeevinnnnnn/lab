@@ -7,11 +7,11 @@ import {
   defineClaimFormula,
   readClaimTrack,
 } from "../tracks"
-import { buildHop } from "./hop"
-import { buildPress } from "./press"
-import { buildSplit } from "./split"
-import { buildToss } from "./toss"
-import { buildCurrent, buildWhirl } from "./turn"
+import { buildHop, HOP_WAIT } from "./hop"
+import { buildPress, PRESS_WAIT } from "./press"
+import { buildSplit, SPLIT_WAIT } from "./split"
+import { buildToss, getTossWait, type TossShape } from "./toss"
+import { buildCurrent, buildWhirl, CURRENT_WAIT, WHIRL_WAIT } from "./turn"
 
 /**
  * 按下領取後的八種過渡：
@@ -78,13 +78,30 @@ const EASE_FACE = defineClaimFormula(
   "cubic-bezier(0.32, 0.51, 0.64, 1)",
 )
 
+/** 拋起就走 */
+// prettier-ignore
+const TOSS_SHAPE: TossShape = { gatherMs: 175, upMs: 370, height: 48, size: 1.24, turn: 540, turnMs: 470, hangMs: 190, drift: 4, fallMs: 230, bob: 3 }
+/** 高拋翻轉 */
+// prettier-ignore
+const FLIP_SHAPE: TossShape = { gatherMs: 155, upMs: 350, height: 60, size: 1.2, turn: 900, turnMs: 350, hangMs: 200, drift: 4, fallMs: 240, bob: 3, isVertical: true }
+
+/** 結果還沒回來時怎麼做，給開發看的規則 */
+export const CLAIM_WAY_WAITS: Record<ClaimWay, string> = {
+  split: SPLIT_WAIT,
+  hop: HOP_WAIT,
+  toss: getTossWait(TOSS_SHAPE),
+  flip: getTossWait(FLIP_SHAPE),
+  whirl: WHIRL_WAIT,
+  press: PRESS_WAIT,
+  slow: CURRENT_WAIT,
+  now: CURRENT_WAIT,
+}
+
 const WAY_BUILDERS: Record<ClaimWay, (ask: ClaimAsk) => ClaimMove> = {
   split: buildSplit,
   hop: buildHop,
-  // prettier-ignore
-  toss: buildToss({ gatherMs: 175, upMs: 370, height: 48, size: 1.24, turn: 540, turnMs: 470, hangMs: 190, drift: 4, fallMs: 230, bob: 3 }),
-  // prettier-ignore
-  flip: buildToss({ gatherMs: 155, upMs: 350, height: 60, size: 1.2, turn: 900, turnMs: 350, hangMs: 200, drift: 4, fallMs: 240, bob: 3, isVertical: true }),
+  toss: buildToss(TOSS_SHAPE),
+  flip: buildToss(FLIP_SHAPE),
   whirl: buildWhirl,
   press: buildPress,
   slow: buildCurrent(1.3),

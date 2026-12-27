@@ -14,19 +14,21 @@ import {
   CLAIM_WAY_OPTIONS,
 } from "./constants"
 import { readClaimFaces } from "./faces"
-import { buildClaimPlan, type ClaimPlan } from "./plans"
+import { buildClaimPlan, CLAIM_WAY_WAITS, type ClaimPlan } from "./plans"
 import type { ClaimAsk, ClaimKey } from "./tracks"
 import { sortBy } from "lodash"
 
-/** 對照頁選的做法與條件 → 這一次怎麼回 & 完整時間表 */
-const readPlan = ({ way, ask }: CompareConfig) => {
-  const option =
-    CLAIM_WAY_OPTIONS.find((item) => item.value === way) ?? CLAIM_WAY_OPTIONS[0]
+/** 對照頁選的做法與條件 → 哪一種做法 & 這一次怎麼回 & 完整時間表 */
+const readPlan = (config: CompareConfig) => {
+  const { ask } = config
+  const { value: way } =
+    CLAIM_WAY_OPTIONS.find((item) => item.value === config.way) ??
+    CLAIM_WAY_OPTIONS[0]
   const claimAsk: ClaimAsk = {
     replyMs: Number(ask.reply),
     isClaimed: ask.result !== CLAIM_FAILED,
   }
-  return { ask: claimAsk, plan: buildClaimPlan(option.value, claimAsk) }
+  return { way, ask: claimAsk, plan: buildClaimPlan(way, claimAsk) }
 }
 
 /** 重要的時刻，照先後排 */
@@ -48,7 +50,7 @@ const getMarks = (plan: ClaimPlan, ask: ClaimAsk): CompareMark[] => {
   const marks: CompareMark[] = [
     reply,
     { ms: coinAt, label: "翻成金幣", side: "right", isMinor: true },
-    { ms: leaveAt, label: "離開", side: "right" },
+    { ms: leaveAt, label: "飛走", side: "right" },
     { ms: doneAt, label: "入帳", side: "right" },
   ]
   return sortBy(marks, "ms")
@@ -62,7 +64,7 @@ export const getClaimTiming = (config: CompareConfig): CompareTiming => {
     endMs: plan.endAt,
     poseMs: leaveAt,
     summary: ask.isClaimed
-      ? `${leaveAt} ms 離開`
+      ? `${leaveAt} ms 飛走`
       : `${Math.round(plan.doneAt)} ms 變回按鈕`,
     warning: leaveAt < CLAIM_MIN_MS ? `不到 ${CLAIM_MIN_MS} ms` : undefined,
     marks: getMarks(plan, ask),
@@ -82,9 +84,9 @@ const formatTrack = ({ label, keys }: { label: string; keys: ClaimKey[] }) => {
   return lines.length ? [[label, ...lines].join("\n")] : []
 }
 
-/** 某一種做法的完整時間表：條件 → 重要的時刻 → 每一條軌道 → 已領取的按鈕 → 怎麼換面 */
+/** 某一種做法的完整時間表：條件 → 重要的時刻 → 每一條軌道 → 已領取的按鈕 → 結果還沒回來 → 八種都一樣的 */
 export const getClaimDevText = (config: CompareConfig) => {
-  const { plan, ask } = readPlan(config)
+  const { way, plan, ask } = readPlan(config)
   const { claimed } = plan
   const marks = getMarks(plan, ask).map(({ ms, label }) => `- ${ms}：${label}`)
   return [
@@ -101,6 +103,7 @@ export const getClaimDevText = (config: CompareConfig) => {
           ),
         ]
       : []),
+    `結果還沒回來（不管多久都照這個走）\n${CLAIM_WAY_WAITS[way]}`,
     CLAIM_DEV_RULES,
   ].join("\n\n")
 }

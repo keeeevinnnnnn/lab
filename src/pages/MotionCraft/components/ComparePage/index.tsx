@@ -92,6 +92,7 @@ const ComparePage = ({
   /** 播放：狀態,接在畫面上的 ref,操作 */
   const {
     isPlaying,
+    isHeld,
     rootRef,
     timeRef,
     trackRef,
@@ -149,14 +150,16 @@ const ComparePage = ({
       },
     }),
   )
-  /** 目前這一種、這個條件、這一刻的網址 */
+  /** 目前這一種、這個條件的網址；有停在某一刻才帶那一刻，沒有就打開從頭播 */
   const getUrl = () =>
     getMotionCraftDetailUrl(name, {
       [MOTION_CRAFT_VARIANT_PARAM]: way.value,
       ...ask,
-      [COMPARE_TIME_PARAM]: String(Math.round(nowRef.current)),
+      ...(isHeld && {
+        [COMPARE_TIME_PARAM]: String(Math.round(nowRef.current)),
+      }),
     })
-  /** 點複製連結 → 打開就是目前這一刻 */
+  /** 點複製連結 → 停在某一刻就複製那一刻 */
   const handleCopyLink = useMemoizedFn(async () => {
     await navigator.clipboard.writeText(getUrl())
     setCopied("link")
@@ -231,7 +234,7 @@ const ComparePage = ({
             ))}
             {/* 操作提示 */}
             <span className="comparePage-hint">
-              <span className="comparePage-hintPick">點一格放大看 · </span>
+              <span className="comparePage-hintPick">點一格看整個畫面 · </span>
               空白鍵播放 · ← → 逐格
             </span>
           </div>
@@ -246,6 +249,7 @@ const ComparePage = ({
             no={wayIndex + 1}
             way={way}
             warning={timing.warning}
+            isHeld={isHeld}
             copied={copied}
             onCopyLink={handleCopyLink}
             onCopyDev={handleCopyDev}

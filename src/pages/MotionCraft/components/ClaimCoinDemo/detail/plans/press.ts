@@ -17,6 +17,17 @@ const PRESSED_AT = 640
 const RELEASE_AT = 720
 /** 等結果時一下鬆一下緊，一趟多久（ms） */
 const BREATHE_MS = 500
+/** 壓得最緊時多寬、多高 */
+const TIGHT = { x: 1.2, y: 0.76 }
+/** 鬆一點時多寬、多高 */
+const LOOSE = { x: 1.15, y: 0.82 }
+/** 知道領到後再翻一面要多久（ms） */
+const TURN_MS = 220
+
+/** 結果還沒回來時怎麼做，給開發看的規則 */
+export const PRESS_WAIT = `- 壓住時一鬆一緊，一趟 ${BREATHE_MS}：寬 ${TIGHT.x} → ${LOOSE.x} → ${TIGHT.x}，高 ${TIGHT.y} → ${LOOSE.y} → ${TIGHT.y}
+- 領到：再翻一面（${TURN_MS}）換成金幣，放開飛走
+- 沒領到：馬上鬆開，翻回正面時打開`
 
 /** 等結果時的鬆緊，停在 until 那一刻 */
 const breathe = (
@@ -40,7 +51,7 @@ export const buildPress = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
   const heardAt = Math.max(RELEASE_AT, replyMs)
   /** 翻到金幣時還不知道結果，領到後要再翻一圈才換得成金幣 */
   const needsTurn = isClaimed && replyMs > 420
-  const releaseAt = needsTurn ? heardAt + 220 : heardAt
+  const releaseAt = needsTurn ? heardAt + TURN_MS : heardAt
 
   const angle: ClaimKey[] = [
     [0, 0],
@@ -59,15 +70,15 @@ export const buildPress = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
     [START_AT + 15, 1],
   ]
   const wide = breathe(
-    [...start, [PRESSED_AT, 1.2, CLAIM_EASE.cubicOut]],
-    1.15,
-    1.2,
+    [...start, [PRESSED_AT, TIGHT.x, CLAIM_EASE.cubicOut]],
+    LOOSE.x,
+    TIGHT.x,
     heardAt,
   )
   const flat = breathe(
-    [...start, [PRESSED_AT, 0.76, CLAIM_EASE.cubicOut]],
-    0.82,
-    0.76,
+    [...start, [PRESSED_AT, TIGHT.y, CLAIM_EASE.cubicOut]],
+    LOOSE.y,
+    TIGHT.y,
     heardAt,
   )
   const scaleX: ClaimKey[] = [...wide, [releaseAt, wide[wide.length - 1][1]]]

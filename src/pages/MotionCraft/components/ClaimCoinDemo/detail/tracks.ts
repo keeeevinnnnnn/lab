@@ -102,6 +102,11 @@ const BRAKE_MS = 260
 /** 等結果時往上或往下浮一次要多久（ms） */
 const BOB_MS = 700
 
+/** 停在最高點等結果時怎麼動，給開發看的規則 */
+export const getClaimHoverWait = (reach: number) =>
+  `- 停在最高點：先用 ${BRAKE_MS} 放慢，之後等速翻，一圈 ${360 / WAIT_SPEED}
+- 同時上下各浮 ${reach}，往上或往下一次 ${BOB_MS}`
+
 /** 軌道 → 給時刻就回傳那一刻的值 */
 export const readClaimTrack = (keys: ClaimKey[]) =>
   interpolate(

@@ -6,6 +6,7 @@ import {
   type ClaimKey,
   type ClaimMove,
   cutClaimTrack,
+  getClaimHoverWait,
   readClaimTrack,
   speedUpClaimSpin,
   waitClaimSpin,
@@ -27,6 +28,13 @@ const STAY_MS = 272
 const FACE_MS = 192
 /** 停著的時候再往上飄多少 */
 const DRIFT = 8
+/** 等結果時上下浮多少 */
+const BOB = 3
+
+/** 結果還沒回來時怎麼做，給開發看的規則 */
+export const SPLIT_WAIT = `${getClaimHoverWait(BOB)}
+- 領到：轉快，到下一次側過來就分開
+- 沒領到：整顆掉回原位（${FALL_MS}），打開`
 
 /**
  * 往上拋，在最高點分開。
@@ -74,7 +82,7 @@ export const buildSplit = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
       edge = wait.nextEdge
       angle = [...angle, [splitAt, edge, ease]]
     }
-    y = bobClaimTrack(y, { middle: -HEIGHT - 2, reach: 3, until: splitAt })
+    y = bobClaimTrack(y, { middle: -HEIGHT - 2, reach: BOB, until: splitAt })
     scaleX = [...scaleX, [splitAt, SIZE]]
     scaleY = [...scaleY, [splitAt, SIZE]]
   }

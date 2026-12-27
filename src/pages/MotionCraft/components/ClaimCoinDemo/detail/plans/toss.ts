@@ -7,10 +7,13 @@ import {
   type ClaimMove,
   cutClaimTrack,
   defineClaimEase,
+  getClaimHoverWait,
   waitClaimSpin,
 } from "../tracks"
+import { clamp } from "lodash"
 
-type TossShape = {
+/** 一種拋法的數值 */
+export type TossShape = {
   /** 兩頭收成圓要多久（ms） */
   gatherMs: number
   /** 往上多久（ms） */
@@ -39,6 +42,15 @@ type TossShape = {
 const EASE_HIGH_RISE = defineClaimEase(0.16, 0.8, 0.3, 1)
 /** 知道結果後轉到正面 */
 const EASE_FACE = defineClaimEase(0.3, 0.3, 0.35, 1)
+
+/** 知道領到後翻到下一個正面：每一度多久、最少與最多多久、到了再停多久（ms） */
+const FACE = { degreeMs: 1.5, minMs: 180, maxMs: 300, stayMs: 40 }
+
+/** 結果還沒回來時怎麼做，給開發看的規則 */
+export const getTossWait = ({ bob, fallMs }: TossShape) =>
+  `${getClaimHoverWait(bob)}
+- 領到：翻到下一個正面，每一度 ${FACE.degreeMs}、最少 ${FACE.minMs}、最多 ${FACE.maxMs}，再停 ${FACE.stayMs} 就飛走
+- 沒領到：掉回原位（${fallMs}），打開`
 
 /** 起跳前壓扁 → 起跳拉長 → 最高點放到最大 */
 const buildSize = (
@@ -88,9 +100,13 @@ export const buildToss =
       decideAt = wait.heardAt
       if (isClaimed) {
         const front = wait.nextEdge + 90
-        const ms = Math.min(300, Math.max(180, (front - wait.angle) * 1.5))
+        const ms = clamp(
+          (front - wait.angle) * FACE.degreeMs,
+          FACE.minMs,
+          FACE.maxMs,
+        )
         angle = [...angle, [wait.heardAt + ms, front, EASE_FACE]]
-        stayUntil += ms + 40
+        stayUntil += ms + FACE.stayMs
       }
       y = bobClaimTrack(y, {
         middle: -height - shape.drift / 2,

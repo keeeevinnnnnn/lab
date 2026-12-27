@@ -131,8 +131,10 @@ const TimeDock = memo(
               style={{ left: `${(ms / totalMs) * 100}%` }}
               onClick={() => onSeek(ms)}
             >
-              <b>{ms}</b>
-              {label}
+              <span className="timeDock-markText">
+                <b>{ms}</b>
+                {label}
+              </span>
             </button>
           ))}
           <span

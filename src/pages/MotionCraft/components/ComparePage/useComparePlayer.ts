@@ -49,6 +49,8 @@ const useComparePlayer = ({
 }: ComparePlayerOptions) => {
   /** 播放中 */
   const [isPlaying, setIsPlaying] = useState(false)
+  /** 有人停在中間某一刻；播完、自動退回來的不算 */
+  const [isHeld, setIsHeld] = useState(false)
   /** 頁根 */
   const rootRef = useRef<HTMLDivElement>(null)
   /** 目前毫秒數的字 */
@@ -76,6 +78,7 @@ const useComparePlayer = ({
   /** 從頭播 */
   const start = useMemoizedFn(() => {
     setIsPlaying(true)
+    setIsHeld(false)
     engineRef.current?.replay()
   })
   /** 時刻變了 → 更新字與拖桿；最慢的也播完就停 */
@@ -143,6 +146,7 @@ const useComparePlayer = ({
   const seek = useMemoizedFn((ms: number) => {
     takeOver()
     stop()
+    setIsHeld(ms > 0 && ms < totalMs)
     engineRef.current?.seek(Math.min(Math.max(ms, 0), totalMs))
   })
   /** 播放或暫停；已經播完就從頭 */
@@ -152,6 +156,7 @@ const useComparePlayer = ({
     if (isOverRef.current) return replay()
     takeOver()
     setIsPlaying(true)
+    setIsHeld(false)
     engineRef.current?.setPlaying(true)
   })
   /** 往前或往後走一點 */
@@ -215,6 +220,7 @@ const useComparePlayer = ({
 
   return {
     isPlaying,
+    isHeld,
     rootRef,
     timeRef,
     trackRef,

@@ -23,12 +23,22 @@ const IDLE = { height: 8, airMs: 300 }
 const STAND_MS = 120
 /** 兩次輕跳中間站多久（ms） */
 const REST_MS = 440
+/** 落地後先跳幾下，之後才改成輕跳 */
+const AGAIN_COUNT = 2
+/** 每隔多久輕跳一下（ms）：站著 → 蹲下 → 跳 → 壓扁 */
+const IDLE_MS = REST_MS + SQUASH_MS + IDLE.airMs + SQUASH_MS
+
+/** 結果還沒回來時怎麼做，給開發看的規則 */
+export const HOP_WAIT = `- 落地後再跳 ${AGAIN_COUNT} 下：每一下高 ${AGAIN.height}、${AGAIN.airMs} 落地、${SQUASH_MS} 壓扁，翻半圈
+- 之後每 ${IDLE_MS} 輕跳一下，跳到結果回來為止：${STAND_MS} 站直、站到 ${REST_MS}、${SQUASH_MS} 蹲下、高 ${IDLE.height}、${IDLE.airMs} 落地、${SQUASH_MS} 壓扁，翻半圈
+- 領到：站著就馬上蹲下，跳高 ${AGAIN.height} 的那一下，在最高點翻成金幣，落地壓扁就飛走；在空中就在這一下的最高點翻，過了最高點就再跳一下
+- 沒領到：站著就馬上打開；在空中就等落地壓扁再打開`
 
 /**
  * 跳一下、翻一圈、落地壓扁。
  * 領到 → 第一次側過來就翻成金幣，落地後從壓扁的樣子彈走。
  * 沒領到 → 從壓扁的樣子直接打開成按鈕。
- * 還沒回 → 再跳兩下，之後每 0.8 秒輕跳一下
+ * 還沒回 → 再跳兩下，之後一直輕跳到結果回來
  */
 export const buildHop = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
   const y: ClaimKey[] = [
@@ -86,7 +96,7 @@ export const buildHop = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
 
   while (replyMs > edgeAt) {
     if (!isClaimed && replyMs <= endAt) break
-    if (count < 2 || replyMs <= endAt) {
+    if (count < AGAIN_COUNT || replyMs <= endAt) {
       hop(AGAIN)
       continue
     }

@@ -25,6 +25,25 @@ const EASE_WHIRL = defineClaimFormula(
 const HOVER_Y = -9
 /** 停在半空時的大小 */
 const HOVER_SIZE = 1.12
+/** 金幣等結果時：先用多久轉四分之一圈，之後一圈多久（ms） */
+const SPIN = { startMs: 450, roundMs: 900 }
+/** 知道結果後轉到最近的正面：每一度多久、最少多久（ms） */
+const STOP = { degreeMs: 1.5, minMs: 90 }
+/** 沒領到時金幣翻回圓要多久（ms） */
+const BACK_MS = 240
+/** 越轉越快的那一種：等結果時每半圈多久、沒領到時慢下來要多久（ms） */
+const WHIRL = { halfMs: 200, backMs: 260 }
+
+/** 現在這版與放慢版，結果還沒回來時怎麼做，給開發看的規則 */
+export const CURRENT_WAIT = `- 翻成金幣後先用 ${SPIN.startMs} 轉四分之一圈，之後等速，一圈 ${SPIN.roundMs}
+- 結果回來：轉到最近的正面，每四分之一圈 ${STOP.degreeMs * 90}、最少 ${STOP.minMs}
+- 領到：往下壓一下就飛走
+- 沒領到：翻回圓、落回原位（${BACK_MS}），快翻完時打開`
+
+/** 越轉越快的那一種，結果還沒回來時怎麼做，給開發看的規則 */
+export const WHIRL_WAIT = `- 每 ${WHIRL.halfMs} 多翻半圈，等速，翻到結果回來為止
+- 領到：這半圈翻完就甩出去；過了側面才回來的，再多翻半圈
+- 沒領到：這半圈翻完，用 ${WHIRL.backMs} 慢下來落回原位，快到時打開`
 
 /** 圓從原位彈起來，停在半空 */
 const buildRise = (from: number, peakAt: number, to: number) => {
@@ -46,12 +65,13 @@ const buildRise = (from: number, peakAt: number, to: number) => {
 /** 還沒回就一直轉 → 結果回來時轉到哪、要停在哪一面、停下來多久 */
 const getSpinStop = (waitedMs: number) => {
   const from =
-    waitedMs < 450
-      ? 180 + 90 * (waitedMs / 450) ** 2
-      : 270 + ((waitedMs - 450) / 900) * 360
+    waitedMs < SPIN.startMs
+      ? 180 + 90 * (waitedMs / SPIN.startMs) ** 2
+      : 270 + ((waitedMs - SPIN.startMs) / SPIN.roundMs) * 360
   const front = from - (from % 180)
   const to = waitedMs < 225 ? front : front + 180
-  return { from, to, ms: Math.max(90, Math.abs(to - from) * 1.5) }
+  const ms = Math.max(STOP.minMs, Math.abs(to - from) * STOP.degreeMs)
+  return { from, to, ms }
 }
 
 /** 第 30 張現在的樣子：彈起來翻成金幣，停一下、往下壓再走。speed 是整段放慢的倍數 */
@@ -71,8 +91,11 @@ export const buildCurrent =
     if (replyMs > coinAt) {
       const waited = replyMs - coinAt
       const { from, to, ms } = getSpinStop(waited)
-      if (waited > 450) {
-        angle.push([coinAt + 450, 270, CLAIM_EASE.quadIn], [replyMs, from])
+      if (waited > SPIN.startMs) {
+        angle.push(
+          [coinAt + SPIN.startMs, 270, CLAIM_EASE.quadIn],
+          [replyMs, from],
+        )
       } else {
         angle.push([replyMs, from, CLAIM_EASE.quadIn])
       }
@@ -111,7 +134,7 @@ export const buildCurrent =
       }
     }
 
-    const backAt = stayUntil + 240
+    const backAt = stayUntil + BACK_MS
     const backSize: ClaimKey[] = [
       ...size,
       [stayUntil, HOVER_SIZE],
@@ -141,9 +164,12 @@ export const buildWhirl = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
   ]
   let endAt = 720
   let turned = 540
-  // 每多半圈 0.2 秒；領到要在側過來之前就知道，不然看得到換面
-  while (endAt < replyMs || (endAt > 720 && isClaimed && endAt - 100 < replyMs))
-    angle.push([(endAt += 200), (turned += 180)])
+  // 一次多半圈；領到要在側過來之前就知道，不然看得到換面
+  while (
+    endAt < replyMs ||
+    (endAt > 720 && isClaimed && endAt - WHIRL.halfMs / 2 < replyMs)
+  )
+    angle.push([(endAt += WHIRL.halfMs), (turned += 180)])
 
   const waitY: ClaimKey[] = [...y, [endAt, HOVER_Y]]
   const waitSize: ClaimKey[] = [...size, [endAt, HOVER_SIZE]]
@@ -158,7 +184,7 @@ export const buildWhirl = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
       endAt,
     }
 
-  const backAt = endAt + 260
+  const backAt = endAt + WHIRL.backMs
   const backSize: ClaimKey[] = [...waitSize, [backAt, 1, CLAIM_EASE.inOut]]
   return {
     gatherMs: 175,

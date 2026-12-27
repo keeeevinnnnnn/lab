@@ -12,7 +12,7 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
       { label: "好在", text: "按鈕留在原位、金幣飛走，兩件事各自交代清楚。" },
       {
         label: "代價",
-        text: "掉下來的灰色圓像一顆石頭，第一次看不懂是什麼。",
+        text: "等結果時一直蓋住右上角的進度；掉下來的灰色圓像一顆石頭。",
       },
     ],
   },
@@ -28,7 +28,7 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
       },
       {
         label: "代價",
-        text: "後端慢時，結果回來還要等它跳完，約 350 ms 後才飛走。",
+        text: "第一跳蓋住進度約 0.3 秒；後端慢時，結果回來約 350 ms 才飛走。",
       },
     ],
     isSuggested: true,
@@ -42,7 +42,7 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
       { label: "好在", text: "動作最少，連著領很多張也不煩。" },
       {
         label: "代價",
-        text: "金幣飛走時原位是空的；沒領到要先掉回來，等得比較久。",
+        text: "等結果時一直蓋住右上角的進度；金幣飛走前，原位是空的。",
       },
     ],
   },
@@ -62,7 +62,10 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
     desc: "停在半空越轉越快，轉到最快時甩出去。",
     points: [
       { label: "沒領到時", text: "慢下來，落回原位，打開變回按鈕。" },
-      { label: "好在", text: "後端慢時，結果一回來最快飛走。" },
+      {
+        label: "好在",
+        text: "後端慢時平均最快飛走，結果回來後約 190 ms。",
+      },
       {
         label: "代價",
         text: "金幣最多只露 100 ms 就走，看不出按鈕變成了錢。",
@@ -85,10 +88,10 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
   {
     value: "slow",
     label: "現版放慢",
-    desc: "現在卡片上的動作，整段放慢 1.3 倍。",
+    desc: "現在卡片上的變形，整段放慢 1.3 倍。",
     points: [
       { label: "沒領到時", text: "金幣翻回圓，打開變回按鈕。" },
-      { label: "好在", text: "跟現在卡片上的動作一樣，只改速度。" },
+      { label: "好在", text: "跟現在卡片上的變形一樣，只改速度。" },
       {
         label: "代價",
         text: "還不知道結果就先變金幣，沒領到要收回去。",
@@ -98,10 +101,10 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
   {
     value: "now",
     label: "現在這版",
-    desc: "現在卡片上的動作，原本的速度。",
+    desc: "現在卡片上的變形，原本的速度；飛進看板那一段還沒放上卡片。",
     points: [
       { label: "沒領到時", text: "金幣翻回圓，打開變回按鈕。" },
-      { label: "好在", text: "後端快的時候，八種裡最早飛走。" },
+      { label: "好在", text: "後端 0.2 秒就回時，八種裡最早飛走。" },
       {
         label: "代價",
         text: "太快，來不及看清楚；沒領到也要把金幣收回去。",
@@ -161,8 +164,15 @@ export const CLAIM_DEV_CLAIMED_TRACKS = [
   label: string
 }[]
 
+/** 沒領到的提示淡入或淡出要多久（ms） */
+export const CLAIM_TOAST_MS = 180
+
 /** 給開發的時間表最後一段：八種都一樣的做法 */
-export const CLAIM_DEV_RULES = `怎麼換面
+export const CLAIM_DEV_RULES = `沒領到的提示
+- 跟按鈕打開同一刻開始，淡入 ${CLAIM_TOAST_MS}
+- 停多久、怎麼收，看卡片上的「給開發」
+
+怎麼換面
 - 只在側過來、看不到面的那一刻換成金幣，換的那一下看不出來
 - 往兩邊打開到九成寬時，左右兩半換成整張按鈕圖，一起撐到原本的寬度
 - 按鈕怎麼切、金幣怎麼疊，看卡片上的「給開發」`

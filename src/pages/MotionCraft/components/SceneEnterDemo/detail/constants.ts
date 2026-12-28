@@ -12,7 +12,6 @@ export const SCENE_WAY_OPTIONS: (CompareWay & { value: SceneWay })[] = [
       { label: "好在", text: "核心不變；能領的錢不跟著彈，一停好就能讀。" },
       { label: "代價", text: "整頁多彈一下，比原本晚一點才全部停好。" },
     ],
-    isSuggested: true,
   },
   {
     value: "popup",
@@ -21,8 +20,9 @@ export const SCENE_WAY_OPTIONS: (CompareWay & { value: SceneWay })[] = [
     points: [
       { label: "感覺", text: "像翻開立體書，四種裡最有驚喜。" },
       { label: "好在", text: "紙跟東西分成兩層，看得出是頁面上的一塊塊內容。" },
-      { label: "代價", text: "能領的錢晚一點才站正；一開始會先看到空的牆。" },
+      { label: "代價", text: "能領的錢晚一點才站正；一開始會先看到空的背景。" },
     ],
+    isSuggested: true,
   },
   {
     value: "hero",

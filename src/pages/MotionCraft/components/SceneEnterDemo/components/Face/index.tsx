@@ -6,7 +6,7 @@ type BackdropProps = {
   hasBanner?: boolean
 }
 
-/** 整頁的底：磚牆 → 主視覺 → 雪堆 */
+/** 整頁的底：背景 → 主視覺 */
 export const Backdrop = ({ hasBanner }: BackdropProps) => (
   <span className="scenePhone-backdrop">
     {hasBanner && (
@@ -14,7 +14,6 @@ export const Backdrop = ({ hasBanner }: BackdropProps) => (
         <span className="scenePhone-bannerClip">
           <span className="scenePhone-bannerArt" />
         </span>
-        <span className="scenePhone-snow" />
       </span>
     )}
   </span>

@@ -1,7 +1,8 @@
 import { SCENE_BTN_HOVER, SCENE_BTN_TAP } from "../../animations"
 import {
+  SCENE_BET,
   SCENE_BTN_TEXT,
-  type SCENE_MISSIONS,
+  type SceneMission,
   type SceneMissionStatus,
 } from "../../constants"
 import MotionButton from "@/components/MotionButton"
@@ -11,16 +12,16 @@ import { type CSSProperties, memo } from "react"
 
 type MissionCardProps = {
   /** 任務 */
-  mission: (typeof SCENE_MISSIONS)[number]
+  mission: SceneMission
   /** 現在的狀態 */
   status: SceneMissionStatus
   /** 按領取：領哪一級、從哪一顆按鈕領的；不給就只是一張圖 */
   onClaim?: (levels: number[], button: HTMLElement) => void
 }
 
-/** 任務卡：等級 & 進度 → 進度條 → 獎金 & 按鈕 */
+/** 任務卡：等級 & 加碼牌 & 進度 → 進度條 → 獎金 & 按鈕 */
 const MissionCard = memo(({ mission, status, onClaim }: MissionCardProps) => {
-  const { value, isTopUp, current, target, reward } = mission
+  const { value, target, reward, hasBonus } = mission
   /** 按鈕現在的樣子 */
   const btnClass = `scenePhone-btn scenePhone-btn--${status}`
 
@@ -28,32 +29,43 @@ const MissionCard = memo(({ mission, status, onClaim }: MissionCardProps) => {
     <div
       className={clsx(
         "scenePhone-card",
-        isTopUp && "scenePhone-card--topUp",
         status === "claimed" && "scenePhone-card--claimed",
       )}
     >
-      {/* 等級 & 充值任務的牌子 → 當前與目標 */}
-      <div className="scenePhone-cardHead">
-        <span className={`scenePhone-level scenePhone-level--${value}`} />
-        {isTopUp && <span className="scenePhone-topUpDeco" />}
-        <span className="scenePhone-progress">
-          {formatThousand(current, 0)}/{formatThousand(target, 0)}
+      {/* 等級 → 加碼牌 → 進頁面前就領過的裝飾線 → 現在與目標 */}
+      <span className="scenePhone-level">Lv.{value}</span>
+      {hasBonus && (
+        <span className="scenePhone-bonus">
+          <span>Bonus</span>
+          <span>+20%</span>
         </span>
-      </div>
-      {/* 進度條 */}
-      <span className="scenePhone-bar">
-        <span
-          className="scenePhone-fill"
-          style={{ "--progress": current / target } as CSSProperties}
-        />
+      )}
+      {mission.status === "claimed" && !hasBonus && (
+        <span className="scenePhone-lines" />
+      )}
+      <span className="scenePhone-progress">
+        ₱{formatThousand(SCENE_BET, 0)}/{formatThousand(target, 0)}
       </span>
-      {/* 獎金 → 按鈕 */}
-      <div className="scenePhone-cardFoot">
-        <span className="scenePhone-reward">
-          <span className="scenePhone-rewardText">
-            ₱{formatThousand(reward, 0)}
-          </span>
+      {/* 進度條：進度 & 滿了掃過的光 → 帶頭的光 */}
+      <span
+        className="scenePhone-bar"
+        style={
+          { "--progress": Math.min(1, SCENE_BET / target) } as CSSProperties
+        }
+      >
+        <span className="scenePhone-track">
+          <span className="scenePhone-fill" />
+          <i className="scenePhone-barShine" />
         </span>
+        <span className="scenePhone-runner">
+          <i className="scenePhone-spark" />
+        </span>
+      </span>
+      {/* 獎金 */}
+      <span className="scenePhone-rewardCoins" />
+      <span className="scenePhone-reward">₱{formatThousand(reward, 0)}</span>
+      {/* 按鈕 */}
+      <span className="scenePhone-btnSlot">
         {onClaim ? (
           <MotionButton
             className={btnClass}
@@ -64,12 +76,12 @@ const MissionCard = memo(({ mission, status, onClaim }: MissionCardProps) => {
               if (status === "claim") onClaim([value], e.currentTarget)
             }}
           >
-            <span className="scenePhone-read">{SCENE_BTN_TEXT[status]}</span>
+            {SCENE_BTN_TEXT[status]}
           </MotionButton>
         ) : (
-          <span className={btnClass} />
+          <span className={btnClass}>{SCENE_BTN_TEXT[status]}</span>
         )}
-      </div>
+      </span>
     </div>
   )
 })

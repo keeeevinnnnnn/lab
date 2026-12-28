@@ -21,7 +21,7 @@ const CLAIM_INTO_EASE = "cubic-bezier(0.45, 0.1, 0.8, 0.6)"
 
 /** 第一枚到了，今日金額頂一下：畫面與時長（ms） */
 const AMOUNT_HIT = { frames: getBump(1.24), lasts: 380 }
-/** 最後一枚到了，看板圖示接住：畫面與時長（ms） */
+/** 最後一枚到了，金幣堆接住：畫面與時長（ms） */
 const ICON_CATCH = { frames: getBump(1.06), lasts: 240 }
 
 /** 這次多了多少：浮出來 → 停住 → 淡掉；上一筆還浮著時就停在原地換數字 */
@@ -77,10 +77,10 @@ type SceneClaimOptions = {
 }
 
 /**
- * 領取：錢往上散開 → 一枚接一枚飛進今日金額 → 金額頂一下、旁邊浮出這次多了多少 → 看板圖示接住最後一枚。
+ * 領取：錢往上散開 → 一枚接一枚飛進今日金額 → 金額頂一下、上面浮出這次多了多少 → 左邊的金幣堆接住最後一枚。
  * 用在載入接整頁進場卡（SceneEnterDemo）
  *
- * 今日看板不在畫面上時，今日金額改從頂端滑下來，看得到結果再收回去：
+ * 看板的今日金額不在畫面上時，今日金額改從頂端滑下來，看得到結果再收回去：
  * - 看板捲走後才按領取：錢直接飛進頂端那條
  * - 按了領取馬上往下捲：看板一離開畫面，頂端那條就接手，還在飛的錢改飛過去
  * - 看板捲回來：錢都到了就收掉頂端那條，不讓兩個今日金額並排
@@ -98,7 +98,7 @@ export const playSceneClaim = (
   const flyLayer = find("flyLayer")
   const template = find("fly")
   const board = find("today")
-  const icon = find("figure")
+  const icon = find("pile")
   const bar = find("todayBar")
   const barAmount = find("todayBarAmount")
   if (!scroller || !flyLayer || !template) return () => {}
@@ -133,8 +133,10 @@ export const playSceneClaim = (
     return { x, y }
   }
   const boardCenter = getCenter(board)
+  /** 看板的今日金額連同浮在它上面的字，再往上捲就看不到 */
+  const boardTop = boardCenter.y - board.offsetHeight * 1.5
   /** 看板的今日金額捲出畫面了 */
-  const isBoardGone = () => boardCenter.y < scroller.scrollTop
+  const isBoardGone = () => boardTop < scroller.scrollTop
 
   const gains = [...phone.querySelectorAll(".scenePhone-gain")]
   /** 上一筆多了多少還浮著 */

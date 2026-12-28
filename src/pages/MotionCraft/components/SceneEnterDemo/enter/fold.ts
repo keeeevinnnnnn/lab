@@ -1,4 +1,11 @@
-import { getFoldBeat, getRiseBeat, readFold, RISE, type SceneWay } from "./ways"
+import {
+  FARTHEST,
+  getFoldBeat,
+  getRiseBeat,
+  readFold,
+  RISE,
+  type SceneWay,
+} from "./ways"
 
 /** 眼睛離紙多遠，設計稿 px，越小越立體 */
 const DEPTH = 1400
@@ -87,12 +94,8 @@ export const playFold = ({ phone, way, openAt, find, play }: FoldStage) => {
   const far = faces.map((_, i) => Math.abs(i - main))
   /** 各面往哪邊倒，相鄰兩面相反 */
   const leans = far.map((steps) => (steps % 2 ? -lean : lean))
-  /** 第一屏裡離得最遠的是幾面，再下面的跟它同時 */
-  const farthest = Math.max(
-    ...far.filter((_, i) => spans[i].top < phone.offsetHeight),
-  )
-  /** 各面算離幾面，超過第一屏的都一樣 */
-  const steps = far.map((count) => Math.min(count, farthest))
+  /** 各面算離幾面 */
+  const steps = far.map((count) => Math.min(count, FARTHEST))
   /** 各面什麼時候攤 */
   const beats = steps.map((count) => getFoldBeat(way, count))
   /** 全部停下來要多久 */

@@ -20,13 +20,8 @@ import { range, sortBy } from "lodash"
 /** 最看得出差別的那一刻（ms） */
 const POSE_MS = 440
 
-/** 離待領看板幾面 → 是哪幾條 */
-const FACE_NAMES = [
-  "待領看板",
-  "公告、任務卡 1",
-  "今日看板、任務卡 2",
-  "主視覺、再下面的",
-]
+/** 離看板幾面 → 是哪幾條 */
+const FACE_NAMES = ["看板", "主視覺、任務卡 1", "任務卡 2、再下面的"]
 
 /** 目前看哪一種做法 */
 const readWay = ({ way }: CompareConfig): SceneWay =>
@@ -80,7 +75,7 @@ export const getSceneDevText = (config: CompareConfig) => {
   )
   const extras: Record<SceneWay, string[]> = {
     settle: [
-      `回彈\n- 回平的曲線 cubic-bezier(${SETTLE_BACK_CURVE.join(", ")})\n- 離待領看板越遠攤過頭越多；待領看板不彈`,
+      `回彈\n- 回平的曲線 cubic-bezier(${SETTLE_BACK_CURVE.join(", ")})\n- 離看板越遠攤過頭越多；看板不彈`,
     ],
     popup: [
       [

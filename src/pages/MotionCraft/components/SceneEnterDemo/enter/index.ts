@@ -1,8 +1,14 @@
 import { SCENE_LOADING_STEPS } from "../constants"
 import { findSceneBars, holdRestBars, playFirstBars } from "./bars"
 import { playFold, type ScenePlay } from "./fold"
-import { getFoldBeat, getRiseBeat, HERO_ZOOM, type SceneWay } from "./ways"
-import { map, range } from "lodash"
+import {
+  FARTHEST,
+  getFoldBeat,
+  getRiseBeat,
+  HERO_ZOOM,
+  type SceneWay,
+} from "./ways"
+import { range } from "lodash"
 
 /** 進度條補滿的那一刻（ms）：最後一步推到 100，再加上填充自己的 0.2 秒 */
 const FULL_AT_MS = SCENE_LOADING_STEPS[SCENE_LOADING_STEPS.length - 1].at + 200
@@ -15,8 +21,6 @@ const TEXT_OUT_MS = 120
 const FOLD_AT_MS = 180
 /** 紙邊的那條線：開始攤之後多久開始淡、淡多久（ms） */
 const EDGE_OUT = { later: 210, lasts: 210 }
-/** 第一屏離主要那一面最遠的是幾面 */
-const FARTHEST = 3
 
 /** 急著往下捲的人：剩下的用幾倍速播完 */
 const HURRY_RATE = 3
@@ -60,7 +64,7 @@ const AMOUNT_CUE = { frames: getBump(1.25), lasts: 320 }
 const CLAIM_CUE = { frames: getBump(1.08), lasts: 420 }
 /** 兩個提醒在補滿後多久開始（ms）；原本那版的金額不跑，提醒得比較早 */
 const getCueAt = (way: SceneWay) =>
-  way === "now" ? { amount: 680, claim: 900 } : { amount: 940, claim: 1160 }
+  way === "now" ? { amount: 680, claim: 900 } : { amount: 940, claim: 1300 }
 /** 提醒到一半不用了，縮回原本大小的時長（ms） */
 const CUE_BACK_MS = 120
 
@@ -228,7 +232,7 @@ export const buildSceneEnter = ({ phone, way, fullAt, play }: SceneStage) => {
   }
   roll(".scenePhone-amount", AMOUNT_ROLL)
   roll(".scenePhone-today", TODAY_ROLL)
-  if (way !== "now") playFirstBars(map(first, "bar"), fullAt, play)
+  if (way !== "now") playFirstBars(first, fullAt, play)
   // 能領多少先頂一下 → 換按鈕頂一下
   play(find(".scenePhone-amount"), AMOUNT_CUE.frames, {
     duration: AMOUNT_CUE.lasts,

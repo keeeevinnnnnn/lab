@@ -1,10 +1,11 @@
 import { getFlightRoll } from "../../../ClaimCoinDemo/landing"
 import { SCENE_BTN_HOVER, SCENE_BTN_TAP } from "../../animations"
 import {
+  getSceneBefore,
   getSceneClaimable,
-  SCENE_CLAIMED_BEFORE,
   SCENE_MISSIONS,
   SCENE_RESET_MS,
+  type SceneBefore,
   sumSceneRewards,
 } from "../../constants"
 import Face, { Backdrop } from "../Face"
@@ -28,11 +29,11 @@ const ResetCountdown = memo(() => {
   })
 
   return (
-    <span className="scenePhone-reset">
+    <b>
       {[hours, minutes, seconds]
         .map((value) => String(value).padStart(2, "0"))
         .join(":")}
-    </span>
+    </b>
   )
 })
 
@@ -51,7 +52,7 @@ const Strip = memo(({ amount, isRolling }: StripProps) => {
   return (
     <span className="scenePhone-strip">
       {texts.map((text, index) => (
-        <span key={index} className="scenePhone-money scenePhone-row">
+        <span key={index} className="scenePhone-row">
           {text}
         </span>
       ))}
@@ -64,11 +65,13 @@ type ScenePhoneProps = {
   percent?: number
   /** 整頁正在攤開，每一條要自己帶著背後那一段底 */
   isFolding?: boolean
+  /** 進頁面前今天領過了沒 */
+  before?: SceneBefore
   /** 按過領取的等級 */
   claimed?: number[]
   /** 領了、錢還沒飛走的金額 */
   leaving?: number
-  /** 今天已經入帳多少 */
+  /** 今天已經入帳多少，不給就是進頁面前領過的 */
   today?: number
   /** 最近一次領取多了多少 */
   gain?: number
@@ -78,26 +81,31 @@ type ScenePhoneProps = {
   onClaim?: (levels: number[], button: HTMLElement) => void
 }
 
-/** 活動頁的手機畫面：可捲動的整頁 → 頂端的今日金額 → 載入畫面 */
+/** 活動頁的手機畫面：可捲動的整頁 → 頂端的今日已領 → 載入畫面 */
 const ScenePhone = memo(
   forwardRef<HTMLDivElement, ScenePhoneProps>(
     (
       {
         percent,
         isFolding = false,
+        before = "claimed",
         claimed = NO_CLAIMED,
         leaving = 0,
-        today = SCENE_CLAIMED_BEFORE,
+        today,
         gain = 0,
         isMini,
         onClaim,
       },
       ref,
     ) => {
+      /** 任務卡 */
+      const missions = SCENE_MISSIONS[before]
       /** 還能領的等級 */
-      const claimable = getSceneClaimable(claimed)
-      /** 待領看板上的金額 */
+      const claimable = getSceneClaimable(missions, claimed)
+      /** 看板上的待領金額 */
       const unclaimed = sumSceneRewards(claimable) + leaving
+      /** 今日已領的金額 */
+      const todayAmount = today ?? getSceneBefore(before)
 
       return (
         <div
@@ -108,7 +116,7 @@ const ScenePhone = memo(
           )}
         >
           <div ref={ref} className="scenePhone-view">
-            {/* 可捲動的整頁：底 → 主視覺 → 今日看板 → 公告 → 待領看板 → 任務卡 → 頁底 */}
+            {/* 可捲動的整頁：底 → 主視覺 → 看板 → 任務卡 → 頁底 */}
             <div
               className={clsx(
                 "scenePhone-scroller",
@@ -118,52 +126,42 @@ const ScenePhone = memo(
               <div className="scenePhone-content">
                 <Backdrop hasBanner />
 
-                {/* 主視覺 */}
+                {/* 主視覺 & 規則鈕 */}
                 <Face
                   isFolding={isFolding}
                   hasBanner
                   className="scenePhone-face--hero"
-                />
-
-                {/* 今日獎勵看板 */}
-                <Face
-                  isFolding={isFolding}
-                  hasBanner
-                  className="scenePhone-face--today"
                 >
-                  <section className="scenePhone-board scenePhone-board--today">
-                    <span className="scenePhone-figure" />
-                    <span className="scenePhone-gain">
-                      +₱{formatThousand(gain, 0)}
-                    </span>
-                    <span className="scenePhone-today">
-                      <Strip amount={today} isRolling={isFolding} />
-                    </span>
-                  </section>
+                  <span className="scenePhone-rules">
+                    <span>RULES</span>
+                  </span>
                 </Face>
 
-                {/* 公告 */}
-                <Face isFolding={isFolding} className="scenePhone-face--notice">
-                  <div className="scenePhone-notice">
-                    <span className="scenePhone-avatar" />
-                    <span className="scenePhone-user">63****218</span>
-                    <span className="scenePhone-claimedTag" />
-                    <span className="scenePhone-money scenePhone-noticeAmount">
-                      ₱588
-                    </span>
-                  </div>
-                </Face>
-
-                {/* 待領看板 */}
+                {/* 看板：寶箱 → 標題牌 → 待領金額 → 一鍵領取 → 重置倒數 → 今日已領 */}
                 <Face
                   isFolding={isFolding}
                   isMain
                   className="scenePhone-face--claim"
                 >
-                  <section className="scenePhone-board scenePhone-board--claim">
+                  <section className="scenePhone-board">
                     <span className="scenePhone-chest" />
-                    <span className="scenePhone-amount">
-                      <Strip amount={unclaimed} isRolling={isFolding} />
+                    <span className="scenePhone-plate">
+                      <svg viewBox="0 0 238 36">
+                        <path id="scenePlate" d="M33 27.6Q117 18 204 28.6" />
+                        <text>
+                          <textPath href="#scenePlate" startOffset="50%">
+                            Unclaimed Mission Rewards
+                          </textPath>
+                        </text>
+                      </svg>
+                    </span>
+                    <span className="scenePhone-pill">
+                      <span className="scenePhone-amount">
+                        <i className="scenePhone-coin" />
+                        <span className="scenePhone-money">
+                          <Strip amount={unclaimed} isRolling={isFolding} />
+                        </span>
+                      </span>
                     </span>
                     <span className="scenePhone-claimAllSlot">
                       {onClaim ? (
@@ -177,25 +175,33 @@ const ScenePhone = memo(
                           whileTap={SCENE_BTN_TAP}
                           onClick={(e) => onClaim(claimable, e.currentTarget)}
                         >
-                          <span className="scenePhone-read">Claim All</span>
+                          Claim All
                         </MotionButton>
                       ) : (
-                        <span className="scenePhone-claimAll" />
+                        <span className="scenePhone-claimAll">Claim All</span>
                       )}
                     </span>
-                    <span className="scenePhone-resetTag">
-                      <ResetCountdown />
+                    <span className="scenePhone-reset">
+                      <i className="scenePhone-clock" />
+                      Daily Missions reset in: <ResetCountdown />
+                    </span>
+                    <span className="scenePhone-todayRow">
+                      <span className="scenePhone-pile" />
+                      Cash Bonus Claimed Today
+                      <span className="scenePhone-gain">
+                        +₱{formatThousand(gain, 0)}
+                      </span>
+                      <span className="scenePhone-today">
+                        <Strip amount={todayAmount} isRolling={isFolding} />
+                      </span>
                     </span>
                   </section>
                 </Face>
 
                 {/* 任務卡 */}
                 <ul className="scenePhone-list">
-                  {SCENE_MISSIONS.map((mission, index) => (
-                    <li
-                      key={mission.value}
-                      style={{ zIndex: SCENE_MISSIONS.length - index }}
-                    >
+                  {missions.map((mission) => (
+                    <li key={mission.value}>
                       <Face
                         isFolding={isFolding}
                         className="scenePhone-face--card"
@@ -223,14 +229,15 @@ const ScenePhone = memo(
                 </div>
               </div>
             </div>
-            {/* 看板捲出畫面時，頂端的今日金額 */}
+            {/* 看板捲出畫面時，頂端的今日已領 */}
             <div className="scenePhone-todayBar" aria-hidden>
+              <span className="scenePhone-pile" />
               Claimed Today
               <span className="scenePhone-gain">
                 +₱{formatThousand(gain, 0)}
               </span>
-              <span className="scenePhone-money scenePhone-todayBarAmount">
-                ₱{formatThousand(today)}
+              <span className="scenePhone-todayBarAmount">
+                ₱{formatThousand(todayAmount)}
               </span>
             </div>
             {/* 載入畫面 */}

@@ -10,6 +10,8 @@ export type SceneWay = "settle" | "popup" | "hero" | "now"
 /** 三次貝茲曲線的四個數字 */
 export type Curve = readonly [number, number, number, number]
 
+/** 離主要那一面最遠算幾面，再遠的跟它同時 */
+export const FARTHEST = 2
 /** 主要那一面攤平要多久（ms） */
 const MAIN_MS = 400
 /** 離主要那一面每遠一面，晚多久開始（ms） */

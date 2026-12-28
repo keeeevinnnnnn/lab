@@ -1,0 +1,682 @@
+// 設計稿寬 390，一格多大由外層的 --scene-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--scene-unit) * #{$size});
+}
+
+// 收成整數像素，動畫停下時字才不會跳半格；要置中的給 2，收成偶數
+@function snap($size, $step: 1) {
+  @return round(#{u($size)}, calc(var(--scene-pixel) * #{$step}));
+}
+
+// 每一級的牌子
+$levels: (
+  1: "../../../ClaimCoinDemo/images/level.webp",
+  2: "../../../ClaimAllDemo/images/level-2.webp",
+  3: "../../../ClaimAllDemo/images/level-3.webp",
+  4: "../../images/level-4.webp",
+  5: "../../images/level-5.webp",
+  6: "../../images/level-6.webp",
+  7: "../../images/level-7.webp",
+  8: "../../images/level-8.webp",
+);
+
+.scenePhone {
+  // 一格多大、一個實體像素多大、畫面多高
+  --scene-unit: 1px;
+  --scene-pixel: 1px;
+  --scene-height: #{u(600)};
+
+  position: relative;
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+
+  :global {
+    // 整支手機
+    .scenePhone-view {
+      // 載入畫面的底色、變成線時的邊框色、摺痕的暗色
+      --loading: #edeef0;
+      --line: #f5c766;
+      --shade: #1c0206;
+      --wall: #661708;
+
+      position: relative;
+      width: snap(390, 2);
+      height: var(--scene-height);
+      overflow: hidden;
+      color: #fff;
+      background: var(--wall);
+    }
+
+    // 可捲動的整頁
+    .scenePhone-scroller {
+      position: absolute;
+      inset: 0;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      // 攤開時四周是載入畫面的底色，底跟著每一條走
+      &--folding {
+        background: var(--loading);
+
+        .scenePhone-content > .scenePhone-backdrop {
+          visibility: hidden;
+        }
+
+        .scenePhone-face {
+          transform-origin: 50% var(--face-seam);
+        }
+
+        // 停在跑完的那一格
+        .scenePhone-strip {
+          transform: translateY(calc(-100% + #{u(26)}));
+        }
+      }
+    }
+
+    // 整頁內容
+    .scenePhone-content {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    // 整頁橫切的一條，上面的疊在下面的上面
+    .scenePhone-face {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+
+      &--hero {
+        z-index: 13;
+        height: snap(190);
+      }
+
+      &--today {
+        z-index: 12;
+        height: snap(161);
+        padding-top: u(8);
+      }
+
+      &--notice {
+        z-index: 11;
+        height: snap(65);
+        padding-top: u(5);
+      }
+
+      &--claim {
+        height: snap(163);
+        padding-top: u(7);
+      }
+
+      &--card {
+        height: snap(102);
+        padding-top: u(4);
+      }
+    }
+
+    // 一條上面放的東西
+    .scenePhone-item {
+      position: relative;
+      transform-origin: 50% 100%;
+    }
+
+    // 這一條背後的底，左右多留一截，往後倒時不露邊；最上面那一條往上也多留
+    .scenePhone-sheet {
+      position: absolute;
+      inset: calc(var(--face-spare, 0px) * -1) -8% -1px;
+      z-index: -1;
+      overflow: hidden;
+      background: var(--wall);
+
+      .scenePhone-backdrop {
+        top: calc(var(--face-spare, 0px) - var(--face-top));
+        height: u(1400);
+      }
+    }
+
+    // 這一條的明暗，摺線往後凹的那一頭最暗
+    .scenePhone-shade {
+      position: absolute;
+      inset: calc(var(--face-spare, 0px) * -1) -8% -1px;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(var(--shade-to), var(--shade), transparent);
+      opacity: 0;
+    }
+
+    // 整頁的底，左右多出來的地方一樣是磚牆
+    .scenePhone-backdrop {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--wall) url("../../../ClaimCoinDemo/images/wall.webp") 50%
+        u(318) / #{u(390)} auto;
+    }
+
+    // 主視覺
+    .scenePhone-banner {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: snap(390, 2);
+      height: u(295);
+      margin-left: calc(#{snap(390, 2)} / -2);
+      pointer-events: none;
+      transform-origin: 50% u(190);
+    }
+
+    // 主視覺的圖放大時不超出原本的範圍
+    .scenePhone-bannerClip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    // 主視覺的圖
+    .scenePhone-bannerArt {
+      position: absolute;
+      inset: 0;
+      background: url("../../images/banner.webp") center / 100% 100% no-repeat;
+    }
+
+    // 主視覺底下的雪堆
+    .scenePhone-snow {
+      position: absolute;
+      top: u(259);
+      left: 0;
+      width: 100%;
+      height: u(87);
+      background: url("../../images/snow.webp") center / 100% 100% no-repeat;
+    }
+
+    // 看板
+    .scenePhone-board {
+      position: relative;
+      width: u(346);
+      height: u(148);
+
+      &--today {
+        background: url("../../../ClaimCoinDemo/images/board.webp") center /
+          100% 100% no-repeat;
+      }
+
+      &--claim {
+        height: u(150);
+        background: url("../../../ClaimAllDemo/images/panel.webp") center / 100%
+          100% no-repeat;
+      }
+    }
+
+    // 看板上的角色
+    .scenePhone-figure {
+      position: absolute;
+      bottom: u(11);
+      left: u(13);
+      width: u(97);
+      height: u(93);
+      background: url("../../../ClaimCoinDemo/images/board-figure.webp")
+        center / 100% 100% no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    // 寶箱烤在看板圖裡，這裡只標出錢從哪裡飛出來
+    .scenePhone-chest {
+      position: absolute;
+      top: u(52);
+      left: u(34);
+      width: u(70);
+      height: u(60);
+    }
+
+    // 金額的字，左右留給斜體
+    .scenePhone-money {
+      padding-right: u(3);
+      padding-left: u(2);
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: transparent;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #fdf48f 25%, #ffd950 82%);
+      background-clip: text;
+    }
+
+    // 今日金額
+    .scenePhone-today {
+      position: absolute;
+      top: u(81);
+      right: u(25);
+      font-size: u(16);
+      line-height: u(19);
+      transform-origin: 100% 50%;
+    }
+
+    // 這次多了多少
+    .scenePhone-gain {
+      position: absolute;
+      top: u(81);
+      left: u(158);
+      font-size: u(13);
+      font-style: italic;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: u(19);
+      color: #9dffb0;
+      opacity: 0;
+    }
+
+    // 能領多少：一次露一格
+    .scenePhone-amount {
+      position: absolute;
+      top: u(50);
+      right: u(29);
+      height: u(26);
+      font-size: u(16.5);
+      line-height: u(26);
+      text-align: right;
+      clip-path: inset(0);
+      transform-origin: calc(100% - #{u(3)}) 50%;
+    }
+
+    .scenePhone-strip,
+    .scenePhone-row {
+      display: block;
+    }
+
+    .scenePhone-row {
+      height: u(26);
+    }
+
+    // 一鍵領取的位置
+    .scenePhone-claimAllSlot {
+      position: absolute;
+      top: u(79);
+      right: u(54);
+      width: u(127);
+      height: u(33);
+    }
+
+    // 按鈕的底：字烤在圖裡，點得到的範圍往外多留一圈
+    .scenePhone-claimAll,
+    .scenePhone-btn {
+      position: relative;
+      display: block;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: center / 100% 100% no-repeat;
+      border: none;
+      border-radius: u(18);
+
+      &::after {
+        position: absolute;
+        inset: u(-6);
+        content: "";
+      }
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    // 只給讀屏的字
+    .scenePhone-read {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    // 一鍵領取
+    .scenePhone-claimAll {
+      width: 100%;
+      height: 100%;
+      background-image: url("../../../ClaimAllDemo/images/btn-all.webp");
+
+      &--done {
+        background-image: url("../../../ClaimAllDemo/images/btn-done.webp");
+      }
+    }
+
+    // 重置倒數的牌子
+    .scenePhone-resetTag {
+      position: absolute;
+      right: u(37);
+      bottom: u(16);
+      width: u(161);
+      height: u(21);
+      background: url("../../../ClaimAllDemo/images/reset.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 重置倒數
+    .scenePhone-reset {
+      position: absolute;
+      top: u(6);
+      right: u(5);
+      font-size: u(8);
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      color: #feec7d;
+    }
+
+    // 公告
+    .scenePhone-notice {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: u(347);
+      height: u(54);
+      padding-top: u(19);
+      padding-left: u(28);
+      isolation: isolate;
+
+      // 底圖，上下比公告多一點
+      &::before {
+        position: absolute;
+        inset: u(-4) 0 u(-5);
+        z-index: -1;
+        content: "";
+        background: url("../../images/notice-bar.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // 頭像
+    .scenePhone-avatar {
+      width: u(24);
+      height: u(24);
+      margin-right: u(4);
+      background: url("../../images/notice-avatar.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 帳號
+    .scenePhone-user {
+      width: u(119);
+      margin-right: u(9.5);
+      font-size: u(12);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    // 已領的牌子，圖的四周有光暈
+    .scenePhone-claimedTag {
+      width: u(76);
+      height: u(28);
+      background: url("../../images/notice-claimed.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 公告金額
+    .scenePhone-noticeAmount {
+      flex: 1;
+      font-size: u(14);
+      text-align: center;
+    }
+
+    // 任務卡列表
+    .scenePhone-list {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      li {
+        position: relative;
+      }
+
+      li:first-child .scenePhone-face {
+        height: snap(105);
+        padding-top: u(7);
+      }
+    }
+
+    // 任務卡
+    .scenePhone-card {
+      --card: url("../../../ClaimCoinDemo/images/card.webp");
+
+      position: relative;
+      width: u(346);
+      height: u(94);
+      padding-inline: u(10);
+      padding-top: u(9);
+      background: var(--card) center / 100% 100% no-repeat;
+
+      &--topUp {
+        --card: url("../../images/card-top-up.webp");
+      }
+
+      // 已領的遮罩，照卡片的形狀裁
+      &::after {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        content: "";
+        background: rgb(105 22 8 / 50%);
+        opacity: 0;
+        mask: var(--card) center / 100% 100% no-repeat;
+        transition: opacity 0.3s ease-out;
+      }
+
+      &--claimed::after {
+        opacity: 1;
+      }
+    }
+
+    // 卡片的上排
+    .scenePhone-cardHead {
+      display: flex;
+      align-items: center;
+      height: u(20);
+    }
+
+    // 等級
+    .scenePhone-level {
+      width: u(47);
+      height: u(20);
+      background: center / 100% 100% no-repeat;
+
+      @each $level, $url in $levels {
+        &--#{$level} {
+          background-image: url($url);
+        }
+      }
+    }
+
+    // 充值任務的牌子
+    .scenePhone-topUpDeco {
+      width: u(94.5);
+      height: u(20);
+      background: url("../../images/top-up-deco.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 當前與目標
+    .scenePhone-progress {
+      margin-left: auto;
+      font-size: u(12);
+      font-style: italic;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: #fff19b;
+    }
+
+    // 進度條，對齊底圖烤好的軌道
+    .scenePhone-bar {
+      display: block;
+      height: u(9.5);
+      margin-top: u(10);
+      overflow: hidden;
+      border-radius: u(9.5);
+    }
+
+    // 進度
+    .scenePhone-fill {
+      display: block;
+      width: calc(var(--progress) * 100%);
+      height: 100%;
+      background:
+        linear-gradient(
+          180deg,
+          rgb(255 255 255 / 70%) 0%,
+          rgb(255 255 255 / 0%) 45%,
+          rgb(0 0 0 / 30%) 100%
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            #029a3a 0,
+            #029a3a #{u(15.5)},
+            #fff9f2 #{u(15.5)},
+            #fff9f2 #{u(17)},
+            #fa1f27 #{u(17)},
+            #fa1f27 #{u(25.3)},
+            #fff9f2 #{u(25.3)},
+            #fff9f2 #{u(26.87)}
+          )
+          0 0 / #{u(38)} #{u(38)};
+      border-radius: inherit;
+    }
+
+    // 卡片的下排
+    .scenePhone-cardFoot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: u(40);
+      margin-top: u(4);
+    }
+
+    // 獎金
+    .scenePhone-reward {
+      position: relative;
+      width: u(94);
+      height: u(40);
+      background: url("../../../ClaimCoinDemo/images/reward.webp") center / 100%
+        100% no-repeat;
+    }
+
+    .scenePhone-rewardText {
+      position: absolute;
+      top: u(13);
+      left: u(45);
+      font-size: u(12);
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      color: #fbeebb;
+      text-shadow: 0 1px 2px rgb(0 0 0 / 65%);
+    }
+
+    // 任務卡的按鈕
+    .scenePhone-btn {
+      width: u(106);
+      height: u(36);
+
+      &--claim {
+        background-image: url("../../../ClaimCoinDemo/images/btn-claim.webp");
+      }
+
+      &--claimed {
+        background-image: url("../../../ClaimCoinDemo/images/btn-claimed.webp");
+      }
+
+      &--topUp {
+        background-image: url("../../images/btn-top-up.webp");
+      }
+
+      &--bet {
+        background-image: url("../../images/btn-bet.webp");
+      }
+    }
+
+    // 頁底
+    .scenePhone-footer {
+      position: relative;
+      z-index: 9;
+      display: block;
+      height: u(85);
+      margin-top: u(8);
+      background: url("../../images/footer.webp") center / 100% 100% no-repeat;
+    }
+
+    // 飛行層
+    .scenePhone-flyLayer {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      pointer-events: none;
+    }
+
+    // 飛的錢
+    .scenePhone-fly {
+      position: absolute;
+      top: u(-14);
+      left: u(-14);
+      width: u(28);
+      height: u(28);
+      background: url("../../../ClaimCoinDemo/images/coin.webp") center / 100%
+        100% no-repeat;
+      opacity: 0;
+    }
+
+    // 頂端今日金額
+    .scenePhone-todayBar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      padding-inline: u(24);
+      font-size: u(14);
+      font-weight: 700;
+      line-height: u(46);
+      color: #ffe384;
+      pointer-events: none;
+      background: #45040c;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 u(18) u(18);
+      opacity: 0;
+
+      .scenePhone-gain {
+        position: static;
+        margin-left: u(14);
+      }
+    }
+
+    // 頂端金額
+    .scenePhone-todayBarAmount {
+      margin-left: auto;
+      font-size: u(20);
+    }
+  }
+
+  // 只露出中間那一段，待領看板在裡面
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+
+    :global(.scenePhone-view) {
+      top: -152px;
+      zoom: calc(200 / 390);
+    }
+  }
+}

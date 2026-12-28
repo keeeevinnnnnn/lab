@@ -1,4 +1,4 @@
-import { getBump, isReducedMotion } from "./enterAnimations"
+import { getBump, isReducedMotion } from "./enter"
 import type { TargetAndTransition } from "framer-motion"
 
 /** 按鈕滑過微放大 */
@@ -93,12 +93,12 @@ export const playSceneClaim = (
   { from, count, rate, onLeave, onArrive }: SceneClaimOptions,
 ): (() => void) => {
   const find = (name: string) =>
-    phone.querySelector<HTMLElement>(`.sceneEnterDemo-${name}`)
+    phone.querySelector<HTMLElement>(`.scenePhone-${name}`)
   const scroller = find("scroller")
   const flyLayer = find("flyLayer")
   const template = find("fly")
   const board = find("today")
-  const icon = find("icon--today")
+  const icon = find("figure")
   const bar = find("todayBar")
   const barAmount = find("todayBarAmount")
   if (!scroller || !flyLayer || !template) return () => {}
@@ -136,7 +136,7 @@ export const playSceneClaim = (
   /** 看板的今日金額捲出畫面了 */
   const isBoardGone = () => boardCenter.y < scroller.scrollTop
 
-  const gains = [...phone.querySelectorAll(".sceneEnterDemo-gain")]
+  const gains = [...phone.querySelectorAll(".scenePhone-gain")]
   /** 上一筆多了多少還浮著 */
   const isGainShown = () => gains.some((el) => el.getAnimations().length > 0)
   /** 浮出這次多了多少，看板與頂端那條同時 */
@@ -159,7 +159,7 @@ export const playSceneClaim = (
   /** 看板在畫面上、也沒有錢要飛過去了 → 頂端那條收回去 */
   const closeBar = () => {
     const [shown] = bar.getAnimations()
-    const isAwaited = phone.querySelector(":scope > .sceneEnterDemo-fly")
+    const isAwaited = phone.querySelector(":scope > .scenePhone-fly")
     if (!shown || isAwaited || isBoardGone()) return
     shown.currentTime = Math.max(
       Number(shown.currentTime),

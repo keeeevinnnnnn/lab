@@ -6,10 +6,17 @@ type BackdropProps = {
   hasBanner?: boolean
 }
 
-/** 整頁的底：底色 & 主視覺 */
+/** 整頁的底：磚牆 → 主視覺 → 雪堆 */
 export const Backdrop = ({ hasBanner }: BackdropProps) => (
-  <span className="sceneEnterDemo-backdrop">
-    {hasBanner && <span className="sceneEnterDemo-banner" />}
+  <span className="scenePhone-backdrop">
+    {hasBanner && (
+      <span className="scenePhone-banner">
+        <span className="scenePhone-bannerClip">
+          <span className="scenePhone-bannerArt" />
+        </span>
+        <span className="scenePhone-snow" />
+      </span>
+    )}
   </span>
 )
 
@@ -33,16 +40,16 @@ const Face = ({
   children,
 }: FaceProps) => (
   <div
-    className={clsx("sceneEnterDemo-face", className)}
+    className={clsx("scenePhone-face", className)}
     data-face={isMain ? "main" : "side"}
   >
     {isFolding && (
-      <span className="sceneEnterDemo-sheet">
+      <span className="scenePhone-sheet">
         <Backdrop hasBanner={hasBanner} />
       </span>
     )}
-    {children}
-    {isFolding && <span className="sceneEnterDemo-shade" />}
+    {children && <div className="scenePhone-item">{children}</div>}
+    {isFolding && <span className="scenePhone-shade" />}
   </div>
 )
 

@@ -6,7 +6,7 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
   {
     value: "split",
     label: "空中分開",
-    desc: "往上拋，在最高點分開：空殼掉回原位變成已領，金幣留在上面，停一下再飛走。",
+    desc: "往上拋，在最高點分開：空殼掉回原位變成已領，金幣往下一沉，直直衝進看板。",
     points: [
       { label: "沒領到時", text: "不分開，整顆掉回原位，打開變回按鈕。" },
       { label: "好在", text: "按鈕留在原位、金幣飛走，兩件事各自交代清楚。" },
@@ -15,6 +15,7 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
         text: "等結果時一直蓋住右上角的進度；掉下來的灰色圓像一顆石頭。",
       },
     ],
+    isSuggested: true,
   },
   {
     value: "hop",
@@ -31,7 +32,6 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
         text: "第一跳蓋住進度約 0.3 秒；後端慢時，結果回來約 350 ms 才飛走。",
       },
     ],
-    isSuggested: true,
   },
   {
     value: "toss",
@@ -87,11 +87,11 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
   },
   {
     value: "slow",
-    label: "現版放慢",
-    desc: "現在卡片上的變形，整段放慢 1.3 倍。",
+    label: "原版放慢",
+    desc: "卡片原本的變形，整段放慢 1.3 倍。",
     points: [
       { label: "沒領到時", text: "金幣翻回圓，打開變回按鈕。" },
-      { label: "好在", text: "跟現在卡片上的變形一樣，只改速度。" },
+      { label: "好在", text: "跟卡片原本的變形一樣，只改速度。" },
       {
         label: "代價",
         text: "還不知道結果就先變金幣，沒領到要收回去。",
@@ -100,8 +100,8 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
   },
   {
     value: "now",
-    label: "現在這版",
-    desc: "現在卡片上的變形，原本的速度；飛進看板那一段還沒放上卡片。",
+    label: "原本那版",
+    desc: "卡片原本的變形，原本的速度。",
     points: [
       { label: "沒領到時", text: "金幣翻回圓，打開變回按鈕。" },
       { label: "好在", text: "後端 0.2 秒就回時，八種裡最早飛走。" },

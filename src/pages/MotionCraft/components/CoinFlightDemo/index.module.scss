@@ -1,0 +1,23 @@
+.coinFlightDemo {
+  :global {
+    .demoCard-colBody {
+      display: flex;
+      justify-content: center;
+
+      // 矮視窗等比縮小；快捲到才載圖
+      > [data-morph="card"] {
+        content-visibility: auto;
+        zoom: 0.87;
+        border-radius: 14px;
+
+        @media (min-width: $breakpoint-desktop) {
+          zoom: clamp(
+            0.6,
+            calc(tan(atan2(100vh - 249px, 600px)) / var(--demo-zoom, 1)),
+            1
+          );
+        }
+      }
+    }
+  }
+}

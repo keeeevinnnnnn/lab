@@ -1,12 +1,8 @@
+import { buildLandingScene } from "../landing"
 import { CLAIM_TOAST_MS } from "./constants"
 import { readClaimFaces } from "./faces"
 import type { ClaimPlan } from "./plans"
-import {
-  CLAIM_EASE,
-  type ClaimAsk,
-  type ClaimKey,
-  readClaimTrack,
-} from "./tracks"
+import { type ClaimAsk, type ClaimKey, readClaimTrack } from "./tracks"
 
 /** 有曲線的段落每隔幾毫秒取一格 */
 const SAMPLE_MS = 8
@@ -24,8 +20,6 @@ const LIFTED_Y = 8
 const SHADOW_FULL_Y = 9
 /** 離地多高時影子縮到最小 */
 const SHADOW_FAR_Y = 60
-/** 入帳時金額跳一下要多久（ms） */
-const PULSE_MS = 380
 
 type ClaimSceneOptions = {
   /** 手機畫面 */
@@ -212,10 +206,9 @@ const animateShadow = (
   )
 }
 
-/** 領到了：已領的按鈕打開 → 整張卡變暗 → 金額入帳 */
+/** 領到了：已領的按鈕打開 → 整張卡變暗 */
 const animateClaimed = (
   { play, toggle, gather }: ClaimPlayer,
-  { doneAt }: ClaimPlan,
   claimed: NonNullable<ClaimPlan["claimed"]>,
 ) => {
   const { showAt, shade } = claimed
@@ -239,19 +232,6 @@ const animateClaimed = (
   play(".taskCard-shade", getSampleTimes(shade), (ms) => ({
     opacity: readShade(ms),
   }))
-
-  const pulse: ClaimKey[] = [
-    [0, 1],
-    [doneAt, 1],
-    [doneAt + PULSE_MS * 0.35, 1.24, CLAIM_EASE.quadOut],
-    [doneAt + PULSE_MS, 1, CLAIM_EASE.inOut],
-  ]
-  const readPulse = readClaimTrack(pulse)
-  play(".claimScene-amount", getSampleTimes(pulse), (ms) => ({
-    transform: `scale(${readPulse(ms)})`,
-  }))
-  toggle(".claimScene-amountText--before", (ms) => ms < doneAt)
-  toggle(".claimScene-amountText--after", (ms) => ms >= doneAt)
 }
 
 /** 沒領到：按鈕開始打開時提示淡入，播完前淡掉 */
@@ -263,20 +243,22 @@ const animateToast = ({ play }: ClaimPlayer, { leaveAt, endAt }: ClaimPlan) => {
     [endAt, 0],
   ]
   const read = readClaimTrack(toast)
-  play(".claimScene-toast", getSampleTimes(toast), (ms) => ({
+  play(".claimScreen-toast", getSampleTimes(toast), (ms) => ({
     opacity: read(ms),
   }))
 }
 
 /** 照時間表在一支手機上建立所有動畫，每一個都從第 0 毫秒播到全部播完 */
 export const buildClaimScene = (options: ClaimSceneOptions) => {
-  const { stage, plan, ask } = options
+  const { stage, plan, ask, track } = options
+  const { claimed, hit, doneAt, endAt } = plan
   const player = createPlayer(options)
   // 上下翻時背面與側邊要換方向，樣式照這個屬性換
   stage.dataset.axis = plan.isVertical ? "x" : "y"
   animateMorph(player, plan, ask)
   animateFaces(player, plan, ask)
   animateShadow(player, plan, ask)
-  if (plan.claimed) animateClaimed(player, plan, plan.claimed)
-  else animateToast(player, plan)
+  if (!claimed) return animateToast(player, plan)
+  animateClaimed(player, claimed)
+  buildLandingScene({ stage, hit, at: doneAt, endAt, track })
 }

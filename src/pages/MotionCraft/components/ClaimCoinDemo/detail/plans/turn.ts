@@ -74,7 +74,7 @@ const getSpinStop = (waitedMs: number) => {
   return { from, to, ms }
 }
 
-/** 第 30 張現在的樣子：彈起來翻成金幣，停一下、往下壓再走。speed 是整段放慢的倍數 */
+/** 卡片原本的樣子：彈起來翻成金幣，停一下、往下壓再走。speed 是整段放慢的倍數 */
 export const buildCurrent =
   (speed: number) =>
   ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {

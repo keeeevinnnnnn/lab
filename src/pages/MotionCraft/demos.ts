@@ -3,6 +3,7 @@ import CardListDemo from "./components/CardListDemo"
 import CheckInDemo from "./components/CheckInDemo"
 import ClaimAllDemo from "./components/ClaimAllDemo"
 import ClaimCoinDemo from "./components/ClaimCoinDemo"
+import CoinFlightDemo from "./components/CoinFlightDemo"
 import CompareTableDemo from "./components/CompareTableDemo"
 import DwellDemo from "./components/DwellDemo"
 import FlipShadowDemo from "./components/FlipShadowDemo"
@@ -68,6 +69,7 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "levelEnter", title: "活動頁整頁進場", category: "list", Component: LevelEnterDemo },
   { name: "sceneEnter", title: "載入接整頁進場", category: "flow", Component: SceneEnterDemo },
   { name: "claimCoin", title: "領取鈕變金幣", category: "flow", Component: ClaimCoinDemo },
+  { name: "coinFlight", title: "金幣飛進看板", category: "flow", Component: CoinFlightDemo },
   { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
   { name: "gameList", title: "遊戲列表與徽章", category: "list", Component: GameListDemo },
   { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },

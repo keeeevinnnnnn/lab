@@ -1,3 +1,5 @@
+import { FLIGHT_LAND_MS, type FlightHit } from "../../landing"
+import { FLIGHT_DASH } from "../flights/dash"
 import {
   CLAIM_EASE,
   type ClaimAsk,
@@ -21,8 +23,8 @@ import { buildCurrent, buildWhirl, CURRENT_WAIT, WHIRL_WAIT } from "./turn"
  * flip → 高拋翻轉
  * whirl → 原地加速
  * press → 壓住放開
- * slow → 現版放慢
- * now → 現在這版
+ * slow → 原版放慢
+ * now → 原本那版
  **/
 export type ClaimWay =
   "split" | "hop" | "toss" | "flip" | "whirl" | "press" | "slow" | "now"
@@ -50,6 +52,8 @@ export type ClaimPlan = Omit<ClaimMove, "endAt" | "launch" | "shell"> & {
   goneAt: number
   /** 領到才有的已領按鈕 */
   claimed?: ClaimedButton
+  /** 金幣怎麼撞看板，沒給就只有金額會放大 */
+  hit?: FlightHit
   /** 領到 → 金幣離開；沒領到 → 按鈕開始打開 */
   leaveAt: number
   /** 領到 → 落進看板；沒領到 → 變回可以按的按鈕 */
@@ -64,12 +68,6 @@ const OPEN_MS = 280
 const SHADE_MS = 300
 /** 看板金額離按鈕多遠 */
 const TARGET = { x: 8, y: -388.5 }
-/** 飛行的直線距離 */
-const DISTANCE = Math.hypot(TARGET.x, TARGET.y)
-/** 飛多久（ms），距離越遠越久 */
-const FLIGHT_MS = 400 + 18.7 * Math.sqrt(DISTANCE)
-/** 飛過看板上方多高再落下 */
-const FLIGHT_OVER = Math.min(120, Math.max(48, DISTANCE * 0.3))
 /** 往上飛 */
 const EASE_FLIGHT_UP = defineClaimEase(0.35, 0.2, 0.4, 1)
 /** 空殼從側面轉到正面 */
@@ -117,6 +115,7 @@ const buildLaunchSize = (
   { endAt, launch }: ClaimMove,
   even: number,
   stretch: number,
+  flightMs: number,
 ): ClaimKey[] => {
   if (launch === "own") return keys
   if (launch === "stretch")
@@ -125,54 +124,68 @@ const buildLaunchSize = (
       [endAt + 80, even * stretch, CLAIM_EASE.quadOut],
       [endAt + 200, even, CLAIM_EASE.inOut],
     ]
-  return [...keys, [endAt + FLIGHT_MS * 0.2, even]]
+  return [...keys, [endAt + flightMs * 0.2, even]]
 }
 
-/** 金幣飛進看板的軌道，與落進看板的時刻 */
-type ClaimFlight = { landAt: number } & Pick<
+/** 金幣飛進看板的軌道，與落進看板的時刻；落進去之後還看得到金幣的，再給消失的時刻 */
+export type ClaimFlight = { landAt: number; goneAt?: number } & Pick<
   ClaimPlan,
   "x" | "y" | "angle" | "scaleX" | "scaleY" | "opacity"
 >
 
 /** 金幣飛進看板：先往上、過了看板上方再落下，越飛越小，快到時淡掉 */
-const buildFlight = (move: ClaimMove): ClaimFlight => {
-  const { endAt, launch } = move
-  const y = getLast(move.y)
-  const angle = getLast(move.angle)
-  const halfway = endAt + FLIGHT_MS / 2
-  const landAt = endAt + FLIGHT_MS
-  const even =
-    launch === "own" ? 1 : (getLast(move.scaleX) + getLast(move.scaleY)) / 2
-  const shrink: ClaimKey[] = [
-    [halfway, even],
-    [landAt, 0.45, CLAIM_EASE.quadOut],
-  ]
-  return {
-    landAt,
-    x: [
-      [0, 0],
-      [endAt, 0],
-      [endAt + FLIGHT_MS * 0.75, TARGET.x, CLAIM_EASE.inOut],
-    ],
-    y: [
-      ...move.y,
-      [endAt, y],
-      [halfway, Math.min(y, TARGET.y) - FLIGHT_OVER, EASE_FLIGHT_UP],
-      [landAt, TARGET.y, CLAIM_EASE.quadIn],
-    ],
-    angle: [
-      ...move.angle,
-      [endAt, angle],
-      [landAt, angle + 360, CLAIM_EASE.inOut],
-    ],
-    scaleX: [...buildLaunchSize(move.scaleX, move, even, 0.93), ...shrink],
-    scaleY: [...buildLaunchSize(move.scaleY, move, even, 1.12), ...shrink],
-    opacity: [
-      [endAt + FLIGHT_MS * 0.9, 1],
-      [landAt, 0],
-    ],
+export const buildOverFlight =
+  (target: { x: number; y: number }) =>
+  (move: ClaimMove): ClaimFlight => {
+    const { endAt, launch } = move
+    /** 飛行的直線距離 */
+    const distance = Math.hypot(target.x, target.y)
+    /** 飛多久（ms），距離越遠越久 */
+    const flightMs = 400 + 18.7 * Math.sqrt(distance)
+    /** 飛過看板上方多高再落下 */
+    const over = Math.min(120, Math.max(48, distance * 0.3))
+    const y = getLast(move.y)
+    const angle = getLast(move.angle)
+    const halfway = endAt + flightMs / 2
+    const landAt = endAt + flightMs
+    const even =
+      launch === "own" ? 1 : (getLast(move.scaleX) + getLast(move.scaleY)) / 2
+    const shrink: ClaimKey[] = [
+      [halfway, even],
+      [landAt, 0.45, CLAIM_EASE.quadOut],
+    ]
+    return {
+      landAt,
+      x: [
+        [0, 0],
+        [endAt, 0],
+        [endAt + flightMs * 0.75, target.x, CLAIM_EASE.inOut],
+      ],
+      y: [
+        ...move.y,
+        [endAt, y],
+        [halfway, Math.min(y, target.y) - over, EASE_FLIGHT_UP],
+        [landAt, target.y, CLAIM_EASE.quadIn],
+      ],
+      angle: [
+        ...move.angle,
+        [endAt, angle],
+        [landAt, angle + 360, CLAIM_EASE.inOut],
+      ],
+      scaleX: [
+        ...buildLaunchSize(move.scaleX, move, even, 0.93, flightMs),
+        ...shrink,
+      ],
+      scaleY: [
+        ...buildLaunchSize(move.scaleY, move, even, 1.12, flightMs),
+        ...shrink,
+      ],
+      opacity: [
+        [endAt + flightMs * 0.9, 1],
+        [landAt, 0],
+      ],
+    }
   }
-}
 
 /** 已領的按鈕從哪一刻往兩邊打開、整張卡從哪一刻變暗 */
 const buildClaimedOpen = (
@@ -241,8 +254,27 @@ const buildClaimed = (move: ClaimMove): ClaimedButton => {
   }
 }
 
-/** 某一種過渡在這一次的完整時間表：過渡本身 → 領到就飛進看板，沒領到就打開成按鈕 */
-export const buildClaimPlan = (way: ClaimWay, ask: ClaimAsk): ClaimPlan => {
+/** 怎麼飛、怎麼撞看板 */
+type ClaimLeave = {
+  buildFlight: (move: ClaimMove) => ClaimFlight
+  hit?: FlightHit
+}
+
+/** 每一種過渡接哪一種飛法：空中分開接蓄力直衝，其他的接原本的飛法 */
+const getLeave = (way: ClaimWay): ClaimLeave =>
+  way === "split"
+    ? {
+        buildFlight: FLIGHT_DASH.build({ amount: TARGET }),
+        hit: FLIGHT_DASH.hit,
+      }
+    : { buildFlight: buildOverFlight(TARGET) }
+
+/** 某一種過渡在這一次的完整時間表：過渡本身 → 領到就飛進看板，沒領到就打開成按鈕；怎麼飛可以換 */
+export const buildClaimPlan = (
+  way: ClaimWay,
+  ask: ClaimAsk,
+  { buildFlight, hit } = getLeave(way),
+): ClaimPlan => {
   const move = WAY_BUILDERS[way](ask)
   const { gatherMs, endAt, launch: _launch, shell: _shell, ...tracks } = move
   const gather: ClaimKey[] = [
@@ -252,18 +284,19 @@ export const buildClaimPlan = (way: ClaimWay, ask: ClaimAsk): ClaimPlan => {
   const discFrom = gatherMs - 5
 
   if (ask.isClaimed) {
-    const { landAt, ...flight } = buildFlight(move)
+    const { landAt, goneAt = landAt, ...flight } = buildFlight(move)
     return {
       ...tracks,
       ...flight,
       gatherMs,
       gather,
-      disc: { from: discFrom, to: landAt },
-      goneAt: landAt,
+      disc: { from: discFrom, to: goneAt },
+      goneAt,
       claimed: buildClaimed(move),
+      hit,
       leaveAt: endAt,
       doneAt: landAt,
-      endAt: landAt + 500,
+      endAt: landAt + (hit ? FLIGHT_LAND_MS : 500),
     }
   }
 

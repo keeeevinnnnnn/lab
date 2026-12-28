@@ -1,0 +1,99 @@
+// 照手機寬 390 畫，要放大縮小由外層用 zoom 整塊換算
+.flightPhone {
+  position: relative;
+  width: 390px;
+  height: 600px;
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+
+  :global {
+    // 整支手機
+    .flightPhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 390px;
+      height: 600px;
+      background: #661708 url("../../../ClaimCoinDemo/images/wall.webp")
+        center / 100% auto;
+    }
+
+    // 金幣的路線
+    .flightPhone-trace {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+
+      path {
+        fill: none;
+        stroke: #fff3c4;
+        stroke-width: 9;
+        stroke-linecap: round;
+        stroke-dasharray: 1 19;
+      }
+    }
+
+    // 任務卡：要領的那一張疊在路線上面
+    .flightPhone-card {
+      position: absolute;
+      left: 22px;
+      z-index: 2;
+
+      &--rest {
+        z-index: 0;
+      }
+
+      // 第二張 & 第三張的等級
+      &[data-card="1"] .taskCard-level {
+        background-image: url("../../../ClaimAllDemo/images/level-2.webp");
+      }
+
+      &[data-card="2"] .taskCard-level {
+        background-image: url("../../../ClaimAllDemo/images/level-3.webp");
+      }
+    }
+
+    // 只是一張圖的領取鈕
+    .flightPhone-btnStill {
+      cursor: default;
+    }
+
+    // 變形那一顆由動畫決定看不看得到
+    .taskCard-morph {
+      visibility: visible;
+      opacity: 0;
+    }
+
+    .taskCard-shade {
+      transition: none;
+    }
+  }
+
+  // 整頁縮小，露出看板頂端到最下面那張卡：手機高度 24 到 566
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+    background: #661708 url("../../../ClaimCoinDemo/images/wall.webp") center /
+      var(--shot-view) auto;
+
+    :global {
+      .flightPhone-view {
+        --fit: tan(atan2(var(--shot-view), 542px));
+
+        background: none;
+        transform: translate(
+            calc(100px - 195px * var(--fit)),
+            calc((143.33px - var(--shot-view)) / 2 - 24px * var(--fit))
+          )
+          scale(var(--fit));
+        transform-origin: 0 0;
+      }
+
+      // 沒有要領的卡退到後面，路線才看得清楚
+      .flightPhone-card--rest {
+        opacity: 0.3;
+      }
+    }
+  }
+}

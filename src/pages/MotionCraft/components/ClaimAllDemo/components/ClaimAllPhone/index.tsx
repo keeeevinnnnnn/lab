@@ -168,7 +168,14 @@ const ClaimAllPhone = memo(
                 <div className="claimPhone-cut">
                   <div className="claimPhone-cutInner">
                     <div className="claimPhone-art">
-                      <i className="claimPhone-won" />
+                      {/* YOU HAVE WON! 與掃過字的光，外框負責把兩頭淡掉 */}
+                      <span className="claimPhone-wonFrame">
+                        <span className="claimPhone-won">
+                          <span className="claimPhone-wonText">
+                            <i className="claimPhone-shine" />
+                          </span>
+                        </span>
+                      </span>
                       {children ?? (
                         <span className="claimPhone-levels">
                           {shares.map((_, index) => (

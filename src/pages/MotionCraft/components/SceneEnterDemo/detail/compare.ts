@@ -5,6 +5,7 @@ import type {
   CompareTiming,
 } from "../../ComparePage/types"
 import { buildSceneEnter, getSceneTimes } from "../enter"
+import { SCENE_BAR_RULE } from "../enter/bars"
 import {
   getFoldBeat,
   getRiseBeat,
@@ -54,7 +55,7 @@ export const getSceneTiming = (config: CompareConfig): CompareTiming => {
 /** 某一種做法的完整時間表：重要的時刻 → 每一條怎麼攤 → 這一種才有的 → 四種都一樣的 */
 export const getSceneDevText = (config: CompareConfig) => {
   const way = readWay(config)
-  const { openAt, amountAt, today } = getSceneTimes(way)
+  const { openAt, amount, amountCue, today } = getSceneTimes(way)
   const marks = getSceneTiming(config).marks.map(
     ({ ms, label }) => `- ${ms}：${label}`,
   )
@@ -97,12 +98,17 @@ export const getSceneDevText = (config: CompareConfig) => {
     ["重要的時刻（ms，從進度條跑滿算起）", ...marks].join("\n"),
     ["每一條從 90 度攤到 0 度", ...folds].join("\n"),
     ...extras[way],
-    amountAt === undefined
-      ? "能領的金額\n- 一直是同一個數；680～1000 放大到 1.25 倍再回來"
-      : `能領的金額\n- 340～${amountAt}：從 0 跑到能領的數，前面快後面慢\n- 680～1000：放大到 1.25 倍再回來`,
+    [
+      "能領的金額",
+      amount
+        ? `- ${amount.from}～${amount.to}：從 0 跑到能領的數，前面快後面慢`
+        : "- 一直是同一個數",
+      `- ${amountCue.from}～${amountCue.to}：放大到 1.25 倍再回來`,
+    ].join("\n"),
     ...(today
       ? [
           `今日金額\n- ${today.from}～${today.to}：從 0 跑到今天領過的數，跑法一樣，不放大；是 0 就不跑`,
+          `任務卡的進度條\n${SCENE_BAR_RULE}`,
         ]
       : []),
     "怎麼摺、載入畫面怎麼收，看卡片上的「給開發」",

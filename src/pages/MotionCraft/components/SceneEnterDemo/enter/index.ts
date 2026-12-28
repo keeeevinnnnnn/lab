@@ -1,7 +1,8 @@
 import { SCENE_LOADING_STEPS } from "../constants"
+import { findSceneBars, holdRestBars, playFirstBars } from "./bars"
 import { playFold, type ScenePlay } from "./fold"
 import { getFoldBeat, getRiseBeat, HERO_ZOOM, type SceneWay } from "./ways"
-import { range } from "lodash"
+import { map, range } from "lodash"
 
 /** 進度條補滿的那一刻（ms）：最後一步推到 100，再加上填充自己的 0.2 秒 */
 const FULL_AT_MS = SCENE_LOADING_STEPS[SCENE_LOADING_STEPS.length - 1].at + 200
@@ -49,14 +50,17 @@ export const getBump = (scale: number): Keyframe[] => [
   { transform: `scale(${scale})`, offset: 0.35, easing: "ease-in-out" },
   { transform: "scale(1)" },
 ]
-/** 能領多少從 0 往上跑：補滿後多久開始、跑多久（ms） */
-const AMOUNT_ROLL = { at: 340, lasts: 420 }
-/** 今天領過多少從 0 往上跑，比能領多少晚一點：補滿後多久開始、跑多久（ms） */
-const TODAY_ROLL = { at: 420, lasts: 420 }
-/** 提醒能領多少：補滿後多久開始（ms）、畫面、時長（ms） */
-const AMOUNT_CUE = { at: 680, frames: getBump(1.25), lasts: 320 }
-/** 提醒按一鍵領取：補滿後多久開始（ms）、畫面、時長（ms） */
-const CLAIM_CUE = { at: 900, frames: getBump(1.08), lasts: 420 }
+/** 能領多少從 0 往上跑，等那一條攤平才開始：補滿後多久開始、跑多久（ms） */
+const AMOUNT_ROLL = { at: 520, lasts: 520 }
+/** 今天領過多少從 0 往上跑，接在能領多少後面：補滿後多久開始、跑多久（ms） */
+const TODAY_ROLL = { at: 800, lasts: 600 }
+/** 提醒能領多少：畫面、時長（ms） */
+const AMOUNT_CUE = { frames: getBump(1.25), lasts: 320 }
+/** 提醒按一鍵領取：畫面、時長（ms） */
+const CLAIM_CUE = { frames: getBump(1.08), lasts: 420 }
+/** 兩個提醒在補滿後多久開始（ms）；原本那版的金額不跑，提醒得比較早 */
+const getCueAt = (way: SceneWay) =>
+  way === "now" ? { amount: 680, claim: 900 } : { amount: 940, claim: 1160 }
 /** 提醒到一半不用了，縮回原本大小的時長（ms） */
 const CUE_BACK_MS = 120
 
@@ -68,22 +72,28 @@ export const getSceneTimes = (way: SceneWay) => {
   const ends = beats.map(({ at, lasts }) => at + lasts)
   if (way === "hero") ends.push(HERO_ZOOM.lasts)
   const stillAt = FOLD_AT_MS + Math.max(...ends)
+  const cueAt = getCueAt(way)
   return {
     openAt: FOLD_AT_MS,
     /** 能領的錢停好 */
     mainAt: FOLD_AT_MS + beats[0].at + beats[0].lasts,
     /** 整頁停好 */
     stillAt,
-    /** 金額跑完 */
-    amountAt: way === "now" ? undefined : AMOUNT_ROLL.at + AMOUNT_ROLL.lasts,
+    /** 能領的金額從什麼時候跑到什麼時候 */
+    amount:
+      way === "now"
+        ? undefined
+        : { from: AMOUNT_ROLL.at, to: AMOUNT_ROLL.at + AMOUNT_ROLL.lasts },
+    /** 能領的金額從什麼時候放大到什麼時候 */
+    amountCue: { from: cueAt.amount, to: cueAt.amount + AMOUNT_CUE.lasts },
     /** 今日金額從什麼時候跑到什麼時候 */
     today:
       way === "now"
         ? undefined
         : { from: TODAY_ROLL.at, to: TODAY_ROLL.at + TODAY_ROLL.lasts },
     /** 領取鈕放大 */
-    claimAt: CLAIM_CUE.at,
-    endAt: Math.max(stillAt, CLAIM_CUE.at + CLAIM_CUE.lasts),
+    claimAt: cueAt.claim,
+    endAt: Math.max(stillAt, cueAt.claim + CLAIM_CUE.lasts),
   }
 }
 
@@ -123,15 +133,17 @@ type SceneStage = {
 }
 
 /**
- * 進度條補滿之後的整段：拉成橫貫畫面的一條線、換成活動的邊框色 → 頁面從線上攤開 → 提醒能領多少、按哪裡。
+ * 進度條補滿之後的整段：拉成橫貫畫面的一條線、換成活動的邊框色 → 頁面從線上攤開 → 金額跑上去、第一屏的任務進度長出來 → 提醒能領多少、按哪裡。
  * 主視覺推近那一種，主視覺的圖從放大的樣子慢慢退回原本大小，比紙晚停。
- * 回傳紙全部停下來的那一刻（ms）
+ * 回傳載入畫面可以卸下的那一刻（ms）：紙全部停下來，金額也跑完
  */
 export const buildSceneEnter = ({ phone, way, fullAt, play }: SceneStage) => {
   const find = (selector: string, root = phone) => [
     ...root.querySelectorAll<HTMLElement>(selector),
   ]
   const tracks = find(".loading-track")
+  const { first } = findSceneBars(phone)
+  const cueAt = getCueAt(way)
 
   /** 進度條拉成一條線的那段時間 */
   const stretching: KeyframeAnimationOptions = {
@@ -216,17 +228,20 @@ export const buildSceneEnter = ({ phone, way, fullAt, play }: SceneStage) => {
   }
   roll(".scenePhone-amount", AMOUNT_ROLL)
   roll(".scenePhone-today", TODAY_ROLL)
+  if (way !== "now") playFirstBars(map(first, "bar"), fullAt, play)
   // 能領多少先頂一下 → 換按鈕頂一下
   play(find(".scenePhone-amount"), AMOUNT_CUE.frames, {
     duration: AMOUNT_CUE.lasts,
-    delay: fullAt + AMOUNT_CUE.at,
+    delay: fullAt + cueAt.amount,
   })
   play(find(".scenePhone-claimAllSlot"), CLAIM_CUE.frames, {
     duration: CLAIM_CUE.lasts,
-    delay: fullAt + CLAIM_CUE.at,
+    delay: fullAt + cueAt.claim,
   })
 
-  return stillAt
+  if (way === "now") return stillAt
+  // 整條數字卸下就跑不下去，要等它跑完
+  return Math.max(stillAt, fullAt + TODAY_ROLL.at + TODAY_ROLL.lasts)
 }
 
 type SceneEnterOptions = {
@@ -243,7 +258,8 @@ type SceneEnterOptions = {
  *
  * 載入畫面擋住的地方點不到，露出來就點得到。
  * 補滿之後隨時捲得動，一捲動，剩下的加速播完。
- * 減少動態：補滿後載入畫面直接淡掉
+ * 第一屏以下的任務進度，捲到看得見才長出來。
+ * 減少動態：補滿後載入畫面直接淡掉，進度不長
  */
 export const playSceneEnter = (
   phone: HTMLElement,
@@ -272,11 +288,12 @@ export const playSceneEnter = (
     elements.forEach((el) => start(el, frames, timing))
   /** 收掉手勢監聽用 */
   const gestures = new AbortController()
-  /** 走到這一刻就收工 */
-  const finishAt = (at: number) => {
+  /** 走到這一刻就收工，afterwards 是收工後接著做的事 */
+  const finishAt = (at: number, afterwards?: () => void) => {
     start(phone, [], { duration: at }).onfinish = () => {
       gestures.abort()
       onDone()
+      afterwards?.()
     }
   }
 
@@ -323,6 +340,13 @@ export const playSceneEnter = (
     return stop
   }
 
-  finishAt(buildSceneEnter({ phone, way, fullAt: FULL_AT_MS, play }))
-  return stop
+  const restBars = holdRestBars(scroller, findSceneBars(phone).rest)
+  finishAt(
+    buildSceneEnter({ phone, way, fullAt: FULL_AT_MS, play }),
+    restBars.watch,
+  )
+  return () => {
+    stop()
+    restBars.stop()
+  }
 }

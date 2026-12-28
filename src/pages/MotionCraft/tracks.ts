@@ -240,6 +240,8 @@ type PlayTracksOptions = {
   build: (track: (animation: Animation) => void) => void
   /** 播到哪一刻先停住（ms），等 resume 才接著播；不給就一路播完 */
   holdAt?: number
+  /** resume 從哪一刻接著播（ms），不給就從停住的那一刻 */
+  resumeAt?: number
 }
 
 /** 只用來計時的動畫，不畫任何東西 */
@@ -252,7 +254,7 @@ const createClock = (duration: number) =>
  * finished → 播完回 true，中途停掉回 false
  * now → 播到第幾毫秒
  * hurry → holdAt 之前剩下的用幾倍速走完
- * resume → 從 holdAt 接著播，還沒到也直接跳過去
+ * resume → 從 resumeAt 接著播，還沒到也直接跳過去
  * stop → 停掉，回到沒播過的樣子
  */
 export const playTracks = ({
@@ -260,6 +262,7 @@ export const playTracks = ({
   rate,
   build,
   holdAt = endAt,
+  resumeAt = holdAt,
 }: PlayTracksOptions) => {
   /** 這一次播的所有動畫 */
   const running: Animation[] = []
@@ -275,17 +278,17 @@ export const playTracks = ({
   const timer = createClock(holdAt)
   timer.playbackRate = rate
   timer.play()
-  /** 全部跳到停住的那一刻 */
-  const jump = (way: "pause" | "play") =>
+  /** 全部跳到某一刻：停住，或從那裡接著播 */
+  const jump = (way: "pause" | "play", at: number) =>
     running.forEach((animation) => {
       animation.playbackRate = rate
-      animation.currentTime = holdAt
+      animation.currentTime = at
       animation[way]()
     })
   return {
     held: timer.finished.then(
       () => {
-        if (holdAt < endAt) jump("pause")
+        if (holdAt < endAt) jump("pause", holdAt)
         return true
       },
       () => false,
@@ -303,7 +306,7 @@ export const playTracks = ({
     },
     resume: () => {
       timer.cancel()
-      jump("play")
+      jump("play", resumeAt)
     },
     stop: () => {
       timer.cancel()

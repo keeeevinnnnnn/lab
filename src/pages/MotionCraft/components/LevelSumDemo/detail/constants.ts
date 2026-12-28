@@ -41,7 +41,7 @@ export const LEVEL_WAY_OPTIONS: (CompareWay & { value: LevelWay })[] = [
     desc: "前兩關各加一次，第三拍把剩下的一次加完。",
     points: [
       { label: "看得到什麼", text: "前兩關，加上還剩幾關。" },
-      { label: "好在", text: "不管幾關都一樣快，1 秒就播完。" },
+      { label: "好在", text: "不管幾關都一樣久，2 秒就播完。" },
       { label: "代價", text: "關數多時金額一次跳到底，看不出是逐關加的。" },
     ],
   },

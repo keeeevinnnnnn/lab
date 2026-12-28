@@ -1,10 +1,12 @@
 import { defineTrackEase, TRACK_EASE, type TrackKey } from "../../../../tracks"
 import { calmClaimAllPlan } from "../../plans/common"
 import type { ClaimAllPlan, ClaimAllScene } from "../../plans/types"
+import { getLevelBeats } from "./beats"
 import { BELT_RULE, buildBelt } from "./belt"
 import { RUN_RULE, runAmount, type RunBeat } from "./run"
 import {
   CLAIM_ALL_WAIT_FROM_MS,
+  CONFIRM,
   emptyClaimAll,
   joinClaimAllScenes,
   pressClaimAll,
@@ -14,6 +16,7 @@ import {
   showClaimAll,
   startTrack,
 } from "./shared"
+import { showWon, STACK_WON_MS, WON_RULE } from "./won"
 import { map, omit, range, sum } from "lodash"
 
 const { out, inOut } = TRACK_EASE
@@ -28,31 +31,31 @@ const RISE = { y: 575, ms: 320 }
 const DARK = 0.62
 /** 減少動態時，關窗淡多久（ms） */
 const CALM_FADE_MS = 200
-/** 一關一拍：第二拍晚多久、之後每拍隔多久（ms） */
-export const BEAT = { first: 350, gap: 190 }
-/** 標籤換成 YOU HAVE WON!：最後一拍後多久、淡掉多久、多久後接上、接上多久（ms）、從多大 */
-const WON = { lag: 260, outMs: 90, inAt: 60, inMs: 120, from: 0.9 }
+/** YOU HAVE WON! 播完後多久停住，等使用者按 CONFIRM（ms） */
+const HOLD_LAG_MS = 60
 
 /** 窗升上來 */
 const RISE_EASE = defineTrackEase(0.18, 0.85, 0.25, 1)
 
-/** 最後一拍之後多久，YOU HAVE WON! 完整出現（ms） */
-export const STACK_WON_MS = WON.lag + WON.inAt + WON.inMs
+/** 一次領三關時，每一關在領到後多久加上去（ms） */
+const [, SECOND_MS, THIRD_MS] = getLevelBeats(3)
 
 /** 領到後多久看到總額：第三拍 & 多久可以按 CONFIRM：窗快到位（ms） */
-export const STACK_LAGS = { read: BEAT.first + BEAT.gap, confirm: 200 }
+export const STACK_LAGS = { read: THIRD_MS, confirm: 200 }
 
 /** 給開發看的規則：窗要拆成幾層 */
 export const STACK_SPLIT_RULE = `- 金額要跟窗的圖分開：脹一下時只有金額在動；升上來與離開時整個窗一起動`
 
 /** 給開發看的規則：開窗那一段 */
 export const STACK_RULE = `- 窗從畫面下緣升上來，全程不透明
-- 金額一關一關往上加：第 1 關跟著窗一起出現，領到後 ${BEAT.first} 加完第 2 關，再 ${BEAT.gap} 加完第 3 關
+- 金額一關一關往上加：第 1 關跟著窗一起出現，領到後 ${Math.round(SECOND_MS)} 加完第 2 關，${Math.round(THIRD_MS)} 加完第 3 關
 ${RUN_RULE}
-- YOU HAVE WON! 的位置先放等級標籤，加到哪一關，那一關就滑到正中間放大；最後一拍過 ${WON.lag} 換成 YOU HAVE WON!
+- YOU HAVE WON! 的位置先放等級標籤，加到哪一關，那一關就滑到正中間放大
 ${BELT_RULE}
-- 超過 3 關時每一拍隔多久，看「逐關加總」那張卡的時間表
+${WON_RULE}
+- 不是 3 關時每一拍隔多久，看「逐關加總」那張卡的時間表
 - 只有 1 關就一開始便是總額，不放標籤
+- 加完停住等使用者按時，CONFIRM 完全不動；按下去才縮一下
 ${STACK_SPLIT_RULE}`
 
 /** 給開發看的規則：還沒回來的時候 */
@@ -94,11 +97,7 @@ export const waitStack = (until: number): ClaimAllScene => ({
 export const raiseStack = (at: number, beats: RunBeat[]) => {
   const { x, scale, chars } = runAmount(beats)
   const settled = putDown(at, PUT_DOWN.claimed)
-  const wonAt = beats[beats.length - 1].ms + WON.lag
-  const leave: TrackKey[] = [
-    [wonAt, 1],
-    [wonAt + WON.outMs, 0],
-  ]
+  const { leave, parts } = showWon(beats[beats.length - 1].ms)
   const scene: ClaimAllScene = {
     ...settled,
     parts: {
@@ -117,17 +116,7 @@ export const raiseStack = (at: number, beats: RunBeat[]) => {
         ]),
       },
       amount: { x, scale },
-      won: {
-        opacity: [
-          [0, 0],
-          [wonAt + WON.inAt, 0],
-          [wonAt + WON.inAt + WON.inMs, 1],
-        ],
-        scale: startTrack(wonAt + WON.inAt, [
-          [0, WON.from],
-          [WON.inMs, 1, out],
-        ]),
-      },
+      ...parts,
     },
     chars,
   }
@@ -136,8 +125,8 @@ export const raiseStack = (at: number, beats: RunBeat[]) => {
 
 /** 領到 → 窗升上來，金額一關一拍加成總額，加到哪一關那一顆標籤就滑到正中間 */
 export const openStack = (at: number, shares: number[]): ClaimAllScene => {
-  const beats = shares.map((_, index) => ({
-    ms: at + (index ? BEAT.first + BEAT.gap * (index - 1) : 0),
+  const beats = getLevelBeats(shares.length).map((ms, index) => ({
+    ms: at + ms,
     value: sum(shares.slice(0, index + 1)),
   }))
   const { scene, leave } = raiseStack(at, beats)
@@ -145,6 +134,16 @@ export const openStack = (at: number, shares: number[]): ClaimAllScene => {
   if (beats.length < 2) return scene
   return { ...scene, levels: buildBelt(map(beats, "ms"), leave) }
 }
+
+/** 停在哪一刻等使用者按 CONFIRM & 按了從哪一刻接著播；沒領到就不用停 */
+export const getStackStops = ({ readAt, closeAt, endAt }: ClaimAllPlan) =>
+  readAt === undefined
+    ? { holdAt: endAt }
+    : {
+        // 要停在 CONFIRM 縮下去之前，停在同一刻會看到它自己動一下
+        holdAt: readAt + STACK_WON_MS + HOLD_LAG_MS,
+        resumeAt: closeAt - CONFIRM.downMs,
+      }
 
 /** 減少動態：只留淡入淡出，窗與壓暗在原地淡掉 */
 export const calmStack = (plan: ClaimAllPlan): ClaimAllPlan => {

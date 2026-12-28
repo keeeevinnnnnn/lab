@@ -20,7 +20,10 @@ export const buildLevelScene = (
     (stage.querySelector<HTMLElement>(".claimPhone-view")?.offsetWidth ?? 390) /
     390
 
-  play(`.levelMarks--${way}`, { opacity: frame }, (value) => value)
+  play(`.levelMarks--${way}`, frame, ({ x, opacity }) => ({
+    opacity,
+    transform: `translateX(${x * unit}px)`,
+  }))
   // 一塊牌：牌與旁邊的金額各是一長條，一次露一格
   if (way === "swap") {
     play(".levelMarks-strip", { turn }, (value) => ({

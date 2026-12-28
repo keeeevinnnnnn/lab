@@ -363,14 +363,52 @@
       transform: translateY(calc(var(--row) * -100% / 11));
     }
 
+    // YOU HAVE WON! 的外框：兩頭淡掉，字滑進來時不蓋到旁邊的圖
+    .claimPhone-wonFrame {
+      position: absolute;
+      top: u(413);
+      left: u(64);
+      width: u(240);
+      height: u(48.5);
+      mask: linear-gradient(
+        90deg,
+        transparent 2%,
+        #000 12%,
+        #000 88%,
+        transparent 98%
+      );
+    }
+
     // YOU HAVE WON!
     .claimPhone-won {
       position: absolute;
-      top: u(427);
-      left: u(101);
+      top: u(14);
+      left: u(37);
       width: u(166);
       height: u(20.5);
       background: url("../../images/text-won.webp") center / 100% 100% no-repeat;
+    }
+
+    // 只露出字的形狀，光只落在字上
+    .claimPhone-wonText {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      mask: url("../../images/text-won.webp") center / 100% 100% no-repeat;
+    }
+
+    // 掃過字的光，平常藏在左邊外面
+    .claimPhone-shine {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: u(56);
+      background: linear-gradient(
+        100deg,
+        transparent,
+        rgb(255 255 255 / 95%) 50%,
+        transparent
+      );
+      transform: translateX(-110%);
     }
 
     // 等級標籤：全部疊在正中間，由動畫排開；兩頭淡掉

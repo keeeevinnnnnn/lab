@@ -25,6 +25,7 @@ const PARTS: { part: ClaimAllPart; selector: string }[] = [
   { part: "picture", selector: ".claimPhone-picture" },
   { part: "amount", selector: ".claimPhone-glyphs" },
   { part: "won", selector: ".claimPhone-won" },
+  { part: "shine", selector: ".claimPhone-shine" },
   { part: "confirm", selector: ".claimPhone-confirmWrap" },
   { part: "total", selector: ".claimPhone-total" },
   { part: "unclaimed", selector: ".claimPhone-unclaimed" },

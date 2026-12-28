@@ -167,6 +167,7 @@ export const CLAIM_ALL_DEV_PARTS: { key: ClaimAllPart; label: string }[] = [
   { key: "picture", label: "窗的圖（金額不跟著動）" },
   { key: "amount", label: "窗裡的金額，整組" },
   { key: "won", label: "YOU HAVE WON!" },
+  { key: "shine", label: "掃過 YOU HAVE WON! 的光" },
   { key: "confirm", label: "CONFIRM" },
   { key: "topLight", label: "壓暗，只留看板與入口亮著" },
   { key: "board", label: "看板整塊" },

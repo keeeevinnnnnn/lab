@@ -1,7 +1,7 @@
 import { type PlayingTracks, playTracks } from "../../tracks"
 import type { ClaimAllPhase } from "../ClaimAllDemo/constants"
 import { RUSH_RATE } from "../ClaimAllDemo/detail/plans/shared"
-import { calmStack } from "../ClaimAllDemo/detail/plans/stack"
+import { calmStack, getStackStops } from "../ClaimAllDemo/detail/plans/stack"
 import DemoCard from "../DemoCard"
 import { buildLevelScene } from "./animations"
 import LevelPhone from "./components/LevelPhone"
@@ -20,6 +20,7 @@ import {
 import styles from "./index.module.scss"
 import { buildLevelPlan } from "./plan"
 import {
+  useDebounceEffect,
   useMemoizedFn,
   useTimeout,
   useUnmount,
@@ -37,8 +38,8 @@ const LevelSumDemo = memo(() => {
   const [phase, setPhase] = useState<ClaimAllPhase>("idle")
   /** 目前看哪一種情況 */
   const [current, setCurrent] = useState<LevelCase>("max")
-  /** 自己一步一步按下去的速度，沒有在自動播就是 null */
-  const [autoRate, setAutoRate] = useState<number | null>(null)
+  /** 這一次自動播 & 播放速度，沒有在自動播就是 null */
+  const [auto, setAuto] = useState<{ rate: number } | null>(null)
   /** 自動播時，沒加完就按 CONFIRM */
   const [isEarly, setIsEarly] = useState(false)
   /** 手機畫面 */
@@ -60,17 +61,21 @@ const LevelSumDemo = memo(() => {
     [levels],
   )
   /** 提早按時，能按之後多久按 CONFIRM（ms） */
-  const confirmLag = (plan.holdAt - (plan.confirmAt ?? 0)) * LEVEL_EARLY_AT
+  const confirmLag =
+    (getStackStops(plan).holdAt - (plan.confirmAt ?? 0)) * LEVEL_EARLY_AT
 
   useUnmount(() => motionRef.current?.stop())
   // 播完 → 畫面改由樣式維持，動畫收掉
   useUpdateLayoutEffect(() => {
     if (phase === "idle" || phase === "claimed") motionRef.current?.stop()
   }, [phase])
-  // 自動播只按領取全部，CONFIRM 留給使用者；提早按才會連 CONFIRM 一起按
-  useTimeout(
-    () => claim(autoRate ?? 1),
-    autoRate !== null && phase === "idle" ? LEVEL_CLAIM_LAG_MS : undefined,
+  // 自動播只按領取全部，CONFIRM 留給使用者；提早按才會連 CONFIRM 一起按；每按一次重播都重新數
+  useDebounceEffect(
+    () => {
+      if (auto && phase === "idle") claim(auto.rate)
+    },
+    [auto, phase],
+    { wait: LEVEL_CLAIM_LAG_MS },
   )
   useTimeout(
     () => confirm(),
@@ -84,7 +89,7 @@ const LevelSumDemo = memo(() => {
     motionRef.current?.stop()
     motionRef.current = null
     setPhase("idle")
-    setAutoRate(null)
+    setAuto(null)
     setIsEarly(false)
   })
 
@@ -101,12 +106,13 @@ const LevelSumDemo = memo(() => {
       return { ...single, ...calmStack(single) }
     }
     const playing = isCalm ? calmPlan() : plan
-    const { endAt, holdAt, confirmAt = holdAt } = playing
+    const stops = getStackStops(playing)
+    const { endAt, confirmAt = stops.holdAt } = playing
     setPhase("playing")
     motionRef.current?.stop()
     const motion = playTracks({
       endAt,
-      holdAt,
+      ...stops,
       rate,
       build: (track) => buildLevelScene(playing, stage, track),
     })
@@ -131,13 +137,13 @@ const LevelSumDemo = memo(() => {
 
   /** 自己按領取全部 → 後面也自己來 */
   const handleClaim = useMemoizedFn(() => {
-    setAutoRate(null)
+    setAuto(null)
     claim(1)
   })
 
   /** 自己按 CONFIRM */
   const handleConfirm = useMemoizedFn(() => {
-    setAutoRate(null)
+    setAuto(null)
     setIsEarly(false)
     confirm()
   })
@@ -145,19 +151,19 @@ const LevelSumDemo = memo(() => {
   /** 重播：從頭自己播一次 */
   const handleReplay = useMemoizedFn(() => {
     reset()
-    setAutoRate(1)
+    setAuto({ rate: 1 })
   })
 
   /** 慢放：從頭自己播一次，整段放慢 */
   const handleSlow = useMemoizedFn(() => {
     reset()
-    setAutoRate(LEVEL_SLOW_RATE)
+    setAuto({ rate: LEVEL_SLOW_RATE })
   })
 
   /** 提早按：從頭自己播一次，沒加完就按 CONFIRM */
   const handleEarly = useMemoizedFn(() => {
     reset()
-    setAutoRate(1)
+    setAuto({ rate: 1 })
     setIsEarly(true)
   })
 
@@ -165,7 +171,7 @@ const LevelSumDemo = memo(() => {
   const handleCaseChange = useMemoizedFn((value: LevelCase) => {
     reset()
     setCurrent(value)
-    setAutoRate(1)
+    setAuto({ rate: 1 })
   })
 
   return (

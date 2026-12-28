@@ -14,6 +14,7 @@ import type { TrackKey } from "../../../tracks"
  * picture → 窗的圖，金額不算在內
  * amount → 窗裡的金額，整組
  * won → YOU HAVE WON!
+ * shine → 掃過 YOU HAVE WON! 的光
  * confirm → CONFIRM
  * total → 看板的今日已領
  * unclaimed → 入口的待領金額
@@ -32,6 +33,7 @@ export type ClaimAllPart =
   | "picture"
   | "amount"
   | "won"
+  | "shine"
   | "confirm"
   | "total"
   | "unclaimed"

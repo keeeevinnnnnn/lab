@@ -1,3 +1,8 @@
+import {
+  getLevelBeats,
+  LEVEL_BEAT_RULE,
+  LEVEL_LIMIT_MS,
+} from "../../ClaimAllDemo/detail/plans/beats"
 import { LIFT_RULE } from "../../ClaimAllDemo/detail/plans/lift"
 import { RUN_RULE } from "../../ClaimAllDemo/detail/plans/run"
 import { CLAIM_ALL_SHARED_RULE } from "../../ClaimAllDemo/detail/plans/shared"
@@ -5,6 +10,7 @@ import {
   STACK_SPLIT_RULE,
   STACK_WAIT,
 } from "../../ClaimAllDemo/detail/plans/stack"
+import { WON_RULE } from "../../ClaimAllDemo/detail/plans/won"
 import { FLIGHT_RUSH } from "../../ClaimCoinDemo/detail/flights/dash"
 import { formatLanding } from "../../ClaimCoinDemo/landing"
 import type {
@@ -16,13 +22,7 @@ import type {
 } from "../../ComparePage/types"
 import { buildLevelScene } from "../animations"
 import { getLevelShares, LEVEL_CASES, LEVEL_REPLY_MS } from "../constants"
-import {
-  buildLevelPlan,
-  getLevelBeats,
-  groupLevels,
-  LEVEL_GAP,
-  LEVEL_LIMIT_MS,
-} from "../plan"
+import { buildLevelPlan, groupLevels } from "../plan"
 import { LEVEL_WAY_OPTIONS, LEVEL_WAY_RULES } from "./constants"
 import { formatThousand } from "@/utils/tool"
 import { sum } from "lodash"
@@ -88,19 +88,15 @@ export const getLevelDevText = (config: CompareConfig) => {
     const total = formatThousand(sum(sums.slice(0, index + 1).flat()), 0)
     return `- ${Math.round(ms)}：加上 ${label}，金額 ₱${total}`
   })
-  const { fast, slow, fade, beforeLast, last } = LEVEL_GAP
   return [
     `一次領 ${levels.length} 關，沒寫單位的數字都是毫秒，從領到算起`,
     ["每一拍", ...beats].join("\n"),
-    `YOU HAVE WON! 完整出現：${Math.round(plan.wonAt - plan.goAt)}`,
-    `每一拍隔多久
-- 3 關以內：第 2 關在 350，之後每關 190
-- 4 關以上：第 2 關在 350；第 n 關（n 從 3 起）跟前一關隔 ${fast} + ${slow} × e^(−(n − 2) ÷ ${fade})，倒數第二關多 ${beforeLast}、最後一關多 ${last}
-- 算出來超過 ${LEVEL_LIMIT_MS} 就把 350 之後的整段等比縮短
-- 只有 1 關：一開始就是總額，不放標籤`,
+    `YOU HAVE WON! 播完：${Math.round(plan.wonAt - plan.goAt)}`,
+    `每一拍隔多久\n${LEVEL_BEAT_RULE}`,
     `等級標籤\n${LEVEL_WAY_RULES[way]}
 - 位置在 YOU HAVE WON! 那裡，加完換成 YOU HAVE WON!
 - 只放有領到的關卡，照等級由小到大`,
+    `標籤換成 YOU HAVE WON!\n${WON_RULE}`,
     `金額怎麼往上加\n${RUN_RULE}\n${STACK_SPLIT_RULE}`,
     `還沒回來的時候\n${STACK_WAIT}`,
     `關窗\n${LIFT_RULE}`,

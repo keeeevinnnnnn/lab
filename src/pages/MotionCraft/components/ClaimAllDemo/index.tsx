@@ -13,10 +13,11 @@ import {
   type ClaimAllPhase,
 } from "./constants"
 import { CLAIM_ALL_WAY_PLANS } from "./detail/plans"
-import { CONFIRM, RUSH_RATE } from "./detail/plans/shared"
-import { calmStack } from "./detail/plans/stack"
+import { RUSH_RATE } from "./detail/plans/shared"
+import { calmStack, getStackStops } from "./detail/plans/stack"
 import styles from "./index.module.scss"
 import {
+  useDebounceEffect,
   useMemoizedFn,
   useTimeout,
   useUnmount,
@@ -33,8 +34,8 @@ const ClaimAllDemo = memo(() => {
   const [current, setCurrent] = useState<ClaimAllCase>("small")
   /** 要不要顯示沒領到的提示 */
   const [isFailed, setIsFailed] = useState(false)
-  /** 自己一步一步按下去的速度，沒有在自動播就是 null */
-  const [autoRate, setAutoRate] = useState<number | null>(null)
+  /** 這一次自動播 & 播放速度，沒有在自動播就是 null */
+  const [auto, setAuto] = useState<{ rate: number } | null>(null)
   /** 手機畫面 */
   const phoneRef = useRef<HTMLDivElement>(null)
   /** 正在播的這一次 */
@@ -45,10 +46,13 @@ const ClaimAllDemo = memo(() => {
   useUpdateLayoutEffect(() => {
     if (phase === "idle" || phase === "claimed") motionRef.current?.stop()
   }, [phase])
-  // 自動播只按領取全部，CONFIRM 留給使用者
-  useTimeout(
-    () => claim(autoRate ?? 1),
-    autoRate !== null && phase === "idle" ? CLAIM_ALL_LAG_MS : undefined,
+  // 自動播只按領取全部，CONFIRM 留給使用者；每按一次重播都重新數
+  useDebounceEffect(
+    () => {
+      if (auto && phase === "idle") claim(auto.rate)
+    },
+    [auto, phase],
+    { wait: CLAIM_ALL_LAG_MS },
   )
   // 領完過一陣子 → 回到可以領的樣子
   useTimeout(
@@ -70,7 +74,7 @@ const ClaimAllDemo = memo(() => {
     motionRef.current = null
     setPhase("idle")
     setIsFailed(false)
-    setAutoRate(null)
+    setAuto(null)
   })
 
   /** 領取全部：送出 → 領到就開窗，窗一到位就能按 CONFIRM；沒領到就跳提示 */
@@ -89,7 +93,7 @@ const ClaimAllDemo = memo(() => {
     motionRef.current?.stop()
     const motion = playTracks({
       endAt,
-      holdAt: ask.isClaimed ? closeAt - CONFIRM.downMs : endAt,
+      ...getStackStops(plan),
       rate,
       build: (track) => buildClaimAllScene(plan, stage, track),
     })
@@ -99,7 +103,7 @@ const ClaimAllDemo = memo(() => {
     await playTracks({ endAt: readyAt, rate, build: noop }).finished
     if (motionRef.current !== motion) return
     if (ask.isClaimed) return setPhase("ready")
-    setAutoRate(null)
+    setAuto(null)
     setIsFailed(true)
     setPhase("idle")
   })
@@ -108,7 +112,7 @@ const ClaimAllDemo = memo(() => {
   const handleConfirm = useMemoizedFn(async () => {
     const motion = motionRef.current
     if (!motion || phase !== "ready") return
-    setAutoRate(null)
+    setAuto(null)
     setPhase("closing")
     motion.hurry(RUSH_RATE)
     await motion.held
@@ -120,34 +124,34 @@ const ClaimAllDemo = memo(() => {
 
   /** 自己按領取全部 → 後面也自己來 */
   const handleClaim = useMemoizedFn(() => {
-    setAutoRate(null)
+    setAuto(null)
     claim(1)
   })
 
   /** 重播：從頭自己播一次 */
   const handleReplay = useMemoizedFn(() => {
     reset()
-    setAutoRate(1)
+    setAuto({ rate: 1 })
   })
 
   /** 慢放：從頭自己播一次，整段放慢 */
   const handleSlow = useMemoizedFn(() => {
     reset()
-    setAutoRate(CLAIM_ALL_SLOW_RATE)
+    setAuto({ rate: CLAIM_ALL_SLOW_RATE })
   })
 
   /** 換一種情況 → 從頭自己播一次 */
   const handleCaseChange = useMemoizedFn((value: ClaimAllCase) => {
     reset()
     setCurrent(value)
-    setAutoRate(1)
+    setAuto({ rate: 1 })
   })
 
   return (
     <DemoCard
       className={styles.claimAllDemo}
       title="一鍵領取"
-      desc="按領取全部，後端說領到了才開窗。等級標籤一關一關滑到正中間，金額跟著一路往上跑，加完寫出 YOU HAVE WON!。窗會一直停著，按下 CONFIRM 才往上離開，看板往上頂一下、今日已領亮起來跑到新的數，任務卡全部變成已領。沒領到就不開窗，只跳提示。"
+      desc="按領取全部，後端說領到了才開窗。等級標籤一關一關滑到正中間，金額跟著一路往上跑，加完標籤滑走、換 YOU HAVE WON! 滑進來，再掃過一道光。窗會一直停著，按下 CONFIRM 才往上離開，看板往上頂一下、今日已領亮起來跑到新的數，任務卡全部變成已領。沒領到就不開窗，只跳提示。"
       note={note}
       onReplay={handleReplay}
       controls={[

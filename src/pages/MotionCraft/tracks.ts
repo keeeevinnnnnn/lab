@@ -243,6 +243,7 @@ const createClock = (duration: number) =>
  * held → 播到 holdAt 停住了回 true，中途停掉或提早接著播回 false
  * finished → 播完回 true，中途停掉回 false
  * now → 播到第幾毫秒
+ * hurry → holdAt 之前剩下的用幾倍速走完
  * resume → 從 holdAt 接著播，還沒到也直接跳過去
  * stop → 停掉，回到沒播過的樣子
  */
@@ -269,6 +270,7 @@ export const playTracks = ({
   /** 全部跳到停住的那一刻 */
   const jump = (way: "pause" | "play") =>
     running.forEach((animation) => {
+      animation.playbackRate = rate
       animation.currentTime = holdAt
       animation[way]()
     })
@@ -285,6 +287,12 @@ export const playTracks = ({
       () => false,
     ),
     now: () => Number(clock.currentTime),
+    hurry: (times: number) => {
+      if (timer.playState !== "running") return
+      ;[...running, timer].forEach((animation) => {
+        animation.playbackRate = rate * times
+      })
+    },
     resume: () => {
       timer.cancel()
       jump("play")

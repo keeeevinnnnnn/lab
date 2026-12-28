@@ -6,6 +6,7 @@ import {
   CLAIM_ALL_REFRESH_MS,
   CLAIM_ALL_ROLL_MS,
   countClaimAll,
+  punchClaimAll,
   rollClaimAll,
 } from "./common"
 import type { ClaimAllPlan } from "./types"
@@ -27,8 +28,6 @@ const WON = { lag: 150, ms: 450 }
 const CONFIRM = { lag: 100, ms: 300 }
 /** 關窗要多久（ms） */
 const CLOSE_MS = 200
-/** 看板金額脹一下要多久（ms） */
-const PUNCH_MS = 400
 
 /** 金額從 0 往上加，前面快後面慢 */
 const countUp = (amount: number, at: number) =>
@@ -118,12 +117,7 @@ export const buildNowPlan = ({
       },
       total: {
         row: rollClaimAll(closeAt),
-        scale: [
-          [closeAt, 1],
-          [closeAt + PUNCH_MS * 0.4, 1.22, out],
-          [closeAt + PUNCH_MS * 0.75, 0.98, out],
-          [closeAt + PUNCH_MS, 1, out],
-        ],
+        scale: punchClaimAll(closeAt),
       },
       unclaimed: { row: rollClaimAll(refreshAt) },
     },

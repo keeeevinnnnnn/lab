@@ -17,17 +17,17 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
   {
     value: "stack",
     label: "逐關加總",
-    desc: "窗從下面升上來，金額一關一關往上加；按 CONFIRM，窗往上走。",
+    desc: "金額一關一關往上加；按 CONFIRM，窗往上走，看板自己滾上去。",
     points: [
       {
         label: "等的時候",
         text: "按鈕變淡；超過 0.35 秒，任務卡由下往上輪流抬。",
       },
-      { label: "好在", text: "加到哪一關就亮哪一顆標籤，總額怎麼來的很清楚。" },
       {
-        label: "代價",
-        text: "新的做法裡最晚看到總額；數字要拆層，超過 3 關還要另外出圖。",
+        label: "好在",
+        text: "加到哪一關，那一關就滑到正中間，總額怎麼來的很清楚。",
       },
+      { label: "代價", text: "新的做法裡最晚看到總額；數字要拆層。" },
     ],
   },
   {

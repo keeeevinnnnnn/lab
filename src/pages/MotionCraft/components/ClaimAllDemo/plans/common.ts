@@ -15,6 +15,8 @@ export const CLAIM_ALL_PRESS_LAG_MS = 500
 export const CLAIM_ALL_REFRESH_MS = 300
 /** 看板與入口的金額跑一次要多久（ms） */
 export const CLAIM_ALL_ROLL_MS = 600
+/** 看板金額脹一下要多久（ms） */
+const PUNCH_MS = 400
 /** 沒領到的提示淡入多久、出現後多久算播完（ms） */
 const TOAST = { ms: 200, stayMs: 1000 }
 
@@ -29,6 +31,14 @@ export const rollClaimAll = (
     index,
     TRACK_EASE.step,
   ]),
+]
+
+/** 看板的金額往上加時脹一下 */
+export const punchClaimAll = (at: number): TrackKey[] => [
+  [at, 1],
+  [at + PUNCH_MS * 0.4, 1.22, TRACK_EASE.out],
+  [at + PUNCH_MS * 0.75, 0.98, TRACK_EASE.out],
+  [at + PUNCH_MS, 1, TRACK_EASE.out],
 ]
 
 /** 窗裡的金額換了幾次數字：每一次各個字停在哪、還沒用到的位數收起來，₱ 跟著靠過去；最後一次是完整的金額 */

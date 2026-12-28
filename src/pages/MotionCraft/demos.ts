@@ -11,6 +11,7 @@ import FocusFrameDemo from "./components/FocusFrameDemo"
 import GameListDemo from "./components/GameListDemo"
 import HoldDemo from "./components/HoldDemo"
 import LevelEnterDemo from "./components/LevelEnterDemo"
+import LevelSumDemo from "./components/LevelSumDemo"
 import MissionListDemo from "./components/MissionListDemo"
 import NoticeStackDemo from "./components/NoticeStackDemo"
 import PanelDemo from "./components/PanelDemo"
@@ -73,6 +74,7 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
   { name: "gameList", title: "遊戲列表與徽章", category: "list", Component: GameListDemo },
   { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },
+  { name: "levelSum", title: "逐關加總", category: "flow", Component: LevelSumDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */

@@ -1,0 +1,137 @@
+// 照手機寬 390 畫，一格多大由外層的 --claim-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--claim-unit, 1px) * #{$size});
+}
+
+// 不是等級標籤圖的牌子：小號碼、剩下幾關
+@mixin plate {
+  display: grid;
+  place-items: center;
+  font-family: "Inter Variable", sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #fff3c4;
+  background: linear-gradient(180deg, #ff2a24 0%, #c1040a 100%);
+  border: u(1) solid #ffd36b;
+}
+
+.levelMarks {
+  // YOU HAVE WON! 的位置，左右中線跟窗對齊
+  position: absolute;
+  top: u(424);
+  left: u(86);
+  width: u(196);
+  height: u(27);
+
+  :global {
+    .levelMarks {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+
+    .levelMarks-tag {
+      flex: none;
+      width: u(47);
+      height: u(20.3);
+      background: var(--level-image) center / 100% 100% no-repeat;
+    }
+
+    // 傳送帶：全部疊在正中間，由動畫排開；兩頭淡掉
+    .levelMarks--belt {
+      mask: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 16%,
+        #000 84%,
+        transparent 100%
+      );
+
+      .levelMarks-tag {
+        position: absolute;
+        top: calc(50% - #{u(10.15)});
+        left: calc(50% - #{u(23.5)});
+      }
+    }
+
+    // 一塊牌
+    .levelMarks--swap {
+      gap: u(8);
+      justify-content: flex-start;
+
+      .levelMarks-tag {
+        display: block;
+        width: u(58);
+        height: u(25);
+      }
+    }
+
+    .levelMarks-tagFrame,
+    .levelMarks-addFrame {
+      flex: none;
+      height: u(25);
+      overflow: hidden;
+    }
+
+    .levelMarks-tagFrame {
+      margin-left: u(28);
+    }
+
+    .levelMarks-strip {
+      display: block;
+    }
+
+    .levelMarks-add {
+      display: block;
+      height: u(25);
+      font-family: "Inter Variable", sans-serif;
+      font-size: u(15);
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: u(25);
+      color: #ffe37a;
+      white-space: nowrap;
+    }
+
+    // 全部排開
+    .levelMarks--grid {
+      flex-direction: column;
+      gap: u(2);
+    }
+
+    .levelMarks-row {
+      display: flex;
+      gap: u(2);
+    }
+
+    .levelMarks-number {
+      @include plate;
+
+      width: u(17);
+      height: u(12.5);
+      font-size: u(8.5);
+      border-radius: u(3.5);
+    }
+
+    // 最多加三次
+    .levelMarks--rest {
+      gap: u(6);
+    }
+
+    .levelMarks-more {
+      @include plate;
+
+      width: u(44);
+      height: u(19);
+      font-size: u(12);
+      border-radius: u(6);
+    }
+  }
+}

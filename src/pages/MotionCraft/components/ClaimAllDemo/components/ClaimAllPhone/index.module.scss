@@ -356,18 +356,26 @@
       background: url("../../images/text-won.webp") center / 100% 100% no-repeat;
     }
 
-    // 等級標籤
+    // 等級標籤：全部疊在正中間，由動畫排開；兩頭淡掉
     .claimPhone-levels {
       position: absolute;
-      top: u(427);
-      left: 0;
-      display: flex;
-      gap: u(6);
-      justify-content: center;
-      width: 100%;
+      top: u(424);
+      left: u(86);
+      width: u(196);
+      height: u(27);
+      mask: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 16%,
+        #000 84%,
+        transparent 100%
+      );
     }
 
     .claimPhone-level {
+      position: absolute;
+      top: calc(50% - #{u(10)});
+      left: calc(50% - #{u(23.5)});
       width: u(47);
       height: u(20);
       opacity: 0;

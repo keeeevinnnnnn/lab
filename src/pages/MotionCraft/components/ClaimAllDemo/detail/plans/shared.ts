@@ -37,7 +37,7 @@ const CLOSE_LAG_MS = 1400
 /** 按下 CONFIRM 後多久算全部播完（ms） */
 const END_LAG_MS = 1000
 /** CONFIRM 按下去：縮到多小、按下多久、放開多久（ms） */
-const CONFIRM = { scale: 0.94, downMs: 80, upMs: 100 }
+export const CONFIRM = { scale: 0.94, downMs: 80, upMs: 100 }
 /** 沒領到：左右晃的位移（px）、多久（ms） */
 const SHAKE = { x: [0, -5, 4, -3, 2.5, -1.2, 0], ms: 360 }
 /** 提示從下面多遠浮上來（px）、多久（ms） */
@@ -47,7 +47,7 @@ const PUNCH = { scale: 1.3, width: 186, ms: 320 }
 /** 兩層壓暗分幾段交接 */
 const DARK_STEPS = 4
 /** 提早按 CONFIRM 時，開窗剩下的部分用幾倍速走完 */
-const RUSH_RATE = 12
+export const RUSH_RATE = 12
 
 /** 每一種新做法都一樣的規則，給開發看 */
 export const CLAIM_ALL_SHARED_RULE = `- 按下領取全部：按鈕縮到 ${PRESS.scale}、變淡到 ${PRESS.opacity}，維持到結果回來；結果再快也要等到 ${PRESS.dimMs}
@@ -268,11 +268,20 @@ type ClaimAllWayOptions = {
   fail: (at: number, shares: number[]) => ClaimAllScene
   /** 領到後多久看到總額、多久可以按 CONFIRM；按下 CONFIRM 後多久錢進看板、多久可以開下一個窗（ms） */
   lags: { read: number; confirm: number; credit: number; next: number }
+  /** 領到後多久當作按下 CONFIRM（ms） */
+  closeLag?: number
 }
 
 /** 等 → 開窗 → 關窗，或沒領到，接成一種做法的完整時間表 */
 export const defineClaimAllWay =
-  ({ wait, open, close, fail, lags }: ClaimAllWayOptions) =>
+  ({
+    wait,
+    open,
+    close,
+    fail,
+    lags,
+    closeLag = CLOSE_LAG_MS,
+  }: ClaimAllWayOptions) =>
   ({ replyMs, shares, isClaimed }: ClaimAllAsk): ClaimAllPlan => {
     const goAt = Math.max(replyMs, PRESS.dimMs)
     const waiting = cutWaiting(wait(goAt, shares), goAt)
@@ -286,7 +295,7 @@ export const defineClaimAllWay =
       })
       return { ...scene, ...buildFailedPlan(goAt, scene.parts) }
     }
-    const closeAt = goAt + CLOSE_LAG_MS
+    const closeAt = goAt + closeLag
     return {
       ...joinClaimAllScenes(
         waiting,

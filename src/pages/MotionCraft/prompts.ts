@@ -1,4 +1,5 @@
 import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
+import { LEVEL_SUM_PROMPT } from "./components/LevelSumDemo/prompts"
 
 /** 沒有分版本的卡片用這個當版本名 */
 export const MOTION_CRAFT_PROMPT_DEFAULT = "default"
@@ -387,6 +388,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 窗縮小關掉，看板的今日已領同時往上加，數字脹一下
 - 待領金額跑回 0，按鈕換成已領取，任務卡全部變成已領`,
   },
+  levelSum: { default: LEVEL_SUM_PROMPT },
 }
 
 /**

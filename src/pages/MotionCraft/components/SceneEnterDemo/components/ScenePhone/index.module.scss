@@ -74,7 +74,7 @@ $levels: (
 
         // 停在跑完的那一格
         .scenePhone-strip {
-          transform: translateY(calc(-100% + #{u(26)}));
+          transform: translateY(calc(-100% + 1lh));
         }
       }
     }
@@ -250,13 +250,16 @@ $levels: (
       background-clip: text;
     }
 
-    // 今日金額
+    // 今日金額：一次露一格
     .scenePhone-today {
       position: absolute;
       top: u(81);
       right: u(25);
+      height: u(19);
       font-size: u(16);
       line-height: u(19);
+      text-align: right;
+      clip-path: inset(0);
       transform-origin: 100% 50%;
     }
 
@@ -293,7 +296,7 @@ $levels: (
     }
 
     .scenePhone-row {
-      height: u(26);
+      height: 1lh;
     }
 
     // 一鍵領取的位置

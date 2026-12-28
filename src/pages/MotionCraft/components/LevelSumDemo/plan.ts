@@ -6,20 +6,16 @@ import {
   CLAIM_ALL_EASE,
   CONFIRM,
   defineClaimAllWay,
-  emptyClaimAll,
-  joinClaimAllScenes,
   showClaimAll,
 } from "../ClaimAllDemo/detail/plans/shared"
 import {
   BEAT,
   failStack,
   raiseStack,
-  STACK_DARK,
   STACK_LAGS,
   STACK_WON_MS,
   waitStack,
 } from "../ClaimAllDemo/detail/plans/stack"
-import { calmClaimAllPlan } from "../ClaimAllDemo/plans/common"
 import type { ClaimAllPlan } from "../ClaimAllDemo/plans/types"
 import type { LevelWay } from "./constants"
 import { range, sum } from "lodash"
@@ -42,8 +38,6 @@ export const LEVEL_GAP = {
 const REST_BEATS = 3
 /** YOU HAVE WON! 出現後多久當作按下 CONFIRM（ms） */
 const CONFIRM_LAG_MS = 420
-/** 減少動態時，關窗淡多久（ms） */
-const CALM_FADE_MS = 200
 
 /** 標籤輪到時從多大蓋下來、多久（ms）、還沒輪到時多淡 */
 export const LEVEL_STAMP = { from: 1.45, ms: 160, dim: 0.32 }
@@ -131,26 +125,6 @@ const buildMarks = (
       ]
     }),
   }
-}
-
-/** 減少動態：只留淡入淡出，窗與壓暗在原地淡掉 */
-export const calmLevelPlan = (plan: LevelPlan): LevelPlan => {
-  const { closeAt } = plan
-  /** 關窗時從多亮淡掉 */
-  const fadeFrom = (value: number): TrackKey[] => [
-    [closeAt, value],
-    [closeAt + CALM_FADE_MS, 0],
-  ]
-  const calm = calmClaimAllPlan(plan)
-  const { parts } = joinClaimAllScenes(calm, {
-    parts: {
-      window: { opacity: fadeFrom(1) },
-      mask: { opacity: fadeFrom(STACK_DARK) },
-    },
-  })
-  // 窗還蓋著的時候就換成新的，淡掉後看到的已經是加好的
-  const total = { row: emptyClaimAll(closeAt) }
-  return { ...plan, ...calm, parts: { ...parts, total } }
 }
 
 /** 某一種標籤做法的完整時間表：等 → 開窗一關一關加 → 按 CONFIRM 關窗入帳 */

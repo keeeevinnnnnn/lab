@@ -15,7 +15,7 @@ import {
   CLAIM_WAY_OPTIONS,
 } from "./constants"
 import { readClaimFaces } from "./faces"
-import { FLIGHT_DASH } from "./flights/dash"
+import { FLIGHT_RUSH } from "./flights/dash"
 import { buildClaimPlan, CLAIM_WAY_WAITS, type ClaimPlan } from "./plans"
 import type { ClaimAsk, ClaimKey } from "./tracks"
 import { sortBy } from "lodash"
@@ -106,7 +106,7 @@ export const getClaimDevText = (config: CompareConfig) => {
         ]
       : []),
     ...(plan.hit
-      ? [`飛進看板的規則\n${FLIGHT_DASH.rule}`, ...formatLanding(plan.hit)]
+      ? [`飛進看板的規則\n${FLIGHT_RUSH.rule}`, ...formatLanding(plan.hit)]
       : []),
     `結果還沒回來（不管多久都照這個走）\n${CLAIM_WAY_WAITS[way]}`,
     CLAIM_DEV_RULES,

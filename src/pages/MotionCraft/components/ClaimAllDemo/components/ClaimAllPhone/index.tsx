@@ -119,6 +119,7 @@ const ClaimAllPhone = memo(
               {/* 看板：今日已領 */}
               <div className="claimPhone-board">
                 <span className="claimPhone-figure" />
+                <i className="claimPhone-glow" />
                 <span className="claimPhone-total">
                   <Strip from={0} to={amount} />
                 </span>

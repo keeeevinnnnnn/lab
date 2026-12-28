@@ -50,7 +50,7 @@ import {
  * carry → 數字搬家
  * pop → 吐出吞進
  * light → 燈光帶路
- * now → 現在這版
+ * now → 從 0 跑上去
  **/
 export type ClaimAllWay = "stack" | "carry" | "pop" | "light" | "now"
 

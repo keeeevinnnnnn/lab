@@ -266,8 +266,14 @@ type ClaimAllWayOptions = {
   close: (at: number, shares: number[]) => ClaimAllScene
   /** 沒領到 → 回到原樣 */
   fail: (at: number, shares: number[]) => ClaimAllScene
-  /** 領到後多久看到總額、多久可以按 CONFIRM；按下 CONFIRM 後多久錢進看板、多久可以開下一個窗（ms） */
-  lags: { read: number; confirm: number; credit: number; next: number }
+  /** 領到後多久看到總額、多久可以按 CONFIRM；按下 CONFIRM 後多久錢進看板、多久可以開下一個窗、多久全部播完（ms） */
+  lags: {
+    read: number
+    confirm: number
+    credit: number
+    next: number
+    end?: number
+  }
   /** 領到後多久當作按下 CONFIRM（ms） */
   closeLag?: number
 }
@@ -308,6 +314,6 @@ export const defineClaimAllWay =
       closeAt,
       creditAt: closeAt + lags.credit,
       nextAt: closeAt + lags.next,
-      endAt: closeAt + END_LAG_MS,
+      endAt: closeAt + (lags.end ?? END_LAG_MS),
     }
   }

@@ -1,5 +1,5 @@
 import { FLIGHT_LAND_MS, type FlightHit } from "../../landing"
-import { FLIGHT_DASH } from "../flights/dash"
+import { FLIGHT_RUSH } from "../flights/dash"
 import {
   CLAIM_EASE,
   type ClaimAsk,
@@ -260,12 +260,12 @@ type ClaimLeave = {
   hit?: FlightHit
 }
 
-/** 每一種過渡接哪一種飛法：空中分開接蓄力直衝，其他的接原本的飛法 */
+/** 每一種過渡接哪一種飛法：空中分開接直衝，其他的接原本的飛法 */
 const getLeave = (way: ClaimWay): ClaimLeave =>
   way === "split"
     ? {
-        buildFlight: FLIGHT_DASH.build({ amount: TARGET }),
-        hit: FLIGHT_DASH.hit,
+        buildFlight: FLIGHT_RUSH.build({ amount: TARGET }),
+        hit: FLIGHT_RUSH.hit,
       }
     : { buildFlight: buildOverFlight(TARGET) }
 

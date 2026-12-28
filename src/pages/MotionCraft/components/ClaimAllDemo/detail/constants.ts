@@ -17,7 +17,7 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
   {
     value: "stack",
     label: "逐關加總",
-    desc: "金額一關一關往上加；按 CONFIRM，窗往上走，看板自己滾上去。",
+    desc: "金額一關一關往上加；按 CONFIRM，窗往上走，錢直接進看板。",
     points: [
       {
         label: "等的時候",
@@ -29,6 +29,7 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
       },
       { label: "代價", text: "新的做法裡最晚看到總額；數字要拆層。" },
     ],
+    isSuggested: true,
   },
   {
     value: "carry",
@@ -45,7 +46,6 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
         text: "最費工：窗要拆成圖與數字兩層，還要量入口與看板的位置。",
       },
     ],
-    isSuggested: true,
   },
   {
     value: "pop",
@@ -78,7 +78,7 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
   },
   {
     value: "now",
-    label: "現在這版",
+    label: "從 0 跑上去",
     desc: "領到才開窗，金額從 0 跑上去，寫完字 CONFIRM 才出現。",
     points: [
       { label: "等的時候", text: "畫面完全沒有變化。" },
@@ -171,6 +171,8 @@ export const CLAIM_ALL_DEV_PARTS: { key: ClaimAllPart; label: string }[] = [
   { key: "topLight", label: "壓暗，只留看板與入口亮著" },
   { key: "board", label: "看板整塊" },
   { key: "total", label: "看板的今日已領" },
+  { key: "glow", label: "看板的今日已領後面的光" },
+  { key: "figure", label: "看板上的角色，沒有角色就不做" },
   { key: "toast", label: "沒領到的提示" },
 ]
 
@@ -197,6 +199,7 @@ export const CLAIM_ALL_LAYOUT_RULE = `- 別的寬度：位置、大小與位移�
 - 看板的今日已領：字 ${total.size}，右緣在 ${total.right}、上下中線在 ${total.y}；入口的待領金額：字 ${unclaimed.size}，右緣在 ${unclaimed.right}、上下中線在 ${unclaimed.y}
 - 由下往上疊：整頁 → 壓暗 → 窗的圖（YOU HAVE WON! 與 CONFIRM 都在這一層）→ 窗裡的金額 → 提示
 - 壓暗是黑色。只留入口亮著時，亮的那一塊是圓角矩形：左 13、上 157、364 × 166、圓角 20；只留看板與入口時從畫面頂端亮到 323
-- 放大縮小都以自己的正中間為準，只有看板的今日已領是右邊不動、往左長
+- 放大縮小都以自己的正中間為準，除了看板的今日已領是右邊不動、往左長，看板上的角色是底邊不動
+- 看板的今日已領後面的光：104 × 64 的橢圓，正中間在 (310, 98)，淡黃往外淡到透明，疊在字的下面
 - 沒領到的提示用專案原本的提示元件，長相與停多久照它的；這裡停 ${CLAIM_ALL_TOAST_MS / 1000} 秒
 - 系統設定減少動態時，位移與縮放都拿掉，只留淡入淡出；金額直接是總額，看板與入口直接換成新的`

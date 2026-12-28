@@ -1,6 +1,7 @@
 import { type PlayingTracks, playTracks } from "../../tracks"
 import type { ClaimAllPhase } from "../ClaimAllDemo/constants"
 import { RUSH_RATE } from "../ClaimAllDemo/detail/plans/shared"
+import { calmStack } from "../ClaimAllDemo/detail/plans/stack"
 import DemoCard from "../DemoCard"
 import { buildLevelScene } from "./animations"
 import LevelPhone from "./components/LevelPhone"
@@ -17,7 +18,7 @@ import {
   type LevelWay,
 } from "./constants"
 import styles from "./index.module.scss"
-import { buildLevelPlan, calmLevelPlan } from "./plan"
+import { buildLevelPlan } from "./plan"
 import {
   useMemoizedFn,
   useTimeout,
@@ -96,7 +97,8 @@ const LevelSumDemo = memo(() => {
     const calmPlan = () => {
       const shares = [sum(getLevelShares(levels))]
       const ask = { replyMs: LEVEL_REPLY_MS, shares, isClaimed: true }
-      return calmLevelPlan(buildLevelPlan("belt", ask))
+      const single = buildLevelPlan("belt", ask)
+      return { ...single, ...calmStack(single) }
     }
     const playing = isCalm ? calmPlan() : plan
     const { endAt, holdAt, confirmAt = holdAt } = playing

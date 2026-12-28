@@ -6,7 +6,7 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
   {
     value: "split",
     label: "空中分開",
-    desc: "往上拋，在最高點分開：空殼掉回原位變成已領，金幣往下一沉，直直衝進看板。",
+    desc: "往上拋，在最高點分開：空殼掉回原位變成已領，金幣直直往上衝進看板。",
     points: [
       { label: "沒領到時", text: "不分開，整顆掉回原位，打開變回按鈕。" },
       { label: "好在", text: "按鈕留在原位、金幣飛走，兩件事各自交代清楚。" },

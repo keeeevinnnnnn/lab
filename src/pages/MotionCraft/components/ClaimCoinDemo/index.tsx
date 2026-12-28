@@ -138,7 +138,7 @@ const ClaimCoinDemo = memo(() => {
     <DemoCard
       className={styles.claimCoinDemo}
       title="領取鈕變金幣"
-      desc="按下領取，按鈕收成一顆圓往上拋，在最高點分開：空殼掉回原位變成已領，金幣往下一沉，直直衝進看板的金額。按鈕是一張字烤在裡面的圖也做得到，不用請設計拆圖層。"
+      desc="按下領取，按鈕收成一顆圓往上拋，在最高點分開：空殼掉回原位變成已領，金幣直直往上衝進看板的金額。按鈕是一張字烤在裡面的圖也做得到，不用請設計拆圖層。"
       note={note}
       onReplay={handleReplay}
       controls={[

@@ -33,6 +33,12 @@ export const SCENE_BTN_TEXT: Record<SceneMissionStatus, string> = {
 /** 進頁面前今天已經領了多少 */
 export const SCENE_CLAIMED_BEFORE = 128
 
+/** 卡片上可以換：進頁面前今天領過了沒 */
+export const SCENE_BEFORE_OPTIONS = [
+  { value: SCENE_CLAIMED_BEFORE, label: "今天領過" },
+  { value: 0, label: "還沒領" },
+]
+
 /** 離任務重置還有多久（ms） */
 export const SCENE_RESET_MS = (8 * 3600 + 24 * 60 + 16) * 1000
 

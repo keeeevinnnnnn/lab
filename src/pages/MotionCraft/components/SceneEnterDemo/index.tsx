@@ -3,6 +3,7 @@ import { playSceneClaim } from "./animations"
 import ScenePhone from "./components/ScenePhone"
 import {
   getSceneCoinShare,
+  SCENE_BEFORE_OPTIONS,
   SCENE_CLAIMED_BEFORE,
   SCENE_COINS_ALL,
   SCENE_COINS_ONE,
@@ -27,6 +28,8 @@ const SceneEnterDemo = memo(() => {
   const [claimed, setClaimed] = useState<number[]>([])
   /** 領了、錢還沒飛走的金額 */
   const [leaving, setLeaving] = useState(0)
+  /** 進頁面前今天已經領了多少，還沒領過是 0 */
+  const [before, setBefore] = useState(SCENE_CLAIMED_BEFORE)
   /** 今天已經入帳多少 */
   const [today, setToday] = useState(SCENE_CLAIMED_BEFORE)
   /** 最近一次領取多了多少 */
@@ -55,12 +58,13 @@ const SceneEnterDemo = memo(() => {
   useUnmount(() => stopClaimsRef.current.forEach((stop) => stop()))
 
   /** 從頭播一次：還在飛的先收掉，領過的還原 */
-  const replay = useMemoizedFn((rate: number) => {
+  const replay = useMemoizedFn((rate: number, claimedBefore = before) => {
     stopClaimsRef.current.forEach((stop) => stop())
     stopClaimsRef.current = []
     setClaimed([])
     setLeaving(0)
-    setToday(SCENE_CLAIMED_BEFORE)
+    setBefore(claimedBefore)
+    setToday(claimedBefore)
     setPercent(0)
     setIsLoading(true)
     setPlay((prev) => ({ key: prev.key + 1, rate }))
@@ -101,10 +105,17 @@ const SceneEnterDemo = memo(() => {
     <DemoCard
       className={styles.sceneEnterDemo}
       title="載入接整頁進場"
-      desc="活動頁從載入畫面到整頁就位的進場。區塊由上往下排的活動頁都能用，最先攤平哪一塊由頁面指定。載入畫面的長相不變；換主題圖時，圖、底色、邊框色跟著換，順序與時間都不變。展示區可以往下捲、可以按領取，看不清先後就按慢放。"
+      desc="活動頁從載入畫面到整頁就位的進場。區塊由上往下排的活動頁都能用，最先攤平哪一塊由頁面指定。載入畫面的長相不變；換主題圖時，圖、底色、邊框色跟著換，順序與時間都不變。今天領過的話，看板的金額也從 0 滾上來。展示區可以往下捲、可以按領取，看不清先後就按慢放。"
       note="整頁像摺好的紙，從進度條往上下攤開，能領的錢最先攤平，兩頭再輕輕彈一下"
       onReplay={handleReplay}
-      controls={[{ label: "慢放", onClick: handleSlow }]}
+      controls={[
+        { label: "慢放", onClick: handleSlow },
+        ...SCENE_BEFORE_OPTIONS.map(({ value, label }) => ({
+          label,
+          isActive: value === before,
+          onClick: () => replay(1, value),
+        })),
+      ]}
     >
       <DemoCard.Col>
         <ScenePhone

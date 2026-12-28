@@ -47,10 +47,10 @@ export const getTossMs = (up: number, down: number, weight: number) => ({
 type FlightSizeOptions = {
   /** 起飛前的大小 */
   size: number
-  /** 沉到底的時刻（ms） */
+  /** 衝出去的時刻，有下沉的是沉到底那一刻（ms） */
   dipAt: number
-  /** 沉到底時寬、高各乘多少 */
-  squash: [wide: number, tall: number]
+  /** 沉到底時寬、高各乘多少，不下沉就不給 */
+  squash?: [wide: number, tall: number]
   /** 衝出去時寬、高各乘多少 */
   stretch: [wide: number, tall: number]
   /** 開始變小的時刻（ms） */
@@ -61,15 +61,17 @@ type FlightSizeOptions = {
   landSize: number
 }
 
-/** 金幣的寬與高：沉下去壓扁 → 衝出去拉長 → 回正 → 變小 → 碰到後縮進去 */
+/** 金幣的寬與高：有下沉的先壓扁 → 衝出去拉長 → 回正 → 變小 → 碰到後縮進去 */
 export const buildFlightSize = (
   { scaleX, scaleY }: ClaimMove,
   options: FlightSizeOptions,
 ): Pick<ClaimFlight, "scaleX" | "scaleY"> => {
   const { size, dipAt, squash, stretch, shrinkAt, landAt, landSize } = options
+  const squashed = (side: 0 | 1): TrackKey[] =>
+    squash ? [[dipAt, size * squash[side], TRACK_EASE.sine]] : []
   const build = (keys: TrackKey[], side: 0 | 1): TrackKey[] => [
     ...keys,
-    [dipAt, size * squash[side], TRACK_EASE.sine],
+    ...squashed(side),
     [dipAt + STRETCH_MS, size * stretch[side], TRACK_EASE.quadOut],
     [shrinkAt, size, TRACK_EASE.inOut],
     [landAt, landSize, TRACK_EASE.quadOut],

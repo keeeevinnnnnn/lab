@@ -3,6 +3,8 @@ import type { TrackKey } from "../../../tracks"
 /**
  * 畫面上會動的東西：
  * board → 看板，整塊
+ * figure → 看板上的角色
+ * glow → 看板金額後面的光
  * panel → 入口，整塊
  * button → 領取全部的按鈕
  * mask → 窗後面的壓暗
@@ -19,6 +21,8 @@ import type { TrackKey } from "../../../tracks"
  **/
 export type ClaimAllPart =
   | "board"
+  | "figure"
+  | "glow"
   | "panel"
   | "button"
   | "mask"

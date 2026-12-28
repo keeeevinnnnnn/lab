@@ -1,9 +1,12 @@
 import { defineTrackEase, TRACK_EASE, type TrackKey } from "../../../../tracks"
-import type { ClaimAllScene } from "../../plans/types"
+import { calmClaimAllPlan } from "../../plans/common"
+import type { ClaimAllPlan, ClaimAllScene } from "../../plans/types"
 import { BELT_RULE, buildBelt } from "./belt"
 import { RUN_RULE, runAmount, type RunBeat } from "./run"
 import {
   CLAIM_ALL_WAIT_FROM_MS,
+  emptyClaimAll,
+  joinClaimAllScenes,
   pressClaimAll,
   releaseClaimAll,
   repeatTrack,
@@ -11,7 +14,7 @@ import {
   showClaimAll,
   startTrack,
 } from "./shared"
-import { map, range, sum } from "lodash"
+import { map, omit, range, sum } from "lodash"
 
 const { out, inOut } = TRACK_EASE
 
@@ -22,7 +25,9 @@ const PUT_DOWN = { claimed: 180, failed: 120 }
 /** 窗從下面多遠升上來（px）、多久（ms） */
 const RISE = { y: 575, ms: 320 }
 /** 窗後面壓多暗 */
-export const STACK_DARK = 0.62
+const DARK = 0.62
+/** 減少動態時，關窗淡多久（ms） */
+const CALM_FADE_MS = 200
 /** 一關一拍：第二拍晚多久、之後每拍隔多久（ms） */
 export const BEAT = { first: 350, gap: 190 }
 /** 標籤換成 YOU HAVE WON!：最後一拍後多久、淡掉多久、多久後接上、接上多久（ms）、從多大 */
@@ -101,7 +106,7 @@ export const raiseStack = (at: number, beats: RunBeat[]) => {
       mask: {
         opacity: [
           [at, 0],
-          [at + 170, STACK_DARK],
+          [at + 170, DARK],
         ],
       },
       window: {
@@ -136,7 +141,33 @@ export const openStack = (at: number, shares: number[]): ClaimAllScene => {
     value: sum(shares.slice(0, index + 1)),
   }))
   const { scene, leave } = raiseStack(at, beats)
+  // 只有一筆就沒有東西要加，不放標籤
+  if (beats.length < 2) return scene
   return { ...scene, levels: buildBelt(map(beats, "ms"), leave) }
+}
+
+/** 減少動態：只留淡入淡出，窗與壓暗在原地淡掉 */
+export const calmStack = (plan: ClaimAllPlan): ClaimAllPlan => {
+  const { closeAt, readAt, cards } = plan
+  const calm = {
+    ...calmClaimAllPlan(plan),
+    cards: cards?.map(({ done }) => ({ done })),
+  }
+  if (readAt === undefined) return calm
+  /** 關窗時從多亮淡掉 */
+  const fadeFrom = (value: number): TrackKey[] => [
+    [closeAt, value],
+    [closeAt + CALM_FADE_MS, 0],
+  ]
+  const { parts } = joinClaimAllScenes(calm, {
+    parts: {
+      window: { opacity: fadeFrom(1) },
+      mask: { opacity: fadeFrom(DARK) },
+    },
+  })
+  // 窗還蓋著的時候就換成新的，淡掉後看到的已經是加好的
+  const total = { row: emptyClaimAll(closeAt) }
+  return { ...calm, parts: { ...omit(parts, "glow"), total } }
 }
 
 /** 沒領到 → 抬到一半的放下，按鈕彈回來，入口晃一下 */

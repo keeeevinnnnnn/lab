@@ -54,7 +54,7 @@ export const getSceneTiming = (config: CompareConfig): CompareTiming => {
 /** 某一種做法的完整時間表：重要的時刻 → 每一條怎麼攤 → 這一種才有的 → 四種都一樣的 */
 export const getSceneDevText = (config: CompareConfig) => {
   const way = readWay(config)
-  const { openAt, amountAt } = getSceneTimes(way)
+  const { openAt, amountAt, today } = getSceneTimes(way)
   const marks = getSceneTiming(config).marks.map(
     ({ ms, label }) => `- ${ms}：${label}`,
   )
@@ -100,6 +100,11 @@ export const getSceneDevText = (config: CompareConfig) => {
     amountAt === undefined
       ? "能領的金額\n- 一直是同一個數；680～1000 放大到 1.25 倍再回來"
       : `能領的金額\n- 340～${amountAt}：從 0 跑到能領的數，前面快後面慢\n- 680～1000：放大到 1.25 倍再回來`,
+    ...(today
+      ? [
+          `今日金額\n- ${today.from}～${today.to}：從 0 跑到今天領過的數，跑法一樣，不放大；是 0 就不跑`,
+        ]
+      : []),
     "怎麼摺、載入畫面怎麼收，看卡片上的「給開發」",
   ].join("\n\n")
 }

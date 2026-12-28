@@ -5,6 +5,8 @@ import {
   STACK_SPLIT_RULE,
   STACK_WAIT,
 } from "../../ClaimAllDemo/detail/plans/stack"
+import { FLIGHT_RUSH } from "../../ClaimCoinDemo/detail/flights/dash"
+import { formatLanding } from "../../ClaimCoinDemo/landing"
 import type {
   CompareAsk,
   CompareBuildContext,
@@ -102,6 +104,7 @@ export const getLevelDevText = (config: CompareConfig) => {
     `金額怎麼往上加\n${RUN_RULE}\n${STACK_SPLIT_RULE}`,
     `還沒回來的時候\n${STACK_WAIT}`,
     `關窗\n${LIFT_RULE}`,
+    ...formatLanding(FLIGHT_RUSH.hit),
     `其他\n${CLAIM_ALL_SHARED_RULE}`,
   ].join("\n\n")
 }

@@ -39,10 +39,10 @@ export const CLAIM_ALL_SHARES = {
 /** 卡片上可以換的幾種情況 */
 // prettier-ignore
 export const CLAIM_ALL_CASES: { value: ClaimAllCase; label: string; note: string; ask: ClaimAllAsk }[] = [
-  { value: "small", label: "₱54", note: "領完開窗，金額從 0 跑上去", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
+  { value: "small", label: "₱54", note: "標籤滑到哪一關，金額就加到哪一關", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
   { value: "large", label: "₱12,580", note: "金額再大也跑一樣久", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.large, isClaimed: true } },
-  { value: "slow", label: "等 1.5 秒", note: "回來之前畫面沒有變化", ask: { replyMs: 1500, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
-  { value: "failed", label: "沒領到", note: "不開窗，只跳提示", ask: { replyMs: 1000, shares: CLAIM_ALL_SHARES.small, isClaimed: false } },
+  { value: "slow", label: "等 1.5 秒", note: "等太久時，任務卡由下往上輪流抬起來", ask: { replyMs: 1500, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
+  { value: "failed", label: "沒領到", note: "不開窗，入口晃一下，跳提示", ask: { replyMs: 1000, shares: CLAIM_ALL_SHARES.small, isClaimed: false } },
 ]
 
 /** 會跑的金額切成幾格 */
@@ -136,8 +136,10 @@ export const getClaimAllLanding = (
 
 /** 慢放的倍率 */
 export const CLAIM_ALL_SLOW_RATE = 0.25
-/** 自動播的時候，先停多久再自己按下去（ms） */
-export const CLAIM_ALL_AUTO_MS = { claim: 700, confirm: 700 }
+/** 自動播的時候，先停多久再按領取全部（ms） */
+export const CLAIM_ALL_LAG_MS = 700
+/** 沒領到多久後可以再按（ms），入口剛好晃完 */
+export const CLAIM_ALL_FAILED_MS = 380
 /** 領完多久後回到可以領的樣子（ms） */
 export const CLAIM_ALL_RESET_MS = 2400
 /** 沒領到的提示停多久（ms） */

@@ -187,6 +187,12 @@ const getSampleTimes = (keys: TrackKey[]) =>
     return [...steps.map((step) => step * SAMPLE_MS), to]
   })
 
+/** 一條軌道每一次瞬間切換的前一格：值要停住，不能滑到下一格 */
+const getHoldTimes = (keys: TrackKey[]) =>
+  keys.flatMap(([to, , ease], index) =>
+    index && ease === TRACK_EASE.step ? [to - STEP_MS] : [],
+  )
+
 type TrackPlayerOptions = {
   /** 畫面的根元素 */
   stage: HTMLElement
@@ -208,12 +214,14 @@ export const createTrackPlayer =
     if (!elements.length) return
     const readers = mapValues(tracks, (keys: TrackKey[]) => readTrack(keys))
     const times = [0, ...Object.values(tracks).flatMap(getSampleTimes), endAt]
+    const holds = new Set(Object.values(tracks).flatMap(getHoldTimes))
     const frames = [...new Set(times)]
       .filter((ms) => ms >= 0 && ms <= endAt)
       .sort((a, b) => a - b)
       .map((ms) => ({
         ...draw(mapValues(readers, (read) => read(ms))),
         offset: ms / endAt,
+        easing: holds.has(ms) ? "step-end" : "linear",
       }))
     elements.forEach((element) =>
       track(element.animate(frames, { duration: endAt, fill: "both" })),

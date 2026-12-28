@@ -51,6 +51,8 @@ export const getBump = (scale: number): Keyframe[] => [
 ]
 /** 能領多少從 0 往上跑：補滿後多久開始、跑多久（ms） */
 const AMOUNT_ROLL = { at: 340, lasts: 420 }
+/** 今天領過多少從 0 往上跑，比能領多少晚一點：補滿後多久開始、跑多久（ms） */
+const TODAY_ROLL = { at: 420, lasts: 420 }
 /** 提醒能領多少：補滿後多久開始（ms）、畫面、時長（ms） */
 const AMOUNT_CUE = { at: 680, frames: getBump(1.25), lasts: 320 }
 /** 提醒按一鍵領取：補滿後多久開始（ms）、畫面、時長（ms） */
@@ -74,6 +76,11 @@ export const getSceneTimes = (way: SceneWay) => {
     stillAt,
     /** 金額跑完 */
     amountAt: way === "now" ? undefined : AMOUNT_ROLL.at + AMOUNT_ROLL.lasts,
+    /** 今日金額從什麼時候跑到什麼時候 */
+    today:
+      way === "now"
+        ? undefined
+        : { from: TODAY_ROLL.at, to: TODAY_ROLL.at + TODAY_ROLL.lasts },
     /** 領取鈕放大 */
     claimAt: CLAIM_CUE.at,
     endAt: Math.max(stillAt, CLAIM_CUE.at + CLAIM_CUE.lasts),
@@ -90,9 +97,8 @@ export const isReducedMotion = () =>
  */
 export const stopSceneCues = (phone: HTMLElement) => {
   phone
-    .querySelector(".scenePhone-strip")
-    ?.getAnimations()
-    .forEach((roll) => roll.cancel())
+    .querySelectorAll(".scenePhone-strip")
+    .forEach((strip) => strip.getAnimations().forEach((roll) => roll.cancel()))
   phone
     .querySelectorAll(".scenePhone-amount, .scenePhone-claimAllSlot")
     .forEach((el) => {
@@ -193,10 +199,11 @@ export const buildSceneEnter = ({ phone, way, fullAt, play }: SceneStage) => {
       },
     )
 
-  // 能領多少從 0 跑到底，一次露一格
-  const [strip] = find(".scenePhone-strip")
-  const rows = strip.childElementCount
-  if (way !== "now" && rows > 1)
+  /** 金額從 0 跑到底，一次露一格；只有一格就不跑 */
+  const roll = (selector: string, { at, lasts }: typeof AMOUNT_ROLL) => {
+    const [strip] = find(`${selector} .scenePhone-strip`)
+    const rows = strip.childElementCount
+    if (way === "now" || rows < 2) return
     play(
       [strip],
       range(rows).map((row) => ({
@@ -204,12 +211,11 @@ export const buildSceneEnter = ({ phone, way, fullAt, play }: SceneStage) => {
         offset: row / (rows - 1),
         easing: "step-end",
       })),
-      {
-        duration: AMOUNT_ROLL.lasts,
-        delay: fullAt + AMOUNT_ROLL.at,
-        fill: "backwards",
-      },
+      { duration: lasts, delay: fullAt + at, fill: "backwards" },
     )
+  }
+  roll(".scenePhone-amount", AMOUNT_ROLL)
+  roll(".scenePhone-today", TODAY_ROLL)
   // 能領多少先頂一下 → 換按鈕頂一下
   play(find(".scenePhone-amount"), AMOUNT_CUE.frames, {
     duration: AMOUNT_CUE.lasts,

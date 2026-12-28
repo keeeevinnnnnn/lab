@@ -38,7 +38,7 @@ const countUp = (amount: number, at: number) =>
     }),
   )
 
-/** 現在這版：領到才開窗 → 金額從 0 跑上去 → YOU HAVE WON! → 才出現 CONFIRM → 關窗，看板加上去 */
+/** 從 0 跑上去：領到才開窗 → 金額從 0 跑上去 → YOU HAVE WON! → 才出現 CONFIRM → 關窗，看板加上去 */
 export const buildNowPlan = ({
   replyMs,
   shares,

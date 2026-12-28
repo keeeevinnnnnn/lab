@@ -18,7 +18,7 @@ export type FlightHit = {
 }
 
 /** 金額跑上去要多久（ms） */
-const ROLL_MS = 460
+export const FLIGHT_ROLL_MS = 460
 /** 金額跑上去切成幾格 */
 const ROLL_STEPS = 16
 /** 看板與角色全部停下來要多久（ms） */
@@ -49,7 +49,7 @@ type FlightLanding = {
  * 在 at 那一刻碰到看板：金額脹一下並往上跑、看板被推一下、碰到的地方亮一下、角色跳一下。
  * 沒有給怎麼撞的，只有金額直接換成新的、脹一下
  */
-const buildFlightLanding = (
+export const buildFlightLanding = (
   hit: FlightHit | undefined,
   at: number,
 ): FlightLanding => {
@@ -70,7 +70,7 @@ const buildFlightLanding = (
     row: [
       [0, 0],
       ...range(1, ROLL_STEPS + 1).map((step): TrackKey => [
-        at + (ROLL_MS / ROLL_STEPS) * step,
+        at + (FLIGHT_ROLL_MS / ROLL_STEPS) * step,
         step,
         TRACK_EASE.step,
       ]),
@@ -79,7 +79,7 @@ const buildFlightLanding = (
       [0, 1],
       [at, 1],
       [at + 90, hit.punch, TRACK_EASE.quadOut],
-      [at + ROLL_MS, 1, TRACK_EASE.inOut],
+      [at + FLIGHT_ROLL_MS, 1, TRACK_EASE.inOut],
     ],
     board: [
       [0, 0],
@@ -179,7 +179,7 @@ export const formatLanding = (hit?: FlightHit) => {
   return [
     "看板，從入帳算起",
     hit
-      ? `金額跑上去\n- 0～${ROLL_MS}：從原本的數跑到新的數，前面快後面慢，還差的 =（1 − 進度）的 3 次方`
+      ? `金額跑上去\n- 0～${FLIGHT_ROLL_MS}：從原本的數跑到新的數，前面快後面慢，還差的 =（1 − 進度）的 3 次方`
       : "金額\n- 0：瞬間換成新的數",
     ...formatTrack("金額：大小，右邊不動往左長", amount),
     ...(board ? formatTrack("看板整張：上下位移（px）", board) : []),

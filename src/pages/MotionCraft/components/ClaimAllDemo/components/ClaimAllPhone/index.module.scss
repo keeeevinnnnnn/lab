@@ -57,6 +57,23 @@
       height: u(93);
       background: url("../../../ClaimCoinDemo/images/board-figure.webp")
         center / 100% 100% no-repeat;
+      transform-origin: center bottom;
+    }
+
+    // 今日已領後面的光
+    .claimPhone-glow {
+      position: absolute;
+      top: u(58);
+      left: u(236);
+      width: u(104);
+      height: u(64);
+      background: radial-gradient(
+        closest-side,
+        rgb(255 250 214 / 95%) 0%,
+        rgb(255 206 84 / 62%) 34%,
+        rgb(255 168 40 / 0%) 100%
+      );
+      opacity: 0;
     }
 
     // 今日已領

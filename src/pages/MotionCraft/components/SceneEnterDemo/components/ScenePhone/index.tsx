@@ -36,6 +36,29 @@ const ResetCountdown = memo(() => {
   )
 })
 
+type StripProps = {
+  amount: number
+  /** 要從 0 往上跑 */
+  isRolling: boolean
+}
+
+/** 看板上的金額：從 0 跑到底的每一格疊成一長條；不用跑或是 0 就只有一格 */
+const Strip = memo(({ amount, isRolling }: StripProps) => {
+  const texts =
+    isRolling && amount
+      ? getFlightRoll(0, amount)
+      : [`₱${formatThousand(amount)}`]
+  return (
+    <span className="scenePhone-strip">
+      {texts.map((text, index) => (
+        <span key={index} className="scenePhone-money scenePhone-row">
+          {text}
+        </span>
+      ))}
+    </span>
+  )
+})
+
 type ScenePhoneProps = {
   /** 載入進度，不給就是已經載好、載入畫面卸下了 */
   percent?: number
@@ -75,10 +98,6 @@ const ScenePhone = memo(
       const claimable = getSceneClaimable(claimed)
       /** 待領看板上的金額 */
       const unclaimed = sumSceneRewards(claimable) + leaving
-      /** 金額一格一格往上跑，沒有在攤開就只有一格 */
-      const amounts = isFolding
-        ? getFlightRoll(0, unclaimed)
-        : [`₱${formatThousand(unclaimed)}`]
 
       return (
         <div
@@ -117,8 +136,8 @@ const ScenePhone = memo(
                     <span className="scenePhone-gain">
                       +₱{formatThousand(gain, 0)}
                     </span>
-                    <span className="scenePhone-money scenePhone-today">
-                      ₱{formatThousand(today)}
+                    <span className="scenePhone-today">
+                      <Strip amount={today} isRolling={isFolding} />
                     </span>
                   </section>
                 </Face>
@@ -144,16 +163,7 @@ const ScenePhone = memo(
                   <section className="scenePhone-board scenePhone-board--claim">
                     <span className="scenePhone-chest" />
                     <span className="scenePhone-amount">
-                      <span className="scenePhone-strip">
-                        {amounts.map((text, index) => (
-                          <span
-                            key={index}
-                            className="scenePhone-money scenePhone-row"
-                          >
-                            {text}
-                          </span>
-                        ))}
-                      </span>
+                      <Strip amount={unclaimed} isRolling={isFolding} />
                     </span>
                     <span className="scenePhone-claimAllSlot">
                       {onClaim ? (

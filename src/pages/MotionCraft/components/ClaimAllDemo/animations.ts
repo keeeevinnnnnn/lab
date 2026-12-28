@@ -15,6 +15,8 @@ import type {
 // prettier-ignore
 const PARTS: { part: ClaimAllPart; selector: string }[] = [
   { part: "board", selector: ".claimPhone-board" },
+  { part: "figure", selector: ".claimPhone-figure" },
+  { part: "glow", selector: ".claimPhone-glow" },
   { part: "panel", selector: ".claimPhone-panel" },
   { part: "mask", selector: ".claimPhone-mask" },
   { part: "panelLight", selector: ".claimPhone-light--panel" },

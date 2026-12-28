@@ -10,7 +10,7 @@ import {
   type ClaimAllAsk,
   getClaimAllSpot,
 } from "../../constants"
-import { buildFailedPlan, CLAIM_ALL_PRESS_LAG_MS } from "../../plans/common"
+import { buildFailedPlan } from "../../plans/common"
 import type {
   ClaimAllMotion,
   ClaimAllPlan,
@@ -32,10 +32,8 @@ export const CLAIM_ALL_EASE = {
 const PRESS = { scale: 0.94, ms: 90, opacity: 0.72, dimMs: 160 }
 /** 等多久還沒回來，才開始有在等的動作（ms） */
 export const CLAIM_ALL_WAIT_FROM_MS = 350
-/** 新做法裡最慢看到總額的那一種，領到後要多久（ms） */
-const READ_MAX_MS = 600
-/** 領到之後多久當作按下 CONFIRM；每一種都一樣，收窗那段才比得出來（ms） */
-const CLOSE_LAG_MS = READ_MAX_MS + CLAIM_ALL_PRESS_LAG_MS
+/** 領到之後多久當作按下 CONFIRM：先看清楚窗；每一種都一樣，收窗那段才比得出來（ms） */
+const CLOSE_LAG_MS = 1400
 /** 按下 CONFIRM 後多久算全部播完（ms） */
 const END_LAG_MS = 1000
 /** CONFIRM 按下去：縮到多小、按下多久、放開多久（ms） */
@@ -51,21 +49,18 @@ const DARK_STEPS = 4
 /** 提早按 CONFIRM 時，開窗剩下的部分用幾倍速走完 */
 const RUSH_RATE = 12
 
-/** 每一種新做法都一樣的規則，給開發看：按下去到結果回來 */
-const PRESS_RULE = `- 按下領取全部：按鈕縮到 ${PRESS.scale}、變淡到 ${PRESS.opacity}，維持到結果回來；結果再快也要等到 ${PRESS.dimMs}
-- 等超過 ${CLAIM_ALL_WAIT_FROM_MS} 才開始有在等的動作，不管等多久都照同一套重複，結果一回來就停`
-
-/** 領到時，每一種新做法都一樣的規則，給開發看 */
-export const CLAIM_ALL_SHARED_RULE = `${PRESS_RULE}
+/** 每一種新做法都一樣的規則，給開發看 */
+export const CLAIM_ALL_SHARED_RULE = `- 按下領取全部：按鈕縮到 ${PRESS.scale}、變淡到 ${PRESS.opacity}，維持到結果回來；結果再快也要等到 ${PRESS.dimMs}
+- 等超過 ${CLAIM_ALL_WAIT_FROM_MS} 才開始有在等的動作，不管等多久都照同一套重複，結果一回來就停
+- 沒領到包含逾時、活動結束：不開窗，按鈕彈回來可以再按，同一刻跳提示
 - 窗一開 CONFIRM 就在上面，不必等金額演完；提早按的話，開窗剩下的部分用 ${RUSH_RATE} 倍速走完再關窗
 - 窗的圖與數字圖在進頁面時就先載好，不要等按下去才抓
 - 看板不在畫面上時，窗開著的時候先在後面捲到看得見
 - 看板原本就有錢時，送過去的是這一次領到的，看板從原本的數往上加，加完才算錢進看板
 - 金額太長時整組等比縮小，位置不變`
 
-/** 沒領到時，每一種新做法都一樣的規則，給開發看 */
-export const CLAIM_ALL_FAILED_RULE = `${PRESS_RULE}
-- 沒領到包含逾時、活動結束：不開窗，按鈕彈回來可以再按，同一刻跳提示`
+/** 窗要拆成幾層，給開發看 */
+export const CLAIM_ALL_SPLIT_RULE = `- 窗的圖與金額是分開的兩層，各走各的時間表；不要把金額放進圖那一層，位移會算兩次`
 
 /** 兩層壓暗怎麼交接，給開發看 */
 export const CLAIM_ALL_SWAP_RULE = `- 兩層壓暗交接時旁邊不能忽明忽暗：讓出來的那一層 = 1 −（1 − 旁邊多暗）÷（1 − 正在加深的那一層）`

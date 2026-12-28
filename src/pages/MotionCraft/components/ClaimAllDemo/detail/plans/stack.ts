@@ -4,6 +4,7 @@ import { countClaimAll } from "../../plans/common"
 import type { ClaimAllMotion, ClaimAllScene } from "../../plans/types"
 import {
   CLAIM_ALL_EASE,
+  CLAIM_ALL_SPLIT_RULE,
   CLAIM_ALL_WAIT_FROM_MS,
   pressClaimAll,
   releaseClaimAll,
@@ -16,14 +17,14 @@ import { range, sum } from "lodash"
 
 const { step, out, inOut } = TRACK_EASE
 
-/** 等的時候由下往上點名：一輪多久、下一個晚多久、抬一次多久（ms）、抬多高（px） */
-const CALL = { every: 1120, lag: 130, ms: 340, y: 7 }
+/** 等的時候由下往上點名：一輪多久、下一個晚多久、抬起與放下各多久（ms）、抬多高（px） */
+const CALL = { every: 1120, lag: 130, upMs: 136, downMs: 204, y: 7 }
 /** 抬到一半的放回原位要多久：領到、沒領到（ms） */
 const PUT_DOWN = { claimed: 180, failed: 120 }
 /** 窗從下面多遠升上來（px）、多久（ms） */
 const RISE = { y: 575, ms: 320 }
 /** 一關一拍：第二拍晚多久、之後每拍隔多久（ms） */
-const BEAT = { first: 350, gap: 250 }
+const BEAT = { first: 350, gap: 190 }
 /** 每一拍脹多大、多久收回（ms）；最後一拍更大、收更久，最寬到哪（px） */
 const PUNCH = { scale: 1.16, ms: 140, last: 1.36, lastMs: 300, width: 366 }
 /** 等級標籤：還沒輪到時多淡；輪到時從多大蓋下來、多久（ms） */
@@ -36,7 +37,7 @@ const RISE_EASE = defineTrackEase(0.18, 0.85, 0.25, 1)
 /** 最後一拍收回來時稍微過頭 */
 const SOFT_EASE = defineTrackEase(0.3, 1.25, 0.5, 1)
 
-/** 領到後多久看到總額：第三拍 & 多久可以按 CONFIRM：窗到位（ms） */
+/** 領到後多久看到總額：第三拍 & 多久可以按 CONFIRM：窗快到位（ms） */
 export const STACK_LAGS = { read: BEAT.first + BEAT.gap, confirm: 200 }
 
 /** 給開發看的規則：開窗那一段 */
@@ -44,10 +45,11 @@ export const STACK_RULE = `- 窗從畫面下緣升上來，全程不透明
 - 金額一關一拍往上加，每個數至少停 ${BEAT.gap}：第 1 關跟著窗一起出現，領到後 ${BEAT.first} 加上第 2 關，再 ${BEAT.gap} 加上第 3 關；每加一次脹一下，最後一拍脹得最大，整組最寬 ${PUNCH.width}px
 - YOU HAVE WON! 的位置先放三顆等級標籤，還沒輪到的是淡的，加到哪一關就亮哪一顆；最後一拍過 ${WON.lag} 換成 YOU HAVE WON!
 - 超過 3 關仍然只有三拍：第三拍把剩下的一次加完，第三顆標籤改成「+幾關」，這張圖要另外出
-- 只有 1 關就一開始便是總額，不放標籤`
+- 只有 1 關就一開始便是總額，不放標籤
+${CLAIM_ALL_SPLIT_RULE}`
 
 /** 給開發看的規則：還沒回來的時候 */
-export const STACK_WAIT = `- 可領的任務卡由下往上輪流抬 ${CALL.y}px，最後是待領金額，下一個晚 ${CALL.lag}，${CALL.every} 一輪
+export const STACK_WAIT = `- 可領的任務卡由下往上輪流抬 ${CALL.y}px，最後是待領金額：抬起 ${CALL.upMs}（${out.text}）、放下 ${CALL.downMs}（${inOut.text}）；下一個晚 ${CALL.lag}，${CALL.every} 一輪
 - 抬到一半領到了，${PUT_DOWN.claimed} 內放回原位`
 
 /** 給開發看的規則：沒領到 */
@@ -59,8 +61,8 @@ const callOut = (order: number, until: number) =>
   repeatTrack(
     [
       [0, 0],
-      [CALL.ms * 0.4, -CALL.y, out],
-      [CALL.ms, 0, inOut],
+      [CALL.upMs, -CALL.y, out],
+      [CALL.upMs + CALL.downMs, 0, inOut],
     ],
     {
       from: CLAIM_ALL_WAIT_FROM_MS + CALL.lag * order,

@@ -25,22 +25,22 @@ import {
 const { out, inOut } = TRACK_EASE
 
 /** 推近：放大到多少、多久（ms） */
-const PUSH = { at: 30, zoom: 1.05, ms: 460 }
+const PUSH = { at: 30, zoom: 1.12, ms: 460 }
 /** 推近之後像心跳，一輪依序：花多久（ms）、放大到多少；連跳兩下再歇一下 */
 const BEATS: TrackStep[] = [
-  [180, 1.05],
-  [110, 1.066, out],
-  [140, 1.052, inOut],
-  [120, 1.08, out],
-  [330, 1.05, inOut],
-  [240, 1.05],
+  [180, 1.12],
+  [110, 1.137, out],
+  [140, 1.122, inOut],
+  [120, 1.15, out],
+  [330, 1.12, inOut],
+  [240, 1.12],
 ]
 /** 旁邊壓多暗、多久，等得久再慢慢深到多少、多久（ms） */
 const DARK = { value: 0.62, ms: 340, more: 0.78, moreMs: 2400 }
 /** 最早什麼時候翻（ms） */
 const TURN_AT = 500
 /** 翻一張要多久、自己那張晚多久（ms）、彈多高 */
-const TURN = { ms: 360, lag: 170, lift: 0.8 }
+const TURN = { ms: 360, lag: 300, lift: 0.8 }
 /** 開始比大小之後，隔多久燈亮回來、多久退回原本大小（ms） */
 const LIGHT = { lag: 110, ms: 300 }
 /** 沒領到：退回來、燈亮回來要多久（ms） */
@@ -48,7 +48,7 @@ const BACK_MS = 220
 
 /** 結果還沒回來時怎麼做，給開發看的規則 */
 export const FOCUS_WAIT = `- 旁邊 ${DARK.ms} 壓暗到 ${DARK.value}，等得久再用 ${DARK.moreMs} 慢慢深到 ${DARK.more}
-- 兩張牌一起放大到 ${PUSH.zoom} 倍，從靠近底邊的地方放大，才不會壓到下面補的那行字
+- 兩張牌當成一組放大到 ${PUSH.zoom} 倍，中心在這一組往下九成的地方，才不會壓到下面補的那行字
 - 之後像心跳：一輪依序放大到 ${BEATS.map(([, zoom]) => zoom).join("、")}，各花 ${BEATS.map(([ms]) => ms).join("、")}，一直重複
 - 贏或輸：對手那張先翻、自己那張晚 ${TURN.lag}，最早 ${TURN_AT} 開始；比完大小燈才亮回來，結果同時出現
 - 沒領到：不翻，退回原本大小、燈亮回來`

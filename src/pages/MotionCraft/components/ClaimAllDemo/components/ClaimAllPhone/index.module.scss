@@ -276,8 +276,9 @@
     // 裁圖的外框
     .claimPhone-cut {
       position: absolute;
-      inset: u(-20);
+      inset: u(-60);
       overflow: hidden;
+      mask: linear-gradient(180deg, transparent 0%, #000 u(60));
     }
 
     // 裁圖的內框
@@ -285,12 +286,13 @@
       position: absolute;
       inset: 0;
       overflow: hidden;
+      mask: linear-gradient(0deg, transparent 0%, #000 u(60));
     }
 
     // 窗的圖
     .claimPhone-art {
       position: absolute;
-      inset: u(20);
+      inset: u(60);
       background: url("../../images/window.webp") center / 100% 100% no-repeat;
     }
 
@@ -468,12 +470,18 @@
     width: 200px;
     height: 143.33px;
     background: #661708 url("../../../ClaimCoinDemo/images/wall.webp") center /
-      91.26px auto;
+      var(--shot-view) auto;
 
-    // 看板的金額到 CONFIRM 都要露出來
+    // 看板的金額到 CONFIRM 都要露出來：手機高度 80 到 470
     :global(.claimPhone-view) {
+      --fit: tan(atan2(var(--shot-view), 390px));
+
       background: none;
-      transform: translate(54.37px, -3.2px) scale(0.234);
+      transform: translate(
+          calc(100px - var(--shot-view) / 2),
+          calc((143.33px - var(--shot-view)) / 2 - 80px * var(--fit))
+        )
+        scale(var(--fit));
       transform-origin: 0 0;
     }
   }

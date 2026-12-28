@@ -26,7 +26,7 @@ import { formatThousand } from "@/utils/tool"
 import { sortBy, sum } from "lodash"
 
 /** 按下 CONFIRM 或跳提示之後多久，最看得出每一種的差別（ms） */
-const POSE_LAG = { claimed: 240, failed: 400 }
+const POSE_LAG = { claimed: 240, failed: 100 }
 
 /** 選了哪種金額 → 三張任務卡各領多少 */
 export const getClaimAllShares = ({ amount }: CompareAsk) =>
@@ -151,12 +151,23 @@ export const getClaimAllDevText = (config: CompareConfig) => {
     const option = options.find((item) => item.value === config.ask[key])
     return `- ${label}：${option?.label}`
   })
-  const moments = getMoments(plan, ask).map(
-    ({ ms, text }) => `- ${ms}：${text}`,
-  )
   return [
-    ["條件", ...conditions].join("\n"),
-    ["重要的時刻（ms，從按下領取全部算起）", ...moments].join("\n"),
+    [
+      "條件",
+      ...conditions,
+      "- 時刻都從按下領取全部算起，沒寫單位的數字都是毫秒",
+      "- 最後「每一段的時間」只對這組條件；別的金額照「怎麼排」的算式算，領到與沒領到要各複製一次",
+    ].join("\n"),
+    [
+      "重要的時刻",
+      ...getMoments(plan, ask).map(({ ms, text }) => `- ${ms}：${text}`),
+    ].join("\n"),
+    `怎麼排\n${rule}`,
+    `還沒回來的時候（不管多久都照這個走）\n${wait}`,
+    `沒領到的時候\n${fail}`,
+    ...(shared ? [`每一種新做法都一樣\n${shared}`] : []),
+    `畫面怎麼擺（px 都是手機寬 390 時的數字）\n${CLAIM_ALL_LAYOUT_RULE}`,
+    "每一段的時間",
     ...CLAIM_ALL_DEV_PARTS.flatMap(({ key, label }) =>
       formatMotion(label, parts[key]),
     ),
@@ -186,14 +197,6 @@ export const getClaimAllDevText = (config: CompareConfig) => {
         cardDone,
       ),
     ]),
-    `怎麼排\n${ask.isClaimed ? rule : fail}`,
-    `還沒回來的時候（不管多久都照這個走）\n${wait}`,
-    ...(shared
-      ? [
-          `每一種新做法都一樣\n${ask.isClaimed ? shared.claimed : shared.failed}`,
-        ]
-      : []),
-    `畫面怎麼擺（px 都是手機寬 390 時的數字）\n${CLAIM_ALL_LAYOUT_RULE}`,
   ].join("\n\n")
 }
 

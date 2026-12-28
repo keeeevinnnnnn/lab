@@ -164,9 +164,10 @@ export const loopTrack = (
 export const formatTrack = (label: string, keys: TrackKey[]) => {
   const lines = keys.flatMap(([to, value, ease], index) => {
     if (!index) return []
-    const [from, before] = keys[index - 1]
-    if (value === before) return []
-    const change = `${+before.toFixed(2)} → ${+value.toFixed(2)}`
+    const [from, last] = keys[index - 1]
+    const [before, after] = [+last.toFixed(2), +value.toFixed(2)]
+    if (before === after) return []
+    const change = `${before} → ${after}`
     if (ease === TRACK_EASE.step)
       return [`- ${Math.round(to)}：${change}（${ease.text}）`]
     if (to <= from) return []

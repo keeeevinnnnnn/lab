@@ -16,6 +16,20 @@
     column-gap: 80px;
   }
 
+  // 2K 螢幕
+  @media (width >= 2200px) and (height >= 1100px) {
+    --demo-zoom: 1.35;
+
+    column-gap: 112px;
+  }
+
+  // 4K 螢幕
+  @media (width >= 2800px) and (height >= 1300px) {
+    --demo-zoom: 1.6;
+
+    column-gap: 132px;
+  }
+
   // 單件頁
   &--single {
     --demo-zoom: 1.15;
@@ -33,6 +47,11 @@
 
       grid-template-columns: 324px var(--demo-stage) 380px;
       gap: 64px;
+    }
+
+    // 4K 螢幕
+    @media (width >= 2800px) and (height >= 1300px) {
+      --demo-zoom: 1.47;
     }
   }
 

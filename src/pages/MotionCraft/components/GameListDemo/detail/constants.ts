@@ -143,11 +143,31 @@ const GAME_ENTER_TEXTS: Record<GameWay, string> = {
   now: "拿到之前一片空白，拿到後對角一張張浮上來。",
 }
 
-/** 說明跟著情況換：進頁面時，第一欄從「換分類時」換成「進頁面時」 */
+/** 沒有遊戲時怎麼動：四種新做法、現在這版 */
+const GAME_NONE_NOTES: Record<"next" | "now", CompareNote> = {
+  next: {
+    desc: "沒有遊戲時，四種新做法都一樣：格子收掉，圖冒出來。",
+    points: [
+      { label: "等的時候", text: "超過 0.3 秒，先換成空底板。" },
+      { label: "沒有遊戲時", text: "有格子就先縮小淡掉，圖再從下面冒出來。" },
+    ],
+  },
+  now: {
+    desc: "沒有遊戲時，列表直接不見，空一拍圖才落下來。",
+    points: [
+      { label: "等的時候", text: "換分類時舊的留著；進頁面時一片空白。" },
+      { label: "沒有遊戲時", text: "先空 0.45 秒，圖再從上面落下來。" },
+    ],
+  },
+}
+
+/** 說明跟著條件換：沒有遊戲時整份換掉；進頁面時，第一欄從「換分類時」換成「進頁面時」 */
 export const getGameNote = ({
   way,
   ask,
 }: CompareConfig): CompareNote | undefined => {
+  if (ask.result === "none")
+    return GAME_NONE_NOTES[way === "now" ? "now" : "next"]
   const option = GAME_WAY_OPTIONS.find((item) => item.value === way)
   if (!option || ask.when === "switch") return undefined
   return {

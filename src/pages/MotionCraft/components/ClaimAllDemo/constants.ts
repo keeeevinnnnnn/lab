@@ -41,7 +41,7 @@ export const CLAIM_ALL_SHARES = {
 export const CLAIM_ALL_CASES: { value: ClaimAllCase; label: string; note: string; ask: ClaimAllAsk }[] = [
   { value: "small", label: "₱54", note: "領完開窗，金額從 0 跑上去", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
   { value: "large", label: "₱12,580", note: "金額再大也跑一樣久", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.large, isClaimed: true } },
-  { value: "slow", label: "1.5 秒後領到", note: "回來之前畫面沒有變化", ask: { replyMs: 1500, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
+  { value: "slow", label: "等 1.5 秒", note: "回來之前畫面沒有變化", ask: { replyMs: 1500, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
   { value: "failed", label: "沒領到", note: "不開窗，只跳提示", ask: { replyMs: 1000, shares: CLAIM_ALL_SHARES.small, isClaimed: false } },
 ]
 

@@ -124,8 +124,15 @@
     width: 200px;
     height: 143.33px;
 
+    // 牌舉起來也整張露出來：手機高度 205 到 498
     :global(.pickPhone-view) {
-      transform: translate(28px, -56px) scale(0.37);
+      --fit: tan(atan2(var(--shot-view), 293px));
+
+      transform: translate(
+          calc(100px - 195px * var(--fit)),
+          calc((143.33px - var(--shot-view)) / 2 - 205px * var(--fit))
+        )
+        scale(var(--fit));
       transform-origin: 0 0;
     }
 

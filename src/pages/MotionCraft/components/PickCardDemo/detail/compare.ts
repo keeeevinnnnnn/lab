@@ -1,4 +1,4 @@
-import { formatTrack } from "../../../tracks"
+import { formatTrack, TRACK_EASE } from "../../../tracks"
 import type {
   CompareBuildContext,
   CompareConfig,
@@ -6,12 +6,18 @@ import type {
   CompareTiming,
 } from "../../ComparePage/types"
 import { buildPickConfirm, buildPickReveal } from "../animations"
-import { PICK_REPLIES, type PickAsk } from "../constants"
+import {
+  formatPickAmount,
+  PICK_REPLIES,
+  PICK_REWARDS,
+  type PickAsk,
+} from "../constants"
 import type { PickPlan } from "../plans/types"
 import { getPickResultTracks } from "../playResult"
 import { PICK_ROLL_MS } from "../playRoll"
 import {
   PICK_CONDITIONS,
+  PICK_DEV_GUIDE,
   PICK_DEV_TRACKS,
   PICK_POSE_LAG_MS,
   PICK_WAY_OPTIONS,
@@ -78,15 +84,17 @@ const formatResult = (
     return [
       `關窗\n- ${Math.round(resultAt)} 開始，窗縮小淡掉\n- ${Math.round(toastAt)} 出現提示`,
     ]
-  const { base, textOpacity, textScale, textY, amountAt, bonusScale } =
-    getPickResultTracks(resultAt, result, finish)
+  const tracks = getPickResultTracks(resultAt, result, finish)
   return [
-    ...formatTrack("結果的底圖（不透明度）", base),
-    ...formatTrack("結果的字（不透明度）", textOpacity),
-    ...formatTrack("結果的字（大小）", textScale),
-    ...formatTrack("結果的字（上下位移 px，寬 390 時）", textY),
-    `結果的金額\n- ${Math.round(amountAt)} 開始從 0 跑，跑 ${PICK_ROLL_MS}`,
-    ...formatTrack("上面的獎金換成總額時（大小）", bonusScale),
+    ...formatTrack("結果的底圖（不透明度）", tracks.base),
+    ...formatTrack("結果的字（不透明度）", tracks.textOpacity),
+    ...formatTrack("結果的字（大小）", tracks.textScale),
+    ...formatTrack("結果的字（上下位移 px，寬 390 時）", tracks.textY),
+    `結果的金額（${result === "win" ? "黃字" : "青字"}）\n- ${Math.round(tracks.amountAt)} 起用 ${PICK_ROLL_MS} 從 0 跑到 ${formatPickAmount(PICK_REWARDS[result])}，先快後慢（${TRACK_EASE.quadOut.text}）`,
+    ...formatTrack("結果的金額（不透明度）", tracks.amountOpacity),
+    ...formatTrack("結果的金額（大小）", tracks.amountScale),
+    ...formatTrack("結果的金額（上下位移 px，寬 390 時）", tracks.amountY),
+    ...formatTrack("上面的獎金換成總額時（大小）", tracks.bonusScale),
     `CONFIRM\n- ${Math.round(confirmAt)} 起可以再按一次關窗`,
   ]
 }
@@ -95,13 +103,26 @@ const formatResult = (
 export const getPickDevText = (config: CompareConfig) => {
   const { way, plan, ask } = readPlan(config)
   const { wait, shared } = PICK_WAY_PLANS[way]
-  const resultLabel = PICK_CONDITIONS[1].options.find(
-    (item) => item.value === ask.result,
-  )?.label
-  const marks = getMarks(plan, ask).map(({ ms, label }) => `- ${ms}：${label}`)
+  const conditions = PICK_CONDITIONS.map(({ key, label, options }) => {
+    const option = options.find((item) => item.value === config.ask[key])
+    return `- ${label}：${option?.label}`
+  })
   return [
-    `條件\n- 後端 ${ask.replyMs} ms 回，${resultLabel}；其他結果要換條件再複製一次\n- 自己選的是左邊那張，對手是右邊那張`,
-    ["重要的時刻（ms，從按下 CONFIRM 算起）", ...marks].join("\n"),
+    [
+      "條件",
+      ...conditions,
+      "- 自己選的是左邊那張，對手是右邊那張",
+      "- 時刻都從按下 CONFIRM 算起，沒寫單位的數字都是毫秒",
+      "- 最後「每一段的時間」只對這組條件；贏了、輸了、沒領到的時間不一樣，要各複製一次",
+    ].join("\n"),
+    [
+      "重要的時刻",
+      ...getMarks(plan, ask).map(({ ms, label }) => `- ${ms}：${label}`),
+    ].join("\n"),
+    `怎麼排（結果多久才回來都照這個走）\n${wait}`,
+    ...(shared ? [`每一種新做法都一樣\n${shared}`] : []),
+    `下面的數字怎麼讀\n${PICK_DEV_GUIDE}`,
+    "每一段的時間",
     ...PICK_DEV_TRACKS.flatMap(({ key, label }) =>
       formatTrack(`自己選的那張：${label}`, plan.mine[key]),
     ),
@@ -114,8 +135,6 @@ export const getPickDevText = (config: CompareConfig) => {
     ...formatTrack("補的那行字（不透明度）", plan.late),
     ...formatTrack("CONFIRM 變暗（0 是原本，1 是全暗）", plan.confirmOff),
     ...formatResult(plan, ask),
-    `結果還沒回來（不管多久都照這個走）\n${wait}`,
-    ...(shared ? [`每一種新做法都一樣\n${shared}`] : []),
   ].join("\n\n")
 }
 

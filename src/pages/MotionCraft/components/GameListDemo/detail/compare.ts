@@ -27,7 +27,7 @@ import { map, sortBy } from "lodash"
 type GameMoment = [ms: number, label: string]
 
 /** 換上之後多久，最看得出每一種的差別（ms） */
-const POSE_LAG = { enter: 360, switch: 130, empty: 200 }
+const POSE_LAG = { enter: 360, switch: 130, empty: 300 }
 
 /** 對照頁選的做法與條件 → 哪一種做法 & 這一次的情況 & 完整時間表 */
 const readPlan = (config: CompareConfig) => {

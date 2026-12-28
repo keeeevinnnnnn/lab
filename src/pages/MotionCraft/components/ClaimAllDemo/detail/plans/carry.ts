@@ -14,9 +14,9 @@ import { sum } from "lodash"
 const { out, inOut } = TRACK_EASE
 
 /** 窗往中間收：多久、從哪一刻開始淡掉、淡多久（ms） */
-const FOLD = { ms: 200, fadeAt: 120, fadeMs: 70 }
-/** 金額飛到看板：晚多久、多久（ms）、起飛前先沉多少（px）、脹多大 */
-const FLY = { lag: 60, ms: 370, dip: 10, over: 1.08 }
+const FOLD = { ms: 240, fadeAt: 140, fadeMs: 80 }
+/** 金額飛到看板：晚多久、多久（ms）、起飛前原地脹多大、脹多久（ms） */
+const FLY = { lag: 60, ms: 370, over: 1.1, growMs: 70 }
 /** 飛的途中每個字再往下墜多少、越後面的再多多少（px） */
 const SAG = { y: 10, more: 46 }
 /** 開燈：按下 CONFIRM 後哪一刻開始、多久（ms）；金額落到看板時剛好全亮 */
@@ -38,8 +38,9 @@ const SWING_EASE = defineTrackEase(0.7, 0, 0.35, 1)
 const SHRINK_EASE = defineTrackEase(0.4, 0, 0.6, 1)
 
 /** 給開發看的規則：關窗那一段 */
-export const CARRY_RULE = `- 按 CONFIRM 後窗從上下兩邊往中間收，收到剩一條時整塊淡掉，只有金額留在畫面上，再自己飛進看板
-- 飛的時候往右比往上慢半拍，走的是一條弧線；每個字往下墜的幅度不同，越後面的墜越多，看起來像一串甩過去
+export const CARRY_RULE = `- 按 CONFIRM 後窗從上下兩邊往中間收，收到剩一條時整塊淡掉，只有金額留在畫面上：原地脹到 ${FLY.over} 倍，再自己飛進看板
+- 終點照現場量：縮到跟看板今日已領的整數位一樣寬，剛好疊在上面
+- 飛的時候往右比往上慢半拍，走的是一條弧線；每個字途中往下墜的幅度不同，看起來像一串甩過去：${SAG.y} ＋ 第幾個字 × ${SAG.more} ÷ 字數（px），₱ 算第 0 個
 - 金額飛的時候後面還是暗的，落到看板時剛好全亮；到位的同一刻換成看板自己的字
 - 任務卡與入口在壓暗底下就換成已領，亮起來時已經換好
 - 錢進看板之後 180，就可以開下一個窗`
@@ -69,17 +70,16 @@ export const closeCarry = (at: number, shares: number[]): ClaimAllScene => {
         },
         amount: {
           x: startTrack(flyAt, [
-            [FLY.ms * 0.18, 0],
+            [FLY.growMs, 0],
             [FLY.ms, x, SWING_EASE],
           ]),
           y: startTrack(flyAt, [
-            [0, 0],
-            [FLY.ms * 0.18, FLY.dip, out],
+            [FLY.growMs, 0],
             [FLY.ms, y, RISE_EASE],
           ]),
           scale: startTrack(flyAt, [
             [0, 1],
-            [FLY.ms * 0.18, FLY.over, out],
+            [FLY.growMs, FLY.over, out],
             [FLY.ms, scale, SHRINK_EASE],
           ]),
         },
@@ -95,14 +95,14 @@ export const closeCarry = (at: number, shares: number[]): ClaimAllScene => {
         ]),
       },
       chars: chars.map((_, index) => ({
-        y: startTrack(flyAt + 40, [
+        y: startTrack(flyAt + FLY.growMs, [
           [0, 0],
           [
-            (FLY.ms - 40) * 0.55,
+            (FLY.ms - FLY.growMs) * 0.55,
             SAG.y + (SAG.more * index) / chars.length,
             inOut,
           ],
-          [FLY.ms - 40, 0, inOut],
+          [FLY.ms - FLY.growMs, 0, inOut],
         ]),
       })),
     },

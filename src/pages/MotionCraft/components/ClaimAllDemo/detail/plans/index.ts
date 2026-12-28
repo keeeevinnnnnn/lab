@@ -33,11 +33,7 @@ import {
   POP_WAIT,
   waitPop,
 } from "./pop"
-import {
-  CLAIM_ALL_FAILED_RULE,
-  CLAIM_ALL_SHARED_RULE,
-  defineClaimAllWay,
-} from "./shared"
+import { CLAIM_ALL_SHARED_RULE, defineClaimAllWay } from "./shared"
 import {
   failStack,
   openStack,
@@ -65,14 +61,8 @@ type ClaimAllWayPlan = {
   rule: string
   wait: string
   fail: string
-  /** 每一種新做法都一樣的：領到、沒領到 */
-  shared?: { claimed: string; failed: string }
-}
-
-/** 每一種新做法都一樣的規則 */
-const shared = {
-  claimed: CLAIM_ALL_SHARED_RULE,
-  failed: CLAIM_ALL_FAILED_RULE,
+  /** 每一種新做法都一樣的規則 */
+  shared?: string
 }
 
 /** 每一種做法的時間表怎麼排 & 給開發看的規則 */
@@ -88,7 +78,7 @@ export const CLAIM_ALL_WAY_PLANS: Record<ClaimAllWay, ClaimAllWayPlan> = {
     rule: `${STACK_RULE}\n${LIFT_RULE}`,
     wait: STACK_WAIT,
     fail: STACK_FAIL,
-    shared,
+    shared: CLAIM_ALL_SHARED_RULE,
   },
   carry: {
     build: defineClaimAllWay({
@@ -101,7 +91,7 @@ export const CLAIM_ALL_WAY_PLANS: Record<ClaimAllWay, ClaimAllWayPlan> = {
     rule: `${DROP_RULE}\n${CARRY_RULE}`,
     wait: DROP_WAIT,
     fail: DROP_FAIL,
-    shared,
+    shared: CLAIM_ALL_SHARED_RULE,
   },
   pop: {
     build: defineClaimAllWay({
@@ -114,7 +104,7 @@ export const CLAIM_ALL_WAY_PLANS: Record<ClaimAllWay, ClaimAllWayPlan> = {
     rule: POP_RULE,
     wait: POP_WAIT,
     fail: POP_FAIL,
-    shared,
+    shared: CLAIM_ALL_SHARED_RULE,
   },
   light: {
     build: defineClaimAllWay({
@@ -127,7 +117,7 @@ export const CLAIM_ALL_WAY_PLANS: Record<ClaimAllWay, ClaimAllWayPlan> = {
     rule: LIGHT_RULE,
     wait: LIGHT_WAIT,
     fail: LIGHT_FAIL,
-    shared,
+    shared: CLAIM_ALL_SHARED_RULE,
   },
   now: {
     build: buildNowPlan,

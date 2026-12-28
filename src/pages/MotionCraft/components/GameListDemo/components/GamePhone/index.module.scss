@@ -552,17 +552,27 @@
     width: 200px;
     height: 143.33px;
 
+    // 第一排整張露出來，上面留給角標
     :global(.gamePhone-view) {
-      transform: translate(-9.2px, 12.8px) scale(0.56);
+      --fit: min(0.56, tan(atan2(var(--shot-view) - 15px, 126px)));
+
+      transform: translate(
+          calc(100px - 195px * var(--fit)),
+          calc((143.33px - var(--shot-view)) / 2 + 14.5px - 34px * var(--fit))
+        )
+        scale(var(--fit));
       transform-origin: 0 0;
     }
 
-    // 整張圖都要露出來
+    // 整張圖都要露出來，放在正中間
     :global(.gamePhone-empty) {
-      top: u(21);
-      width: u(136);
-      height: u(136);
-      margin-left: u(-68);
+      --room: calc(var(--shot-view) / var(--fit));
+      --size: min(136px, calc(var(--room) - 40px));
+
+      top: calc((var(--room) - var(--size)) / 2 - 8px);
+      width: var(--size);
+      height: var(--size);
+      margin-left: calc(var(--size) / -2);
     }
   }
 }

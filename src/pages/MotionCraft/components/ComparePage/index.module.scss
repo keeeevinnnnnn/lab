@@ -13,7 +13,8 @@
   --way-text: 50px;
 
   // 頂列、內容、時間列的左右邊
-  --page-edge: max(40px, 50% - 820px);
+  --page-width: 1640px;
+  --page-edge: max(40px, 50% - var(--page-width) / 2);
 
   // 中間能用的高
   --main-height: calc(
@@ -29,10 +30,11 @@
   --shot-max: calc((var(--main-height) - var(--side-rest)) / 2);
 
   // 大手機的高，畫面照 390 × 600 等比放大
+  --phone-max: 800px;
   --phone-height: clamp(
     480px,
     min(var(--main-height) - 16px, 55vw - 40px),
-    800px
+    var(--phone-max)
   );
   --phone-zoom: tan(atan2(var(--phone-height), 600px));
 
@@ -62,6 +64,12 @@
   // 高視窗
   @media (height >= 960px) {
     --panel-min: 204px;
+  }
+
+  // 4K 螢幕
+  @media (width >= 2800px) and (height >= 1300px) {
+    --page-width: 1927px;
+    --phone-max: 940px;
   }
 
   // 底的光暈

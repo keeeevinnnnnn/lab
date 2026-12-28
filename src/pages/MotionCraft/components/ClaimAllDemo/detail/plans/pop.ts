@@ -23,25 +23,29 @@ import { range, sum } from "lodash"
 
 const { step, out, inOut } = TRACK_EASE
 
-/** 入口壓扁：寬、高各縮到多少、多久（ms） */
-const SQUASH = { wide: 0.95, tall: 0.93, ms: 140 }
+/** 入口壓扁：寬撐到多少、高壓到多少、多久（ms） */
+const SQUASH = { wide: 1.03, tall: 0.88, ms: 140 }
 /** 等的時候入口一鬆一緊：最鬆時的寬、高，半輪多久（ms） */
-const BREATHE = { wide: 0.985, tall: 0.975, halfMs: 430 }
-/** 鼓起來再彈回：寬、高在兩個時刻的大小、多久（ms） */
-const PUFF = { wide: [1.05, 0.985], tall: [1.07, 0.98], ms: 380 }
-/** 窗彈出來：從多大、多久（ms） */
-const OPEN = { scale: 0.3, ms: 420 }
+const BREATHE = { wide: 1.012, tall: 0.95, halfMs: 430 }
+/** 入口把窗吐出來：先拉高再回來，寬、高在兩個時刻的大小 */
+const SPIT = { wide: [0.97, 1.015], tall: [1.12, 0.97] }
+/** 看板把窗吞進去：整塊鼓起來再回來，寬、高在兩個時刻的大小 */
+const GULP = { wide: [1.05, 0.985], tall: [1.07, 0.98] }
+/** 鼓一下要多久（ms） */
+const PUFF_MS = 380
+/** 窗彈出來：比入口晚多久（ms）、從多大、多久（ms） */
+const OPEN = { lag: 50, scale: 0.1, ms: 420 }
 /** 窗收進去：縮到多小、多久、從哪一刻淡掉、淡多久（ms） */
-const CLOSE = { scale: 0.08, ms: 340, fadeAt: 260, fadeMs: 45 }
+const CLOSE = { scale: 0.1, ms: 340, fadeAt: 305, fadeMs: 35 }
 /** 窗的中心在哪（px），入口的中心在多高 */
 const CENTER = { x: 195, y: 300, panelY: 239 }
 /** 看板從哪一刻開始鼓起來、金額往上加多久（ms） */
-const SWALLOW = { at: 290, rollMs: 170 }
+const SWALLOW = { at: 315, rollMs: 170 }
 
 /** 領到後多久看到金額、可以按（ms） */
 export const POP_READ_MS = 190
 /** 按下 CONFIRM 之後各要多久（ms）：錢進看板、可以開下一個窗 */
-export const POP_LAGS = { credit: SWALLOW.at + SWALLOW.rollMs, next: 640 }
+export const POP_LAGS = { credit: SWALLOW.at + SWALLOW.rollMs, next: 660 }
 
 /** 彈出來 */
 const POP_EASE = defineTrackEase(0.2, 0.7, 0.4, 1)
@@ -51,16 +55,17 @@ const SUCK_EASE = defineTrackEase(0.45, 0, 0.75, 0.55)
 const SWALLOW_EASE = defineTrackEase(0.3, 0.3, 0.7, 1)
 
 /** 給開發看的規則：開窗與關窗 */
-export const POP_RULE = `- 領到的那一刻入口整塊鼓一下，窗從入口的中心、${OPEN.scale} 倍大彈到滿版，衝過一點再回來；窗一出現就不透明，金額跟著窗一起出來
-- 按 CONFIRM 後整個窗往看板的金額縮進去，越走越快，還沒碰到看板的數字就淡掉
-- 窗縮到看板的同時看板整塊鼓一下，金額在 ${SWALLOW.rollMs} 內往上加完
+export const POP_RULE = `- 領到的那一刻入口先拉高一下，晚 ${OPEN.lag} 窗才從入口的中心、${OPEN.scale} 倍大彈到滿版，衝過一點再回來；窗一出現就不透明
+- 窗的圖與金額整張一起動，不用拆成兩層
+- 按 CONFIRM 後整個窗往看板的金額縮進去，越走越快；縮到 ${CLOSE.scale} 倍、進了放數字的那一格才消失
+- 窗進去的同時看板整塊鼓一下，金額在 ${SWALLOW.rollMs} 內往上加完
 - 任務卡與入口在窗離開的途中換成已領
 - 按下 CONFIRM 之後 ${POP_LAGS.next}，就可以開下一個窗`
 
 /** 給開發看的規則：還沒回來的時候 */
 export const POP_WAIT = `- 入口整塊壓扁，寬 ${SQUASH.wide}、高 ${SQUASH.tall}，憋著不動
-- 之後在寬 ${SQUASH.wide} 與 ${BREATHE.wide}、高 ${SQUASH.tall} 與 ${BREATHE.tall} 之間一鬆一緊，單程 ${BREATHE.halfMs}
-- 結果回來時從當下的大小接著鼓起來`
+- 之後在寬 ${SQUASH.wide} 與 ${BREATHE.wide}、高 ${SQUASH.tall} 與 ${BREATHE.tall} 之間一鬆一緊，單程 ${BREATHE.halfMs}（${TRACK_EASE.sine.text}）
+- 結果回來時從當下的大小接著拉高`
 
 /** 給開發看的規則：沒領到 */
 export const POP_FAIL = `- 入口從壓扁彈回原樣
@@ -69,9 +74,9 @@ export const POP_FAIL = `- 入口從壓扁彈回原樣
 /** 整塊鼓一下：先鼓 → 縮過頭 → 回到原樣 */
 const puff = (at: number, [big, small]: number[]): TrackKey[] =>
   startTrack(at, [
-    [PUFF.ms * 0.19, big, out],
-    [PUFF.ms * 0.44, small, inOut],
-    [PUFF.ms, 1, inOut],
+    [PUFF_MS * 0.19, big, out],
+    [PUFF_MS * 0.44, small, inOut],
+    [PUFF_MS, 1, inOut],
   ])
 
 /** 壓扁之後一鬆一緊，直到 until */
@@ -101,11 +106,12 @@ export const waitPop = (until: number): ClaimAllScene => ({
   },
 })
 
-/** 領到 → 入口鼓一下，把窗彈出來 */
+/** 領到 → 入口拉高一下，把窗吐出來 */
 export const openPop = (at: number): ClaimAllScene => {
+  const windowAt = at + OPEN.lag
   /** 窗的一條軌道：從入口 → 衝過頭 → 縮回一點 → 站好 */
   const toKeys = ([from, over, back, end]: number[]) =>
-    startTrack(at, [
+    startTrack(windowAt, [
       [0, from],
       [OPEN.ms * 0.46, over, POP_EASE],
       [OPEN.ms * 0.72, back, inOut],
@@ -114,20 +120,19 @@ export const openPop = (at: number): ClaimAllScene => {
 
   return {
     parts: {
-      panel: { wide: puff(at, PUFF.wide), tall: puff(at, PUFF.tall) },
+      panel: { wide: puff(at, SPIT.wide), tall: puff(at, SPIT.tall) },
       mask: {
         opacity: [
-          [at, 0],
-          [at + 220, 0.62],
+          [windowAt, 0],
+          [windowAt + 220, 0.62],
         ],
       },
       window: {
-        opacity: showClaimAll(at),
+        opacity: showClaimAll(windowAt),
         y: toKeys([CENTER.panelY - CENTER.y, -16, 3, 0]),
         wide: toKeys([OPEN.scale, 0.97, 1.02, 1]),
         tall: toKeys([OPEN.scale, 1.04, 0.985, 1]),
       },
-      amount: { scale: pulseTrack(at + 220, { to: 1.2, ms: 320 }) },
     },
   }
 }
@@ -165,8 +170,8 @@ export const closePop = (at: number, shares: number[]): ClaimAllScene => {
         ],
       },
       board: {
-        wide: [[swallowAt, 1], ...puff(swallowAt, PUFF.wide)],
-        tall: [[swallowAt, 1], ...puff(swallowAt, PUFF.tall)],
+        wide: [[swallowAt, 1], ...puff(swallowAt, GULP.wide)],
+        tall: [[swallowAt, 1], ...puff(swallowAt, GULP.tall)],
       },
       total: {
         row: rollClaimAll(swallowAt, SWALLOW.rollMs),

@@ -137,6 +137,29 @@ const getBonusScale = (at: number): TrackKey[] => [
   [at + 280, 1, inOut],
 ]
 
+/** 結果的金額怎麼進來：邊跑邊淡入，贏的彈出來，輸的往上浮（px） */
+const getAmountTracks = (
+  at: number,
+  isWin: boolean,
+): Record<"amountOpacity" | "amountScale" | "amountY", TrackKey[]> => ({
+  amountOpacity: [
+    [at, 0],
+    [at + 300, 1, out],
+  ],
+  amountScale: isWin
+    ? [
+        [at, 0.6],
+        [at + 350, 1, backOut],
+      ]
+    : [[0, 1]],
+  amountY: isWin
+    ? [[0, 0]]
+    : [
+        [at, 10],
+        [at + 300, 0, out],
+      ],
+})
+
 /** 結果出現時，底圖、字、金額各自怎麼進來；上面的獎金沒換就不動 */
 export const getPickResultTracks = (
   at: number,
@@ -147,6 +170,7 @@ export const getPickResultTracks = (
   const still: TrackKey[] = [[0, 1]]
   if (finish === "stamp")
     return {
+      ...getAmountTracks(at + 160, isWin),
       base: [
         [at, 0],
         [at + 120, 1],
@@ -173,6 +197,7 @@ export const getPickResultTracks = (
       bonusScale: isWin ? getBonusScale(at + 160 + PICK_ROLL_MS) : still,
     }
   return {
+    ...getAmountTracks(at + 300, isWin),
     base: [
       [at, 0],
       [at + 500, 1, out],
@@ -197,8 +222,17 @@ export const playPickResult = (
 ) => {
   const unit = getPickUnit(stage)
   const isWin = result === "win"
-  const { base, textOpacity, textScale, textY, amountAt, bonusScale } =
-    getPickResultTracks(resultAt, result, finish)
+  const {
+    base,
+    textOpacity,
+    textScale,
+    textY,
+    amountAt,
+    amountOpacity,
+    amountScale,
+    amountY,
+    bonusScale,
+  } = getPickResultTracks(resultAt, result, finish)
   const doneAt = amountAt + PICK_ROLL_MS
   /** 上面的獎金總共疊了幾格 */
   const bonusCount = 2 * PICK_ROLL_STEPS + 2
@@ -222,27 +256,10 @@ export const playPickResult = (
   )
   play(
     `.pickTable-amount--${result}`,
-    {
-      opacity: [
-        [amountAt, 0],
-        [amountAt + 300, 1, out],
-      ],
-      scale: isWin
-        ? [
-            [amountAt, 0.6],
-            [amountAt + 350, 1, backOut],
-          ]
-        : [[0, 1]],
-      y: isWin
-        ? [[0, 0]]
-        : [
-            [amountAt, 10 * unit],
-            [amountAt + 300, 0, out],
-          ],
-    },
+    { opacity: amountOpacity, scale: amountScale, y: amountY },
     ({ opacity, scale, y }) => ({
       opacity,
-      transform: `translateY(${y}px) scale(${scale})`,
+      transform: `translateY(${y * unit}px) scale(${scale})`,
     }),
   )
   playPickRoll(

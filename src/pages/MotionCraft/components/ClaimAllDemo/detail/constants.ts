@@ -1,4 +1,9 @@
-import type { CompareCondition, CompareWay } from "../../ComparePage/types"
+import type {
+  CompareCondition,
+  CompareConfig,
+  CompareNote,
+  CompareWay,
+} from "../../ComparePage/types"
 import {
   CLAIM_ALL_BIG,
   CLAIM_ALL_SMALL,
@@ -21,7 +26,7 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
       { label: "好在", text: "加到哪一關就亮哪一顆標籤，總額怎麼來的很清楚。" },
       {
         label: "代價",
-        text: "新的做法裡最晚看到總額；超過 3 關要另外出一張標籤圖。",
+        text: "新的做法裡最晚看到總額；數字要拆層，超過 3 關還要另外出圖。",
       },
     ],
   },
@@ -45,7 +50,7 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
   {
     value: "pop",
     label: "吐出吞進",
-    desc: "入口鼓一下把窗彈出來；按 CONFIRM，整個窗被看板吸進去。",
+    desc: "入口把窗吐出來；按 CONFIRM，整個窗縮進看板的數字裡。",
     points: [
       {
         label: "等的時候",
@@ -61,7 +66,7 @@ export const CLAIM_ALL_WAY_OPTIONS: (CompareWay & { value: ClaimAllWay })[] = [
   {
     value: "light",
     label: "燈光帶路",
-    desc: "燈收掉，窗從暗處浮出來；按 CONFIRM，燈落到看板，錢推進去。",
+    desc: "燈收掉，窗才浮出來；按 CONFIRM，燈落在看板與入口，錢推過去。",
     points: [
       {
         label: "等的時候",
@@ -113,6 +118,44 @@ export const CLAIM_ALL_CONDITIONS: CompareCondition[] = [
   },
 ]
 
+/** 沒領到時每一種怎麼回到原樣 */
+const CLAIM_ALL_FAILED_NOTES: Record<
+  ClaimAllWay,
+  { desc: string; text: string }
+> = {
+  stack: {
+    desc: "沒領到就不開窗：按鈕彈回來，入口晃一下，跳提示。",
+    text: "抬到一半的卡先放回去；按鈕彈回來就能再按。",
+  },
+  carry: {
+    desc: "沒領到就不開窗：旁邊的燈打開，入口晃一下，跳提示。",
+    text: "跳到一半的字先落回去；按鈕彈回來就能再按。",
+  },
+  pop: {
+    desc: "沒領到就不開窗：入口彈回原樣，按鈕晃一下，跳提示。",
+    text: "只有按鈕在晃，入口整塊不晃；彈回來就能再按。",
+  },
+  light: {
+    desc: "沒領到就不開窗：旁邊的燈打開，入口晃一下，跳提示。",
+    text: "從當下的亮度接著亮回來；按鈕彈回來就能再按。",
+  },
+  now: {
+    desc: "沒領到就不開窗，只跳提示。",
+    text: "除了提示，畫面上什麼都沒動。",
+  },
+}
+
+/** 說明跟著結果換：沒領到時只講怎麼等、怎麼回到原樣 */
+export const getClaimAllNote = ({
+  way,
+  ask,
+}: CompareConfig): CompareNote | undefined => {
+  const option = CLAIM_ALL_WAY_OPTIONS.find((item) => item.value === way)
+  if (!option || ask.result !== "failed") return undefined
+  const { desc, text } = CLAIM_ALL_FAILED_NOTES[option.value]
+  return { desc, points: [option.points[0], { label: "沒領到時", text }] }
+}
+
 /** 給開發的時間表：畫面上有哪幾樣東西 */
 export const CLAIM_ALL_DEV_PARTS: { key: ClaimAllPart; label: string }[] = [
   { key: "button", label: "領取全部的按鈕" },
@@ -153,7 +196,6 @@ export const CLAIM_ALL_LAYOUT_RULE = `- 別的寬度：位置、大小與位移�
 - 窗 368 × 522，左右置中，上緣在 39；窗裡的金額一個字高 ${height}，上下中線在 ${top + height / 2}
 - 看板的今日已領：字 ${total.size}，右緣在 ${total.right}、上下中線在 ${total.y}；入口的待領金額：字 ${unclaimed.size}，右緣在 ${unclaimed.right}、上下中線在 ${unclaimed.y}
 - 由下往上疊：整頁 → 壓暗 → 窗的圖（YOU HAVE WON! 與 CONFIRM 都在這一層）→ 窗裡的金額 → 提示
-- 窗的圖與金額是分開的兩層，各走各的時間表；不要把金額放進圖那一層，位移會算兩次
 - 壓暗是黑色。只留入口亮著時，亮的那一塊是圓角矩形：左 13、上 157、364 × 166、圓角 20；只留看板與入口時從畫面頂端亮到 323
 - 放大縮小都以自己的正中間為準，只有看板的今日已領是右邊不動、往左長
 - 沒領到的提示用專案原本的提示元件，長相與停多久照它的；這裡停 ${CLAIM_ALL_TOAST_MS / 1000} 秒

@@ -29,16 +29,22 @@ export const LIGHT_DIM = { opacity: 0.62, scale: 1.06, ms: 220 }
 const BREATHE = { dark: 0.42, halfMs: 620 }
 /** 開窗後與收窗時暗到多少 */
 const DARK = 0.66
-/** 領到時入口在燈裡鼓一下：多大、多久（ms） */
-const PUFF = { scale: 1.045, ms: 280 }
+/** 領到時入口在燈裡鼓一下：多大、多久（ms）、走到幾成時最大 */
+const PUFF = { scale: 1.045, ms: 280, peak: 0.25 }
 /** 入口的燈收掉：晚多久、多久（ms） */
-const LIGHT_OFF = { lag: 110, ms: 100 }
-/** 窗從暗處浮出來：晚多久、從下面多遠（px）、從多大、多久、淡入多久（ms） */
-const RISE = { lag: 150, y: 30, scale: 0.965, ms: 320, fadeMs: 70 }
-/** 按 CONFIRM 後窗跟著燈一起暗掉要多久（ms） */
-const WINDOW_OFF_MS = 100
-/** 燈落到看板與入口：晚多久、多久（ms） */
-const LIGHT_DOWN = { lag: 100, ms: 90 }
+const LIGHT_OFF = { lag: 60, ms: 90 }
+/** 燈收完，窗才從暗處浮出來：晚多久、從下面多遠（px）、從多大、多久、淡入多久（ms） */
+const RISE = {
+  lag: LIGHT_OFF.lag + LIGHT_OFF.ms,
+  y: 30,
+  scale: 0.965,
+  ms: 320,
+  fadeMs: 70,
+}
+/** 按 CONFIRM 後窗與整頁一起暗掉：多久（ms）、最暗到多少 */
+const BLACKOUT = { ms: 100, dark: 0.85 }
+/** 燈落在看板與入口要多久（ms） */
+const LIGHT_DOWN_MS = 90
 /** 金額往上推：入口晚多久、多久，看板晚多久、多久（ms） */
 const PUSH = { outAt: 190, outMs: 200, inAt: 250, inMs: 220 }
 /** 整頁的燈打開：晚多久、多久（ms） */
@@ -58,15 +64,15 @@ const PUSH_EASE = defineTrackEase(0.3, 0, 0.1, 1)
 
 /** 給開發看的規則：開窗與關窗 */
 export const LIGHT_RULE = `- 按下去旁邊全部暗到 ${LIGHT_DIM.opacity}，只留入口亮著
-- 領到的那一刻入口在燈裡鼓一下，燈收掉，窗才從暗處浮出來
-- 按 CONFIRM 後窗在 ${WINDOW_OFF_MS} 內跟著燈一起暗掉，燈再落到看板與入口；旁邊從頭到尾都是暗的
+- 領到的那一刻入口在燈裡鼓一下，燈在 ${RISE.lag} 時收完，窗才從暗處浮出來
+- 按 CONFIRM 後窗在 ${BLACKOUT.ms} 內淡掉，整頁同時暗到 ${BLACKOUT.dark}，燈再落在看板與入口這兩塊；旁邊從頭到尾都是暗的
 ${CLAIM_ALL_SWAP_RULE}
 - 入口的待領金額往上推出去變成 0，看板的舊金額往上推出去、新的從下面推進來
 - 任務卡與入口的按鈕在暗處就換成已領，燈照到時已經換好
 - 按下 CONFIRM 之後 ${LIGHT_LAGS.next}，就可以開下一個窗`
 
 /** 給開發看的規則：還沒回來的時候 */
-export const LIGHT_WAIT = `- 旁邊的暗度在 ${LIGHT_DIM.opacity} 與 ${BREATHE.dark} 之間慢慢來回，單程 ${BREATHE.halfMs}；入口一直是亮的
+export const LIGHT_WAIT = `- 旁邊的暗度在 ${LIGHT_DIM.opacity} 與 ${BREATHE.dark} 之間慢慢來回，單程 ${BREATHE.halfMs}（${TRACK_EASE.sine.text}）；入口一直是亮的
 - 結果回來時從當下的亮度接著走`
 
 /** 給開發看的規則：沒領到 */
@@ -136,7 +142,11 @@ export const openLight = (
   return {
     parts: {
       panel: {
-        scale: pulseTrack(at, { to: PUFF.scale, ms: PUFF.ms, ease: inOut }),
+        scale: pulseTrack(at, {
+          to: PUFF.scale,
+          ms: PUFF.ms,
+          peak: PUFF.peak,
+        }),
       },
       panelLight: { opacity: leaving },
       mask: { opacity: coming },
@@ -159,12 +169,12 @@ export const openLight = (
   }
 }
 
-/** 按 CONFIRM → 窗跟著燈一起暗掉，燈落在看板與入口，金額從入口推進看板，再開燈 */
+/** 按 CONFIRM → 窗與整頁一起暗掉，燈落在看板與入口，金額從入口推進看板，再開燈 */
 export const closeLight = (at: number, shares: number[]): ClaimAllScene => {
   const { coming, leaving } = swapClaimAllDark({
-    at: at + LIGHT_DOWN.lag,
-    ms: LIGHT_DOWN.ms,
-    from: DARK,
+    at: at + BLACKOUT.ms,
+    ms: LIGHT_DOWN_MS,
+    from: BLACKOUT.dark,
     to: DARK,
   })
   const onAt = at + LIGHT_ON.lag
@@ -178,13 +188,13 @@ export const closeLight = (at: number, shares: number[]): ClaimAllScene => {
       window: {
         opacity: [
           [at, 1],
-          [at + WINDOW_OFF_MS, 0],
+          [at + BLACKOUT.ms, 0],
         ],
       },
       topLight: {
         opacity: [...coming, [onAt, DARK], [onAt + LIGHT_ON.ms, 0]],
       },
-      mask: { opacity: leaving },
+      mask: { opacity: [[at, DARK], ...leaving] },
       unclaimed: { row: push(at + PUSH.outAt, PUSH.outMs) },
       total: {
         row: push(at + PUSH.inAt, PUSH.inMs),

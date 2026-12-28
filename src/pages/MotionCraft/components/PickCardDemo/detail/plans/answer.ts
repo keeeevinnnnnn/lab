@@ -19,8 +19,8 @@ const { out, inOut } = TRACK_EASE
 const TURN_AT = 620
 /** 再舉高、轉到側面：多久（ms）、舉多高、歪剩幾度、放大多少；到這裡為止贏輸都一樣 */
 const SIDE = { ms: 150, lift: 1.5, tilt: -2, scale: 1.04 }
-/** 贏了：從側面拍到桌上要多久（ms）、壓到多小 */
-const SLAM = { ms: 120, scale: 0.96 }
+/** 贏了：從側面拍到桌上要多久（ms）、壓到多小、拍完多停多久才出結果（ms） */
+const SLAM = { ms: 120, scale: 0.96, restMs: 80 }
 /** 輸了：慢慢翻開、輕輕放下，各要多久（ms） */
 const LAY = { turnMs: 260, landMs: 320 }
 /** 拍下去，對手那張跟著跳：彈多高、歪幾度、多久（ms） */
@@ -36,7 +36,7 @@ const TURN_EASE = {
 export const ANSWER_WAIT = `${PICK_RIVAL_RULE}
 ${RAISE_RULE}
 - 贏或輸：最早 ${TURN_AT} 開始翻。再舉高、轉到側面的這 ${SIDE.ms} 贏輸要完全一樣，不然看舉多高就猜得到
-- 贏了：從側面用 ${SLAM.ms} 一把拍到桌上，翻開的瞬間就是拍下的瞬間；窗震一下，對手那張跟著跳
+- 贏了：從側面用 ${SLAM.ms} 一把拍到桌上，翻開的瞬間就是拍下的瞬間；窗震一下，對手那張跟著跳，多停 ${SLAM.restMs} 再出結果
 - 輸了：用 ${LAY.turnMs} 慢慢翻開、${LAY.landMs} 輕輕放下，窗不震
 - 沒領到：對手那張轉回背面、自己那張放下；同一筆再領一次，對手要是同一張牌
 - 連著領好幾張時，只有第一張讓窗震`
@@ -90,6 +90,6 @@ export const buildAnswer = (ask: PickAsk): PickPlan => {
   return finishPickPlan(ask, {
     ...standPicks({ mine, other: isWin ? hopped : rival }, turnedAt, isWin),
     ...(isWin && { shake: getPickShakeKeys(landAt) }),
-    openAt: turnedAt,
+    openAt: turnedAt + (isWin ? SLAM.restMs : 0),
   })
 }

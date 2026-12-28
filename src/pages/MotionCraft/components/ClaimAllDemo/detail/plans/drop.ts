@@ -9,6 +9,7 @@ import type { ClaimAllScene } from "../../plans/types"
 import { LIGHT_DIM, lightPanel } from "./light"
 import {
   CLAIM_ALL_EASE,
+  CLAIM_ALL_SPLIT_RULE,
   CLAIM_ALL_SWAP_RULE,
   CLAIM_ALL_WAIT_FROM_MS,
   pressClaimAll,
@@ -25,10 +26,10 @@ import { sum } from "lodash"
 
 const { step, out, inOut, quadIn } = TRACK_EASE
 
-/** 等的時候金額輪流跳：一輪多久、下一個字晚多久、跳一次多久（ms）、跳多高（px） */
-const HOP = { every: 1150, lag: 60, ms: 280, y: 5 }
-/** 窗的圖全部藏起來：上下各藏多少（px），在 YOU HAVE WON! 那條線上會合；各多藏 2，不會留下一條細線 */
-export const CLAIM_ALL_FOLDED = { top: 459, bottom: 107 }
+/** 等的時候金額輪流跳：一輪多久、下一個字晚多久、上去與落下各多久（ms）、跳多高（px） */
+const HOP = { every: 1150, lag: 60, upMs: 126, downMs: 154, y: 5 }
+/** 窗的圖全部藏起來：上下各藏多少（px），連邊上 60 的漸層一起在 YOU HAVE WON! 那條線上會合；各多藏 2，不會留下一條細線 */
+export const CLAIM_ALL_FOLDED = { top: 499, bottom: 147 }
 /** 字掉下來：先往上彈多高（px）、多久到定位、放大又收回多久（ms）、最大多大 */
 const FALL = { up: 14, ms: 380, scaleMs: 460, over: 1.17 }
 /** 每個字落地：晚多久（ms，一共最多）、多久（ms）、彈多高、越後面的再多彈多少（px） */
@@ -49,15 +50,18 @@ const UNFOLD_EASE = defineTrackEase(0.25, 0.6, 0.2, 1)
 
 /** 給開發看的規則：開窗那一段 */
 export const DROP_RULE = `- 按下去旁邊就暗到 ${LIGHT_DIM.opacity}，只留入口亮著
-- 領到的那一刻，入口待領金額的整數位瞬間換成窗裡的大字，大小與位置一樣，接著先往上彈 ${FALL.up}px 再掉進窗裡；小數點後兩位淡掉，₱ 從旁邊長出來
-- 每個字晚一點落地：間隔 = 取小的（${LAND.lagMax}，${LAND.lagSum} ÷ 字數）
+- 領到的那一刻，入口待領金額的整數位瞬間換成窗裡的大字，接著先往上彈 ${FALL.up}px 再掉進窗裡；小數點後兩位淡掉，₱ 從旁邊長出來
+- 起點照現場量：縮到跟入口待領金額的整數位一樣寬，剛好疊在上面
+- 每個字落地後再往上彈一下，越後面的彈越高：${LAND.y} ＋ 第幾個字 × ${LAND.more} ÷ 字數（px），₱ 算第 0 個；下一個字晚的時間 = 取小的（${LAND.lagMax}，${LAND.lagSum} ÷ 字數）
 - 金額離開入口之後（領到後 ${LIGHT_OFF.lag}），入口那盞燈在 ${LIGHT_OFF.ms} 內換成整片壓暗；旁邊的亮度從頭到尾不變，只有入口暗下去
 ${CLAIM_ALL_SWAP_RULE}
-- 窗的圖從 YOU HAVE WON! 那條線往上下展開，不是整張放大`
+${CLAIM_ALL_SPLIT_RULE}
+- 窗的圖從 YOU HAVE WON! 那條線往上下展開，不是整張放大
+- 從上面、下面藏掉多少：外框往下移、內框往上移，圖再往反方向移回來，看起來留在原地。邊緣不是硬切：再往外 60px 從不透明漸變到完全透明，漸層固定貼在外框與內框上，不要每一幀改`
 
 /** 給開發看的規則：還沒回來的時候 */
 export const DROP_WAIT = `- 旁邊維持暗的，只有入口亮著
-- 待領金額從左到右一個字一個字往上跳 ${HOP.y}px，下一個字晚 ${HOP.lag}，${HOP.every} 一輪
+- 待領金額從左到右一個字一個字往上跳 ${HOP.y}px：上去 ${HOP.upMs}（${out.text}）、落下 ${HOP.downMs}（${quadIn.text}）；下一個字晚 ${HOP.lag}，${HOP.every} 一輪
 - 跳到一半領到了，就從當下的高度接著往上彈`
 
 /** 給開發看的規則：沒領到 */
@@ -71,8 +75,8 @@ export const waitDrop = (until: number, shares: number[]): ClaimAllScene => ({
     y: repeatTrack(
       [
         [0, 0],
-        [HOP.ms * 0.45, -HOP.y, out],
-        [HOP.ms, 0, quadIn],
+        [HOP.upMs, -HOP.y, out],
+        [HOP.upMs + HOP.downMs, 0, quadIn],
       ],
       {
         from: CLAIM_ALL_WAIT_FROM_MS + HOP.lag * index,

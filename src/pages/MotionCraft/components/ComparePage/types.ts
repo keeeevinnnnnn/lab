@@ -14,6 +14,9 @@ export type CompareWay = {
   isSuggested?: boolean
 }
 
+/** 說明裡要換掉的那幾句 */
+export type CompareNote = Partial<Pick<CompareWay, "desc" | "points">>
+
 /** 一組條件，換了每一種做法都跟著變 */
 export type CompareCondition = {
   /** 網址上的參數名 */
@@ -38,7 +41,7 @@ export type CompareMark = {
   label: string
   /** 字寫在線的哪一邊，那一邊放不下會自己換 */
   side: "left" | "right"
-  /** 放不下時先拿掉它的字，只留線 */
+  /** 比較不重要：位置先給別的時刻，放不下就寫到拖桿下面 */
   isMinor?: boolean
 }
 
@@ -73,6 +76,8 @@ export type CompareHowTo = {
 
 /** 被比較的畫面：大的 390 × 600，小的 200 × 143.33，放大縮小由外殼處理 */
 export type CompareSceneProps = {
+  /** 每一組條件目前選了什麼，畫面上的內容要跟著換才用得到 */
+  ask: CompareAsk
   /** 小格 */
   isMini?: boolean
   /** 按畫面上的按鈕 → 從頭播，不給就不能按 */
@@ -101,6 +106,8 @@ export type ComparePageProps = {
   getTiming: (config: CompareConfig) => CompareTiming
   /** 某一種做法的完整時間表，給開發看的文字 */
   getDevText: (config: CompareConfig) => string
+  /** 換了條件，說明裡哪幾句要換掉；沒給就是每一種條件都看同一份 */
+  getNote?: (config: CompareConfig) => CompareNote | undefined
   /** 在一個畫面上建立某一種做法的所有動畫 */
   build: (context: CompareBuildContext) => void
 }

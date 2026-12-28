@@ -31,6 +31,10 @@ export const finishPageMorph = () => notifyReady?.()
 /** 等過場播完，沒有在播就馬上繼續 */
 export const waitPageMorph = () => running
 
+/** 正從對照頁走回卡片頁 */
+export const isPageMorphingBack = () =>
+  document.documentElement.dataset.pageMorph === "out"
+
 type PageMorphOptions = {
   /**
    * 往哪個方向：

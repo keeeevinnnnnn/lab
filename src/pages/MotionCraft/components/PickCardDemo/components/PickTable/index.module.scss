@@ -1,0 +1,619 @@
+// 照設計稿的數字寫，一格多大由外層的 --pick-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--pick-unit, 1px) * #{$size});
+}
+
+.pickTable {
+  position: absolute;
+  top: u(46);
+  left: u(11);
+  visibility: hidden;
+  width: u(368);
+  height: u(508);
+  padding-inline: u(42);
+  padding-top: u(233);
+  background: url("../../images/table.webp") center / 100% 100% no-repeat;
+  isolation: isolate;
+
+  &--opening,
+  &--pick,
+  &--reveal {
+    visibility: visible;
+  }
+
+  :global {
+    // 結果底圖
+    .pickTable-base {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: 0;
+
+      &--win {
+        background: url("../../images/table-win.webp") top center / 100% auto
+          no-repeat;
+      }
+
+      &--lose {
+        background: url("../../images/table-lose.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // 獎金 & 加碼
+    .pickTable-value {
+      position: absolute;
+      right: u(65);
+      font-size: u(20);
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      paint-order: stroke fill;
+      -webkit-text-stroke: u(2) #f8d67b;
+
+      &--bonus {
+        top: u(125);
+        color: #fc301c;
+      }
+
+      &--boost {
+        top: u(182);
+        color: #fd7806;
+      }
+    }
+
+    // 會跑的數字
+    .pickTable-roll {
+      display: block;
+      height: u(30);
+      overflow: hidden;
+    }
+
+    .pickTable-strip {
+      display: block;
+    }
+
+    // 開場跑完
+    .pickTable-value--bonus .pickTable-strip {
+      transform: translateY(calc(-100% * 30 / 62));
+    }
+
+    .pickTable-value--boost .pickTable-strip {
+      transform: translateY(calc(-100% * 30 / 31));
+    }
+
+    .pickTable-row {
+      display: block;
+      height: u(30);
+      padding-right: u(3);
+      padding-left: u(2);
+      line-height: u(30);
+      white-space: nowrap;
+    }
+
+    // 牌以外壓暗
+    .pickTable-dark {
+      position: absolute;
+      inset: u(-60) u(-80);
+      pointer-events: none;
+      background: #000;
+      opacity: 0;
+
+      // CONFIRM 上的
+      &--confirm {
+        inset: 0;
+        mask: url("../../images/btn-confirm.webp") center / 100% 100% no-repeat;
+      }
+    }
+
+    // 兩張牌
+    .pickTable-cards {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      height: u(200);
+      isolation: isolate;
+      transform-origin: 50% 90%;
+    }
+
+    .pickTable-card {
+      position: relative;
+      width: u(136);
+      height: u(200);
+
+      // 自己選的
+      &--mine {
+        z-index: 1;
+      }
+    }
+
+    // 牌底下的位置
+    .pickTable-slot {
+      position: absolute;
+      inset: u(3) u(6);
+      background: rgb(34 6 4 / 94%);
+      border-radius: u(10);
+      box-shadow: inset 0 0 0 1px rgb(255 214 170 / 16%);
+      opacity: 0;
+    }
+
+    // 底框 & 牌
+    .pickTable-body {
+      position: absolute;
+      inset: 0;
+    }
+
+    // 底框
+    .pickTable-frame {
+      position: absolute;
+      inset: u(-4);
+      background: url("../../images/frame.webp") center / 100% 100% no-repeat;
+
+      &--mine {
+        inset: u(-8.25);
+        background-image: url("../../images/frame-picked.webp");
+        opacity: 0;
+      }
+
+      &--other {
+        inset: 0;
+        background-image: url("../../images/frame-rest.webp");
+        opacity: 0;
+      }
+    }
+
+    .pickTable-card--mine .pickTable-frame--mine,
+    .pickTable-card--other .pickTable-frame--other {
+      opacity: 1;
+    }
+
+    .pickTable-card--mine .pickTable-frame--idle,
+    .pickTable-card--other .pickTable-frame--idle {
+      opacity: 0;
+    }
+
+    // 牌的影子
+    .pickTable-shadow {
+      position: absolute;
+      inset: u(14) u(12) u(4);
+      background: rgb(20 0 0 / 70%);
+      border-radius: u(12);
+      opacity: 0;
+      filter: blur(u(9));
+    }
+
+    // 整張牌
+    .pickTable-lift {
+      position: absolute;
+      inset: u(2) u(5);
+      perspective: u(800);
+    }
+
+    .pickTable-flip {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    // 牌背
+    .pickTable-back {
+      position: absolute;
+      inset: 0;
+      background: url("../../images/card-back.webp") center / 100% 100%
+        no-repeat;
+      backface-visibility: hidden;
+    }
+
+    // 牌面
+    .pickTable-face {
+      position: absolute;
+      inset: u(3);
+      background: #fff center / 100% 100% no-repeat;
+      border-radius: u(8);
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+    }
+
+    // 牌變暗
+    .pickTable-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: #000;
+      opacity: 0;
+
+      // 底框中間是半透明的
+      mask:
+        url("../../images/card-back.webp") center / u(126) u(196) no-repeat,
+        url("../../images/frame-rest.webp") center / 100% 100% no-repeat;
+      transition: opacity 0.3s ease-out;
+    }
+
+    .pickTable-card--mine .pickTable-shade {
+      inset: u(-8.25);
+      mask-image:
+        url("../../images/card-back.webp"),
+        url("../../images/frame-picked.webp");
+    }
+
+    .pickTable-card--other .pickTable-shade {
+      opacity: 0.2;
+    }
+
+    // 射光
+    .pickTable-light {
+      position: absolute;
+      top: u(174);
+      left: calc(50% - #{u(147.5)});
+      width: u(295);
+      height: u(334);
+      pointer-events: none;
+      background: url("../../images/light.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 開場說明
+    .pickTable-ready {
+      position: absolute;
+      top: u(307.5);
+      left: calc(50% - #{u(142.5)});
+      width: u(285);
+      height: u(74);
+      pointer-events: none;
+      background: url("../../images/text-ready.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 倒數
+    .pickTable-count {
+      position: absolute;
+      top: u(281);
+      left: 0;
+      width: 100%;
+      font-size: u(88);
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 u(4) u(16) rgb(0 0 0 / 65%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    // 牌下面的字
+    .pickTable-choose,
+    .pickTable-late {
+      position: absolute;
+      top: u(435);
+      left: 0;
+      width: 100%;
+      font-size: u(20);
+      font-style: italic;
+      font-weight: 900;
+      line-height: u(24);
+      color: #fff;
+      text-align: center;
+      text-shadow: 0 u(2) u(4) rgb(0 0 0 / 75%);
+      pointer-events: none;
+      opacity: 0;
+      paint-order: stroke fill;
+      transition: opacity 0.25s ease-out;
+      -webkit-text-stroke: u(4) #9b150f;
+    }
+
+    // 結果的字
+    .pickTable-text {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+
+      &--win {
+        top: u(299.5);
+        left: calc(50% - #{u(143)});
+        width: u(286);
+        height: u(89.5);
+        background: url("../../images/text-win.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      &--lose {
+        top: u(285.5);
+        left: calc(50% - #{u(118.75)});
+        width: u(237.5);
+        height: u(117);
+        background: url("../../images/text-lose.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // 拿到多少
+    .pickTable-amount {
+      position: absolute;
+      top: u(427);
+      left: 50%;
+      font-size: u(24);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      translate: -50% 0;
+
+      .pickTable-roll {
+        height: u(40);
+      }
+
+      .pickTable-row {
+        height: u(40);
+        padding-inline: u(12);
+        line-height: u(40);
+      }
+
+      &--win {
+        color: #ffec45;
+        text-shadow: 0 0 u(8) rgb(255 236 69 / 60%);
+      }
+
+      &--lose {
+        color: #64fffc;
+        text-shadow: 0 0 u(6) rgb(100 255 252 / 45%);
+      }
+    }
+
+    // 金額亮一下
+    .pickTable-glow {
+      position: absolute;
+      inset: 0;
+      line-height: u(40);
+      opacity: 0;
+    }
+
+    .pickTable-amount--win .pickTable-glow {
+      text-shadow: 0 0 u(10) rgb(255 236 69 / 90%);
+    }
+
+    .pickTable-amount--lose .pickTable-glow {
+      text-shadow: 0 0 u(8) rgb(100 255 252 / 80%);
+    }
+
+    // 星火
+    .pickTable-sparks {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+    }
+
+    // 往外擴的圈
+    .pickTable-ring {
+      position: absolute;
+      width: u(150);
+      height: u(54);
+      border: u(2) solid rgb(255 225 77 / 90%);
+      border-radius: 50%;
+      box-shadow: 0 0 u(12) rgb(255 196 0 / 60%);
+      opacity: 0;
+      translate: -50% -50%;
+    }
+
+    // 一顆星火
+    .pickTable-spark {
+      position: absolute;
+      width: u(12);
+      height: u(12);
+      background: #ffe14d;
+      opacity: 0;
+      filter: drop-shadow(0 0 u(4) rgb(255 196 0 / 85%));
+      clip-path: polygon(
+        50% 0,
+        62% 38%,
+        100% 50%,
+        62% 62%,
+        50% 100%,
+        38% 62%,
+        0 50%,
+        38% 38%
+      );
+      translate: -50% -50%;
+    }
+
+    // 一顆冰屑
+    .pickTable-frost {
+      position: absolute;
+      width: u(5);
+      height: u(5);
+      background: #64fffc;
+      border-radius: 50%;
+      opacity: 0;
+      filter: drop-shadow(0 0 u(3) rgb(100 255 252 / 75%));
+      translate: -50% -50%;
+
+      &--0 {
+        top: 47%;
+        left: 5%;
+      }
+
+      &--1 {
+        top: 83%;
+        left: 32%;
+      }
+
+      &--2 {
+        top: 86%;
+        left: 63%;
+      }
+
+      &--3 {
+        top: 53%;
+        left: 94%;
+      }
+    }
+
+    // CONFIRM
+    .pickTable-confirmWrap {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - #{u(124)});
+    }
+
+    .pickTable-confirm {
+      display: block;
+      width: u(248);
+      height: u(54);
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/btn-confirm.webp") center / 100% 100%
+        no-repeat;
+      border: none;
+      border-radius: u(27);
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+      }
+    }
+
+    // CONFIRM 變暗
+    .pickTable-confirmOff {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: rgb(24 0 0 / 62%);
+      opacity: 0;
+      mask: url("../../images/btn-confirm.webp") center / 100% 100% no-repeat;
+    }
+
+    // 右上角關閉
+    .pickTable-closeWrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .pickTable-close {
+      display: block;
+      width: u(36);
+      height: u(36);
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/btn-close.webp") center / 100% 100%
+        no-repeat;
+      border: none;
+      border-radius: 50%;
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+      }
+    }
+  }
+
+  // 開場
+  &--opening {
+    :global(.pickTable-closeWrap) {
+      pointer-events: auto;
+    }
+  }
+
+  // 可以選牌
+  &--pick {
+    :global(.pickTable-card) {
+      cursor: pointer;
+    }
+
+    &:not(.pickTable--picked) {
+      :global(.pickTable-choose) {
+        opacity: 1;
+      }
+    }
+  }
+
+  // 等結果 & 翻開
+  &--reveal {
+    :global(.pickTable-slot) {
+      opacity: 1;
+    }
+  }
+
+  // 還沒選
+  &--live.pickTable--pick:not(.pickTable--picked) {
+    :global(.pickTable-card) {
+      animation: pick-breathe 1.6s ease-in-out infinite;
+
+      &::before {
+        position: absolute;
+        inset: u(-4);
+        content: "";
+        background: url("../../images/frame.webp") center / 100% 100% no-repeat;
+        opacity: 0;
+        filter: drop-shadow(0 0 u(18) rgb(255 196 60 / 80%));
+        animation: pick-shine 1.6s ease-in-out infinite;
+      }
+
+      &:nth-child(2),
+      &:nth-child(2)::before {
+        animation-delay: 0.8s;
+      }
+    }
+
+    :global(.pickTable-choose)::after {
+      position: absolute;
+      inset: 0;
+      text-shadow: 0 0 u(10) rgb(255 236 170 / 90%);
+      content: "Choose a card";
+      opacity: 0;
+      animation: pick-shine 1.6s ease-in-out infinite;
+    }
+  }
+
+  // 選好了
+  &--live.pickTable--picked {
+    :global(.pickTable-confirm) {
+      animation: pick-pulse 1.6s ease-in-out infinite;
+    }
+
+    :global(.pickTable-text) {
+      animation: pick-float 3s ease-in-out infinite;
+    }
+  }
+
+  // 減少動態
+  @media (prefers-reduced-motion: reduce) {
+    &--live *,
+    &--live *::before,
+    &--live *::after {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes pick-breathe {
+  50% {
+    scale: 1.05;
+  }
+}
+
+@keyframes pick-shine {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pick-pulse {
+  50% {
+    scale: 1.08;
+  }
+}
+
+@keyframes pick-float {
+  50% {
+    translate: 0 u(-3);
+  }
+}

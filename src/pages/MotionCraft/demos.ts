@@ -1,16 +1,19 @@
 import CaptionFoldDemo from "./components/CaptionFoldDemo"
 import CardListDemo from "./components/CardListDemo"
 import CheckInDemo from "./components/CheckInDemo"
+import ClaimAllDemo from "./components/ClaimAllDemo"
 import ClaimCoinDemo from "./components/ClaimCoinDemo"
 import CompareTableDemo from "./components/CompareTableDemo"
 import DwellDemo from "./components/DwellDemo"
 import FlipShadowDemo from "./components/FlipShadowDemo"
 import FocusFrameDemo from "./components/FocusFrameDemo"
+import GameListDemo from "./components/GameListDemo"
 import HoldDemo from "./components/HoldDemo"
 import LevelEnterDemo from "./components/LevelEnterDemo"
 import MissionListDemo from "./components/MissionListDemo"
 import NoticeStackDemo from "./components/NoticeStackDemo"
 import PanelDemo from "./components/PanelDemo"
+import PickCardDemo from "./components/PickCardDemo"
 import PocketDemo from "./components/PocketDemo"
 import PoolDemo from "./components/PoolDemo"
 import PoolRollDemo from "./components/PoolRollDemo"
@@ -65,6 +68,9 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "levelEnter", title: "活動頁整頁進場", category: "list", Component: LevelEnterDemo },
   { name: "sceneEnter", title: "載入接整頁進場", category: "flow", Component: SceneEnterDemo },
   { name: "claimCoin", title: "領取鈕變金幣", category: "flow", Component: ClaimCoinDemo },
+  { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
+  { name: "gameList", title: "遊戲列表與徽章", category: "list", Component: GameListDemo },
+  { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */

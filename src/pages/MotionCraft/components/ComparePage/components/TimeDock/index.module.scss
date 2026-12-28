@@ -188,6 +188,22 @@
         }
       }
 
+      // 字在拖桿下面
+      &--below {
+        top: 39px;
+        height: 20px;
+        line-height: 20px;
+
+        &::before,
+        &::after {
+          top: -10px;
+        }
+
+        &::after {
+          height: 26px;
+        }
+      }
+
       // 字放不下的
       &--short {
         width: 13px;

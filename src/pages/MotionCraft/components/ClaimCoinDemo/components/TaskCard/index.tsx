@@ -1,11 +1,14 @@
 import { CLAIM_COIN_RIMS, type ClaimCoinPhase } from "../../constants"
 import styles from "./index.module.scss"
+import { formatThousand } from "@/utils/tool"
 import clsx from "clsx"
 import { type CSSProperties, forwardRef, memo, type ReactNode } from "react"
 
 type TaskCardProps = {
   /** 任務卡的階段 */
   phase?: ClaimCoinPhase
+  /** 這一關可以領多少 */
+  amount?: number
   /** 領取鈕，class 用 taskCard-btn */
   children: ReactNode
 }
@@ -25,7 +28,7 @@ const Halves = memo(() => (
 
 /** 任務卡：等級 & 進度 → 進度條 → 獎勵 & 領取鈕 → 已領的遮罩 */
 const TaskCard = forwardRef<HTMLDivElement, TaskCardProps>(
-  ({ phase = "idle", children }, ref) => (
+  ({ phase = "idle", amount = 18, children }, ref) => (
     <div
       ref={ref}
       className={clsx(styles.taskCard, styles[`taskCard--${phase}`])}
@@ -38,7 +41,7 @@ const TaskCard = forwardRef<HTMLDivElement, TaskCardProps>(
       <div className="taskCard-bar" />
       <div className="taskCard-footer">
         <span className="taskCard-reward">
-          <span className="taskCard-amount">₱18</span>
+          <span className="taskCard-amount">₱{formatThousand(amount, 0)}</span>
         </span>
         <span className="taskCard-slot">
           {children}

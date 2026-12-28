@@ -6,6 +6,7 @@ import {
   COMPARE_OPEN_MS,
   COMPARE_PHONE,
   findCompareScene,
+  isStillPreferred,
   loadCompareImages,
   waitCompare,
 } from "./constants"
@@ -63,27 +64,50 @@ const useComparePlayer = ({
   const headRef = useRef<HTMLSpanElement>(null)
   /** 播放控制 */
   const engineRef = useRef<PreviewEngine<CompareConfig> | null>(null)
-  /** 自動播完後正在退回的那一段 */
+  /** 播完後正在退回的那一段 */
   const rewindRef = useRef<AnimationPlaybackControls>()
   /** 目前毫秒數 */
   const nowRef = useRef(0)
-  /** 再按播放要從頭：播完了，或自動播完已經退回來 */
+  /** 再按播放要從頭：播完了，或播完已經退回來 */
   const isOverRef = useRef(false)
-  /** 已經有人動手，或離開了這一頁 */
-  const isTouchedRef = useRef(false)
+  /** 時刻正在自己往前走，拖動時不是 */
+  const isRunningRef = useRef(false)
+  /** 有人動手幾次了，離開這一頁也算一次；0 就是開頁到現在都沒有人動過 */
+  const turnRef = useRef(0)
 
   /** 停住 */
   const stop = useMemoizedFn(() => {
+    isRunningRef.current = false
     setIsPlaying(false)
     engineRef.current?.setPlaying(false)
   })
-  /** 從頭播 */
-  const start = useMemoizedFn(() => {
+  /** 開始走：從頭，或從目前這一刻接著 */
+  const run = useMemoizedFn((isFromStart: boolean) => {
+    isRunningRef.current = true
     setIsPlaying(true)
     setIsHeld(false)
-    engineRef.current?.replay()
+    if (isFromStart) engineRef.current?.replay()
+    else engineRef.current?.setPlaying(true)
   })
-  /** 時刻變了 → 更新字與拖桿；最慢的也播完就停 */
+  /** 擺成某一刻的樣子，再按播放一樣從頭 */
+  const showPose = useMemoizedFn((ms: number) => {
+    engineRef.current?.seek(ms)
+    isOverRef.current = true
+  })
+  /** 播完停一下 → 退回最看得出差別的那一刻；中途有人動手就留在原地 */
+  const settle = useMemoizedFn(async () => {
+    const turn = turnRef.current
+    await waitCompare(COMPARE_HOLD_MS)
+    if (turn !== turnRef.current) return
+    rewindRef.current = animate(nowRef.current, poseMs, {
+      ...COMPARE_REWIND,
+      onUpdate: showPose,
+      onComplete: () => {
+        if (!turn) setIsIntroOver(true)
+      },
+    })
+  })
+  /** 時刻變了 → 更新字與拖桿；最慢的也播完就停，拖到底的留在那裡 */
   const handleTime = useMemoizedFn((ms: number) => {
     const now = Math.min(ms, totalMs)
     const text = String(Math.round(now))
@@ -92,7 +116,9 @@ const useComparePlayer = ({
     if (timeRef.current) timeRef.current.textContent = text
     if (headRef.current) headRef.current.ariaValueNow = text
     trackRef.current?.style.setProperty("--now", String(now / totalMs))
-    if (isOverRef.current) stop()
+    if (!isOverRef.current || !isRunningRef.current) return
+    stop()
+    settle()
   })
   /** 建立一組畫面的動畫：大手機播選中的那一種，小格各播各的 */
   const handleBuild = useMemoizedFn(
@@ -116,34 +142,28 @@ const useComparePlayer = ({
       })
     },
   )
-  /** 有人動手 → 自動播的那一段到此為止 */
+  /** 有人動手 → 自動播、自動退回的那一段到此為止 */
   const takeOver = useMemoizedFn(() => {
-    isTouchedRef.current = true
+    turnRef.current += 1
     rewindRef.current?.stop()
   })
-  /** 擺成某一刻的樣子，再按播放一樣從頭 */
-  const showPose = useMemoizedFn((ms: number) => {
-    engineRef.current?.seek(ms)
-    isOverRef.current = true
-  })
-  /** 自動播一次 → 停一下 → 退回最看得出差別的那一刻；中途有人動手就不再往下做 */
+  /** 開頁先等一下 → 自動播一次；已經有人動手就不播 */
   const playIntro = useMemoizedFn(async () => {
     await waitCompare(COMPARE_OPEN_MS)
-    if (isTouchedRef.current) return
-    start()
-    await waitCompare(totalMs + COMPARE_HOLD_MS)
-    if (isTouchedRef.current) return
-    stop()
-    rewindRef.current = animate(nowRef.current, poseMs, {
-      ...COMPARE_REWIND,
-      onUpdate: showPose,
-      onComplete: () => setIsIntroOver(true),
-    })
+    if (!turnRef.current) run(true)
   })
   /** 按了重播 */
   const replay = useMemoizedFn(() => {
     takeOver()
-    start()
+    run(true)
+  })
+  /** 換了做法或條件 → 從頭播；系統要求減少動態就直接擺成最看得出差別的樣子 */
+  const restart = useMemoizedFn(() => {
+    if (!isStillPreferred()) return replay()
+    takeOver()
+    stop()
+    engineRef.current?.restartAll()
+    showPose(poseMs)
   })
   /** 停在某一刻 */
   const seek = useMemoizedFn((ms: number) => {
@@ -158,9 +178,7 @@ const useComparePlayer = ({
     if (isPlaying) return seek(nowRef.current)
     if (isOverRef.current) return replay()
     takeOver()
-    setIsPlaying(true)
-    setIsHeld(false)
-    engineRef.current?.setPlaying(true)
+    run(false)
   })
   /** 往前或往後走一點 */
   const step = useMemoizedFn((ms: number) => seek(nowRef.current + ms))
@@ -186,9 +204,7 @@ const useComparePlayer = ({
     engineRef.current.restartAll()
 
     // 連結指定了時刻 → 停在那裡；系統要求減少動態 → 直接擺成最看得出差別的樣子
-    const isStill = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches
+    const isStill = isStillPreferred()
     if (startMs !== undefined) seek(startMs)
     else if (isStill) showPose(poseMs)
 
@@ -207,14 +223,14 @@ const useComparePlayer = ({
   // 換做法 → 只換大手機：播到一半或停在中間就留在同一刻，還沒開始或播完了就從頭播
   useUpdateEffect(() => {
     engineRef.current?.setConfig(config)
-    if (isOverRef.current || !nowRef.current) return replay()
+    if (isOverRef.current || !nowRef.current) return restart()
     takeOver()
     engineRef.current?.restartGroup(COMPARE_PHONE)
   }, [config.way])
   // 換條件 → 每一種的時間都不一樣了，從頭播
   useUpdateEffect(() => {
     engineRef.current?.setConfig(config)
-    replay()
+    restart()
   }, [config.ask])
   // 同一頁貼上另一個時刻的連結 → 停到那一刻
   useUpdateEffect(() => {

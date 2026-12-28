@@ -1,5 +1,10 @@
-import { COMPARE_COLS } from "../../constants"
-import type { CompareSceneProps, CompareTiming, CompareWay } from "../../types"
+import { getCompareCols } from "../../constants"
+import type {
+  CompareAsk,
+  CompareSceneProps,
+  CompareTiming,
+  CompareWay,
+} from "../../types"
 import WayTag from "../WayTag"
 import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
@@ -13,6 +18,8 @@ type WayGridProps = {
   timings: CompareTiming[]
   /** 目前選第幾種 */
   activeIndex: number
+  /** 每一組條件目前選了什麼 */
+  ask: CompareAsk
   /** 被比較的畫面 */
   Scene: ComponentType<CompareSceneProps>
   /** 點了某一種 */
@@ -21,12 +28,14 @@ type WayGridProps = {
 
 /** 每一種做法一格：小畫面 → 編號 & 名稱 & 標籤 → 時間 */
 const WayGrid = memo(
-  ({ ways, timings, activeIndex, Scene, onPick }: WayGridProps) => {
+  ({ ways, timings, activeIndex, ask, Scene, onPick }: WayGridProps) => {
+    /** 一列幾個 */
+    const cols = getCompareCols(ways.length)
     /** 選中框在第幾欄第幾列 */
     const cssVars = {
-      "--cols": COMPARE_COLS,
-      "--col": activeIndex % COMPARE_COLS,
-      "--row": Math.floor(activeIndex / COMPARE_COLS),
+      "--cols": cols,
+      "--col": activeIndex % cols,
+      "--row": Math.floor(activeIndex / cols),
     } as CSSProperties
 
     return (
@@ -48,7 +57,7 @@ const WayGrid = memo(
           >
             <span className="wayGrid-shot">
               <span className="wayGrid-fit" data-scene={way.value}>
-                <Scene isMini />
+                <Scene isMini ask={ask} />
               </span>
             </span>
             {/* 還沒選的，滑過才出現的角標 */}

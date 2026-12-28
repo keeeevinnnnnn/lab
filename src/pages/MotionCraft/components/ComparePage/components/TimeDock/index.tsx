@@ -11,6 +11,7 @@ import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn, useSize } from "ahooks"
 import clsx from "clsx"
+import { minBy } from "lodash"
 import { memo, type PointerEvent, type RefObject, useMemo } from "react"
 
 type TimeDockProps = {
@@ -55,22 +56,21 @@ const TimeDock = memo(
 
     /** 拖桿多寬（px），還沒量到先用預設的 */
     const trackWidth = trackSize?.width ?? COMPARE_TRACK_WIDTH
-    /** 標在拖桿上的時刻，字寫在哪一邊已經排好 */
+    /** 標在拖桿上的時刻，字寫在哪裡已經排好 */
     const placedMarks = useMemo(
       () => placeCompareMarks(marks, totalMs, trackWidth),
       [marks, totalMs, trackWidth],
     )
 
-    /** 指標位置 → 毫秒；離某個時刻很近就停在那一刻 */
+    /** 指標位置 → 毫秒；離最近的時刻夠近就停在那一刻 */
     const scrub = useMemoizedFn((event: PointerEvent<HTMLDivElement>) => {
       if (!trackRef.current) return
       const { left, width } = trackRef.current.getBoundingClientRect()
       const ratio = Math.min(Math.max((event.clientX - left) / width, 0), 1)
       const ms = ratio * totalMs
-      const near = marks.find(
-        (mark) => (Math.abs(mark.ms - ms) / totalMs) * width <= COMPARE_SNAP_PX,
-      )
-      onSeek(near?.ms ?? ms)
+      const getDistance = (at: number) => (Math.abs(at - ms) / totalMs) * width
+      const nearest = minBy(marks, (mark) => getDistance(mark.ms))?.ms ?? ms
+      onSeek(getDistance(nearest) <= COMPARE_SNAP_PX ? nearest : ms)
     })
     /** 按下 → 之後移出範圍也繼續跟著指標 */
     const handlePointerDown = useMemoizedFn(
@@ -118,7 +118,7 @@ const TimeDock = memo(
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
           />
-          {placedMarks.map(({ ms, label, side, isShort }) => (
+          {placedMarks.map(({ ms, label, side, isBelow, isShort }) => (
             <button
               key={label}
               type="button"
@@ -126,6 +126,7 @@ const TimeDock = memo(
               className={clsx(
                 "timeDock-mark",
                 `timeDock-mark--${side}`,
+                isBelow && "timeDock-mark--below",
                 isShort && "timeDock-mark--short",
               )}
               style={{ left: `${(ms / totalMs) * 100}%` }}

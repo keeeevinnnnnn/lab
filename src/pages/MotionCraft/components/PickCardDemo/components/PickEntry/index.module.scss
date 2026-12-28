@@ -1,0 +1,63 @@
+// 照設計稿的數字寫，一格多大由外層的 --pick-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--pick-unit, 1px) * #{$size});
+}
+
+.pickEntry {
+  position: absolute;
+  top: u(75);
+  left: u(11);
+  width: u(368);
+  height: u(450);
+  background: url("../../images/entry.webp") center / 100% 100% no-repeat;
+
+  :global {
+    // GO
+    .pickEntry-goWrap {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - #{u(111)});
+    }
+
+    .pickEntry-go {
+      display: block;
+      width: u(222);
+      height: u(49);
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/btn-go.webp") center / 100% 100% no-repeat;
+      border: none;
+      border-radius: u(24);
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+      }
+    }
+
+    // 右上角關閉
+    .pickEntry-closeWrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    .pickEntry-close {
+      display: block;
+      width: u(36);
+      height: u(36);
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/btn-close.webp") center / 100% 100%
+        no-repeat;
+      border: none;
+      border-radius: 50%;
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+      }
+    }
+  }
+}

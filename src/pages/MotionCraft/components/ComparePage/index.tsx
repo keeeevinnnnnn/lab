@@ -44,6 +44,7 @@ const ComparePage = ({
   Scene,
   getTiming,
   getDevText,
+  getNote,
   build,
 }: ComparePageProps) => {
   /** 換頁 */
@@ -83,6 +84,11 @@ const ComparePage = ({
   )
   /** 目前看哪一種做法、什麼條件 */
   const config = useMemo(() => ({ way: way.value, ask }), [way, ask])
+  /** 目前那一種的說明，有幾句跟著條件換 */
+  const notedWay = useMemo(
+    () => ({ ...way, ...getNote?.(config) }),
+    [way, config, getNote],
+  )
   /** 每一種做法在目前條件下的時間 */
   const timings = useMemo(
     () => ways.map((item) => getTiming({ way: item.value, ask })),
@@ -156,18 +162,19 @@ const ComparePage = ({
       },
     }),
   )
-  /** 目前這一種、這個條件的網址；有停在某一刻才帶那一刻，沒有就打開從頭播 */
-  const getUrl = () =>
+  /** 目前這一種、這個條件的網址；帶了哪一刻就停在那一刻，沒帶就打開從頭播 */
+  const getUrl = (at?: number) =>
     getMotionCraftDetailUrl(name, {
       [MOTION_CRAFT_VARIANT_PARAM]: way.value,
       ...ask,
-      ...(isHeld && {
-        [COMPARE_TIME_PARAM]: String(Math.round(nowRef.current)),
+      ...(at !== undefined && {
+        [COMPARE_TIME_PARAM]: String(Math.round(at)),
       }),
     })
   /** 點複製連結 → 停在某一刻就複製那一刻 */
   const handleCopyLink = useMemoizedFn(async () => {
-    await navigator.clipboard.writeText(getUrl())
+    const at = isHeld ? nowRef.current : undefined
+    await navigator.clipboard.writeText(getUrl(at))
     setCopied("link")
   })
   /** 點複製時間 → 這一種的完整時間表 */
@@ -234,7 +241,7 @@ const ComparePage = ({
             />
           )}
           <div className="comparePage-screen" data-scene={COMPARE_PHONE}>
-            <Scene onPlay={replay} />
+            <Scene ask={ask} onPlay={replay} />
           </div>
         </div>
 
@@ -256,12 +263,13 @@ const ComparePage = ({
             ways={ways}
             timings={timings}
             activeIndex={wayIndex}
+            ask={ask}
             Scene={Scene}
             onPick={handlePick}
           />
           <WayPanel
             no={wayIndex + 1}
-            way={way}
+            way={notedWay}
             warning={timing.warning}
             isHeld={isHeld}
             copied={copied}

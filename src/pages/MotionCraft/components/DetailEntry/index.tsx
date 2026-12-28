@@ -9,6 +9,7 @@ import {
   DETAIL_ENTRY_VARIANTS,
 } from "./animations"
 import styles from "./index.module.scss"
+import Spotlight from "@/components/Spotlight"
 import { useMemoizedFn } from "ahooks"
 import { motion, MotionConfig } from "framer-motion"
 import { memo, type MouseEvent } from "react"
@@ -83,13 +84,14 @@ const DetailEntry = memo(({ name, category }: DetailEntryProps) => {
         onFocus={handleLoad}
         onClick={handleClick}
       >
+        <Spotlight />
         {/* 圖示：三顆圓點在一條線上，高低不同 */}
         <span className="detailEntry-icon">
           {DETAIL_ENTRY_DOTS.map((y) => (
             <motion.i key={y} custom={y} variants={DETAIL_ENTRY_DOT_VARIANTS} />
           ))}
         </span>
-        比較 {detail.count} 種做法
+        <span className="detailEntry-label">比較 {detail.count} 種做法</span>
         <motion.svg
           className="detailEntry-arrow"
           viewBox="0 0 14 14"

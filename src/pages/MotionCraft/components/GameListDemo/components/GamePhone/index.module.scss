@@ -1,0 +1,568 @@
+// 照手機寬 390 畫，一格多大由外層的 --game-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--game-unit, 1px) * #{$size});
+}
+
+.gamePhone {
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+
+  :global {
+    // 整支手機
+    .gamePhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(390);
+      height: u(600);
+      background: #6fd3f7 url("../../images/wall.webp") center top / 100% auto
+        no-repeat;
+    }
+
+    // 面板
+    .gamePhone-panel {
+      position: absolute;
+      top: u(16);
+      left: u(15);
+      display: flex;
+      flex-direction: column;
+      gap: u(18);
+      width: u(360);
+      height: u(620);
+      padding: u(17);
+      background:
+        url("../../images/panel.webp") center top / 100% auto no-repeat,
+        #c5fcff;
+      border: u(1) solid #fff;
+      border-radius: u(24);
+    }
+
+    // 最低比例 & 金額
+    .gamePhone-base {
+      display: flex;
+      flex-shrink: 0;
+      gap: u(8);
+      width: u(284);
+      height: u(44);
+      padding-block: u(5.5);
+      padding-inline: u(8);
+      margin-inline: auto;
+      background: linear-gradient(90deg, #f2faff 0%, #fff0e0 100%);
+      border: 1px solid #fff;
+      border-radius: u(12);
+    }
+
+    // 左邊
+    .gamePhone-baseLeft {
+      display: flex;
+      flex-shrink: 0;
+      gap: u(12);
+      align-items: center;
+    }
+
+    // 手把
+    .gamePhone-gamepad {
+      width: u(30);
+      height: u(30);
+      background: url("../../images/icon-gamepad.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 比例 & 說明
+    .gamePhone-baseInfo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    // 最低比例
+    .gamePhone-baseRate {
+      font-size: u(14);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: #ff6e17;
+    }
+
+    // 所有遊戲
+    .gamePhone-baseLabel {
+      font-size: u(12);
+      font-weight: 400;
+      color: #5d7496;
+    }
+
+    // 豎線
+    .gamePhone-line {
+      flex-shrink: 0;
+      width: u(1);
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        rgb(255 255 255 / 0%) 0%,
+        #ffb449 50%,
+        rgb(255 255 255 / 0%) 100%
+      );
+    }
+
+    // 右邊
+    .gamePhone-baseRight {
+      display: flex;
+      flex: 1;
+      gap: u(2);
+      align-items: center;
+      justify-content: center;
+    }
+
+    // 硬幣
+    .gamePhone-baseCoin {
+      width: u(20);
+      height: u(20);
+      background: url("../../images/icon-cash.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 金額
+    .gamePhone-baseAmount {
+      font-size: u(16);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: u(20);
+      color: #f52929;
+    }
+
+    // 分類頁籤
+    .gamePhone-tabs {
+      position: relative;
+      z-index: 0;
+      display: flex;
+      flex-shrink: 0;
+      gap: u(4);
+      width: 100%;
+
+      // 按下頁籤往下沉的空間
+      padding-bottom: u(2);
+      margin-bottom: u(-2);
+      overflow: auto hidden;
+      touch-action: pan-x;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    // 單個頁籤
+    .gamePhone-tab {
+      position: relative;
+      display: block;
+      flex-shrink: 0;
+      width: u(60);
+      height: u(24);
+      padding: 0;
+      font-family: inherit;
+      font-size: u(10);
+      font-weight: 400;
+      color: #3860f5;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: u(12);
+
+      &:disabled {
+        cursor: default;
+      }
+
+      // 鍵盤停在這顆
+      &:focus-visible {
+        .gamePhone-tabFace {
+          box-shadow:
+            inset 0 0 0 u(2) #0b1f66,
+            inset 0 0 0 u(3.5) #fff;
+        }
+      }
+
+      // 選中的
+      &--active {
+        .gamePhone-tabFace {
+          opacity: 0;
+
+          &--on {
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    // 頁籤的樣子
+    .gamePhone-tabFace {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      gap: u(2);
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #c2e0fa;
+      border-radius: inherit;
+
+      &--on {
+        color: #fff;
+        background: transparent;
+        border-color: transparent;
+        opacity: 0;
+      }
+    }
+
+    // 選中底
+    .gamePhone-marker {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: u(60);
+      height: u(24);
+      background: linear-gradient(180deg, #5ebfff 0%, #3860f5 100%);
+      border: 1px solid #fff;
+      border-radius: u(12);
+      transform: translateX(calc(var(--tab-index) * #{u(64)}));
+    }
+
+    // 頁籤圖示
+    .gamePhone-tabIcon {
+      width: u(12);
+      height: u(12);
+      background: center / 100% 100% no-repeat;
+    }
+
+    // 多久更新一次
+    .gamePhone-tip {
+      flex-shrink: 0;
+      padding-left: u(12);
+      font-size: u(10);
+      font-weight: 400;
+      line-height: u(12);
+      color: #3860f5;
+    }
+
+    .gamePhone-tabs + .gamePhone-tip {
+      margin-top: u(-10);
+    }
+
+    // 遊戲列表
+    .gamePhone-list {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    // 幾類疊在一起
+    .gamePhone-stack {
+      display: grid;
+      align-items: start;
+      isolation: isolate;
+    }
+
+    // 一類的網格
+    .gamePhone-grid {
+      display: grid;
+      visibility: hidden;
+      grid-area: 1 / 1;
+      grid-template-columns: repeat(3, 1fr);
+      gap: u(6);
+      padding-bottom: u(48);
+      isolation: isolate;
+
+      // 目前這一類
+      &--on {
+        visibility: visible;
+      }
+    }
+
+    // 一格
+    .gamePhone-cell {
+      position: relative;
+      display: block;
+      height: u(126);
+    }
+
+    // 還沒拿到遊戲
+    .gamePhone-bone {
+      opacity: 0;
+    }
+
+    // 翻面時的凹槽
+    .gamePhone-well {
+      position: absolute;
+      inset: 0;
+      background: rgb(58 132 214 / 28%);
+      border-radius: u(8);
+      opacity: 0;
+    }
+
+    // 底板
+    .gamePhone-plate {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #a4d9fc 0%, #86c0f8 100%);
+      border-radius: u(8);
+      opacity: 0;
+    }
+
+    // 底板的圖示
+    .gamePhone-plateIcon {
+      position: absolute;
+      top: u(34);
+      left: u(34);
+      width: u(36);
+      height: u(36);
+      background: center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 空的膠囊
+    .gamePhone-bonePill {
+      display: block;
+      height: u(20);
+      margin-top: u(2);
+      background: linear-gradient(180deg, #f35553 0%, #c81c1a 100%);
+      border-radius: u(10);
+      opacity: 0;
+    }
+
+    // 點擊區
+    .gamePhone-press {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: u(8);
+
+      &:focus-visible {
+        outline: 2px solid #3860f5;
+      }
+    }
+
+    // 一款遊戲
+    .gamePhone-card {
+      position: relative;
+      display: block;
+      height: 100%;
+    }
+
+    // 封面 & 徽章
+    .gamePhone-side {
+      position: relative;
+      display: block;
+      width: u(104);
+      height: u(104);
+      margin-inline: auto;
+    }
+
+    // 封面框
+    .gamePhone-window {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: u(8);
+
+      .gamePhone-plateIcon {
+        opacity: 0.6;
+      }
+    }
+
+    // 封面
+    .gamePhone-cover {
+      position: absolute;
+      inset: 0;
+      background: center / 100% 100% no-repeat;
+      border-radius: u(8);
+    }
+
+    // 返水金額
+    .gamePhone-pill {
+      display: flex;
+      gap: u(2);
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: u(20);
+      margin-top: u(2);
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, #f35553 0%, #c81c1a 100%) padding-box,
+        linear-gradient(180deg, #fff9bb 0%, #ffee30 100%) border-box;
+      border: u(1) solid transparent;
+      border-radius: u(10);
+      box-shadow:
+        inset 0 0 u(1) rgb(0 24 89 / 25%),
+        inset 0 u(1) u(1) rgb(255 255 255 / 50%);
+    }
+
+    // 一疊金額
+    .gamePhone-amounts {
+      display: block;
+      align-self: flex-start;
+      width: 100%;
+    }
+
+    // 一列金額
+    .gamePhone-amountRow {
+      display: flex;
+      gap: u(2);
+      align-items: center;
+      justify-content: center;
+      height: u(18);
+    }
+
+    // 金額的硬幣
+    .gamePhone-coin {
+      width: u(14);
+      height: u(14);
+      background: url("../../images/icon-cash.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 金額的字
+    .gamePhone-amountValue {
+      font-size: u(12);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: u(14);
+      background: linear-gradient(180deg, #fff1c0 0%, #ffd129 100%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    // 比例徽章
+    .gamePhone-badge {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      width: u(50);
+      height: u(24);
+      padding-top: u(6);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1;
+      color: #f2ff00;
+      background: url("../../images/badge.webp") center / 100% 100% no-repeat;
+    }
+
+    // 比例
+    .gamePhone-rate {
+      font-size: u(18);
+      letter-spacing: -0.05em;
+    }
+
+    // 會跑的比例
+    .gamePhone-rate--rolling {
+      height: 1em;
+      padding-right: u(3);
+      padding-left: u(2);
+      margin-right: u(-3);
+      margin-left: u(-2);
+      overflow: hidden;
+    }
+
+    // 一疊比例
+    .gamePhone-rates {
+      display: block;
+    }
+
+    // 一列比例
+    .gamePhone-rateRow {
+      display: block;
+      height: 1em;
+    }
+
+    // 百分號
+    .gamePhone-percent {
+      font-size: u(11);
+      letter-spacing: -0.04em;
+    }
+
+    // 沒有遊戲
+    .gamePhone-empty {
+      position: absolute;
+      top: u(130);
+      left: 50%;
+      visibility: hidden;
+      width: u(160);
+      height: u(160);
+      margin-left: u(-80);
+      pointer-events: none;
+      background: url("../../images/no-data.webp") center / 100% 100% no-repeat;
+      transform-origin: bottom center;
+
+      &--on {
+        visibility: visible;
+      }
+    }
+  }
+
+  // 對照頁
+  &--timed {
+    :global(.gamePhone-grid--on) {
+      visibility: hidden;
+    }
+
+    :global(.gamePhone-grid--bones) {
+      visibility: visible;
+    }
+
+    :global(.gamePhone-tabs) {
+      overflow: hidden;
+    }
+
+    // 四周留空
+    :global(.gamePhone-list) {
+      padding-inline: u(17);
+      padding-top: u(18);
+      margin-inline: u(-17);
+      margin-top: u(-18);
+      margin-bottom: u(-48);
+      overflow: hidden;
+    }
+
+    :global(.gamePhone-empty) {
+      top: u(148);
+    }
+  }
+
+  // 小格的取景
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+
+    :global(.gamePhone-view) {
+      transform: translate(-9.2px, 12.8px) scale(0.56);
+      transform-origin: 0 0;
+    }
+
+    // 整張圖都要露出來
+    :global(.gamePhone-empty) {
+      top: u(21);
+      width: u(136);
+      height: u(136);
+      margin-left: u(-68);
+    }
+  }
+}

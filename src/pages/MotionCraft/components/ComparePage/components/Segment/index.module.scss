@@ -30,7 +30,7 @@
     // 一項
     .segment-item {
       position: relative;
-      padding-inline: 14px;
+      padding-inline: var(--segment-pad, 14px);
       font: inherit;
       font-size: 13px;
       color: var(--ui-lab-text-2);

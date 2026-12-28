@@ -145,5 +145,14 @@
       color: var(--ui-lab-text-2);
       white-space: nowrap;
     }
+
+    // 三組條件排緊一點
+    @container (width < 880px) {
+      .comparePage-conditions:has(.comparePage-condition:nth-child(3)) {
+        --segment-pad: 9px;
+
+        gap: 14px;
+      }
+    }
   }
 }

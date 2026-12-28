@@ -1,4 +1,7 @@
+import { CLAIM_ALL_WAY_OPTIONS } from "./components/ClaimAllDemo/detail/constants"
 import { CLAIM_WAY_OPTIONS } from "./components/ClaimCoinDemo/detail/constants"
+import { GAME_WAY_OPTIONS } from "./components/GameListDemo/detail/constants"
+import { PICK_WAY_OPTIONS } from "./components/PickCardDemo/detail/constants"
 import type { ComponentType } from "react"
 
 type MotionCraftDetail = {
@@ -13,5 +16,17 @@ export const MOTION_CRAFT_DETAILS: Record<string, MotionCraftDetail> = {
   claimCoin: {
     count: CLAIM_WAY_OPTIONS.length,
     load: () => import("./components/ClaimCoinDemo/detail"),
+  },
+  pickCard: {
+    count: PICK_WAY_OPTIONS.length,
+    load: () => import("./components/PickCardDemo/detail"),
+  },
+  gameList: {
+    count: GAME_WAY_OPTIONS.length,
+    load: () => import("./components/GameListDemo/detail"),
+  },
+  claimAll: {
+    count: CLAIM_ALL_WAY_OPTIONS.length,
+    load: () => import("./components/ClaimAllDemo/detail"),
   },
 }

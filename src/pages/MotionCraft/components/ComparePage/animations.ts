@@ -38,7 +38,7 @@ export const COMPARE_PLAY_HOVER: TargetAndTransition = {
   transition: { duration: 0.2, ease: "easeOut" },
 }
 
-/** 自動播完後，拖把帶著九個畫面一起退回最看得出差別的那一刻 */
+/** 播完後，拖把帶著所有畫面一起退回最看得出差別的那一刻 */
 export const COMPARE_REWIND: ValueAnimationTransition<number> = {
   duration: 0.6,
   ease: "easeInOut",

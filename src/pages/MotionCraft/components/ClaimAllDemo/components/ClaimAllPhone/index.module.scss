@@ -1,0 +1,480 @@
+// 照手機寬 390 畫，一格多大由外層的 --claim-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--claim-unit, 1px) * #{$size});
+}
+
+// 窗裡的字再跟著金額長短縮
+@function g($size) {
+  @return calc(var(--claim-unit, 1px) * var(--glyph-scale, 1) * #{$size});
+}
+
+.claimPhone {
+  --task-unit: var(--claim-unit, 1px);
+
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+  background: #3b0d05;
+
+  :global {
+    // 整支手機
+    .claimPhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(390);
+      height: u(600);
+      background: #661708 url("../../../ClaimCoinDemo/images/wall.webp")
+        center / 100% auto;
+    }
+
+    // 窗後面的整頁
+    .claimPhone-page {
+      position: absolute;
+      inset: 0;
+    }
+
+    // 看板
+    .claimPhone-board {
+      position: absolute;
+      top: u(8);
+      left: u(22);
+      width: u(346);
+      height: u(148);
+      background: url("../../../ClaimCoinDemo/images/board.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 看板裝飾
+    .claimPhone-figure {
+      position: absolute;
+      bottom: u(11);
+      left: u(13);
+      width: u(97);
+      height: u(93);
+      background: url("../../../ClaimCoinDemo/images/board-figure.webp")
+        center / 100% 100% no-repeat;
+    }
+
+    // 今日已領
+    .claimPhone-total {
+      position: absolute;
+      top: u(81);
+      right: u(25);
+      font-size: u(16);
+      line-height: u(19);
+      transform-origin: right center;
+    }
+
+    // 入口
+    .claimPhone-panel {
+      position: absolute;
+      top: u(164);
+      left: u(22);
+      width: u(346);
+      height: u(150);
+      background: url("../../images/panel.webp") center / 100% 100% no-repeat;
+    }
+
+    // 待領金額
+    .claimPhone-unclaimed {
+      position: absolute;
+      top: u(53);
+      right: u(29);
+      font-size: u(16.5);
+      line-height: u(20);
+    }
+
+    // 會跑的金額
+    .claimPhone-stripFrame {
+      display: block;
+      height: 1lh;
+      overflow: hidden;
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .claimPhone-strip {
+      display: block;
+    }
+
+    .claimPhone-stripRow {
+      display: block;
+      height: 1lh;
+      padding-right: u(3);
+      padding-left: u(2);
+      color: transparent;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #fdf48f 25%, #ffd950 81.82%);
+      background-clip: text;
+
+      &--split {
+        background: none;
+      }
+    }
+
+    // 金額的一個字
+    .claimPhone-digit {
+      display: inline-block;
+      padding-inline: u(2);
+      margin-inline: u(-2);
+      font-weight: inherit;
+      background: linear-gradient(180deg, #fdf48f 25%, #ffd950 81.82%);
+      background-clip: text;
+    }
+
+    // 領取全部
+    .claimPhone-btnWrap,
+    .claimPhone-btnDone {
+      position: absolute;
+      top: u(79);
+      right: u(54);
+      width: u(127);
+      height: u(33);
+    }
+
+    .claimPhone-btn {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      outline: none;
+      background: url("../../images/btn-all.webp") center / 100% 100% no-repeat;
+      border: none;
+      border-radius: u(16);
+
+      &:enabled {
+        cursor: pointer;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+    }
+
+    // 領完的按鈕
+    .claimPhone-btnDone {
+      pointer-events: none;
+      background: url("../../images/btn-done.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 幾點重置
+    .claimPhone-reset {
+      position: absolute;
+      right: u(37);
+      bottom: u(16);
+      width: u(161);
+      height: u(21);
+      background: url("../../images/reset.webp") center / 100% 100% no-repeat;
+    }
+
+    .claimPhone-resetTime {
+      position: absolute;
+      top: u(6);
+      right: u(5);
+      font-size: u(8);
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #feec7d;
+    }
+
+    // 任務卡
+    .claimPhone-cards {
+      position: absolute;
+      top: u(322);
+      left: u(22);
+      display: flex;
+      flex-direction: column;
+      gap: u(6);
+
+      // 這裡只能按領取全部
+      .taskCard-btn {
+        cursor: default;
+      }
+
+      > :nth-child(2) .taskCard-level {
+        background-image: url("../../images/level-2.webp");
+      }
+
+      > :nth-child(3) .taskCard-level {
+        background-image: url("../../images/level-3.webp");
+      }
+    }
+
+    // 壓暗
+    .claimPhone-mask {
+      position: absolute;
+      inset: u(-400) u(-400) u(-40);
+      pointer-events: none;
+      background: #000;
+      opacity: 0;
+
+      // 下緣慢慢變亮
+      &::after {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: u(120);
+        content: "";
+        background: linear-gradient(180deg, #000 0%, transparent 100%);
+      }
+    }
+
+    // 只留一塊亮著
+    .claimPhone-light {
+      position: absolute;
+      left: u(13);
+      width: u(364);
+      pointer-events: none;
+      border-radius: u(20);
+      box-shadow: 0 0 0 u(700) #000;
+      opacity: 0;
+
+      // 入口
+      &--panel {
+        top: u(157);
+        height: u(166);
+      }
+
+      // 看板 & 入口
+      &--top {
+        top: u(-20);
+        height: u(343);
+      }
+    }
+
+    // 窗
+    .claimPhone-window {
+      position: absolute;
+      top: u(39);
+      left: u(11);
+      width: u(368);
+      height: u(522);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    // 金額以外
+    .claimPhone-picture {
+      position: absolute;
+      inset: 0;
+    }
+
+    // 裁圖的外框
+    .claimPhone-cut {
+      position: absolute;
+      inset: u(-20);
+      overflow: hidden;
+    }
+
+    // 裁圖的內框
+    .claimPhone-cutInner {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    // 窗的圖
+    .claimPhone-art {
+      position: absolute;
+      inset: u(20);
+      background: url("../../images/window.webp") center / 100% 100% no-repeat;
+    }
+
+    // 窗裡的金額
+    .claimPhone-glyphs {
+      position: absolute;
+      top: u(369);
+      left: u(33);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: u(302);
+    }
+
+    // 一個字
+    .claimPhone-char {
+      position: relative;
+      flex: none;
+      width: g(43);
+      height: g(54);
+      margin-left: g(-6);
+      overflow: hidden;
+
+      &:first-child {
+        margin-left: 0;
+      }
+
+      &--peso {
+        width: g(45);
+        background: url("../../images/digit-peso.webp") center / contain
+          no-repeat;
+      }
+
+      // 逗號
+      &--comma {
+        width: g(22.5);
+        height: g(33.5);
+        background: url("../../images/digit-comma.webp") center / contain
+          no-repeat;
+      }
+    }
+
+    // 一整條數字
+    .claimPhone-digits {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1100%;
+      background: url("../../images/digits.webp") center / 100% 100% no-repeat;
+      transform: translateY(calc(var(--row) * -100% / 11));
+    }
+
+    // YOU HAVE WON!
+    .claimPhone-won {
+      position: absolute;
+      top: u(427);
+      left: u(101);
+      width: u(166);
+      height: u(20.5);
+      background: url("../../images/text-won.webp") center / 100% 100% no-repeat;
+    }
+
+    // 等級標籤
+    .claimPhone-levels {
+      position: absolute;
+      top: u(427);
+      left: 0;
+      display: flex;
+      gap: u(6);
+      justify-content: center;
+      width: 100%;
+    }
+
+    .claimPhone-level {
+      width: u(47);
+      height: u(20);
+      opacity: 0;
+
+      &--1 {
+        background: url("../../../ClaimCoinDemo/images/level.webp") center /
+          100% 100% no-repeat;
+      }
+
+      &--2 {
+        background: url("../../images/level-2.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      &--3 {
+        background: url("../../images/level-3.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // CONFIRM
+    .claimPhone-confirmWrap {
+      position: absolute;
+      bottom: 0;
+      left: calc(50% - #{u(124)});
+    }
+
+    .claimPhone-confirm {
+      display: block;
+      width: u(248);
+      height: u(54);
+      padding: 0;
+      outline: none;
+      background: url("../../../PickCardDemo/images/btn-confirm.webp") center /
+        100% 100% no-repeat;
+      border: none;
+      border-radius: u(27);
+
+      &:enabled {
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+      }
+    }
+
+    // 沒領到的提示
+    .claimPhone-toast {
+      position: absolute;
+      top: u(300);
+      left: 50%;
+      padding-block: u(8);
+      padding-inline: u(12);
+      font-size: u(12);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff7dc;
+      white-space: nowrap;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(146 18 22 / 96%) 0%,
+        rgb(94 6 12 / 96%) 100%
+      );
+      border: 1px solid rgb(255 214 120 / 75%);
+      border-radius: u(10);
+      opacity: 0;
+      translate: -50% 0;
+    }
+  }
+
+  // 全部領完
+  &--claimed {
+    :global(.claimPhone-btnWrap) {
+      opacity: 0;
+    }
+
+    :global(.claimPhone-btnDone) {
+      opacity: 1;
+    }
+
+    // 停在最後一格
+    :global(.claimPhone-strip) {
+      transform: translateY(calc(-100% * 22 / 23));
+    }
+  }
+
+  // 沒領到
+  &--failed {
+    :global(.claimPhone-toast) {
+      opacity: 1;
+    }
+  }
+
+  // 小格的取景
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+    background: #661708 url("../../../ClaimCoinDemo/images/wall.webp") center /
+      91.26px auto;
+
+    // 看板的金額到 CONFIRM 都要露出來
+    :global(.claimPhone-view) {
+      background: none;
+      transform: translate(54.37px, -3.2px) scale(0.234);
+      transform-origin: 0 0;
+    }
+  }
+}

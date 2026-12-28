@@ -1,0 +1,109 @@
+import type { CompareCondition, CompareWay } from "../../ComparePage/types"
+import { PICK_LIFT } from "../animations"
+import type { PickCardMotion } from "../plans/types"
+import type { PickWay } from "./plans"
+
+/** 六種做法，順序即編號 */
+export const PICK_WAY_OPTIONS: (CompareWay & { value: PickWay })[] = [
+  {
+    value: "slam",
+    label: "拿起拍下",
+    desc: "整張拿起來，在空中翻面拍回桌上，把對手那張震得翻開。",
+    points: [
+      { label: "沒領到時", text: "不翻，放回桌上，再關窗。" },
+      { label: "好在", text: "有力氣，對手那張為什麼翻開一看就懂。" },
+      { label: "代價", text: "先看到自己的牌，懸念少一點。" },
+    ],
+  },
+  {
+    value: "rival",
+    label: "先翻對手",
+    desc: "對手那張先翻開，自己這張側著等；結果回來才翻。",
+    points: [
+      { label: "沒領到時", text: "對手那張轉回背面，自己這張放下，再關窗。" },
+      { label: "好在", text: "先知道要贏過誰，懸念留到最後一翻。" },
+      { label: "代價", text: "等超過半秒才沒領到，對手的牌已經被看過。" },
+    ],
+    isSuggested: true,
+  },
+  {
+    value: "answer",
+    label: "贏才拍下",
+    desc: "對手那張先翻開，自己這張拿起來等；贏了一把拍下，輸了輕輕放。",
+    points: [
+      { label: "沒領到時", text: "對手那張轉回背面，自己這張放下，再關窗。" },
+      { label: "好在", text: "贏和輸的手感不同，落下那一刻就分得出來。" },
+      { label: "代價", text: "贏和輸各做一套，開發和測試都多一份。" },
+    ],
+  },
+  {
+    value: "duel",
+    label: "兩牌較勁",
+    desc: "兩張撞在一起互相推，翻開後大的把小的撞開。",
+    points: [
+      { label: "沒領到時", text: "不翻，各自退回原位，再關窗。" },
+      { label: "好在", text: "兩張牌真的在比，輸贏看動作就懂。" },
+      { label: "代價", text: "動作最多，輸的那張停下來是歪的。" },
+    ],
+  },
+  {
+    value: "focus",
+    label: "推近揭曉",
+    desc: "旁邊暗下來，鏡頭推近兩張牌；翻開比完，燈才亮。",
+    points: [
+      { label: "沒領到時", text: "不翻，燈亮回來、退回原位，再關窗。" },
+      { label: "好在", text: "牌自己的動作最少，換什麼圖都合適。" },
+      { label: "代價", text: "六種裡最安靜，想要熱鬧就不適合。" },
+    ],
+  },
+  {
+    value: "now",
+    label: "現在這版",
+    desc: "選的那張一直搖到結果回來，兩張前後腳翻開。",
+    points: [
+      { label: "沒領到時", text: "牌還在搖，窗就關掉了。" },
+      { label: "好在", text: "正式專案已經是這樣，不用改。" },
+      { label: "代價", text: "翻到一半只剩整塊顏色；輸了，輸的那張還是亮的。" },
+    ],
+  },
+]
+
+/** 可以換的條件：後端多久回（ms）、什麼結果 */
+export const PICK_CONDITIONS: CompareCondition[] = [
+  {
+    key: "reply",
+    label: "後端多久回",
+    options: [
+      { value: "200", label: "0.2 秒" },
+      { value: "600", label: "0.6 秒" },
+      { value: "1500", label: "1.5 秒" },
+      { value: "4000", label: "4 秒" },
+    ],
+  },
+  {
+    key: "result",
+    label: "結果",
+    options: [
+      { value: "win", label: "贏了" },
+      { value: "lose", label: "輸了" },
+      { value: "failed", label: "沒領到" },
+    ],
+  },
+]
+
+/** 播完後停在看到輸贏之後多久（ms），剛好那一刻有的牌還只剩一條線 */
+export const PICK_POSE_LAG_MS = 30
+
+/** 給開發的時間表：一張牌要列哪幾條軌道 */
+export const PICK_DEV_TRACKS = [
+  { key: "x", label: "左右位移（px，寬 390 時，往中間是正的）" },
+  { key: "y", label: "上下位移（px，寬 390 時）" },
+  { key: "tilt", label: "歪（度）" },
+  { key: "scale", label: "大小" },
+  {
+    key: "lift",
+    label: `離桌多高（1 是往上 ${PICK_LIFT.y}px、放大到 ${1 + PICK_LIFT.scale} 倍、影子往下 ${PICK_LIFT.shadow}px 全出來）`,
+  },
+  { key: "angle", label: "翻面（度，0 是牌背，正負 180 都是牌面）" },
+  { key: "shade", label: "變暗（蓋在牌上的黑色不透明度）" },
+] as const satisfies { key: keyof PickCardMotion; label: string }[]

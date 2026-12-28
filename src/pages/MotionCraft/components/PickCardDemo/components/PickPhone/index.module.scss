@@ -1,0 +1,142 @@
+// 照手機寬 390 畫，一格多大由外層的 --pick-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--pick-unit, 1px) * #{$size});
+}
+
+.pickPhone {
+  --task-unit: var(--pick-unit, 1px);
+
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+  background: #3b0d05;
+
+  :global {
+    // 整支手機
+    .pickPhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(390);
+      height: u(600);
+      background: #661708 url("../../../ClaimCoinDemo/images/wall.webp")
+        center / 100% auto;
+    }
+
+    // 看板
+    .pickPhone-board {
+      position: absolute;
+      top: u(60);
+      left: u(22);
+      width: u(346);
+      height: u(148);
+      background: url("../../../ClaimCoinDemo/images/board.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 看板裝飾
+    .pickPhone-figure {
+      position: absolute;
+      bottom: u(11);
+      left: u(13);
+      width: u(97);
+      height: u(93);
+      background: url("../../../ClaimCoinDemo/images/board-figure.webp")
+        center / 100% 100% no-repeat;
+    }
+
+    // 看板金額
+    .pickPhone-total {
+      position: absolute;
+      top: u(81);
+      right: u(25);
+      padding-right: u(3);
+      padding-left: u(2);
+      font-size: u(16);
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: u(19);
+      color: transparent;
+      background: linear-gradient(180deg, #fdf48f 25%, #ffd950 82%);
+      background-clip: text;
+    }
+
+    // 任務卡的位置
+    .pickPhone-card {
+      position: absolute;
+      bottom: u(40);
+      left: u(22);
+    }
+
+    // 壓暗
+    .pickPhone-mask {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      opacity: 0.5;
+    }
+
+    // 沒領到的提示
+    .pickPhone-toast {
+      position: absolute;
+      top: u(280);
+      left: 50%;
+      padding-block: u(8);
+      padding-inline: u(12);
+      font-size: u(12);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff7dc;
+      white-space: nowrap;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgb(146 18 22 / 96%) 0%,
+        rgb(94 6 12 / 96%) 100%
+      );
+      border: 1px solid rgb(255 214 120 / 75%);
+      border-radius: u(10);
+      opacity: 0;
+      translate: -50% 0;
+    }
+  }
+
+  // 窗關掉之後
+  &--closed {
+    :global(.pickPhone-mask) {
+      opacity: 0;
+    }
+  }
+
+  // 沒領到
+  &--failed {
+    :global(.pickPhone-toast) {
+      opacity: 1;
+    }
+  }
+
+  // 小格的取景
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+
+    :global(.pickPhone-view) {
+      transform: translate(28px, -56px) scale(0.37);
+      transform-origin: 0 0;
+    }
+
+    // 沒領到的提示
+    :global(.pickPhone-toast) {
+      font-size: u(22);
+    }
+
+    // 拿到多少
+    :global(.pickTable-amount) {
+      visibility: hidden;
+    }
+  }
+}

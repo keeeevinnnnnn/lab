@@ -1,3 +1,4 @@
+import useDemoVariant from "../../hooks/useDemoVariant"
 import { type PlayingTracks, playTracks } from "../../tracks"
 import DemoCard from "../DemoCard"
 import SumMarks from "../PickSumDemo/components/SumMarks"
@@ -24,6 +25,7 @@ import {
   PICK_REWARDS,
   PICK_SLOW_RATE,
   PICK_SLOW_REPLY_MS,
+  PICK_SUM_OPTIONS,
   type PickResult,
   type PickSide,
   type PickStep,
@@ -59,6 +61,8 @@ const PickCardDemo = memo(() => {
   const motionRef = useRef<PlayingTracks[]>([])
   /** 結果站穩、可以按 CONFIRM 關窗的時刻（ms） */
   const confirmAtRef = useRef(0)
+  /** 贏了之後，結算金額怎麼出場 */
+  const { variant, changeVariant } = useDemoVariant(PICK_SUM_OPTIONS, "clash")
 
   useUnmount(() => stopAll())
   // 窗關掉了 → 畫面改由樣式維持，動畫收掉
@@ -95,6 +99,8 @@ const PickCardDemo = memo(() => {
   /** 目前這種回法 */
   const reply =
     PICK_REPLIES.find((item) => item.value === result) ?? PICK_REPLIES[0]
+  /** 目前版本的說明 */
+  const sumNote = PICK_SUM_OPTIONS.find((item) => item.value === variant)?.note
   /** 這一輪已經領完 */
   const isOver = step === "closed" && !!side
 
@@ -161,7 +167,7 @@ const PickCardDemo = memo(() => {
     if (step !== "pick" || !side) return
     const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const ask = { replyMs: rate < 1 ? PICK_SLOW_REPLY_MS : reply.ms, result }
-    const slam = buildSlam(ask, isCalm)
+    const slam = buildSlam(ask, { sumWay: variant, isCalm })
     const plan = isCalm ? calmPickPlan(slam, ask) : slam
     confirmAtRef.current = plan.confirmAt
     setStep("reveal")
@@ -227,12 +233,21 @@ const PickCardDemo = memo(() => {
     setAutoRate(1)
   })
 
+  /** 換一版 → 直接從選牌那一步開始自己播，看的是贏了 */
+  const handleVariantChange = useMemoizedFn((value: string) => {
+    changeVariant(value)
+    handleResultChange("win")
+  })
+
   return (
     <DemoCard
       className={styles.pickCardDemo}
       title="二選一翻牌"
       desc="按 GO 換成選牌窗，倒數三二一之後選一張牌，按 CONFIRM 翻開比大小。看完再按一次 CONFIRM 關窗，過一會兒會自己回到入口。"
-      note={reply.note}
+      note={result === "win" ? sumNote : reply.note}
+      variant={variant}
+      variantOptions={PICK_SUM_OPTIONS}
+      onVariantChange={handleVariantChange}
       onReplay={handleReplay}
       controls={[
         { label: "慢放翻牌", onClick: handleSlow },

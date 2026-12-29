@@ -1,5 +1,6 @@
 import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
 import { LEVEL_SUM_PROMPT } from "./components/LevelSumDemo/prompts"
+import { PICK_CARD_PROMPTS } from "./components/PickCardDemo/prompts"
 import { PICK_SUM_PROMPTS } from "./components/PickSumDemo/prompts"
 import { SCENE_ENTER_PROMPT } from "./components/SceneEnterDemo/prompts"
 
@@ -333,23 +334,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 開了減少動態：不變形，按鈕先變淡；領到就換成已領取，沒領到就恢復`,
   },
   coinFlight: COIN_FLIGHT_PROMPTS,
-  pickCard: {
-    default: `選牌
-- 按 GO，入口窗收掉，選牌窗彈出來
-- 牌、獎金、加碼成數一起出現，數字從 0 跑起來
-- 倒數三二一，數完才能選
-- 兩張牌輪流放大；點了的那張換上亮框，另一張變暗，確認前可以換
-
-按確認之後
-- 確認鈕變暗鎖住，旁邊暗下來，選的那張拿到手上掂，每一輪掀開一點牌角又蓋回去，一直到結果回來
-- 等太久時，牌下面補一行字，寫正在開牌
-- 結果回來：對手那張升到空中先翻開，自己那張接著翻，兩張都亮著停一下，再一起拍回桌上；贏和輸到落下之前都一樣
-- 贏了：自己那張往前站，另一張退後變暗；整個窗接著暗下來，獎金與加碼從上面飛到中間對撞，撞出總額，總額砸回下面原本的位置，燈同時亮回來
-- 輸了：落下時燈就亮回來，對手那張停住、是亮的，自己那張歪掉變暗；原本的獎金原地浮上來，加碼變暗
-- 沒領到：牌不翻開，放回桌上，窗關掉，出現沒領到的提示
-- 金額出現後確認鈕才亮回來，再按一次關窗；金額還沒站穩就按，直接到最後的樣子再關
-- 開了減少動態：牌不晃，牌面直接換，金額直接是最後的數`,
-  },
+  pickCard: PICK_CARD_PROMPTS,
   pickSum: PICK_SUM_PROMPTS,
   gameList: {
     default: `第一次進頁面

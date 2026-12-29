@@ -1,3 +1,4 @@
+import type { SumWay } from "../PickSumDemo/constants"
 import mineClub3 from "./images/mine-club-3.webp"
 import mineDiamond5 from "./images/mine-diamond-5.webp"
 import mineDiamondQ from "./images/mine-diamond-q.webp"
@@ -55,6 +56,15 @@ export const PICK_REPLIES: { value: PickResult; label: string; note: string; ms:
   { value: "win", label: "贏了", note: "自己的牌比較大，獎金往上加", ms: 1500 },
   { value: "lose", label: "輸了", note: "自己的牌比較小，照拿原本獎金", ms: 1500 },
   { value: "failed", label: "沒領到", note: "牌不翻，放回桌上，窗關掉", ms: 1500 },
+]
+/** 贏了之後，結算金額可以換的兩種出場，做法在「翻牌的結算金額」 */
+export type PickSumWay = Extract<SumWay, "clash" | "camera">
+
+/** 卡片上可以換的版本 */
+// prettier-ignore
+export const PICK_SUM_OPTIONS: { value: PickSumWay; label: string; note: string }[] = [
+  { value: "clash", label: "1 燈暗相撞", note: "贏了燈暗下來，獎金和加碼對撞，撞出總額" },
+  { value: "camera", label: "2 鏡頭帶路", note: "贏了鏡頭先看獎金與加碼，再帶到下面的總額" },
 ]
 /** 慢放時多久就回，等待才不會拖太長（ms） */
 export const PICK_SLOW_REPLY_MS = 500

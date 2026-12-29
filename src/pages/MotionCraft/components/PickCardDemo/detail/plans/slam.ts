@@ -6,7 +6,7 @@ import {
   SUM_LOSE_RULE,
   SUM_WAYS,
 } from "../../../PickSumDemo/plans"
-import type { PickAsk } from "../../constants"
+import type { PickAsk, PickSumWay } from "../../constants"
 import { createOtherPick, PICK_OTHER_SHADE } from "../../plans/common"
 import type { PickCardMotion, PickPlan } from "../../plans/types"
 import { getPickShakeKeys, WEIGH_RULE, weighPick } from "./raise"
@@ -70,8 +70,18 @@ const land = (
   [hitAt, value, PICK_EASE.fall],
 ]
 
-/** 拿起拍下：整張拿起來等 → 結果回來兩張在空中翻面 → 一起拍回桌上，落下就分出輸贏 → 結算金額；isCalm 是減少動態 */
-export const buildSlam = (ask: PickAsk, isCalm = false): PickPlan => {
+/**
+ * 拿起拍下：整張拿起來等 → 結果回來兩張在空中翻面 → 一起拍回桌上，落下就分出輸贏 → 結算金額。
+ * sumWay → 贏了之後結算金額怎麼出場
+ * isCalm → 系統設定減少動態
+ */
+export const buildSlam = (
+  ask: PickAsk,
+  {
+    sumWay = "clash",
+    isCalm = false,
+  }: { sumWay?: PickSumWay; isCalm?: boolean } = {},
+): PickPlan => {
   const { result } = ask
   const goAt = getPickGoAt(ask, TURN_AT)
   const raised = weighPick(goAt)
@@ -107,8 +117,8 @@ export const buildSlam = (ask: PickAsk, isCalm = false): PickPlan => {
   const fallAt = goAt + FALL_MS
   const hitAt = goAt + HIT_MS
   const resultAt = hitAt + RESULT_LAG_MS[result]
-  /** 贏了接著要壓得更暗，中間不亮回來 */
-  const isSumDark = isWin && !isCalm
+  /** 燈暗相撞接著要壓得更暗，中間不亮回來 */
+  const isSumDark = isWin && !isCalm && sumWay === "clash"
   const time = { fallAt, hitAt }
   const mineAt = goAt + TURN.lag
   const mine: PickCardMotion = {
@@ -204,7 +214,7 @@ export const buildSlam = (ask: PickAsk, isCalm = false): PickPlan => {
     sum: isCalm
       ? buildCalmSumPlan(resultAt, result)
       : buildSumPlan({
-          way: "clash",
+          way: sumWay,
           outcome: result,
           amount: SUM_AMOUNTS.normal,
           at: resultAt,

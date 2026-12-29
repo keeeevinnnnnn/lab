@@ -289,7 +289,12 @@ const DemoCardBase = memo(
                 ))}
                 {/* 幾選一的操作 */}
                 {choices.length > 0 && (
-                  <div className="demoCard-seg">
+                  <div
+                    className={clsx(
+                      "demoCard-seg",
+                      choices.length >= 5 && "demoCard-seg--many",
+                    )}
+                  >
                     <span className="demoCard-segMarker" />
                     {choices.map((control) => (
                       <MotionButton

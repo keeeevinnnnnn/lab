@@ -10,7 +10,7 @@ import {
   openDrop,
   waitDrop,
 } from "./drop"
-import { closeLift, LIFT_LAGS, LIFT_RULE } from "./lift"
+import { LIFT_RULE } from "./lift"
 import {
   closeLight,
   failLight,
@@ -34,15 +34,7 @@ import {
   waitPop,
 } from "./pop"
 import { CLAIM_ALL_SHARED_RULE, defineClaimAllWay } from "./shared"
-import {
-  failStack,
-  openStack,
-  STACK_FAIL,
-  STACK_LAGS,
-  STACK_RULE,
-  STACK_WAIT,
-  waitStack,
-} from "./stack"
+import { buildStackPlan, STACK_FAIL, STACK_RULE, STACK_WAIT } from "./stack"
 
 /**
  * 按下領取全部到錢進看板的五種做法：
@@ -68,13 +60,7 @@ type ClaimAllWayPlan = {
 /** 每一種做法的時間表怎麼排 & 給開發看的規則 */
 export const CLAIM_ALL_WAY_PLANS: Record<ClaimAllWay, ClaimAllWayPlan> = {
   stack: {
-    build: defineClaimAllWay({
-      wait: waitStack,
-      open: openStack,
-      close: closeLift,
-      fail: failStack,
-      lags: { ...STACK_LAGS, ...LIFT_LAGS },
-    }),
+    build: buildStackPlan,
     rule: `${STACK_RULE}\n${LIFT_RULE}`,
     wait: STACK_WAIT,
     fail: STACK_FAIL,

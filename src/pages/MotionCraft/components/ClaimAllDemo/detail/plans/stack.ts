@@ -1,12 +1,16 @@
 import { defineTrackEase, TRACK_EASE, type TrackKey } from "../../../../tracks"
+import { CLAIM_ALL_LEVEL_MAX, type ClaimAllAsk } from "../../constants"
 import { calmClaimAllPlan } from "../../plans/common"
 import type { ClaimAllPlan, ClaimAllScene } from "../../plans/types"
-import { getLevelBeats } from "./beats"
+import { getLevelBeats, LEVEL_BEAT_RULE } from "./beats"
 import { BELT_RULE, buildBelt } from "./belt"
-import { RUN_RULE, runAmount, type RunBeat } from "./run"
+import { closeLift, LIFT_LAGS } from "./lift"
+import { RUN_RULE, runAmount } from "./run"
 import {
   CLAIM_ALL_WAIT_FROM_MS,
+  CLOSE_LAG_MS,
   CONFIRM,
+  defineClaimAllWay,
   emptyClaimAll,
   joinClaimAllScenes,
   pressClaimAll,
@@ -40,11 +44,14 @@ const RISE_EASE = defineTrackEase(0.18, 0.85, 0.25, 1)
 /** 一次領三關時，每一關在領到後多久加上去（ms） */
 const [, SECOND_MS, THIRD_MS] = getLevelBeats(3)
 
-/** 領到後多久看到總額：第三拍 & 多久可以按 CONFIRM：窗快到位（ms） */
-export const STACK_LAGS = { read: THIRD_MS, confirm: 200 }
-
-/** 給開發看的規則：窗要拆成幾層 */
-export const STACK_SPLIT_RULE = `- 金額要跟窗的圖分開：脹一下時只有金額在動；升上來與離開時整個窗一起動`
+/** 最多幾關，每一關在領到後多久加上去（ms），寫給開發看 */
+const MAX_BEATS = getLevelBeats(CLAIM_ALL_LEVEL_MAX)
+  .map((ms) => Math.round(ms))
+  .join("、")
+/** 領到後多久可以按 CONFIRM：窗快到位（ms） */
+const CONFIRM_LAG_MS = 200
+/** 關數多時，YOU HAVE WON! 播完後多久當作按下 CONFIRM（ms） */
+const PRESS_LAG_MS = 460
 
 /** 給開發看的規則：開窗那一段 */
 export const STACK_RULE = `- 窗從畫面下緣升上來，全程不透明
@@ -53,10 +60,12 @@ ${RUN_RULE}
 - YOU HAVE WON! 的位置先放等級標籤，加到哪一關，那一關就滑到正中間放大
 ${BELT_RULE}
 ${WON_RULE}
-- 不是 3 關時每一拍隔多久，看「逐關加總」那張卡的時間表
-- 只有 1 關就一開始便是總額，不放標籤
+- 標籤只放有領到的關卡，照等級由小到大
+- 不是 3 關時，每一關在領到後多久加完：
+${LEVEL_BEAT_RULE}
+- ${CLAIM_ALL_LEVEL_MAX} 關照上面算出來是：${MAX_BEATS}
 - 加完停住等使用者按時，CONFIRM 完全不動；按下去才縮一下
-${STACK_SPLIT_RULE}`
+- 金額要跟窗的圖分開：脹一下時只有金額在動；升上來與離開時整個窗一起動`
 
 /** 給開發看的規則：還沒回來的時候 */
 export const STACK_WAIT = `- 可領的任務卡由下往上輪流抬 ${CALL.y}px，最後是待領金額：抬起 ${CALL.upMs}（${out.text}）、放下 ${CALL.downMs}（${inOut.text}）；下一個晚 ${CALL.lag}，${CALL.every} 一輪
@@ -88,13 +97,17 @@ const putDown = (at: number, ms: number): ClaimAllScene => {
 }
 
 /** 按下去之後：任務卡由下往上輪流抬起來，最後是待領金額 */
-export const waitStack = (until: number): ClaimAllScene => ({
+const waitStack = (until: number): ClaimAllScene => ({
   parts: { button: pressClaimAll(), unclaimed: { y: callOut(3, until) } },
   cards: range(3).map((index) => ({ y: callOut(2 - index, until) })),
 })
 
-/** 領到 → 窗升上來，金額一路加成總額 → 換成 YOU HAVE WON!；標籤由外面自己接，leave 是標籤怎麼退場 */
-export const raiseStack = (at: number, beats: RunBeat[]) => {
+/** 領到 → 窗升上來，金額一關一拍加成總額，加到哪一關那一顆標籤就滑到正中間 → 換成 YOU HAVE WON! */
+const openStack = (at: number, shares: number[]): ClaimAllScene => {
+  const beats = getLevelBeats(shares.length).map((ms, index) => ({
+    ms: at + ms,
+    value: sum(shares.slice(0, index + 1)),
+  }))
   const { x, scale, chars } = runAmount(beats)
   const settled = putDown(at, PUT_DOWN.claimed)
   const { leave, parts } = showWon(beats[beats.length - 1].ms)
@@ -120,16 +133,6 @@ export const raiseStack = (at: number, beats: RunBeat[]) => {
     },
     chars,
   }
-  return { scene, leave }
-}
-
-/** 領到 → 窗升上來，金額一關一拍加成總額，加到哪一關那一顆標籤就滑到正中間 */
-export const openStack = (at: number, shares: number[]): ClaimAllScene => {
-  const beats = getLevelBeats(shares.length).map((ms, index) => ({
-    ms: at + ms,
-    value: sum(shares.slice(0, index + 1)),
-  }))
-  const { scene, leave } = raiseStack(at, beats)
   // 只有一筆就沒有東西要加，不放標籤
   if (beats.length < 2) return scene
   return { ...scene, levels: buildBelt(map(beats, "ms"), leave) }
@@ -170,7 +173,7 @@ export const calmStack = (plan: ClaimAllPlan): ClaimAllPlan => {
 }
 
 /** 沒領到 → 抬到一半的放下，按鈕彈回來，入口晃一下 */
-export const failStack = (at: number): ClaimAllScene => {
+const failStack = (at: number): ClaimAllScene => {
   const settled = putDown(at, PUT_DOWN.failed)
   return {
     ...settled,
@@ -180,4 +183,18 @@ export const failStack = (at: number): ClaimAllScene => {
       panel: { x: shakeClaimAll(at) },
     },
   }
+}
+
+/** 逐關加總的完整時間表，領幾關都用這一份 */
+export const buildStackPlan = (ask: ClaimAllAsk) => {
+  const readMs = Math.max(...getLevelBeats(ask.shares.length))
+  return defineClaimAllWay({
+    wait: waitStack,
+    open: openStack,
+    close: closeLift,
+    fail: failStack,
+    lags: { ...LIFT_LAGS, read: readMs, confirm: CONFIRM_LAG_MS },
+    // 關數多時，等 YOU HAVE WON! 播完才關窗
+    closeLag: Math.max(CLOSE_LAG_MS, readMs + STACK_WON_MS + PRESS_LAG_MS),
+  })(ask)
 }

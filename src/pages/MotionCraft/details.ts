@@ -2,7 +2,6 @@ import { CLAIM_ALL_WAY_OPTIONS } from "./components/ClaimAllDemo/detail/constant
 import { CLAIM_WAY_OPTIONS } from "./components/ClaimCoinDemo/detail/constants"
 import { FLIGHT_WAY_OPTIONS } from "./components/CoinFlightDemo/detail/constants"
 import { GAME_WAY_OPTIONS } from "./components/GameListDemo/detail/constants"
-import { LEVEL_WAY_OPTIONS } from "./components/LevelSumDemo/detail/constants"
 import { PICK_WAY_OPTIONS } from "./components/PickCardDemo/detail/constants"
 import { SUM_WAY_OPTIONS } from "./components/PickSumDemo/detail/constants"
 import { SCENE_WAY_OPTIONS } from "./components/SceneEnterDemo/detail/constants"
@@ -44,9 +43,5 @@ export const MOTION_CRAFT_DETAILS: Record<string, MotionCraftDetail> = {
   claimAll: {
     count: CLAIM_ALL_WAY_OPTIONS.length,
     load: () => import("./components/ClaimAllDemo/detail"),
-  },
-  levelSum: {
-    count: LEVEL_WAY_OPTIONS.length,
-    load: () => import("./components/LevelSumDemo/detail"),
   },
 }

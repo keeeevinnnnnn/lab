@@ -49,7 +49,7 @@ export const placeBelt = (index: number, slide: number) => {
   }
 }
 
-/** 三關以內的每一顆標籤怎麼動；leave 是整排怎麼退場 */
+/** 每一顆標籤怎麼動；leave 是整排怎麼退場 */
 export const buildBelt = (
   beats: number[],
   leave: Record<"x" | "opacity", TrackKey[]>,

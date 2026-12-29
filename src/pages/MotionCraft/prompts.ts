@@ -1,5 +1,5 @@
+import { CLAIM_ALL_PROMPT } from "./components/ClaimAllDemo/prompts"
 import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
-import { LEVEL_SUM_PROMPT } from "./components/LevelSumDemo/prompts"
 import { PICK_CARD_PROMPTS } from "./components/PickCardDemo/prompts"
 import { PICK_SUM_PROMPTS } from "./components/PickSumDemo/prompts"
 import { SCENE_ENTER_PROMPT } from "./components/SceneEnterDemo/prompts"
@@ -310,16 +310,6 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 點一列，方框填色、勾、刪除線同一刻出現，名稱同時變淡
 - 再點一次，全部同一刻消失`,
   },
-  levelEnter: {
-    default: `- 載入畫面淡掉，主視覺已經在；主視覺以下的兩塊看板與等級卡整塊一起淡入，0.2 秒內全部看得到、讀得到
-- 第一張等級卡的那堆金幣先用六成的濃度佔著位置
-- 載入畫面開始淡掉後 0.2 秒，一枚金幣從主視覺的金幣上長出來，接著一路加速往下掉，途中轉一圈，0.52 秒落地，不回彈
-- 金幣經過兩塊看板時，看板沒有任何反應
-- 金幣落進第一張等級卡的那堆金幣：金幣淡掉，那堆金幣亮到全濃並彈一下，整張卡往下讓 4px 再回來
-- 從載入畫面開始淡掉算起，約 0.85 秒落地、1.1 秒全部靜止
-- 往下捲時其他等級卡已經在那裡，沒有任何進場；第一張等級卡不在第一屏裡時不掉金幣
-- 系統開了減少動態：整頁直接出現`,
-  },
   sceneEnter: { default: SCENE_ENTER_PROMPT },
   claimCoin: {
     default: `- 按下領取，按鈕兩頭往中間收，變成一顆圓
@@ -327,7 +317,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 領到了：在最高點分開，金幣留在上面，空的圓掉回原位，打開變成已領取的按鈕，整張卡變暗
 - 金幣在最高點停一下，直直往上衝，越來越快，從下面撞進看板的金額
 - 金幣飛走的那一刻，看板的待領金額換成剩下的數
-- 撞到的那一刻：今日已領的金額後面亮一下、脹大一下，往上跑到新的數，看板往上頂一下，那一列的金幣堆跟著跳一下
+- 撞到的那一刻：今日已領的金額後面亮一下、脹大一下，往上跑到新的數，看板往上頂一下
 - 結果還沒回來：圓停在最高點慢慢翻，結果回來才分開
 - 沒領到：圓掉回原位，打開變回按鈕，同時出現提示，可以再按
 - 變形途中再按沒有反應，不會送出第二次
@@ -350,21 +340,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 沒有遊戲
 - 圖從上面掉下來，落地壓扁一下再彈回來`,
   },
-  claimAll: {
-    default: `按領取全部
-- 等太久時，任務卡由下往上輪流抬一下，最後是待領金額
-- 領到了才開窗，窗從下面升上來，後面壓暗
-- 等級標籤一關一關滑到正中間放大，金額跟著一路往上跑，標籤到正中間時剛好加完那一關
-- 最後一關加完脹一下，標籤往左滑走，YOU HAVE WON! 從右邊滑到正中間，停住後一道光掃過字，只掃一次
-- 金額太長時整組縮小，不換行
-- 沒領到：不開窗，入口晃一下，跳提示，按鈕可以再按
-
-按 CONFIRM
-- 窗不會自己關，等使用者按；窗一到位就能按，還沒加完就一口氣加完再關
-- 整個窗往上走離開畫面，任務卡與入口由下往上變成已領，待領金額變成 0
-- 窗一離開看板就到帳，沒有東西飛過去：金額後面亮一下、脹大一下，往上跑到新的數，看板往上頂一下，看板上的角色跟著跳一下`,
-  },
-  levelSum: { default: LEVEL_SUM_PROMPT },
+  claimAll: { default: CLAIM_ALL_PROMPT },
 }
 
 /**
@@ -456,7 +432,6 @@ export const MOTION_CRAFT_DEV_NOTES: Record<string, string> = {
 - 金額 0.09 放大到 1.32 倍，0.46 回到原本大小；同時從原本的數跑到新的數
 - 看板往上頂 6，0.32 停下來
 - 金額後面的光 0.34 變大、淡掉
-- 今日已領那一列的金幣堆：0.17～0.49 跳一下，高 11
 
 結果還沒回來
 - 停在最高點：0.26 放慢，之後等速翻，一圈 1.2，上下各浮 3

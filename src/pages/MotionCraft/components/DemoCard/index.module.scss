@@ -216,6 +216,17 @@
       background: var(--ui-lab-panel-bg);
       border: 1px solid var(--ui-lab-line);
       border-radius: 999px;
+
+      // 五項以上
+      &--many {
+        width: 100%;
+        max-width: 328px;
+
+        .demoCard-segItem {
+          min-width: 0;
+          padding-inline: 0;
+        }
+      }
     }
 
     // 幾選一選中底

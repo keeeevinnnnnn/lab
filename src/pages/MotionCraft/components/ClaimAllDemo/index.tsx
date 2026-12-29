@@ -3,18 +3,21 @@ import DemoCard from "../DemoCard"
 import { buildClaimAllScene } from "./animations"
 import ClaimAllPhone from "./components/ClaimAllPhone"
 import {
-  CLAIM_ALL_CASES,
+  CLAIM_ALL_COUNTS,
+  CLAIM_ALL_EARLY_AT,
   CLAIM_ALL_FAILED_MS,
   CLAIM_ALL_LAG_MS,
+  CLAIM_ALL_NORMAL,
   CLAIM_ALL_RESET_MS,
-  CLAIM_ALL_SLOW_RATE,
   CLAIM_ALL_TOAST_MS,
-  type ClaimAllCase,
+  CLAIM_ALL_TRIALS,
+  type ClaimAllCount,
   type ClaimAllPhase,
+  type ClaimAllTrial,
+  getClaimAllRewards,
 } from "./constants"
-import { CLAIM_ALL_WAY_PLANS } from "./detail/plans"
 import { RUSH_RATE } from "./detail/plans/shared"
-import { calmStack, getStackStops } from "./detail/plans/stack"
+import { buildStackPlan, calmStack, getStackStops } from "./detail/plans/stack"
 import styles from "./index.module.scss"
 import {
   useDebounceEffect,
@@ -24,18 +27,18 @@ import {
   useUpdateLayoutEffect,
 } from "ahooks"
 import { noop, sum } from "lodash"
-import { memo, useRef, useState } from "react"
+import { memo, useMemo, useRef, useState } from "react"
 
 /** 一鍵領取：按領取全部 → 開窗一關一關加 → 按 CONFIRM 入帳 */
 const ClaimAllDemo = memo(() => {
   /** 走到哪一步 */
   const [phase, setPhase] = useState<ClaimAllPhase>("idle")
-  /** 目前看哪一種情況 */
-  const [current, setCurrent] = useState<ClaimAllCase>("small")
+  /** 一次領幾關 */
+  const [current, setCurrent] = useState<ClaimAllCount>("max")
+  /** 這一次怎麼播 & 領取全部是不是自動按 */
+  const [run, setRun] = useState({ trial: CLAIM_ALL_NORMAL, isAuto: false })
   /** 要不要顯示沒領到的提示 */
   const [isFailed, setIsFailed] = useState(false)
-  /** 這一次自動播 & 播放速度，沒有在自動播就是 null */
-  const [auto, setAuto] = useState<{ rate: number } | null>(null)
   /** 手機畫面 */
   const phoneRef = useRef<HTMLDivElement>(null)
   /** 正在播的這一次 */
@@ -49,9 +52,9 @@ const ClaimAllDemo = memo(() => {
   // 自動播只按領取全部，CONFIRM 留給使用者；每按一次重播都重新數
   useDebounceEffect(
     () => {
-      if (auto && phase === "idle") claim(auto.rate)
+      if (run.isAuto && phase === "idle") claim(run.trial)
     },
-    [auto, phase],
+    [run, phase],
     { wait: CLAIM_ALL_LAG_MS },
   )
   // 領完過一陣子 → 回到可以領的樣子
@@ -64,9 +67,12 @@ const ClaimAllDemo = memo(() => {
     isFailed ? CLAIM_ALL_TOAST_MS : undefined,
   )
 
-  /** 目前這種情況 */
-  const { ask, note } =
-    CLAIM_ALL_CASES.find((item) => item.value === current) ?? CLAIM_ALL_CASES[0]
+  /** 目前領到哪幾關 */
+  const { levels, note } =
+    CLAIM_ALL_COUNTS.find((item) => item.value === current) ??
+    CLAIM_ALL_COUNTS[0]
+  /** 每一關各領多少 */
+  const shares = useMemo(() => getClaimAllRewards(levels), [levels])
 
   /** 回到可以領的樣子 */
   const reset = useMemoizedFn(() => {
@@ -74,26 +80,27 @@ const ClaimAllDemo = memo(() => {
     motionRef.current = null
     setPhase("idle")
     setIsFailed(false)
-    setAuto(null)
+    setRun({ trial: CLAIM_ALL_NORMAL, isAuto: false })
   })
 
   /** 領取全部：送出 → 領到就開窗，窗一到位就能按 CONFIRM；沒領到就跳提示 */
-  const claim = useMemoizedFn(async (rate: number) => {
+  const claim = useMemoizedFn(async (trial: ClaimAllTrial) => {
     const stage = phoneRef.current
     if (!stage || phase !== "idle") return
+    const { rate, replyMs, isClaimed, isEarly } = trial
     const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const { build } = CLAIM_ALL_WAY_PLANS.stack
     /** 減少動態：當作只有一筆，直接是總額 */
     const plan = isCalm
-      ? calmStack(build({ ...ask, shares: [sum(ask.shares)] }))
-      : build(ask)
+      ? calmStack(buildStackPlan({ replyMs, isClaimed, shares: [sum(shares)] }))
+      : buildStackPlan({ replyMs, isClaimed, shares })
     const { endAt, closeAt, confirmAt } = plan
+    const stops = getStackStops(plan)
     setIsFailed(false)
     setPhase("playing")
     motionRef.current?.stop()
     const motion = playTracks({
       endAt,
-      ...getStackStops(plan),
+      ...stops,
       rate,
       build: (track) => buildClaimAllScene(plan, stage, track),
     })
@@ -102,17 +109,23 @@ const ClaimAllDemo = memo(() => {
     const readyAt = confirmAt ?? closeAt + CLAIM_ALL_FAILED_MS
     await playTracks({ endAt: readyAt, rate, build: noop }).finished
     if (motionRef.current !== motion) return
-    if (ask.isClaimed) return setPhase("ready")
-    setAuto(null)
-    setIsFailed(true)
-    setPhase("idle")
+    if (!isClaimed) {
+      setRun({ trial, isAuto: false })
+      setIsFailed(true)
+      setPhase("idle")
+      return
+    }
+    setPhase("ready")
+    if (!isEarly) return
+    const earlyMs = (stops.holdAt - readyAt) * CLAIM_ALL_EARLY_AT
+    await playTracks({ endAt: earlyMs, rate, build: noop }).finished
+    if (motionRef.current === motion) confirm()
   })
 
-  /** 自己按 CONFIRM → 還沒加完的一口氣加完 → 關窗，看板的金額往上加 */
-  const handleConfirm = useMemoizedFn(async () => {
+  /** 按 CONFIRM → 還沒加完的一口氣加完 → 關窗，看板的金額往上加 */
+  const confirm = useMemoizedFn(async () => {
     const motion = motionRef.current
     if (!motion || phase !== "ready") return
-    setAuto(null)
     setPhase("closing")
     motion.hurry(RUSH_RATE)
     await motion.held
@@ -124,53 +137,54 @@ const ClaimAllDemo = memo(() => {
 
   /** 自己按領取全部 → 後面也自己來 */
   const handleClaim = useMemoizedFn(() => {
-    setAuto(null)
-    claim(1)
+    setRun({ trial: CLAIM_ALL_NORMAL, isAuto: false })
+    claim(CLAIM_ALL_NORMAL)
+  })
+
+  /** 換一種播法 → 從頭自己播一次 */
+  const handleTrial = useMemoizedFn((trial: ClaimAllTrial) => {
+    reset()
+    setRun({ trial, isAuto: true })
   })
 
   /** 重播：從頭自己播一次 */
-  const handleReplay = useMemoizedFn(() => {
-    reset()
-    setAuto({ rate: 1 })
-  })
+  const handleReplay = useMemoizedFn(() => handleTrial(CLAIM_ALL_NORMAL))
 
-  /** 慢放：從頭自己播一次，整段放慢 */
-  const handleSlow = useMemoizedFn(() => {
-    reset()
-    setAuto({ rate: CLAIM_ALL_SLOW_RATE })
-  })
-
-  /** 換一種情況 → 從頭自己播一次 */
-  const handleCaseChange = useMemoizedFn((value: ClaimAllCase) => {
-    reset()
+  /** 換關數 → 從頭自己播一次 */
+  const handleCountChange = useMemoizedFn((value: ClaimAllCount) => {
     setCurrent(value)
-    setAuto({ rate: 1 })
+    handleTrial(CLAIM_ALL_NORMAL)
   })
 
   return (
     <DemoCard
       className={styles.claimAllDemo}
       title="一鍵領取"
-      desc="按領取全部，後端說領到了才開窗。等級標籤一關一關滑到正中間，金額跟著一路往上跑，加完標籤滑走、換 YOU HAVE WON! 滑進來，再掃過一道光。窗會一直停著，按下 CONFIRM 才往上離開，看板往上頂一下、今日已領亮起來跑到新的數，任務卡全部變成已領。沒領到就不開窗，只跳提示。"
-      note={note}
+      desc="按領取全部，後端說領到了才開窗。等級標籤一關一關滑到正中間，金額跟著一路往上跑，加完換 YOU HAVE WON! 滑進來。關數越多加得越快，最多 2.5 秒播完。窗會一直停著，按下 CONFIRM 才往上離開，不用等它加完；看板往上頂一下、今日已領跑到新的數，任務卡全部變成已領。沒領到就不開窗，只跳提示。"
+      note={run.trial.note ?? note}
       onReplay={handleReplay}
       controls={[
-        { label: "慢放", onClick: handleSlow },
-        ...CLAIM_ALL_CASES.map((item) => ({
+        ...CLAIM_ALL_TRIALS.map((trial) => ({
+          label: trial.label,
+          onClick: () => handleTrial(trial),
+        })),
+        ...CLAIM_ALL_COUNTS.map((item) => ({
           label: item.label,
           isActive: item.value === current,
-          onClick: () => handleCaseChange(item.value),
+          onClick: () => handleCountChange(item.value),
         })),
       ]}
     >
       <DemoCard.Col>
         <ClaimAllPhone
+          key={current}
           ref={phoneRef}
-          shares={ask.shares}
+          levels={levels}
+          shares={shares}
           phase={phase}
           isFailed={isFailed}
           onClaim={handleClaim}
-          onConfirm={handleConfirm}
+          onConfirm={confirm}
         />
       </DemoCard.Col>
     </DemoCard>

@@ -33,7 +33,7 @@ const PRESS = { scale: 0.94, ms: 90, opacity: 0.72, dimMs: 160 }
 /** 等多久還沒回來，才開始有在等的動作（ms） */
 export const CLAIM_ALL_WAIT_FROM_MS = 350
 /** 領到之後多久當作按下 CONFIRM：先看清楚窗；每一種都一樣，收窗那段才比得出來（ms） */
-const CLOSE_LAG_MS = 2400
+export const CLOSE_LAG_MS = 2400
 /** 按下 CONFIRM 後多久算全部播完（ms） */
 const END_LAG_MS = 1000
 /** CONFIRM 按下去：縮到多小、按下多久、放開多久（ms） */

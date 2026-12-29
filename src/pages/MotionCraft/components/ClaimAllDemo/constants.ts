@@ -5,7 +5,7 @@ import { range, sumBy } from "lodash"
 export type ClaimAllAsk = {
   /** 多久才回（ms） */
   replyMs: number
-  /** 每一張任務卡各領多少 */
+  /** 每一關各領多少 */
   shares: number[]
   /** 有沒有領到 */
   isClaimed: boolean
@@ -21,29 +21,88 @@ export type ClaimAllAsk = {
  **/
 export type ClaimAllPhase = "idle" | "playing" | "ready" | "closing" | "claimed"
 
-/**
- * 卡片上可以換的幾種情況：
- * small → 金額小
- * large → 金額大
- * slow → 等一下才領到
- * failed → 沒領到
- **/
-export type ClaimAllCase = "small" | "large" | "slow" | "failed"
+/** 最多幾關 */
+export const CLAIM_ALL_LEVEL_MAX = 17
+/** 每一關領多少，第一個是 Lv.1 */
+// prettier-ignore
+const LEVEL_REWARDS = [18, 38, 88, 128, 288, 588, 888, 1888, 2888, 3888, 5888, 8888, 12888, 18888, 28888, 38888, 58888]
+/** 等級標籤的圖，換主題時換這一組 */
+const LEVEL_IMAGES = import.meta.glob<string>("./images/level-*.webp", {
+  eager: true,
+  query: "?url",
+  import: "default",
+})
 
-/** 三張任務卡由上到下各領多少：金額小、金額大 */
+/** 這幾關各領多少 */
+export const getClaimAllRewards = (levels: number[]) =>
+  levels.map((level) => LEVEL_REWARDS[level - 1])
+
+/** 某一關的標籤圖，寫成樣式用的網址 */
+export const getClaimAllLevelImage = (level: number) =>
+  `url("${LEVEL_IMAGES[`./images/level-${level}.webp`]}")`
+
+/** 從 Lv.1 連著 count 關 */
+const listLevels = (count: number) => range(1, count + 1)
+
+/**
+ * 一次領幾關：
+ * max → 17 關
+ * eight → 8 關
+ * three → 3 關
+ * one → 1 關
+ * skip → 跳號
+ **/
+export type ClaimAllCount = "max" | "eight" | "three" | "one" | "skip"
+
+/** 卡片上可以換的關數：領哪幾關 */
+// prettier-ignore
+export const CLAIM_ALL_COUNTS: { value: ClaimAllCount; label: string; note: string; levels: number[] }[] = [
+  { value: "max", label: "17 關", note: "前面看得清，中間越加越快，最後一關重重落下", levels: listLevels(CLAIM_ALL_LEVEL_MAX) },
+  { value: "eight", label: "8 關", note: "關數少就早點播完，不拖到 2.5 秒", levels: listLevels(8) },
+  { value: "three", label: "3 關", note: "最常見的情況，每一關都看得清", levels: listLevels(3) },
+  { value: "one", label: "1 關", note: "沒有東西要加，直接是總額，不放等級標籤", levels: [1] },
+  { value: "skip", label: "跳號", note: "只出現有領到的那幾關：3、5、8", levels: [3, 5, 8] },
+]
+
+/** 這一次怎麼播 */
+export type ClaimAllTrial = {
+  label: string
+  /** 旁欄的說明，沒有就看關數的 */
+  note?: string
+  /** 播放速度 */
+  rate: number
+  /** 後端多久回（ms） */
+  replyMs: number
+  /** 有沒有領到 */
+  isClaimed: boolean
+  /** 沒加完就按 CONFIRM */
+  isEarly?: boolean
+}
+
+/** 重播、換關數、自己按時怎麼播 */
+export const CLAIM_ALL_NORMAL: ClaimAllTrial = {
+  label: "重播",
+  rate: 1,
+  replyMs: 200,
+  isClaimed: true,
+}
+
+/** 卡片上可以按的幾種播法，哪一種關數都能用 */
+// prettier-ignore
+export const CLAIM_ALL_TRIALS: ClaimAllTrial[] = [
+  { ...CLAIM_ALL_NORMAL, label: "慢放", rate: 0.25 },
+  { ...CLAIM_ALL_NORMAL, label: "提早按", note: "沒加完就按 CONFIRM，剩下的一口氣加完再關窗", isEarly: true },
+  { ...CLAIM_ALL_NORMAL, label: "等 1.5 秒", note: "等太久時，任務卡由下往上輪流抬起來", replyMs: 1500 },
+  { ...CLAIM_ALL_NORMAL, label: "沒領到", note: "不開窗，入口晃一下，跳提示", replyMs: 1000, isClaimed: false },
+]
+
+/** 對照頁的三張任務卡由上到下是第幾關 */
+export const CLAIM_ALL_DETAIL_LEVELS = listLevels(3)
+/** 對照頁的三張任務卡由上到下各領多少：金額小、金額大 */
 export const CLAIM_ALL_SHARES = {
   small: [18, 18, 18],
   large: [2516, 3774, 6290],
 }
-
-/** 卡片上可以換的幾種情況 */
-// prettier-ignore
-export const CLAIM_ALL_CASES: { value: ClaimAllCase; label: string; note: string; ask: ClaimAllAsk }[] = [
-  { value: "small", label: "₱54", note: "標籤滑到哪一關，金額就加到哪一關", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
-  { value: "large", label: "₱12,580", note: "金額再大也跑一樣久", ask: { replyMs: 200, shares: CLAIM_ALL_SHARES.large, isClaimed: true } },
-  { value: "slow", label: "等 1.5 秒", note: "等太久時，任務卡由下往上輪流抬起來", ask: { replyMs: 1500, shares: CLAIM_ALL_SHARES.small, isClaimed: true } },
-  { value: "failed", label: "沒領到", note: "不開窗，入口晃一下，跳提示", ask: { replyMs: 1000, shares: CLAIM_ALL_SHARES.small, isClaimed: false } },
-]
 
 /** 會跑的金額切成幾格 */
 export const CLAIM_ALL_ROLL_STEPS = 20
@@ -134,8 +193,8 @@ export const getClaimAllLanding = (
   }
 }
 
-/** 慢放的倍率 */
-export const CLAIM_ALL_SLOW_RATE = 0.25
+/** 提早按：能按之後，走到全部的幾成就按 CONFIRM */
+export const CLAIM_ALL_EARLY_AT = 0.3
 /** 自動播的時候，先停多久再按領取全部（ms） */
 export const CLAIM_ALL_LAG_MS = 700
 /** 沒領到多久後可以再按（ms），入口剛好晃完 */

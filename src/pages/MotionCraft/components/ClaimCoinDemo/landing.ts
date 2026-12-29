@@ -151,7 +151,7 @@ export const buildLandingScene = ({
   track,
 }: LandingSceneOptions) => {
   const play = createTrackPlayer({ stage, endAt, track })
-  const { row, amount, board, light, figure } = buildFlightLanding(hit, at)
+  const { row, amount, board, light } = buildFlightLanding(hit, at)
   play(".rewardBoard-strip", { row }, (value) => ({
     transform: `translateY(${(-100 * value.row) / (ROLL_STEPS + 1)}%)`,
   }))
@@ -166,10 +166,6 @@ export const buildLandingScene = ({
     play(`.rewardBoard-light--${hit?.spot}`, light, (value) => ({
       opacity: value.opacity,
       transform: `scale(${value.scale})`,
-    }))
-  if (figure)
-    play(".rewardBoard-figure", figure, (value) => ({
-      transform: `translateY(${value.y}px) scale(${value.wide}, ${value.tall})`,
     }))
 }
 
@@ -198,7 +194,7 @@ export const buildUnclaimedScene = ({
 
 /** 看板每一樣東西的時間，寫成給開發看的文字，從入帳算起 */
 export const formatLanding = (hit?: FlightHit) => {
-  const { amount, board, light, figure } = buildFlightLanding(hit, 0)
+  const { amount, board, light } = buildFlightLanding(hit, 0)
   return [
     "看板，從入帳算起",
     hit
@@ -210,14 +206,6 @@ export const formatLanding = (hit?: FlightHit) => {
       ? [
           ...formatTrack("落點的光：不透明度", light.opacity),
           ...formatTrack("落點的光：大小", light.scale),
-        ]
-      : []),
-    ...(figure
-      ? [
-          "下面三條的「角色」是看板上的人物或金幣堆，都沒有就整段不做",
-          ...formatTrack("角色：上下位移（px）", figure.y),
-          ...formatTrack("角色：寬，底邊不動", figure.wide),
-          ...formatTrack("角色：高，底邊不動", figure.tall),
         ]
       : []),
   ]

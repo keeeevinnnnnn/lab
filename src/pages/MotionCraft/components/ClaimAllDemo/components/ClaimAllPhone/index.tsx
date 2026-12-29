@@ -3,13 +3,14 @@ import {
   type ClaimAllPhase,
   getClaimAllChars,
   getClaimAllGlyphScale,
+  getClaimAllLevelImage,
   getClaimAllRoll,
 } from "../../constants"
 import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
 import clsx from "clsx"
 import { sum } from "lodash"
-import { type CSSProperties, forwardRef, memo, type ReactNode } from "react"
+import { type CSSProperties, forwardRef, memo } from "react"
 
 /** 一條會跑的金額：每一格疊成一長條，框裡一次露一格；第一格拆成一個字一個字 */
 const Strip = memo(({ from, to }: { from: number; to: number }) => {
@@ -66,6 +67,8 @@ const Glyphs = memo(({ amount }: { amount: number }) => (
 ))
 
 type ClaimAllPhoneProps = {
+  /** 領到哪幾關 */
+  levels: number[]
   /** 每一關各領多少，任務卡只露出前三張 */
   shares: number[]
   /** 走到哪一步 */
@@ -78,29 +81,28 @@ type ClaimAllPhoneProps = {
   onClaim?: () => void
   /** 按 CONFIRM，不給就只是一張圖 */
   onConfirm?: () => void
-  /** 窗裡的等級標籤，不給就是 Lv.1 到 Lv.3 */
-  children?: ReactNode
 }
 
 /** 手機畫面：看板 → 入口 → 任務卡 → 壓暗 → 領到的窗 → 沒領到的提示 */
 const ClaimAllPhone = memo(
   forwardRef<HTMLDivElement, ClaimAllPhoneProps>(
     (
-      {
-        shares,
-        phase = "idle",
-        isFailed,
-        isMini,
-        onClaim,
-        onConfirm,
-        children,
-      },
+      { levels, shares, phase = "idle", isFailed, isMini, onClaim, onConfirm },
       ref,
     ) => {
       /** 一共領多少 */
       const amount = sum(shares)
       /** 全部領完了 */
       const isClaimed = phase === "claimed"
+      /** 露出來的三張任務卡是第幾關 */
+      const cardImages = Object.fromEntries(
+        levels
+          .slice(0, 3)
+          .map((level, index) => [
+            `--card-level-${index + 1}`,
+            getClaimAllLevelImage(level),
+          ]),
+      ) as CSSProperties
 
       return (
         <div
@@ -146,7 +148,7 @@ const ClaimAllPhone = memo(
                 </span>
               </div>
               {/* 三張任務卡 */}
-              <div className="claimPhone-cards">
+              <div className="claimPhone-cards" style={cardImages}>
                 {shares.slice(0, 3).map((share, index) => (
                   <TaskCard
                     key={index}
@@ -176,16 +178,20 @@ const ClaimAllPhone = memo(
                           </span>
                         </span>
                       </span>
-                      {children ?? (
-                        <span className="claimPhone-levels">
-                          {shares.map((_, index) => (
-                            <i
-                              key={index}
-                              className={`claimPhone-level claimPhone-level--${index + 1}`}
-                            />
-                          ))}
-                        </span>
-                      )}
+                      {/* 等級標籤 */}
+                      <span className="claimPhone-levels">
+                        {levels.map((level, index) => (
+                          <i
+                            key={level}
+                            className={`claimPhone-level claimPhone-level--${index + 1}`}
+                            style={
+                              {
+                                "--level-image": getClaimAllLevelImage(level),
+                              } as CSSProperties
+                            }
+                          />
+                        ))}
+                      </span>
                       <span className="claimPhone-confirmWrap">
                         {onConfirm ? (
                           <MotionButton

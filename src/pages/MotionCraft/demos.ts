@@ -10,8 +10,6 @@ import FlipShadowDemo from "./components/FlipShadowDemo"
 import FocusFrameDemo from "./components/FocusFrameDemo"
 import GameListDemo from "./components/GameListDemo"
 import HoldDemo from "./components/HoldDemo"
-import LevelEnterDemo from "./components/LevelEnterDemo"
-import LevelSumDemo from "./components/LevelSumDemo"
 import MissionListDemo from "./components/MissionListDemo"
 import NoticeStackDemo from "./components/NoticeStackDemo"
 import PanelDemo from "./components/PanelDemo"
@@ -68,24 +66,17 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "noticeStack", title: "通知疊成一疊", category: "list", Component: NoticeStackDemo },
   { name: "taskIsland", title: "背景處理中的膠囊", category: "flow", Component: TaskIslandDemo },
   { name: "taskCheck", title: "任務完成打勾", category: "flow", Component: TaskCheckDemo },
-  { name: "levelEnter", title: "活動頁整頁進場", category: "list", Component: LevelEnterDemo },
+  { name: "gameList", title: "遊戲列表與徽章", category: "list", Component: GameListDemo },
   { name: "sceneEnter", title: "載入接整頁進場", category: "flow", Component: SceneEnterDemo },
   { name: "claimCoin", title: "領取鈕變金幣", category: "flow", Component: ClaimCoinDemo },
   { name: "coinFlight", title: "金幣飛進看板", category: "flow", Component: CoinFlightDemo },
   { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
   { name: "pickSum", title: "翻牌的結算金額", category: "flow", Component: PickSumDemo },
-  { name: "gameList", title: "遊戲列表與徽章", category: "list", Component: GameListDemo },
   { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },
-  { name: "levelSum", title: "逐關加總", category: "flow", Component: LevelSumDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */
-const MOTION_CRAFT_LONG_DEMOS = [
-  "missionList",
-  "pool",
-  "levelEnter",
-  "sceneEnter",
-]
+const MOTION_CRAFT_LONG_DEMOS = ["missionList", "pool", "sceneEnter"]
 
 /** 某一件給卡片用的資料：網址名字、編號、分類名稱、是不是單件頁 */
 export const getMotionCraftDemoMeta = (index: number, isSingle: boolean) => ({

@@ -1,0 +1,73 @@
+// 照設計稿的數字寫，一格多大由外層的 --pick-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--pick-unit, 1px) * #{$size});
+}
+
+.sumMarks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  :global {
+    // 飛的字
+    .sumMarks-fly {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      opacity: 0;
+      translate: -50% -50%;
+
+      // 上面兩格飛出來的
+      &--bonus,
+      &--boost {
+        font-size: u(20);
+        font-style: italic;
+        font-weight: 700;
+        line-height: u(30);
+        paint-order: stroke fill;
+        -webkit-text-stroke: u(2) #f8d67b;
+      }
+
+      &--bonus {
+        color: #fc301c;
+      }
+
+      &--boost {
+        color: #fd7806;
+      }
+
+      // 總額
+      &--total {
+        height: u(40);
+        overflow: hidden;
+        font-size: u(24);
+        font-weight: 800;
+        color: #ffec45;
+        text-align: center;
+        text-shadow: 0 0 u(8) rgb(255 236 69 / 60%);
+      }
+    }
+
+    // 總額漲的每一截
+    .sumMarks-strip {
+      display: block;
+      transform: translateY(calc(-100% * 12 / 13));
+    }
+
+    .sumMarks-step {
+      display: block;
+      height: u(40);
+      padding-inline: u(12);
+      line-height: u(40);
+    }
+
+    // 星星 & 圈
+    .pickTable-spark,
+    .pickTable-ring {
+      top: 0;
+      left: 0;
+    }
+  }
+}

@@ -146,4 +146,18 @@
       visibility: hidden;
     }
   }
+
+  // 小格的取景：獎金到結算金額
+  &--tall {
+    // 手機高度 162 到 520
+    :global(.pickPhone-view) {
+      --fit: tan(atan2(var(--shot-view), 358px));
+
+      transform: translate(
+          calc(100px - 195px * var(--fit)),
+          calc((143.33px - var(--shot-view)) / 2 - 162px * var(--fit))
+        )
+        scale(var(--fit));
+    }
+  }
 }

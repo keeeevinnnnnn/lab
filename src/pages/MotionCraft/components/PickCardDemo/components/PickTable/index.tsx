@@ -1,14 +1,12 @@
 import {
-  formatPickAmount,
-  PICK_AMOUNT_ROLLS,
-  PICK_BONUS_ROLL,
   PICK_BOOST_ROLL,
   PICK_COUNTS,
+  PICK_FIGURES,
   PICK_FROST_COUNT,
-  PICK_REWARDS,
   PICK_SIDES,
   PICK_SPARK_COUNT,
   type PickFaces,
+  type PickFigures,
   type PickSide,
   type PickStep,
 } from "../../constants"
@@ -16,7 +14,7 @@ import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
 import clsx from "clsx"
 import { range } from "lodash"
-import { memo } from "react"
+import { memo, type ReactNode } from "react"
 
 type RollProps = {
   /** 會依序出現的字，一格一個 */
@@ -65,6 +63,8 @@ type PickTableProps = {
   side: PickSide | null
   /** 這一輪的牌面 */
   faces: PickFaces
+  /** 獎金與總額，不給就是示範的金額 */
+  figures?: PickFigures
   /** 對照頁：全部照時間走，不掛一直在跑的動畫 */
   isTimed?: boolean
   /** 對照頁的小格：只留牌與結果 */
@@ -75,6 +75,10 @@ type PickTableProps = {
   onConfirm?: () => void
   /** 按右上角關閉，沒給就沒有那顆鈕 */
   onClose?: () => void
+  /** 疊在結果的字上面、金額與 CONFIRM 下面的東西 */
+  veil?: ReactNode
+  /** 疊在窗裡最上面的東西 */
+  children?: ReactNode
 }
 
 /** 選牌窗：獎金 & 加碼 → 兩張牌 → 射光 & 倒數 → 結果 → CONFIRM */
@@ -83,11 +87,14 @@ const PickTable = memo(
     step,
     side,
     faces,
+    figures = PICK_FIGURES,
     isTimed,
     isMini,
     onPick,
     onConfirm,
     onClose,
+    veil,
+    children,
   }: PickTableProps) => (
     <div
       data-window="table"
@@ -104,7 +111,7 @@ const PickTable = memo(
       {/* 獎金 & 加碼幾成 */}
       {!isMini && (
         <span className="pickTable-value pickTable-value--bonus">
-          <Roll rows={PICK_BONUS_ROLL} />
+          <Roll rows={figures.bonusRoll} />
         </span>
       )}
       <span className="pickTable-value pickTable-value--boost">
@@ -190,10 +197,11 @@ const PickTable = memo(
       {/* 結果的字：贏 & 輸 */}
       <i className="pickTable-text pickTable-text--win" />
       <i className="pickTable-text pickTable-text--lose" />
+      {veil}
       {/* 贏的金額 & 星火 */}
       <span className="pickTable-amount pickTable-amount--win">
-        <Roll rows={PICK_AMOUNT_ROLLS.win} />
-        <span className="pickTable-glow">{PICK_AMOUNT_ROLLS.win.at(-1)}</span>
+        <Roll rows={figures.amountRolls.win} />
+        <span className="pickTable-glow">{figures.total}</span>
         {!isMini && (
           <span className="pickTable-sparks">
             <i className="pickTable-ring" />
@@ -208,8 +216,8 @@ const PickTable = memo(
       </span>
       {/* 輸的金額 & 冰屑 */}
       <span className="pickTable-amount pickTable-amount--lose">
-        <Roll rows={PICK_AMOUNT_ROLLS.lose} />
-        <span className="pickTable-glow">{PICK_AMOUNT_ROLLS.lose.at(-1)}</span>
+        <Roll rows={figures.amountRolls.lose} />
+        <span className="pickTable-glow">{figures.bonus}</span>
         {!isMini &&
           range(PICK_FROST_COUNT).map((index) => (
             <i
@@ -238,20 +246,21 @@ const PickTable = memo(
         <>
           <span className="pickTable-sum">
             <span className="pickTable-sumBase">
-              <Figure text={formatPickAmount(PICK_REWARDS.lose)} isPlain />
+              <Figure text={figures.bonus} isPlain />
             </span>
             <span className="pickTable-sumBoost">
               <Figure text={PICK_BOOST_ROLL.at(-1)} />
             </span>
           </span>
           <span className="pickTable-total">
-            <Figure text={formatPickAmount(PICK_REWARDS.win)} />
+            <Figure text={figures.total} />
           </span>
           <span className="pickTable-keep">
-            <Figure text={formatPickAmount(PICK_REWARDS.lose)} isPlain />
+            <Figure text={figures.bonus} isPlain />
           </span>
         </>
       )}
+      {children}
       {/* 右上角關閉 */}
       {onClose && (
         <span className="pickTable-closeWrap">

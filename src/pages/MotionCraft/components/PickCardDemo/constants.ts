@@ -86,24 +86,38 @@ const getRoll = (from: number, to: number, format: (value: number) => string) =>
     return format(from + (to - from) * done)
   })
 
-/** 原本的獎金：開場從 0 跑到原本的獎金 → 贏了再跑到總額；最後兩格給一次換成總額用 */
-export const PICK_BONUS_ROLL = [
-  ...getRoll(0, PICK_BONUS, formatPickAmount),
-  ...getRoll(PICK_BONUS, PICK_TOTAL, formatPickAmount),
-  formatPickAmount(PICK_BONUS),
-  formatPickAmount(PICK_TOTAL),
-]
+/** 原本的獎金與贏了的總額 → 窗裡會出現的所有金額 */
+export const getPickFigures = (bonus: number, total: number) => ({
+  bonus: formatPickAmount(bonus),
+  total: formatPickAmount(total),
+  /** 上面的獎金：開場從 0 跑到原本的獎金 → 贏了再跑到總額；最後兩格給一次換成總額用 */
+  bonusRoll: [
+    ...getRoll(0, bonus, formatPickAmount),
+    ...getRoll(bonus, total, formatPickAmount),
+    formatPickAmount(bonus),
+    formatPickAmount(total),
+  ],
+  /** 結果的金額 */
+  amountRolls: {
+    win: getRoll(0, total, formatPickAmount),
+    lose: getRoll(0, bonus, formatPickAmount),
+  },
+})
+/** 窗裡會出現的所有金額 */
+export type PickFigures = ReturnType<typeof getPickFigures>
+
+/** 示範的金額 */
+export const PICK_FIGURES = getPickFigures(PICK_BONUS, PICK_TOTAL)
+/** 上面的獎金會依序出現的字 */
+export const PICK_BONUS_ROLL = PICK_FIGURES.bonusRoll
 /** 加碼幾成 */
 export const PICK_BOOST_ROLL = getRoll(
   0,
   PICK_BOOST,
   (value) => `+${Math.round(value)}%`,
 )
-/** 結果的金額 */
-export const PICK_AMOUNT_ROLLS = {
-  win: getRoll(0, PICK_TOTAL, formatPickAmount),
-  lose: getRoll(0, PICK_BONUS, formatPickAmount),
-}
+/** 結果的金額會依序出現的字 */
+export const PICK_AMOUNT_ROLLS = PICK_FIGURES.amountRolls
 
 /** 開場倒數 */
 export const PICK_COUNTS = [3, 2, 1]

@@ -13,6 +13,8 @@ type PickPhoneProps = {
   isFailed?: boolean
   /** 對照頁的小格：只露出牌與結果那一塊 */
   isMini?: boolean
+  /** 小格改成從上面的獎金露到下面的結算金額 */
+  isMiniTall?: boolean
   /** 放在活動頁上面的窗 */
   children: ReactNode
 }
@@ -20,7 +22,7 @@ type PickPhoneProps = {
 /** 手機畫面：活動頁（看板 & 任務卡）→ 壓暗 → 窗 → 沒領到的提示 */
 const PickPhone = memo(
   forwardRef<HTMLDivElement, PickPhoneProps>(
-    ({ isClosed, total = 0, isFailed, isMini, children }, ref) => (
+    ({ isClosed, total = 0, isFailed, isMini, isMiniTall, children }, ref) => (
       <div
         ref={ref}
         data-morph="card"
@@ -29,6 +31,7 @@ const PickPhone = memo(
           isClosed && styles["pickPhone--closed"],
           isFailed && styles["pickPhone--failed"],
           isMini && styles["pickPhone--mini"],
+          isMini && isMiniTall && styles["pickPhone--tall"],
         )}
       >
         <div className="pickPhone-view">

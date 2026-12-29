@@ -16,6 +16,7 @@ import MissionListDemo from "./components/MissionListDemo"
 import NoticeStackDemo from "./components/NoticeStackDemo"
 import PanelDemo from "./components/PanelDemo"
 import PickCardDemo from "./components/PickCardDemo"
+import PickSumDemo from "./components/PickSumDemo"
 import PocketDemo from "./components/PocketDemo"
 import PoolDemo from "./components/PoolDemo"
 import PoolRollDemo from "./components/PoolRollDemo"
@@ -72,6 +73,7 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "claimCoin", title: "領取鈕變金幣", category: "flow", Component: ClaimCoinDemo },
   { name: "coinFlight", title: "金幣飛進看板", category: "flow", Component: CoinFlightDemo },
   { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
+  { name: "pickSum", title: "翻牌的結算金額", category: "flow", Component: PickSumDemo },
   { name: "gameList", title: "遊戲列表與徽章", category: "list", Component: GameListDemo },
   { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },
   { name: "levelSum", title: "逐關加總", category: "flow", Component: LevelSumDemo },

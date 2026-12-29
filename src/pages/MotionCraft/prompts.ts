@@ -1,5 +1,6 @@
 import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
 import { LEVEL_SUM_PROMPT } from "./components/LevelSumDemo/prompts"
+import { PICK_SUM_PROMPTS } from "./components/PickSumDemo/prompts"
 import { SCENE_ENTER_PROMPT } from "./components/SceneEnterDemo/prompts"
 
 /** 沒有分版本的卡片用這個當版本名 */
@@ -349,6 +350,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 金額出現後確認鈕才亮回來，再按一次關窗；金額還沒站穩就按，直接到最後的樣子再關
 - 開了減少動態：牌不晃，牌面直接換，金額直接是最後的數`,
   },
+  pickSum: PICK_SUM_PROMPTS,
   gameList: {
     default: `第一次進頁面
 - 整塊面板從下面浮上來

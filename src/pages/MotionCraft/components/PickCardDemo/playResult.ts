@@ -278,6 +278,7 @@ export const playPickResult = (
   )
   if (finish === "calm") return playPickCalm(play, resultAt, unit, result)
   if (finish === "sum") return playPickSum(play, resultAt, unit, result)
+  if (finish === "text") return
   play(
     `.pickTable-amount--${result}`,
     { opacity: amountOpacity, scale: amountScale, y: amountY },

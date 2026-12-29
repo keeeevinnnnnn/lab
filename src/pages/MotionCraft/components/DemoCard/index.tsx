@@ -15,6 +15,7 @@ import {
   DEMO_VARIANT_TAP,
 } from "./animations"
 import styles from "./index.module.scss"
+import useStageImages from "./useStageImages"
 import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn, useTimeout } from "ahooks"
 import clsx from "clsx"
@@ -68,6 +69,10 @@ type DemoCardProps = {
   onReplay?: () => void
   /** 點展示區也重播，展示區裡有可以按的東西就不開 */
   isStageReplay?: boolean
+  /** 展示區自己會等圖（有載入畫面），外框就不放佔位 */
+  isSelfLoading?: boolean
+  /** 圖到齊了，一打開就自己播的卡從這裡開播 */
+  onReady?: () => void
   /** 重播以外的操作（張數、模擬投注） */
   controls?: DemoControl[]
   /** 目前看的版本，沒有分版本就不給 */
@@ -128,6 +133,8 @@ const DemoCardBase = memo(
     note,
     onReplay,
     isStageReplay,
+    isSelfLoading = false,
+    onReady,
     controls,
     variant,
     variantOptions,
@@ -143,6 +150,8 @@ const DemoCardBase = memo(
     const [replayCount, setReplayCount] = useState(0)
     /** 給開發那一塊 */
     const devRef = useRef<HTMLDetailsElement>(null)
+    /** 展示區，圖到齊前放佔位 */
+    const { stageRef, isWaiting } = useStageImages({ isSelfLoading, onReady })
 
     // 複製後過一下恢復原本的字
     useTimeout(() => setCopied(""), copied ? DEMO_CARD_COPIED_MS : undefined)
@@ -234,9 +243,11 @@ const DemoCardBase = memo(
         </header>
         {/* 展示區：工具列 → 各欄 */}
         <div
+          ref={stageRef}
           className={clsx(
             "demoCard-stage",
             isStageReplay && "demoCard-stage--replay",
+            isWaiting && "demoCard-stage--waiting",
           )}
           onClick={isStageReplay ? handleReplay : undefined}
         >

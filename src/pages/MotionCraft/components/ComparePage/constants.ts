@@ -164,9 +164,13 @@ export const placeCompareMarks = (
 /** 畫面裡每一張背景圖都載好 */
 export const loadCompareImages = (scene: HTMLElement) => {
   const urls = Array.from(scene.querySelectorAll("*")).flatMap((element) =>
-    Array.from(
-      getComputedStyle(element).backgroundImage.matchAll(/url\("(.+?)"\)/g),
-      ([, url]) => url,
+    [undefined, "::before", "::after"].flatMap((pseudo) =>
+      Array.from(
+        getComputedStyle(element, pseudo).backgroundImage.matchAll(
+          /url\("(.+?)"\)/g,
+        ),
+        ([, url]) => url,
+      ),
     ),
   )
   return Promise.all(

@@ -1,4 +1,3 @@
-import { isPageMorphingBack } from "../../pageMorph"
 import { type PlayingTracks, playTracks } from "../../tracks"
 import DemoCard from "../DemoCard"
 import { buildGameScene } from "./animations"
@@ -35,12 +34,8 @@ const GameListDemo = memo(() => {
   const [hasTabs, setHasTabs] = useState(true)
   /** 選中的分類 */
   const [tab, setTab] = useState<GameTab>("all")
-  /** 正在換上的這一批，換完就沒有；從對照頁走回來時列表本來就在 */
-  const [run, setRun] = useState<GameRun | null>(() =>
-    isPageMorphingBack()
-      ? null
-      : { to: "all", replyMs: GAME_REPLY_MS, rate: 1 },
-  )
+  /** 正在換上的這一批，換完就沒有 */
+  const [run, setRun] = useState<GameRun | null>(null)
   /** 手機畫面 */
   const phoneRef = useRef<HTMLDivElement>(null)
   /** 正在播的這一次 */
@@ -122,6 +117,7 @@ const GameListDemo = memo(() => {
       title="遊戲列表與徽章"
       desc="進頁面或換分類，遊戲從左上往右下一張張浮上來，每張落定後在左上角蓋上返水比例的徽章。手機裡的分類可以點；往左拖到最後的 Numeric，是沒有遊戲的樣子。"
       note="每張遊戲落定後，再蓋上比例徽章"
+      onReady={() => enter()}
       onReplay={() => enter()}
       controls={[
         { label: "慢放", onClick: () => enter({ rate: GAME_SLOW_RATE }) },

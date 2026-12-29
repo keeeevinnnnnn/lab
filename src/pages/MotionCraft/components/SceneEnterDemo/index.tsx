@@ -1,3 +1,4 @@
+import { loadCompareImages } from "../ComparePage/constants"
 import DemoCard from "../DemoCard"
 import { playSceneClaim } from "./animations"
 import ScenePhone from "./components/ScenePhone"
@@ -40,18 +41,28 @@ const SceneEnterDemo = memo(() => {
   /** 收掉還在播的領取 */
   const stopClaimsRef = useRef<(() => void)[]>([])
 
-  // 從頭播一次：進度一步一步推到滿 → 進場
+  // 從頭播一次：先停在第一步等圖到齊 → 進度一步一步推到滿 → 進場
   useEffect(() => {
-    if (!phoneRef.current) return
-    const timers = SCENE_LOADING_STEPS.map((step) =>
-      window.setTimeout(() => setPercent(step.percent), step.at),
-    )
-    const stop = playSceneEnter(phoneRef.current, {
-      way: "popup",
-      rate: play.rate,
-      onDone: () => setIsLoading(false),
+    const phone = phoneRef.current
+    if (!phone) return
+    /** 這一次播放已經收掉 */
+    let isStopped = false
+    let timers: number[] = []
+    let stop = () => {}
+    setPercent(SCENE_LOADING_STEPS[0].percent)
+    void loadCompareImages(phone).then(() => {
+      if (isStopped) return
+      timers = SCENE_LOADING_STEPS.map((step) =>
+        window.setTimeout(() => setPercent(step.percent), step.at),
+      )
+      stop = playSceneEnter(phone, {
+        way: "popup",
+        rate: play.rate,
+        onDone: () => setIsLoading(false),
+      })
     })
     return () => {
+      isStopped = true
       timers.forEach((timer) => window.clearTimeout(timer))
       stop()
     }
@@ -108,6 +119,7 @@ const SceneEnterDemo = memo(() => {
       title="載入接整頁進場"
       desc="活動頁從載入畫面到整頁就位的進場。區塊由上往下排的活動頁都能用，最先攤平哪一塊由頁面指定。載入畫面的長相不變；換主題圖時，圖、底色、邊框色跟著換，順序與時間都不變。今天領過的話，看板的金額接著從 0 滾上來；往下捲，任務卡的進度條看得到了才長出來。展示區可以往下捲、可以按領取，看不清先後就按慢放。"
       note="像翻開立體書：頁面從進度條往上下攤開，看板先立起來，任務卡跟著一張張站好"
+      isSelfLoading
       onReplay={handleReplay}
       controls={[
         { label: "慢放", onClick: handleSlow },

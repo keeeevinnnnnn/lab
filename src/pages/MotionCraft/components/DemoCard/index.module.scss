@@ -543,6 +543,29 @@
       min-width: 0;
     }
 
+    // 圖到齊前的佔位
+    [data-morph="card"]:not([data-morph] *)::after {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      font-family: var(--ui-font);
+      font-size: 14px;
+      font-weight: var(--ui-font-weight);
+      color: #7b8094;
+      pointer-events: none;
+      content: "圖片載入中";
+      background: #edeef0;
+      opacity: 0;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .demoCard-stage--waiting [data-morph="card"]:not([data-morph] *)::after {
+      pointer-events: auto;
+      opacity: 1;
+    }
+
     // 欄標籤
     .demoCard-colLabel {
       align-self: flex-start;

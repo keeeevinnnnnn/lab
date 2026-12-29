@@ -84,11 +84,11 @@
     }
   }
 
-  // 窗關掉之後
+  // 窗關掉之後，不用 visibility：重開後裡面的東西偶爾會繼續藏著
   &--closed {
     :global(.yesterdayPhone-mask),
     :global(.yesterdayPhone-dialog) {
-      visibility: hidden;
+      opacity: 0;
     }
   }
 

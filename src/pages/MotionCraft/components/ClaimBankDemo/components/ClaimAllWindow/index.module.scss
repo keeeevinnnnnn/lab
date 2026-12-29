@@ -1,0 +1,358 @@
+// 照設計稿窗寬 356 的數字寫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+// 一塊在窗裡的位置與大小
+@mixin spot($left, $top, $width, $height) {
+  top: u($top);
+  left: u($left);
+  width: u($width);
+  height: u($height);
+}
+
+// 真的斜體字，另取名字才不會改到其他卡
+@font-face {
+  font-family: "Inter Window";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-italic.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+// 金幣懸著飄
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(claimAllWindow-float) {
+  from {
+    transform: translateY(u(1.5));
+  }
+
+  to {
+    transform: translateY(u(-1.5));
+  }
+}
+
+// 按鈕呼吸
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(claimAllWindow-breathe) {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.05;
+  }
+}
+
+.claimAllWindow {
+  position: relative;
+  width: u(356);
+  height: u(500);
+  font-family: "Inter Window", "Inter Variable", sans-serif;
+  font-style: italic;
+  pointer-events: auto;
+
+  // 還沒打開，不用 visibility：重開後裡面的東西偶爾會繼續藏著
+  &--closed {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  :global {
+    // 整個窗，離開時一起走
+    .claimAllWindow-body {
+      position: absolute;
+      inset: 0;
+    }
+
+    // 每一塊各自的框，照自己的支點放大與轉
+    .claimAllWindow-art {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    // 光束
+    .claimAllWindow-beam {
+      @include spot(0, 0, 356, 356);
+
+      background: url("../../images/beam.webp") center / 100% 100% no-repeat;
+      transform-origin: 48% 119%;
+    }
+
+    // 右邊的大樓
+    .claimAllWindow-cityRight {
+      @include spot(150, 232, 201, 132);
+
+      background: url("../../images/city-right.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 左邊的大樓
+    .claimAllWindow-cityLeft {
+      @include spot(-9, 217, 219, 183);
+
+      background: url("../../images/city-left.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 左邊的椰子樹
+    .claimAllWindow-palmLeft {
+      @include spot(-6, 58, 149, 177);
+
+      background: url("../../images/palm-left.webp") center / 100% 100%
+        no-repeat;
+      transform-origin: 80% 100%;
+    }
+
+    // 右邊的椰子樹
+    .claimAllWindow-palmRight {
+      @include spot(200, 13, 166, 198);
+
+      background: url("../../images/palm-right.webp") center / 100% 100%
+        no-repeat;
+      transform-origin: 26% 100%;
+    }
+
+    // 三位女生
+    .claimAllWindow-girls {
+      @include spot(-6, 92, 331, 279);
+
+      background: url("../../images/girls.webp") center / 100% 100% no-repeat;
+      transform-origin: 54% 88%;
+    }
+
+    // 懸著的金幣 & 一關一枚的金幣，都從同一個位置算
+    .claimAllWindow-coin,
+    .claimAllWindow-drop {
+      @include spot(159, 261, 34, 34);
+    }
+
+    .claimAllWindow-drop {
+      background: url("../../images/peso.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    .claimAllWindow-coinFloat {
+      position: absolute;
+      inset: 0;
+      background: url("../../images/peso.webp") center / 100% 100% no-repeat;
+      animation: claimAllWindow-float 1.6s ease-in-out infinite alternate;
+    }
+
+    // 兩側的金幣堆
+    .claimAllWindow-coins {
+      @include spot(16, 294, 320, 98);
+
+      background: url("../../images/coins.webp") center / 100% 100% no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    // 任務清單
+    .claimAllWindow-list {
+      @include spot(50, 287, 81, 87);
+
+      background: url("../../images/list.webp") center / 100% 100% no-repeat;
+      transform-origin: 40% 96%;
+    }
+
+    // 金豬，以腳底為支點
+    .claimAllWindow-pig {
+      @include spot(114, 279, 117, 117);
+
+      background: url("../../images/pig.webp") center / 100% 100% no-repeat;
+      transform-origin: 50% 90%;
+    }
+
+    // 比 OK 指尖的星光
+    .claimAllWindow-starRing {
+      @include spot(140.6, 111.6, 30, 30);
+
+      background: url("../../images/star-a.webp") center / 100% 100% no-repeat;
+      rotate: 31.77deg;
+    }
+
+    // 左邊的星光
+    .claimAllWindow-starLeft {
+      @include spot(41, 135, 102, 104);
+
+      background: url("../../images/star-b.webp") center / 100% 100% no-repeat;
+    }
+
+    // 右邊的星光
+    .claimAllWindow-starRight {
+      @include spot(236, 158, 44, 94);
+
+      background: url("../../images/star-c.webp") center / 100% 100% no-repeat;
+      scale: -1 1;
+    }
+
+    // 標題 UNCLAIMED
+    .claimAllWindow-titleTop {
+      @include spot(59, 0, 238, 36);
+
+      background: url("../../images/title-unclaimed.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 標題 REWARDS
+    .claimAllWindow-titleMain {
+      @include spot(59, 36, 238, 52);
+
+      background: url("../../images/title-rewards.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 等級牌：全部疊在小豬上面同一個位置
+    .claimAllWindow-levels {
+      @include spot(117, 149, 112, 32);
+    }
+
+    .claimAllWindow-level {
+      position: absolute;
+      inset: 0;
+      padding-right: u(5);
+      font-size: u(24);
+      font-weight: 800;
+      line-height: u(31);
+      color: #fff;
+      text-align: center;
+      text-shadow: u(1) u(1) 0 #6a0a37;
+      background: url("../../images/tag-level.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 帶子 YOU HAVE WON!
+    .claimAllWindow-won {
+      @include spot(25, 406, 306, 36);
+
+      background: url("../../images/won.webp") center / 100% 100% no-repeat;
+    }
+
+    // 金額
+    .claimAllWindow-amount {
+      @include spot(19, 343, 317, 63);
+
+      transform-origin: 50% 46%;
+    }
+
+    // 金額的一個字，位置由 --x 排
+    .claimAllWindow-char {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(44);
+      height: u(63);
+      overflow: hidden;
+      transform: translateX(u(var(--x)));
+
+      // ₱
+      &--peso {
+        width: u(50);
+        background: url("../../images/digit-peso.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      // 逗號
+      &--comma {
+        width: u(22);
+        background: url("../../images/digit-comma.webp") center / 100% 100%
+          no-repeat;
+      }
+    }
+
+    // 一整條數字，由上到下 0 到 9
+    .claimAllWindow-digits {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1000%;
+      background: url("../../images/digits.webp") center / 100% 100% no-repeat;
+      transform: translateY(calc(var(--digit) * -10%));
+    }
+
+    // 按鈕的位置
+    .claimAllWindow-button {
+      @include spot(71, 446, 214, 34);
+    }
+
+    // 按鈕：上面橘色面，下面紅色邊
+    .claimAllWindow-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0 0 u(5) u(2);
+      font: inherit;
+      font-size: u(16);
+      font-weight: 800;
+      line-height: u(19);
+      color: #232425;
+      text-align: center;
+      text-shadow: u(0.3) u(0.3) 0 rgb(255 255 255 / 50%);
+      outline: none;
+      background:
+        url("../../images/btn-face.svg") u(1.7) 0 / u(211.15) u(28) no-repeat,
+        url("../../images/btn-edge.svg") u(-0.72) u(-1) / u(217.44) u(34)
+          no-repeat;
+      border: none;
+
+      &:enabled {
+        pointer-events: auto;
+        cursor: pointer;
+      }
+
+      // 加完了，等使用者按
+      &--breathe {
+        animation: claimAllWindow-breathe 1.6s ease-in-out infinite;
+      }
+
+      // 按得到的範圍高 44
+      &::after {
+        position: absolute;
+        inset: u(-5) 0;
+        content: "";
+      }
+    }
+
+    // 右上角關閉
+    .claimAllWindow-corner {
+      @include spot(329, 3, 24, 24);
+
+      position: absolute;
+    }
+
+    .claimAllWindow-close {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/close.svg") center / 100% 100% no-repeat;
+      border: none;
+
+      // 按得到的範圍 44 見方
+      &::after {
+        position: absolute;
+        inset: u(-10);
+        content: "";
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    // 減少動態：一直在動的停下來
+    @media (prefers-reduced-motion: reduce) {
+      .claimAllWindow-coinFloat,
+      .claimAllWindow-btn--breathe {
+        animation: none;
+      }
+    }
+  }
+}

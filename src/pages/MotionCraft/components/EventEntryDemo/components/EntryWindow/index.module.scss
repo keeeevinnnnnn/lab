@@ -1,0 +1,327 @@
+// 照設計稿窗寬 356 的數字寫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+// 一塊東西在窗裡的位置與大小
+@mixin spot($left, $top, $width, $height) {
+  top: u($top);
+  left: u($left);
+  width: u($width);
+  height: u($height);
+}
+
+// 火花閃
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(entryWindow-flicker) {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  20% {
+    rotate: 14deg;
+    scale: 1.22;
+  }
+
+  42% {
+    rotate: 4deg;
+    scale: 0.9;
+  }
+
+  66% {
+    rotate: -10deg;
+    scale: 1.14;
+  }
+
+  84% {
+    rotate: -4deg;
+    scale: 0.96;
+  }
+}
+
+// 炸彈跳一下
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(entryWindow-kick) {
+  0%,
+  7%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+
+  2.2% {
+    rotate: -7deg;
+    scale: 1.22;
+  }
+
+  4.7% {
+    rotate: 4deg;
+    scale: 1.05;
+  }
+}
+
+// 按鈕跟著頂一下
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(entryWindow-nudge) {
+  0%,
+  2.5%,
+  9.2%,
+  100% {
+    scale: 1;
+  }
+
+  4.8% {
+    scale: 1.045;
+  }
+}
+
+.entryWindow {
+  position: relative;
+  width: u(356);
+  height: u(500);
+  pointer-events: auto;
+
+  // 還沒打開，不用 visibility：重開後裡面的東西偶爾會繼續藏著
+  &--closed {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  // 站好了，等使用者按：炸彈與按鈕每隔一陣子動一下，三次就停
+  &--idle {
+    :global {
+      .entryWindow-spark {
+        animation: entryWindow-flicker 0.9s linear infinite;
+      }
+
+      .entryWindow-bomb {
+        animation: entryWindow-kick 3.6s ease-in-out 2.4s 3;
+      }
+
+      .entryWindow-btn {
+        animation: entryWindow-nudge 3.6s ease-in-out 2.4s 3;
+      }
+    }
+  }
+
+  :global {
+    // 整個窗，離開時一起走
+    .entryWindow-body {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 55%;
+    }
+
+    // 佈景的框：只裁下緣，佈景才不會從標題底下露出來
+    .entryWindow-set {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      clip-path: inset(u(-200) u(-200) u(112));
+    }
+
+    // 每一塊各自的框，照自己的支點放大與轉
+    .entryWindow-art {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    // 三位女生
+    .entryWindow-girls {
+      @include spot(-14.5, 14.8, 372.2, 313.7);
+
+      background: url("../../../ClaimBankDemo/images/girls.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    // 光束
+    .entryWindow-beam {
+      @include spot(53.5, 178.5, 237, 237);
+
+      background: url("../../../ClaimBankDemo/images/beam.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 右邊的大樓
+    .entryWindow-cityRight {
+      @include spot(143.8, 231.5, 213.8, 140.4);
+
+      background: url("../../../ClaimBankDemo/images/city-right.webp") center /
+        100% 100% no-repeat;
+      transform-origin: 0% 100%;
+    }
+
+    // 左邊的大樓
+    .entryWindow-cityLeft {
+      @include spot(-10.9, 231.5, 219, 183);
+
+      background: url("../../../ClaimBankDemo/images/city-left.webp") center /
+        100% 100% no-repeat;
+      transform-origin: 100% 100%;
+    }
+
+    // 左邊的椰子樹
+    .entryWindow-palmLeft {
+      @include spot(1.9, 207.1, 124.9, 148.4);
+
+      background: url("../../../ClaimBankDemo/images/palm-left.webp") center /
+        100% 100% no-repeat;
+      transform-origin: 84% 97%;
+    }
+
+    // 右邊的椰子樹
+    .entryWindow-palmRight {
+      @include spot(205.9, 177.9, 147.7, 176.2);
+
+      background: url("../../../ClaimBankDemo/images/palm-right.webp") center /
+        100% 100% no-repeat;
+      transform-origin: 26% 97%;
+    }
+
+    // 懸著的金幣
+    .entryWindow-peso {
+      @include spot(159.1, 220.8, 33.8, 33.8);
+
+      background: url("../../../ClaimBankDemo/images/peso.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 兩側的金幣堆
+    .entryWindow-coins {
+      @include spot(17.4, 257, 320, 98);
+
+      background: url("../../../ClaimBankDemo/images/coins.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 金豬，以腳底為支點
+    .entryWindow-pig {
+      @include spot(114.1, 239, 116.8, 116.8);
+
+      background: url("../../../ClaimBankDemo/images/pig.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 50% 92%;
+    }
+
+    // 任務清單
+    .entryWindow-list {
+      @include spot(51.5, 251, 80.6, 86.6);
+
+      background: url("../../../ClaimBankDemo/images/list.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 40% 95%;
+    }
+
+    // 比 OK 指尖的星光
+    .entryWindow-starRing {
+      @include spot(150.8, 38.6, 30, 30);
+
+      background: url("../../../ClaimBankDemo/images/star-a.webp") center / 100%
+        100% no-repeat;
+      rotate: 31.77deg;
+    }
+
+    // 左邊的星光
+    .entryWindow-starLeft {
+      @include spot(41.7, 71.3, 102, 104);
+
+      background: url("../../../ClaimBankDemo/images/star-b.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 29% 69%;
+    }
+
+    // 右邊的星光
+    .entryWindow-starRight {
+      @include spot(280.2, 93, 44, 94);
+
+      background: url("../../../ClaimBankDemo/images/star-c.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 27% 32%;
+      scale: -1 1;
+    }
+
+    // 按鈕的位置
+    .entryWindow-button {
+      @include spot(32.2, 437.9, 277.3, 58.3);
+    }
+
+    // 按鈕
+    .entryWindow-btn {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/button.webp") center / 100% 100% no-repeat;
+      border: none;
+
+      &:enabled {
+        pointer-events: auto;
+      }
+    }
+
+    // 標題
+    .entryWindow-title {
+      @include spot(9.9, 317.8, 322.4, 115);
+
+      background: url("../../images/title.webp") center / 100% 100% no-repeat;
+      transform-origin: 50% 88%;
+    }
+
+    // 標題缺口裡的炸彈
+    .entryWindow-bomb {
+      @include spot(63, 9.3, 30.3, 39.7);
+
+      background: url("../../images/bomb.webp") center / 100% 100% no-repeat;
+      transform-origin: 49% 88%;
+    }
+
+    // 火花
+    .entryWindow-spark {
+      @include spot(11.2, -11.7, 25.2, 25.2);
+
+      background: url("../../images/spark.webp") center / 100% 100% no-repeat;
+    }
+
+    // 右上角關閉
+    .entryWindow-corner {
+      @include spot(329, 3, 24, 24);
+
+      position: absolute;
+    }
+
+    .entryWindow-close {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      outline: none;
+      background: url("../../../ClaimBankDemo/images/close.svg") center / 100%
+        100% no-repeat;
+      border: none;
+
+      // 按得到的範圍 44 見方
+      &::after {
+        position: absolute;
+        inset: u(-10);
+        content: "";
+      }
+    }
+  }
+
+  // 減少動態：一直在動的停下來
+  @media (prefers-reduced-motion: reduce) {
+    :global {
+      .entryWindow-spark,
+      .entryWindow-bomb,
+      .entryWindow-btn {
+        animation: none;
+      }
+    }
+  }
+}

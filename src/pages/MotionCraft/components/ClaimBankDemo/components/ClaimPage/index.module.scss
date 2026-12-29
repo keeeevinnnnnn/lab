@@ -1,0 +1,331 @@
+// 照手機寬 390 畫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+.claimPage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-style: italic;
+  color: #fff;
+  background: #6a3fb4 url("../../../SceneEnterDemo/images/page-bg.webp") top
+    center / 100% auto no-repeat;
+
+  :global {
+    // 看板
+    .claimPage-board {
+      position: absolute;
+      top: u(18);
+      left: u(22);
+      width: u(346);
+      height: u(170);
+      background: url("../../../SceneEnterDemo/images/board.webp") #{u(-2)}
+        #{u(-2)} / #{u(350)} #{u(174)} no-repeat;
+    }
+
+    // 寶箱
+    .claimPage-chest {
+      position: absolute;
+      top: u(34);
+      left: u(4);
+      width: u(122);
+      height: u(100);
+      background: url("../../../SceneEnterDemo/images/chest.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    // 標題牌
+    .claimPage-plate {
+      position: absolute;
+      top: u(-3);
+      left: u(48);
+      width: u(238);
+      height: u(36);
+      background: url("../../../SceneEnterDemo/images/plate.webp") center / 100%
+        100% no-repeat;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      path {
+        fill: none;
+      }
+
+      text {
+        font-size: 11.45px;
+        font-weight: 800;
+        text-shadow: 0 1px 0 #e5303f;
+        text-anchor: middle;
+        fill: #fff;
+      }
+    }
+
+    // 待領金額的膠囊
+    .claimPage-pill {
+      position: absolute;
+      top: u(44);
+      left: u(109);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: u(206);
+      height: u(30);
+      padding-right: u(8);
+      background: #110c43;
+      border: 1px solid #cb4ccd;
+      border-radius: u(100);
+    }
+
+    // 待領金額
+    .claimPage-unclaimed {
+      display: flex;
+      gap: u(4);
+      align-items: center;
+      font-size: u(20);
+      font-weight: 900;
+      line-height: u(24);
+      color: #fde91c;
+    }
+
+    .claimPage-coin {
+      width: u(23);
+      height: u(17);
+      background: url("../../../SceneEnterDemo/images/coin-pair.webp") center /
+        100% 100% no-repeat;
+    }
+
+    // 會跑的金額：一次露一格，左右留給斜體
+    .claimPage-stripFrame {
+      position: relative;
+      display: block;
+      height: 1lh;
+      padding-right: u(4);
+      padding-left: u(2);
+      margin-right: u(-4);
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .claimPage-strip,
+    .claimPage-stripRow {
+      display: block;
+    }
+
+    .claimPage-stripRow {
+      height: 1lh;
+    }
+
+    // 領取全部 & 任務卡按鈕的位置
+    .claimPage-button {
+      position: absolute;
+      top: u(89);
+      left: u(147.5);
+      width: u(126);
+      height: u(30);
+    }
+
+    .claimPage-cardBtn {
+      position: absolute;
+      top: u(57);
+      left: u(231);
+      width: u(106);
+      height: u(30);
+    }
+
+    // 按鈕，沒有另外換圖的是灰的
+    .claimPage-btn {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      padding: 0 0 u(5);
+      font: inherit;
+      font-size: u(16);
+      font-weight: 800;
+      line-height: u(25);
+      color: #232425;
+      text-align: center;
+      text-shadow: u(0.3) u(0.3) 0 rgb(255 255 255 / 50%);
+      outline: none;
+      background: url("../../../SceneEnterDemo/images/btn-gray.webp") center /
+        100% 100% no-repeat;
+      border: none;
+
+      &--all {
+        background-image: url("../../../SceneEnterDemo/images/btn-all.webp");
+
+        &:enabled {
+          cursor: pointer;
+        }
+      }
+
+      &--claim {
+        background-image: url("../../../SceneEnterDemo/images/btn-orange.webp");
+      }
+    }
+
+    // 領完的按鈕，蓋在原本那顆上面
+    .claimPage-done {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    // 今日已領
+    .claimPage-todayRow {
+      position: absolute;
+      top: u(137);
+      left: u(2);
+      display: flex;
+      align-items: center;
+      width: u(340);
+      height: u(23);
+      font-size: u(14);
+      font-weight: 700;
+      color: #fdf4d4;
+      white-space: nowrap;
+    }
+
+    // 金幣堆
+    .claimPage-pile {
+      width: u(30);
+      height: u(22);
+      background: url("../../../SceneEnterDemo/images/coins.webp") center / 100%
+        100% no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    // 今日金額
+    .claimPage-today {
+      position: relative;
+      margin-left: auto;
+      font-size: u(16);
+      line-height: u(19);
+      color: #fde91c;
+      transform-origin: 100% 50%;
+    }
+
+    // 今日金額後面的光
+    .claimPage-glow {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: u(110);
+      height: u(64);
+      margin-top: u(-32);
+      background: radial-gradient(
+        closest-side,
+        rgb(255 250 214 / 95%) 0%,
+        rgb(255 206 84 / 62%) 34%,
+        rgb(255 168 40 / 0%) 100%
+      );
+      opacity: 0;
+    }
+
+    // 任務卡
+    .claimPage-cards {
+      position: absolute;
+      top: u(198);
+      left: u(22);
+      display: flex;
+      flex-direction: column;
+      gap: u(4);
+    }
+
+    .claimPage-card {
+      position: relative;
+      width: u(346);
+      height: u(94);
+      background: url("../../../SceneEnterDemo/images/card.webp") #{u(-2)}
+        #{u(-2)} / #{u(350)} #{u(98)} no-repeat;
+    }
+
+    // 等級
+    .claimPage-level {
+      position: absolute;
+      top: u(9);
+      left: u(11);
+      width: u(70);
+      height: u(20);
+      padding-right: u(3);
+      font-size: u(16);
+      font-weight: 800;
+      line-height: u(19);
+      text-align: center;
+      text-shadow: 1px 1px 0 #6a0a37;
+      background: url("../../../SceneEnterDemo/images/tag-level.webp") center /
+        100% 100% no-repeat;
+    }
+
+    // 現在與目標
+    .claimPage-progress {
+      position: absolute;
+      top: u(11);
+      right: u(11);
+      font-size: u(12);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: u(15);
+      color: #fdf4d4;
+    }
+
+    // 進度條
+    .claimPage-bar {
+      position: absolute;
+      top: u(41);
+      left: u(11);
+      width: u(324);
+      height: u(8);
+      background: linear-gradient(90deg, #fcf11d, #f0b) 0 0 / 40% 100% no-repeat
+        #110c43;
+      border-radius: u(12);
+      box-shadow: inset 0 0 0 1px #cb4ccd;
+
+      &--full {
+        background-size: 100% 100%;
+        box-shadow: inset 0 1px 1px rgb(255 255 255 / 70%);
+      }
+    }
+
+    // 獎金
+    .claimPage-rewardCoins {
+      position: absolute;
+      top: u(59);
+      left: u(10);
+      width: u(34);
+      height: u(25);
+      background: url("../../../SceneEnterDemo/images/coins.webp") center / 100%
+        100% no-repeat;
+    }
+
+    .claimPage-reward {
+      position: absolute;
+      top: u(62);
+      left: u(46);
+      font-size: u(16);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: u(19);
+      color: #fde91c;
+    }
+  }
+
+  // 全部領完
+  &--claimed {
+    :global(.claimPage-done) {
+      opacity: 1;
+    }
+
+    // 停在最後一格
+    :global(.claimPage-strip) {
+      transform: translateY(calc(-100% + 1lh));
+    }
+  }
+}

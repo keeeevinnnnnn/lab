@@ -1,0 +1,408 @@
+// 照設計稿窗寬 356 的數字寫，一格多大由外層的 --bank-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--bank-unit, 1px) * #{$size});
+}
+
+// 一塊在窗裡的位置與大小
+@mixin spot($left, $top, $width, $height) {
+  top: u($top);
+  left: u($left);
+  width: u($width);
+  height: u($height);
+}
+
+// 真的斜體字，另取名字才不會改到其他卡
+@font-face {
+  font-family: "Inter Bank";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-italic.woff2")
+    format("woff2");
+  unicode-range: U+20A0-20AB, U+20AD-20C4;
+}
+
+@font-face {
+  font-family: "Inter Bank";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-italic.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+// 金幣懸著飄
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(bankWindow-float) {
+  from {
+    transform: translateY(u(1.5));
+  }
+
+  to {
+    transform: translateY(u(-1.5));
+  }
+}
+
+// 按鈕呼吸
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(bankWindow-breathe) {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.05;
+  }
+}
+
+.bankWindow {
+  position: absolute;
+  inset: 0;
+  font-family: "Inter Bank", "Inter Variable", sans-serif;
+  font-style: italic;
+
+  :global {
+    // 每一塊各自的框，照自己的支點放大與轉
+    .bankWindow-art {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    // 光束
+    .bankWindow-beam {
+      @include spot(0, 0, 356, 356);
+
+      background: url("../../images/beam.webp") center / 100% 100% no-repeat;
+      transform-origin: 50% 66%;
+    }
+
+    // 右邊的大樓
+    .bankWindow-cityRight {
+      @include spot(150, 232, 201, 132);
+
+      background: url("../../images/city-right.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 左邊的大樓
+    .bankWindow-cityLeft {
+      @include spot(-9, 217, 219, 183);
+
+      background: url("../../images/city-left.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 左邊的椰子樹
+    .bankWindow-palmLeft {
+      @include spot(-6, 58, 149, 177);
+
+      background: url("../../images/palm-left.webp") center / 100% 100%
+        no-repeat;
+      transform-origin: 80% 100%;
+    }
+
+    // 右邊的椰子樹
+    .bankWindow-palmRight {
+      @include spot(200, 13, 166, 198);
+
+      background: url("../../images/palm-right.webp") center / 100% 100%
+        no-repeat;
+      transform-origin: 26% 100%;
+    }
+
+    // 三位女生
+    .bankWindow-girls {
+      @include spot(-6, 92, 331, 279);
+
+      background: url("../../images/girls.webp") center / 100% 100% no-repeat;
+      transform-origin: 52% 100%;
+    }
+
+    // 懸著的金幣
+    .bankWindow-coin {
+      @include spot(159, 261, 34, 34);
+    }
+
+    .bankWindow-coinFloat {
+      position: absolute;
+      inset: 0;
+      background: url("../../images/peso.webp") center / 100% 100% no-repeat;
+      animation: bankWindow-float 1.6s ease-in-out infinite alternate;
+    }
+
+    // 兩側的金幣堆
+    .bankWindow-coins {
+      @include spot(16, 294, 320, 98);
+
+      background: url("../../images/coins.webp") center / 100% 100% no-repeat;
+      transform-origin: 50% 100%;
+    }
+
+    // 任務清單
+    .bankWindow-list {
+      @include spot(50, 287, 81, 87);
+
+      background: url("../../images/list.webp") center / 100% 100% no-repeat;
+      transform-origin: 40% 96%;
+    }
+
+    // 金豬，以腳底為支點
+    .bankWindow-pig {
+      @include spot(114, 279, 117, 117);
+
+      background: url("../../images/pig.webp") center / 100% 100% no-repeat;
+      transform-origin: 50% 90%;
+    }
+
+    // 領取前的標題
+    .bankWindow-yesterdayTop {
+      @include spot(67, 0, 220, 36);
+
+      background: url("../../images/title-yesterday.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    .bankWindow-yesterdayMain {
+      @include spot(36, 32, 282, 52);
+
+      background: url("../../images/title-unclaimed.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 領取後的標題
+    .bankWindow-todayTop {
+      @include spot(94, 0, 166, 35);
+
+      background: url("../../images/title-today.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    .bankWindow-todayMain {
+      @include spot(33, 31, 289, 52);
+
+      background: url("../../images/title-bonus.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 比 OK 指尖的星光
+    .bankWindow-starRing {
+      @include spot(140.6, 113.6, 30, 30);
+
+      background: url("../../images/star-a.webp") center / 100% 100% no-repeat;
+      rotate: 31.77deg;
+    }
+
+    // 左邊的星光
+    .bankWindow-starLeft {
+      @include spot(41, 135, 102, 104);
+
+      background: url("../../images/star-b.webp") center / 100% 100% no-repeat;
+    }
+
+    // 右邊的星光
+    .bankWindow-starRight {
+      @include spot(236, 158, 44, 94);
+
+      background: url("../../images/star-c.webp") center / 100% 100% no-repeat;
+      scale: -1 1;
+    }
+
+    // 一行小字
+    .bankWindow-caption {
+      @include spot(19, 406, 317, 17);
+
+      font-size: u(14);
+      font-weight: 700;
+      line-height: u(17);
+      text-align: center;
+      white-space: nowrap;
+      isolation: isolate;
+
+      // 描邊
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        color: #2a082d;
+        content: attr(data-text);
+        -webkit-text-stroke: u(4) #2a082d;
+      }
+    }
+
+    // 小字的字面
+    .bankWindow-captionFace {
+      display: block;
+      color: transparent;
+      background: linear-gradient(#fffef3, #ffeed1);
+      background-clip: text;
+    }
+
+    // 帶子 READY TO CLAIM
+    .bankWindow-ready {
+      @include spot(35, 423, 284, 36);
+
+      background: url("../../images/ready.webp") center / 100% 100% no-repeat;
+    }
+
+    // 帶子 REWARD CLAIMED
+    .bankWindow-claimed {
+      @include spot(36, 387, 284, 35);
+
+      background: url("../../images/claimed.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 金額：前面一份 & 金豬後面一份
+    .bankWindow-digits {
+      @include spot(19, 343, 317, 58);
+
+      font-size: u(48);
+      font-weight: 900;
+      line-height: u(58);
+      text-align: center;
+      white-space: nowrap;
+      isolation: isolate;
+    }
+
+    // 金額的一個字
+    .bankWindow-letter {
+      position: relative;
+      display: inline-block;
+      margin-inline: u(0.35);
+
+      &::before,
+      &::after {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        color: #2a082d;
+        content: attr(data-text);
+        -webkit-text-stroke: u(6) #2a082d;
+      }
+
+      // 下緣的厚度
+      &::before {
+        top: u(5);
+        z-index: -2;
+        color: #d0135a;
+        paint-order: stroke fill;
+        -webkit-text-stroke: u(4) #2a082d;
+      }
+
+      // 逗號後面收近一點
+      &[data-text$=","] {
+        margin-right: u(-1.5);
+      }
+    }
+
+    // 金豬後面那份，投進去的時候才出現
+    .bankWindow-behind .bankWindow-letter {
+      opacity: 0;
+    }
+
+    // 字面，左右留空給斜體突出去的部分
+    .bankWindow-letterFace {
+      display: block;
+      padding-inline: u(5);
+      margin-inline: u(-5);
+      color: transparent;
+      background: linear-gradient(
+        #fffdd9 12%,
+        #fff98d 24%,
+        #ffbf00 52%,
+        #ff7c00 97%
+      );
+      background-clip: text;
+    }
+
+    // 按鈕的位置
+    .bankWindow-button {
+      @include spot(71, 463, 214, 34);
+    }
+
+    // 按鈕：上面橘色面，下面紅色邊
+    .bankWindow-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      font: inherit;
+      color: #232425;
+      outline: none;
+      background:
+        url("../../images/btn-face.svg") u(1.42) 0 / u(211.15) u(28) no-repeat,
+        url("../../images/btn-edge.svg") u(-0.72) u(-1) / u(217.44) u(34)
+          no-repeat;
+      border: none;
+
+      // 可以按了
+      &--breathe {
+        pointer-events: auto;
+        cursor: pointer;
+        animation: bankWindow-breathe 1.6s ease-in-out infinite;
+      }
+    }
+
+    // 按鈕上的字
+    .bankWindow-label {
+      position: absolute;
+      top: u(5);
+      left: u(2);
+      width: u(211);
+      font-size: u(16);
+      font-weight: 800;
+      line-height: u(19);
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: u(0.3) u(0.3) 0 rgb(255 255 255 / 50%);
+    }
+
+    .bankWindow-viewLabel {
+      opacity: 0;
+    }
+
+    // 右上角關閉
+    .bankWindow-corner {
+      @include spot(329, 3, 24, 24);
+
+      position: absolute;
+    }
+
+    .bankWindow-close {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/close.svg") center / 100% 100% no-repeat;
+      border: none;
+
+      // 按得到的範圍 44 見方
+      &::after {
+        position: absolute;
+        inset: u(-10);
+        content: "";
+      }
+
+      &:disabled {
+        cursor: default;
+      }
+    }
+
+    // 減少動態：一直在動的都停下來
+    @media (prefers-reduced-motion: reduce) {
+      .bankWindow-coinFloat,
+      .bankWindow-btn {
+        animation: none;
+      }
+
+      // 等結果的時候只變暗
+      .bankWindow-btn--sent {
+        opacity: 0.45;
+      }
+    }
+  }
+}

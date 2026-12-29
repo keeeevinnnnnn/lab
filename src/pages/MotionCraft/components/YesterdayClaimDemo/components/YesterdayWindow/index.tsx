@@ -103,7 +103,11 @@ const YesterdayWindow = memo(
       </div>
       {/* 右上角關閉 */}
       <span className="yesterdayWindow-closeSpot">
-        <MotionButton className="yesterdayWindow-close" onClick={onClose} />
+        <MotionButton
+          className="yesterdayWindow-close"
+          disabled={phase === "closed"}
+          onClick={onClose}
+        />
       </span>
     </div>
   ),

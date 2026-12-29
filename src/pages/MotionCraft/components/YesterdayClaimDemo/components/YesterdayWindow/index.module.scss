@@ -285,6 +285,10 @@
       background: url("../../images/close-btn.webp") center / 100% 100%
         no-repeat;
       border: none;
+
+      &:disabled {
+        cursor: default;
+      }
     }
 
     // 減少動態：一直在動的都停下來

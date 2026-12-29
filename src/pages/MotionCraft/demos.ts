@@ -2,10 +2,12 @@ import CaptionFoldDemo from "./components/CaptionFoldDemo"
 import CardListDemo from "./components/CardListDemo"
 import CheckInDemo from "./components/CheckInDemo"
 import ClaimAllDemo from "./components/ClaimAllDemo"
+import ClaimBankDemo from "./components/ClaimBankDemo"
 import ClaimCoinDemo from "./components/ClaimCoinDemo"
 import CoinFlightDemo from "./components/CoinFlightDemo"
 import CompareTableDemo from "./components/CompareTableDemo"
 import DwellDemo from "./components/DwellDemo"
+import EventEntryDemo from "./components/EventEntryDemo"
 import FlipShadowDemo from "./components/FlipShadowDemo"
 import FocusFrameDemo from "./components/FocusFrameDemo"
 import GameListDemo from "./components/GameListDemo"
@@ -32,6 +34,7 @@ import TablePageDemo from "./components/TablePageDemo"
 import TaskCheckDemo from "./components/TaskCheckDemo"
 import TaskIslandDemo from "./components/TaskIslandDemo"
 import TaskToastDemo from "./components/TaskToastDemo"
+import YesterdayBankDemo from "./components/YesterdayBankDemo"
 import YesterdayClaimDemo from "./components/YesterdayClaimDemo"
 import { DEMO_CATEGORY_TABS } from "./constants"
 import type { DemoCategory } from "./types"
@@ -74,7 +77,10 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
   { name: "pickSum", title: "翻牌的結算金額", category: "flow", Component: PickSumDemo },
   { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },
+  { name: "claimBank", title: "一鍵領取投進小豬", category: "flow", Component: ClaimBankDemo },
   { name: "yesterdayClaim", title: "昨日獎金補領", category: "flow", Component: YesterdayClaimDemo },
+  { name: "yesterdayBank", title: "昨日獎金投進小豬", category: "flow", Component: YesterdayBankDemo },
+  { name: "eventEntry", title: "活動入口彈窗", category: "flow", Component: EventEntryDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */

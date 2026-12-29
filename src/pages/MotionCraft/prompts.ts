@@ -1,8 +1,20 @@
 import { CLAIM_ALL_PROMPT } from "./components/ClaimAllDemo/prompts"
+import {
+  CLAIM_BANK_DEV_NOTE,
+  CLAIM_BANK_PROMPT,
+} from "./components/ClaimBankDemo/prompts"
 import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
+import {
+  EVENT_ENTRY_DEV_NOTE,
+  EVENT_ENTRY_PROMPT,
+} from "./components/EventEntryDemo/prompts"
 import { PICK_CARD_PROMPTS } from "./components/PickCardDemo/prompts"
 import { PICK_SUM_PROMPTS } from "./components/PickSumDemo/prompts"
 import { SCENE_ENTER_PROMPT } from "./components/SceneEnterDemo/prompts"
+import {
+  BANK_DEV_NOTE,
+  BANK_PROMPT,
+} from "./components/YesterdayBankDemo/prompts"
 import {
   YESTERDAY_DEV_NOTE,
   YESTERDAY_PROMPT,
@@ -345,7 +357,10 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 圖從上面掉下來，落地壓扁一下再彈回來`,
   },
   claimAll: { default: CLAIM_ALL_PROMPT },
+  claimBank: { default: CLAIM_BANK_PROMPT },
   yesterdayClaim: { default: YESTERDAY_PROMPT },
+  yesterdayBank: { default: BANK_PROMPT },
+  eventEntry: { default: EVENT_ENTRY_PROMPT },
 }
 
 /**
@@ -453,7 +468,10 @@ export const MOTION_CRAFT_DEV_NOTES: Record<string, string> = {
 - 再加一片直的側邊，比厚度窄一點，只在轉到 53～127 度時出現；正面時留著，金幣中間會露出一條細線
 - 透視距離（perspective）420
 - Flutter 沒有立體圖層：每一片用 Matrix4 自己算位置，透視那一格填 −1 ÷ 420（setEntry 3, 2），轉過 90 度就把前後順序倒過來。這條是推算的，還沒在 Flutter 跑過`,
+  claimBank: CLAIM_BANK_DEV_NOTE,
   yesterdayClaim: YESTERDAY_DEV_NOTE,
+  yesterdayBank: BANK_DEV_NOTE,
+  eventEntry: EVENT_ENTRY_DEV_NOTE,
 }
 
 type PromptInput = {

@@ -1,0 +1,87 @@
+// 照手機寬 390 畫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+.entryPhone {
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+  background: #0d0a1c;
+
+  :global {
+    // 首頁
+    .entryPhone-home {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: u(36) u(150) repeat(3, u(118));
+      grid-template-columns: repeat(3, 1fr);
+      gap: u(12);
+      padding: u(16);
+      background: #1b1736;
+    }
+
+    .entryPhone-bar,
+    .entryPhone-banner {
+      grid-column: 1 / -1;
+      background: #37306a;
+      border-radius: u(12);
+    }
+
+    .entryPhone-tile {
+      background: #2b2555;
+      border-radius: u(12);
+    }
+
+    // 活動頁
+    .entryPhone-event {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    // 壓暗
+    .entryPhone-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: rgb(0 0 0 / 80%);
+      opacity: 0;
+      transition: opacity calc(0.18s / var(--rate, 1)) linear
+        calc(0.04s / var(--rate, 1));
+    }
+
+    // 窗，關著時點得到後面
+    .entryPhone-dialog {
+      position: absolute;
+      top: u(50);
+      left: u(17);
+      pointer-events: none;
+    }
+  }
+
+  // 窗開著
+  &--dark {
+    :global(.entryPhone-mask) {
+      pointer-events: auto;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+  }
+
+  // 進到活動頁
+  &--event {
+    :global(.entryPhone-event) {
+      opacity: 1;
+    }
+
+    :global(.entryPhone-mask) {
+      transition-delay: 0s;
+    }
+  }
+}

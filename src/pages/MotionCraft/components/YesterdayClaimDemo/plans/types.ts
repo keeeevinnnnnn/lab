@@ -74,13 +74,15 @@ export type YesterdayPart =
   | "toast"
 
 /** 一段動作：每一樣東西一刻一刻的樣子，某一刻沒寫到的就跟上一刻一樣 */
-export type YesterdayScript = Partial<Record<YesterdayPart, YesterdayFrame[]>>
+export type YesterdayScript<Part extends string = YesterdayPart> = Partial<
+  Record<Part, YesterdayFrame[]>
+>
 
 /** 一段動畫的時間表 */
 export type YesterdayPlan = {
   /** 每一樣東西怎麼動 */
-  motions: Partial<Record<YesterdayPart, YesterdayMotion>>
-  /** 數字開始收進 ₱ 的時刻（ms） */
+  motions: Partial<Record<string, YesterdayMotion>>
+  /** 數字開始收走的時刻（ms） */
   gatherAt?: number
   /** 可以按下一步的時刻（ms）；沒領到就沒有 */
   readyAt?: number

@@ -23,17 +23,17 @@ import { last, mapValues, uniq } from "lodash"
 const FAILED_HOLD_MS = 260
 
 /** 整段流程要寫的內容，時刻都從那一段開始算起（ms） */
-export type YesterdayFlow = {
+export type YesterdayFlow<Part extends string = YesterdayPart> = {
   /** 打開窗：readyAt 起可以按 */
-  open: { script: YesterdayScript; readyAt: number; endAt: number }
+  open: { script: YesterdayScript<Part>; readyAt: number; endAt: number }
   /** 按下去：endAt 之前就回來的，至少演到 minMs 才接結果 */
-  press: { script: YesterdayScript; minMs: number; endAt: number }
+  press: { script: YesterdayScript<Part>; minMs: number; endAt: number }
   /** 還沒回來：一直重複同一輪 */
-  wait: YesterdayScript
-  /** 領到：一開始就把數字收進 ₱，readyAt 起可以按下一步 */
-  claimed: { script: YesterdayScript; readyAt: number; endAt: number }
+  wait: YesterdayScript<Part>
+  /** 領到：一開始就把數字收走，readyAt 起可以按下一步 */
+  claimed: { script: YesterdayScript<Part>; readyAt: number; endAt: number }
   /** 沒領到：東西放回原位，toastAt 跳提示 */
-  failed: { script: YesterdayScript; toastAt: number }
+  failed: { script: YesterdayScript<Part>; toastAt: number }
 }
 
 /** 按下去的那一刻當成 0，窗還沒停好的就接著走完 */
@@ -74,17 +74,13 @@ const toRound = (frames: YesterdayFrame[], name: keyof YesterdayPose) => {
 
 /** 按下去 → 還沒回來一直重複 → 結果回來：每一段都從當下的樣子接著動 */
 const chainScripts = (
-  { open, press, wait }: YesterdayFlow,
-  result: YesterdayScript,
+  { open, press, wait }: YesterdayFlow<string>,
+  result: YesterdayScript<string>,
   at: number,
   pressedMs: number,
 ): YesterdayPlan["motions"] => {
-  const parts = uniq(
-    [press.script, wait, result].flatMap(
-      (script) => Object.keys(script) as YesterdayPart[],
-    ),
-  )
-  const getMotion = (part: YesterdayPart): YesterdayMotion => {
+  const parts = uniq([press.script, wait, result].flatMap(Object.keys))
+  const getMotion = (part: string): YesterdayMotion => {
     const opening = open.script[part]
     const pressing = press.script[part]
     const waiting = wait[part]
@@ -116,7 +112,7 @@ const chainScripts = (
 
 /** 按下 CLAIM 之後的時間表 */
 const buildClaim = (
-  flow: YesterdayFlow,
+  flow: YesterdayFlow<string>,
   { replyMs, isClaimed, pressedMs = flow.open.endAt }: YesterdayAsk,
 ): YesterdayPlan => {
   const { press, claimed, failed } = flow
@@ -139,12 +135,17 @@ const buildClaim = (
   }
 }
 
+/** 打開窗的時間表 */
+const buildOpen = ({ open }: YesterdayFlow<string>): YesterdayPlan => ({
+  motions: mapValues(open.script, (frames = []) => toYesterdayMotion(frames)),
+  readyAt: open.readyAt,
+  endAt: open.endAt,
+})
+
 /** 整段流程寫好的內容 → 打開窗的時間表 & 按下 CLAIM 之後的時間表 */
-export const defineYesterdayFlow = (flow: YesterdayFlow) => ({
-  open: {
-    motions: mapValues(flow.open.script, toYesterdayMotion),
-    readyAt: flow.open.readyAt,
-    endAt: flow.open.endAt,
-  } satisfies YesterdayPlan,
+export const defineYesterdayFlow = <Part extends string = YesterdayPart>(
+  flow: YesterdayFlow<Part>,
+) => ({
+  open: buildOpen(flow),
   claim: (ask: YesterdayAsk) => buildClaim(flow, ask),
 })

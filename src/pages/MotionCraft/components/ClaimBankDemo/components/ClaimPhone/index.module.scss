@@ -1,0 +1,75 @@
+// 照手機寬 390 畫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+.claimPhone {
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+  background: #0d0a1c;
+
+  :global {
+    // 壓暗
+    .claimPhone-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: rgb(0 0 0 / 80%);
+      opacity: 0;
+      transition: opacity calc(0.25s / var(--rate, 1)) ease-out
+        calc(0.1s / var(--rate, 1));
+    }
+
+    // 窗，關著時點得到後面
+    .claimPhone-dialog {
+      position: absolute;
+      top: u(50);
+      left: u(17);
+      pointer-events: none;
+    }
+
+    // 沒領到的提示
+    .claimPhone-toast {
+      position: absolute;
+      top: u(280);
+      left: 50%;
+      padding-block: u(8);
+      padding-inline: u(12);
+      font-size: u(12);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      background: rgb(30 24 62 / 96%);
+      border: 1px solid rgb(180 160 255 / 60%);
+      border-radius: u(10);
+      opacity: 0;
+      translate: -50% u(10);
+      transition:
+        opacity 0.18s ease-out,
+        translate 0.18s ease-out;
+    }
+  }
+
+  // 窗開著
+  &--dark {
+    :global(.claimPhone-mask) {
+      pointer-events: auto;
+      opacity: 1;
+      transition-delay: 0s;
+    }
+  }
+
+  // 沒領到
+  &--failed {
+    :global(.claimPhone-toast) {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  }
+}

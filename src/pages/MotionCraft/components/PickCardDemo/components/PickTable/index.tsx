@@ -1,9 +1,11 @@
 import {
+  formatPickAmount,
   PICK_AMOUNT_ROLLS,
   PICK_BONUS_ROLL,
   PICK_BOOST_ROLL,
   PICK_COUNTS,
   PICK_FROST_COUNT,
+  PICK_REWARDS,
   PICK_SIDES,
   PICK_SPARK_COUNT,
   type PickFaces,
@@ -30,6 +32,28 @@ const Roll = memo(({ rows }: RollProps) => (
           {row}
         </span>
       ))}
+    </span>
+  </span>
+))
+
+type FigureProps = {
+  /** 金額或加碼 */
+  text?: string
+  /** 米白色，不給就是金色 */
+  isPlain?: boolean
+}
+
+/** 結算的數字：描邊在下 & 漸層字在上 */
+const Figure = memo(({ text, isPlain }: FigureProps) => (
+  <span className="pickTable-figure">
+    <span className="pickTable-figureEdge">{text}</span>
+    <span
+      className={clsx(
+        "pickTable-figureFill",
+        isPlain && "pickTable-figureFill--plain",
+      )}
+    >
+      {text}
     </span>
   </span>
 ))
@@ -121,10 +145,16 @@ const PickTable = memo(
                       />
                     </>
                   ) : (
-                    <i
-                      className="pickTable-face"
-                      style={{ backgroundImage: `url(${faces.other})` }}
-                    />
+                    <>
+                      <i
+                        className="pickTable-face"
+                        style={{ backgroundImage: `url(${faces.other})` }}
+                      />
+                      <i
+                        className="pickTable-face pickTable-face--bright"
+                        style={{ backgroundImage: `url(${faces.other})` }}
+                      />
+                    </>
                   )}
                 </span>
               </span>
@@ -148,6 +178,13 @@ const PickTable = memo(
           ))}
           <span className="pickTable-choose">Choose a card</span>
           <span className="pickTable-late">Opening your card...</span>
+        </>
+      )}
+      {/* 總額底下的暗影 & 亮光 */}
+      {!isMini && (
+        <>
+          <i className="pickTable-sumShade" />
+          <i className="pickTable-sumShine" />
         </>
       )}
       {/* 結果的字：贏 & 輸 */}
@@ -196,6 +233,25 @@ const PickTable = memo(
         <i className="pickTable-confirmOff" />
         <i className="pickTable-dark pickTable-dark--confirm" />
       </span>
+      {/* 結算金額：贏了是算式 & 總額，輸了是原本的獎金 */}
+      {!isMini && (
+        <>
+          <span className="pickTable-sum">
+            <span className="pickTable-sumBase">
+              <Figure text={formatPickAmount(PICK_REWARDS.lose)} isPlain />
+            </span>
+            <span className="pickTable-sumBoost">
+              <Figure text={PICK_BOOST_ROLL.at(-1)} />
+            </span>
+          </span>
+          <span className="pickTable-total">
+            <Figure text={formatPickAmount(PICK_REWARDS.win)} />
+          </span>
+          <span className="pickTable-keep">
+            <Figure text={formatPickAmount(PICK_REWARDS.lose)} isPlain />
+          </span>
+        </>
+      )}
       {/* 右上角關閉 */}
       {onClose && (
         <span className="pickTable-closeWrap">

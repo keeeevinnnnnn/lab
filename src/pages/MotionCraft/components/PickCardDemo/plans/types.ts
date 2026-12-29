@@ -22,8 +22,10 @@ export type PickCardMotion = {
  * 結果怎麼出現：
  * soft → 底圖慢慢淡入，字晚一拍彈出來，上下兩個金額一起跑
  * stamp → 底圖一下換掉，字同一刻蓋上去，下面的金額跑完上面才換
+ * sum → 底圖與字同 stamp，下面先寫算式再拍下總額
+ * calm → 全部原地淡入，金額直接是最後的數
  **/
-export type PickFinish = "soft" | "stamp"
+export type PickFinish = "soft" | "stamp" | "sum" | "calm"
 
 /** 按下 CONFIRM 之後的完整時間表 */
 export type PickPlan = {
@@ -33,6 +35,8 @@ export type PickPlan = {
   other: PickCardMotion
   /** 底框留在桌上，不跟著牌提起來翻 */
   isFrameStill?: boolean
+  /** 對手的牌面換成亮的 */
+  isOtherBright?: boolean
   /** 兩張牌一起放大多少 */
   zoom: TrackKey[]
   /** 牌以外的地方壓多暗：0 是原本，1 是全黑 */

@@ -7,6 +7,8 @@ import { mapValues, range } from "lodash"
 const TAIL_MS = 1900
 /** 沒領到：窗關掉後，提示留多久（ms） */
 const TOAST_MS = 800
+/** 減少動態時，字淡入淡出要多久（ms） */
+const CALM_FADE_MS = 150
 /** 關窗要多久（ms） */
 export const PICK_CLOSE_MS = 200
 /** 選好之後，沒選的那張暗多少 */
@@ -64,8 +66,11 @@ export const settleTrack = (
   ease = TRACK_EASE.out,
 ): TrackKey[] => [...keys, [keys[keys.length - 1][0] + ms, value, ease]]
 
-/** 系統設定減少動態時：牌不搖不轉，翻過去的那一刻直接換成牌面 */
-export const calmPickPlan = (plan: PickPlan): PickPlan => {
+/** 系統設定減少動態時：牌不搖不轉，一開始就寫正在開牌，翻過去的那一刻直接換成牌面 */
+export const calmPickPlan = (
+  plan: PickPlan,
+  { replyMs }: PickAsk,
+): PickPlan => {
   /** 一張牌只留明暗，翻面改成瞬間換 */
   const calm = (motion: PickCardMotion): PickCardMotion => {
     const read = readTrack(motion.angle)
@@ -89,6 +94,13 @@ export const calmPickPlan = (plan: PickPlan): PickPlan => {
     ...mapValues({ mine: plan.mine, other: plan.other }, calm),
     zoom: [[0, 1]],
     shake: [[0, 0]],
+    late: [
+      [0, 0],
+      [CALM_FADE_MS, 1],
+      [Math.max(replyMs, CALM_FADE_MS), 1],
+      [Math.max(replyMs, CALM_FADE_MS) + CALM_FADE_MS, 0],
+    ],
     confirmScale: [[0, 1]],
+    finish: "calm",
   }
 }

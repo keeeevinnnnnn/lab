@@ -32,10 +32,12 @@ export type PickAsk = { replyMs: number; result: PickResult }
  * entry → 入口窗，等按 GO
  * opening → 換成選牌窗，介紹 & 倒數
  * pick → 選一張、按 CONFIRM
- * reveal → 等結果、翻牌、看結果
+ * reveal → 等結果、翻牌、出現結果
+ * shown → 結果站穩了，等按 CONFIRM 關窗
  * closed → 窗關掉了
  **/
-export type PickStep = "entry" | "opening" | "pick" | "reveal" | "closed"
+export type PickStep =
+  "entry" | "opening" | "pick" | "reveal" | "shown" | "closed"
 
 /** 一輪的牌面：自己那張贏的時候一張、輸的時候一張，另一張不管輸贏都同一張 */
 export type PickFaces = Record<"win" | "lose" | "other", string>
@@ -50,10 +52,12 @@ export const PICK_FACE_ROUNDS: PickFaces[] = [
 /** 後端的三種回法，ms 是多久才回 */
 // prettier-ignore
 export const PICK_REPLIES: { value: PickResult; label: string; note: string; ms: number }[] = [
-  { value: "win", label: "贏了", note: "自己的牌比較大，獎金往上加", ms: 200 },
-  { value: "lose", label: "輸了", note: "自己的牌比較小，照拿原本獎金", ms: 200 },
-  { value: "failed", label: "沒領到", note: "牌還沒翻，窗就關掉", ms: 1000 },
+  { value: "win", label: "贏了", note: "自己的牌比較大，獎金往上加", ms: 1500 },
+  { value: "lose", label: "輸了", note: "自己的牌比較小，照拿原本獎金", ms: 1500 },
+  { value: "failed", label: "沒領到", note: "牌不翻，放回桌上，窗關掉", ms: 1500 },
 ]
+/** 慢放時多久就回，等待才不會拖太長（ms） */
+export const PICK_SLOW_REPLY_MS = 500
 
 /** 原本的獎金，跟後面那張任務卡寫的一樣 */
 const PICK_BONUS = 18
@@ -82,10 +86,12 @@ const getRoll = (from: number, to: number, format: (value: number) => string) =>
     return format(from + (to - from) * done)
   })
 
-/** 原本的獎金：開場從 0 跑到原本的獎金 → 贏了再跑到總額 */
+/** 原本的獎金：開場從 0 跑到原本的獎金 → 贏了再跑到總額；最後兩格給一次換成總額用 */
 export const PICK_BONUS_ROLL = [
   ...getRoll(0, PICK_BONUS, formatPickAmount),
   ...getRoll(PICK_BONUS, PICK_TOTAL, formatPickAmount),
+  formatPickAmount(PICK_BONUS),
+  formatPickAmount(PICK_TOTAL),
 ]
 /** 加碼幾成 */
 export const PICK_BOOST_ROLL = getRoll(

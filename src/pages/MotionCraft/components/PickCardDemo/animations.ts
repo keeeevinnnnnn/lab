@@ -5,6 +5,7 @@ import {
   type TrackPlayer,
 } from "../../tracks"
 import {
+  PICK_BONUS_ROLL,
   PICK_COUNTS,
   PICK_ROLL_STEPS,
   type PickResult,
@@ -136,7 +137,7 @@ export const buildPickOpening: PickBuild = (stage, track) => {
     play,
     ".pickTable-value--bonus",
     getPickRollKeys(DEAL_AT, 0),
-    2 * PICK_ROLL_STEPS + 2,
+    PICK_BONUS_ROLL.length,
   )
   playPickRoll(
     play,
@@ -229,12 +230,14 @@ const playCard = (
   const { side } = stage.querySelector<HTMLElement>(card)?.dataset ?? {}
   /** 往中間是往右還是往左 */
   const inward = side === "right" ? -1 : 1
+  /** 自己選右邊那張時，兩張歪的方向都相反 */
+  const lean = (name === "mine") === (side === "right") ? -1 : 1
   /** 離開桌面多高 */
   const raise = (value: number) =>
     `translateY(${-PICK_LIFT.y * value * unit}px) scale(${1 + PICK_LIFT.scale * value})`
 
   play(`${card} .pickTable-body`, { x, y, scale, tilt }, (value) => ({
-    transform: `translate(${value.x * inward * unit}px, ${value.y * unit}px) rotate(${value.tilt}deg) scale(${value.scale})`,
+    transform: `translate(${value.x * inward * unit}px, ${value.y * unit}px) rotate(${value.tilt * lean}deg) scale(${value.scale})`,
   }))
   play(`${card} .pickTable-lift`, { lift }, (value) => ({
     transform: raise(value.lift),
@@ -315,6 +318,8 @@ export const buildPickReveal =
       { opacity: [[0, 0]] },
       (value) => value,
     )
+    if (plan.isOtherBright)
+      play(".pickTable-face--bright", { opacity: [[0, 1]] }, (value) => value)
     if (result !== "failed") return playPickResult(play, stage, plan, result)
     playClose(play, plan.resultAt)
     play(
@@ -334,8 +339,12 @@ export const buildPickConfirm =
   ({ confirmScale, confirmOff, endAt }: PickPlan): PickBuild =>
   (stage, track) => {
     const play = createTrackPlayer({ stage, endAt, track })
-    play(".pickTable-confirmWrap", { scale: confirmScale }, ({ scale }) => ({
-      transform: `scale(${scale})`,
+    const button = stage.querySelector(".pickTable-confirm")
+    /** 按下去那一刻脹到多大，從那裡接著縮 */
+    const pressedAt = (button && Number(getComputedStyle(button).scale)) || 1
+    const scale: TrackKey[] = [[0, pressedAt], ...confirmScale.slice(1)]
+    play(".pickTable-confirmWrap", { scale }, (value) => ({
+      transform: `scale(${value.scale})`,
     }))
     play(".pickTable-confirmOff", { opacity: confirmOff }, (value) => value)
   }

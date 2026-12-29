@@ -4,7 +4,12 @@ import {
   type TrackKey,
   type TrackPlayer,
 } from "../../tracks"
-import { PICK_ROLL_STEPS, type PickResult } from "./constants"
+import {
+  PICK_AMOUNT_ROLLS,
+  PICK_BONUS_ROLL,
+  PICK_ROLL_STEPS,
+  type PickResult,
+} from "./constants"
 import type { PickFinish } from "./plans/types"
 import {
   getPickRollKeys,
@@ -12,6 +17,7 @@ import {
   PICK_ROLL_MS,
   playPickRoll,
 } from "./playRoll"
+import { playPickCalm, playPickSum } from "./playSum"
 
 /** 星火：往哪個角度（度）、飛多遠（px）、多大、晚多久（ms） */
 const SPARKS: [angle: number, distance: number, size: number, lag: number][] = [
@@ -168,7 +174,22 @@ export const getPickResultTracks = (
 ) => {
   const isWin = result === "win"
   const still: TrackKey[] = [[0, 1]]
-  if (finish === "stamp")
+  if (finish === "calm") {
+    const fade: TrackKey[] = [
+      [at, 0],
+      [at + 150, 1],
+    ]
+    return {
+      ...getAmountTracks(at, isWin),
+      base: fade,
+      textOpacity: fade,
+      textScale: still,
+      textY: [[0, 0]] satisfies TrackKey[],
+      amountAt: at,
+      bonusScale: still,
+    }
+  }
+  if (finish !== "soft")
     return {
       ...getAmountTracks(at + 160, isWin),
       base: [
@@ -194,7 +215,10 @@ export const getPickResultTracks = (
             [at + 240, 0, out],
           ]) satisfies TrackKey[],
       amountAt: at + 160,
-      bonusScale: isWin ? getBonusScale(at + 160 + PICK_ROLL_MS) : still,
+      bonusScale:
+        isWin && finish === "stamp"
+          ? getBonusScale(at + 160 + PICK_ROLL_MS)
+          : still,
     }
   return {
     ...getAmountTracks(at + 300, isWin),
@@ -213,7 +237,7 @@ export const getPickResultTracks = (
   }
 }
 
-/** 出現結果：換底圖 → 結果的字 → 金額從 0 跑起來 → 落定後收尾 */
+/** 出現結果：換底圖 → 結果的字 → 金額（從 0 跑起來，或先寫算式再拍下總額）→ 落定後收尾 */
 export const playPickResult = (
   play: TrackPlayer,
   stage: HTMLElement,
@@ -234,15 +258,13 @@ export const playPickResult = (
     bonusScale,
   } = getPickResultTracks(resultAt, result, finish)
   const doneAt = amountAt + PICK_ROLL_MS
-  /** 上面的獎金總共疊了幾格 */
-  const bonusCount = 2 * PICK_ROLL_STEPS + 2
   /** 上面的獎金：跟下面一起跑，或等下面跑完才一次換成總額 */
   const bonusRoll: TrackKey[] =
     finish === "soft"
       ? getPickRollKeys(amountAt, PICK_ROLL_STEPS + 1)
       : [
           [0, PICK_ROLL_STEPS],
-          [doneAt, bonusCount - 1, TRACK_EASE.step],
+          [doneAt, PICK_BONUS_ROLL.length - 1, TRACK_EASE.step],
         ]
 
   play(`.pickTable-base--${result}`, { opacity: base }, (value) => value)
@@ -254,6 +276,8 @@ export const playPickResult = (
       transform: `translateY(${y * unit}px) scale(${scale})`,
     }),
   )
+  if (finish === "calm") return playPickCalm(play, resultAt, unit, result)
+  if (finish === "sum") return playPickSum(play, resultAt, unit, result)
   play(
     `.pickTable-amount--${result}`,
     { opacity: amountOpacity, scale: amountScale, y: amountY },
@@ -266,7 +290,7 @@ export const playPickResult = (
     play,
     `.pickTable-amount--${result}`,
     getPickRollKeys(amountAt, 0),
-    PICK_ROLL_STEPS + 1,
+    PICK_AMOUNT_ROLLS[result].length,
   )
   play(
     `.pickTable-amount--${result} .pickTable-glow`,
@@ -281,7 +305,12 @@ export const playPickResult = (
   )
   if (!isWin) return playFrosts(play, doneAt, unit)
   playSparks(play, doneAt, unit)
-  playPickRoll(play, ".pickTable-value--bonus", bonusRoll, bonusCount)
+  playPickRoll(
+    play,
+    ".pickTable-value--bonus",
+    bonusRoll,
+    PICK_BONUS_ROLL.length,
+  )
   play(".pickTable-value--bonus", { scale: bonusScale }, ({ scale }) => ({
     transform: `scale(${scale})`,
   }))

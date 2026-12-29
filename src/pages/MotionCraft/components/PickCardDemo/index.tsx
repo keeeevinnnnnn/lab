@@ -2,6 +2,7 @@ import { type PlayingTracks, playTracks } from "../../tracks"
 import DemoCard from "../DemoCard"
 import {
   buildPickClose,
+  buildPickConfirm,
   buildPickOpening,
   buildPickPop,
   buildPickReveal,
@@ -20,13 +21,15 @@ import {
   PICK_RESET_MS,
   PICK_REWARDS,
   PICK_SLOW_RATE,
+  PICK_SLOW_REPLY_MS,
   type PickResult,
   type PickSide,
   type PickStep,
 } from "./constants"
+import { buildSlam } from "./detail/plans/slam"
 import styles from "./index.module.scss"
 import { calmPickPlan, PICK_CLOSE_MS } from "./plans/common"
-import { buildNowPlan } from "./plans/now"
+import { PICK_SUM_SETTLE_MS } from "./playSum"
 import {
   useMemoizedFn,
   useTimeout,
@@ -42,8 +45,6 @@ const PickCardDemo = memo(() => {
   const [step, setStep] = useState<PickStep>("entry")
   /** 選了哪一張 */
   const [side, setSide] = useState<PickSide | null>(null)
-  /** 結果已經播完 */
-  const [isRevealed, setIsRevealed] = useState(false)
   /** 後端怎麼回 */
   const [result, setResult] = useState<PickResult>("win")
   /** 第幾輪，每一輪牌面不同 */
@@ -81,7 +82,7 @@ const PickCardDemo = memo(() => {
   )
   useTimeout(
     () => close(),
-    autoRate !== null && isRevealed ? PICK_AUTO_MS.close : undefined,
+    autoRate !== null && step === "shown" ? PICK_AUTO_MS.close : undefined,
   )
   // 窗關掉過一陣子 → 回到入口窗
   useTimeout(
@@ -106,13 +107,18 @@ const PickCardDemo = memo(() => {
     async (
       endAt: number,
       build: PickBuild,
-      { rate = 1, isKept = false } = {},
+      {
+        rate = 1,
+        isKept = false,
+        resumeAt,
+      }: { rate?: number; isKept?: boolean; resumeAt?: number } = {},
     ) => {
       const stage = phoneRef.current
       if (!stage) return false
       const motion = playTracks({
         endAt,
         rate,
+        resumeAt,
         build: (track) => build(stage, track),
       })
       motionRef.current.push(motion)
@@ -127,7 +133,6 @@ const PickCardDemo = memo(() => {
     stopAll()
     setStep(next)
     setSide(null)
-    setIsRevealed(false)
     setAutoRate(null)
     setRound((prev) => (prev + 1) % PICK_FACE_ROUNDS.length)
   })
@@ -153,22 +158,24 @@ const PickCardDemo = memo(() => {
   const confirm = useMemoizedFn(async (rate: number) => {
     if (step !== "pick" || !side) return
     const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const nowPlan = buildNowPlan({ replyMs: reply.ms, result })
-    const plan = isCalm ? calmPickPlan(nowPlan) : nowPlan
+    const ask = { replyMs: rate < 1 ? PICK_SLOW_REPLY_MS : reply.ms, result }
+    const slam = buildSlam(ask)
+    const plan = isCalm ? calmPickPlan(slam, ask) : slam
     confirmAtRef.current = plan.confirmAt
     setStep("reveal")
-    const isDone = await play(plan.endAt, buildPickReveal(plan, result), {
-      rate,
-      isKept: true,
-    })
-    if (!isDone) return
-    if (result === "failed") return setStep("closed")
-    setIsRevealed(true)
+    const isDone = await play(
+      plan.endAt,
+      (stage, track) => {
+        buildPickReveal(plan, result)(stage, track)
+        buildPickConfirm(plan)(stage, track)
+      },
+      { rate, isKept: true, resumeAt: plan.confirmAt + PICK_SUM_SETTLE_MS },
+    )
+    if (isDone) setStep(result === "failed" ? "closed" : "shown")
   })
 
   /** 關窗 */
   const close = useMemoizedFn(async () => {
-    setIsRevealed(false)
     const isDone = await play(PICK_CLOSE_MS, buildPickClose, { isKept: true })
     if (isDone) setStep("closed")
   })
@@ -183,9 +190,13 @@ const PickCardDemo = memo(() => {
   const handleConfirm = useMemoizedFn(() => {
     setAutoRate(null)
     if (step === "pick") return confirm(1)
-    const now = motionRef.current.at(-1)?.now() ?? 0
-    const isShown = result !== "failed" && now >= confirmAtRef.current
-    if (step === "reveal" && isShown) close()
+    const motion = motionRef.current.at(-1)
+    const now = motion?.now() ?? 0
+    const isReady = result !== "failed" && now >= confirmAtRef.current
+    if (!isReady || (step !== "reveal" && step !== "shown")) return
+    // 金額還沒站穩 → 直接到最後的樣子再關窗
+    if (now < confirmAtRef.current + PICK_SUM_SETTLE_MS) motion?.resume()
+    close()
   })
 
   /** 按右上角關閉：還沒領就離開 */

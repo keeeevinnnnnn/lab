@@ -15,6 +15,7 @@ import {
 import type { PickPlan } from "../plans/types"
 import { getPickResultTracks } from "../playResult"
 import { PICK_ROLL_MS } from "../playRoll"
+import { getPickNudgeKeys, getPickSumTracks } from "../playSum"
 import {
   PICK_CONDITIONS,
   PICK_DEV_GUIDE,
@@ -75,6 +76,35 @@ export const getPickTiming = (config: CompareConfig): CompareTiming => {
   }
 }
 
+/** 結算金額的完整時間：贏了是算式與總額，輸了是原本的獎金 */
+const formatSum = (at: number, result: "win" | "lose") => {
+  const tracks = getPickSumTracks(at)
+  const nudge = getPickNudgeKeys(at, result)
+  if (result === "lose")
+    return [
+      ...formatTrack("獎金（米白字，不透明度）", tracks.keep.opacity),
+      ...formatTrack("獎金（上下位移 px，寬 390 時）", tracks.keep.y),
+      ...formatTrack("上面的獎金脹一下（大小）", nudge),
+      ...formatTrack("上面的加碼變暗（不透明度）", tracks.boostOff),
+    ]
+  return [
+    ...formatTrack("牌腳的暗影（不透明度）", tracks.shade.opacity),
+    ...formatTrack("牌腳的暗影（大小）", tracks.shade.scale),
+    ...formatTrack("算式的獎金（米白字，不透明度）", tracks.base.opacity),
+    ...formatTrack("算式的獎金（上下位移 px，寬 390 時）", tracks.base.y),
+    ...formatTrack("算式的加碼（金字，不透明度）", tracks.boost.opacity),
+    ...formatTrack("算式的加碼（大小）", tracks.boost.scale),
+    ...formatTrack("上面的加碼脹一下（大小）", nudge),
+    ...formatTrack("整串算式讓位（上下位移 px，寬 390 時）", tracks.line.y),
+    ...formatTrack("整串算式讓位（大小）", tracks.line.scale),
+    ...formatTrack("總額（金字，不透明度）", tracks.total.opacity),
+    ...formatTrack("總額（大小）", tracks.total.scale),
+    ...formatTrack("總額背後的亮光（不透明度）", tracks.shine.opacity),
+    ...formatTrack("總額背後的亮光（大小）", tracks.shine.scale),
+    `上面的獎金換成總額\n- ${Math.round(tracks.swapAt)} 起用 ${tracks.swapMs} 往上換一格，從 ${formatPickAmount(PICK_REWARDS.lose)} 換成 ${formatPickAmount(PICK_REWARDS.win)}（${TRACK_EASE.inOut.text}）`,
+  ]
+}
+
 /** 結果怎麼出現，或沒領到怎麼關窗 */
 const formatResult = (
   { finish, resultAt, confirmAt, toastAt }: PickPlan,
@@ -90,10 +120,17 @@ const formatResult = (
     ...formatTrack("結果的字（不透明度）", tracks.textOpacity),
     ...formatTrack("結果的字（大小）", tracks.textScale),
     ...formatTrack("結果的字（上下位移 px，寬 390 時）", tracks.textY),
-    `結果的金額（${result === "win" ? "黃字" : "青字"}）\n- ${Math.round(tracks.amountAt)} 起用 ${PICK_ROLL_MS} 從 0 跑到 ${formatPickAmount(PICK_REWARDS[result])}，先快後慢（${TRACK_EASE.quadOut.text}）`,
-    ...formatTrack("結果的金額（不透明度）", tracks.amountOpacity),
-    ...formatTrack("結果的金額（大小）", tracks.amountScale),
-    ...formatTrack("結果的金額（上下位移 px，寬 390 時）", tracks.amountY),
+    ...(finish === "sum"
+      ? formatSum(resultAt, result)
+      : [
+          `結果的金額（${result === "win" ? "黃字" : "青字"}）\n- ${Math.round(tracks.amountAt)} 起用 ${PICK_ROLL_MS} 從 0 跑到 ${formatPickAmount(PICK_REWARDS[result])}，先快後慢（${TRACK_EASE.quadOut.text}）`,
+          ...formatTrack("結果的金額（不透明度）", tracks.amountOpacity),
+          ...formatTrack("結果的金額（大小）", tracks.amountScale),
+          ...formatTrack(
+            "結果的金額（上下位移 px，寬 390 時）",
+            tracks.amountY,
+          ),
+        ]),
     ...formatTrack("上面的獎金換成總額時（大小）", tracks.bonusScale),
     `CONFIRM\n- ${Math.round(confirmAt)} 起可以再按一次關窗`,
   ]

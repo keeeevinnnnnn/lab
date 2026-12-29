@@ -8,15 +8,19 @@ export const PICK_WAY_OPTIONS: (CompareWay & { value: PickWay })[] = [
   {
     value: "slam",
     label: "拿起拍下",
-    desc: "整張拿起來，在空中翻面拍回桌上，把對手那張震得翻開。",
+    desc: "拿在手上掂、掀牌角偷看；結果回來，兩張在空中翻完再一起拍下。",
     points: [
-      { label: "沒領到時", text: "不翻，放回桌上，再關窗。" },
-      { label: "好在", text: "有力氣，對手那張為什麼翻開一看就懂。" },
+      { label: "沒領到時", text: "不翻，放回桌上、燈亮回來，再關窗。" },
+      {
+        label: "好在",
+        text: "對手先翻、自己最後翻，懸念留到最後；只落定一次，落下就分出輸贏。",
+      },
       {
         label: "代價",
-        text: "先看到自己的牌，懸念少一點；輸了也一樣用力拍下。",
+        text: "對手的牌要多一套亮的牌面；金額會壓到牌的下緣。",
       },
     ],
+    isSuggested: true,
   },
   {
     value: "answer",
@@ -33,7 +37,6 @@ export const PICK_WAY_OPTIONS: (CompareWay & { value: PickWay })[] = [
         text: "贏輸各做一套；沒領到時，對手的牌可能已經亮過。",
       },
     ],
-    isSuggested: true,
   },
   {
     value: "duel",

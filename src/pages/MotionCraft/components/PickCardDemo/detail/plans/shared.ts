@@ -15,6 +15,7 @@ import {
   PICK_OTHER_SHADE,
 } from "../../plans/common"
 import type { PickCardMotion, PickPlan } from "../../plans/types"
+import { PICK_SUM_LAG_MS } from "../../playSum"
 import { mapValues } from "lodash"
 
 const { out, inOut, quadOut, quadIn } = TRACK_EASE
@@ -62,15 +63,17 @@ export const PICK_RIVAL_RULE = `- 對手那張一律先翻，跟結果無關。�
 /** 比大小怎麼動，給開發看的規則 */
 export const PICK_STAND_RULE = `- 兩張都翻開後才比大小，用 ${STAND.ms}：大的放大到 ${STAND.bigger.scale}、往上 ${-STAND.bigger.y}px，小的縮到 ${STAND.smaller.scale}、往下 ${STAND.smaller.y}px、變暗`
 
-/** 每一種都一樣的規則，給開發看 */
-export const PICK_SHARED_RULE = `- 看輸贏決定誰大誰小，不看是誰的牌
+/** 輸贏與金額怎麼做，拿起拍下另有一套，給開發看的規則 */
+export const PICK_RESULT_RULE = `- 看輸贏決定誰大誰小，不看是誰的牌
 - 輸的那張變暗：自己的蓋 ${PICK_LOSER_SHADE.mine} 的黑、對手的蓋 ${PICK_LOSER_SHADE.other}。對手的牌面本來就是灰的，蓋一樣深會變成輸的比贏的亮
-- 翻面的透視距離 ${PICK_DEPTH}px（寬 390 時）；底框跟牌是同一張，一起提起來、一起翻
+- 贏了：下面的總額跑完，上面的獎金才一次換成總額，不要兩個數字一起跑。金額跑完的亮光、星火、冰屑照正式專案現在的`
+
+/** 每一種都一樣的規則，給開發看 */
+export const PICK_SHARED_RULE = `- 翻面的透視距離 ${PICK_DEPTH}px（寬 390 時）；底框跟牌是同一張，一起提起來、一起翻
 - 影子是 rgb(20 0 0 / 70%)、模糊 9px，離桌越高越清楚，牌翻到側面時只剩三成寬
 - 牌底下各墊一塊深色的牌位，翻到側面時才不會露出底圖上的圖案
 - 自己選右邊那張時：左右位移與歪的方向都相反，翻的方向不變
 - CONFIRM 按下去 ${CONFIRM_PRESS.ms} 縮到 ${CONFIRM_PRESS.scale}，蓋一層 rgb(24 0 0 / 62%)；結果的字站穩才彈回來，之後一直在 1～${CONFIRM_PULSE.scale} 倍之間脹縮，半輪 ${CONFIRM_PULSE.halfMs}。彈回來之前再按沒有反應，不然連按會把結果關掉
-- 贏了：下面的總額跑完，上面的獎金才一次換成總額，不要兩個數字一起跑。金額跑完的亮光、星火、冰屑照正式專案現在的
 - 等超過 ${LATE.at} 還沒回來：在兩張牌下面補一行「Opening your card...」，結果回來就收掉
 - 沒領到：最快 ${FAIL.at} 開始收，兩張回到原位；${FAIL.closeLag} 後關窗，用 ${PICK_CLOSE_MS} 縮到一半大、淡掉，後面的黑幕一起淡掉；提示再晚 ${FAIL.toastLag} 淡入，寫「Claim failed, please try again」
 - 贏的點數不要用 A：有人當它是 1`
@@ -140,20 +143,35 @@ export const standPicks = (
 }
 
 type FinishOptions = Pick<PickPlan, "mine" | "other"> &
-  Partial<Pick<PickPlan, "zoom" | "dark" | "shake">> & {
+  Partial<
+    Pick<PickPlan, "zoom" | "dark" | "shake" | "finish" | "isOtherBright">
+  > & {
     /** 開始比大小，或沒領到開始收的時刻（ms） */
     openAt: number
+    /** 開始比大小之後，隔多久出現結果（ms） */
+    resultLag?: number
   }
 
 /** 補上每一種都一樣的：CONFIRM 鎖住 → 等太久補一行字 → 結果；沒寫到的就是不動 */
 export const finishPickPlan = (
   ask: PickAsk,
-  { openAt, ...plan }: FinishOptions,
+  {
+    openAt,
+    resultLag = RESULT_LAG_MS,
+    finish = "stamp",
+    ...plan
+  }: FinishOptions,
 ): PickPlan => {
-  const isFailed = ask.result === "failed"
-  const resultAt = openAt + (isFailed ? FAIL.closeLag : RESULT_LAG_MS)
-  const endAt = getPickEndAt(resultAt, ask)
-  const confirmAt = resultAt + CONFIRM_BACK_LAG_MS
+  const { result } = ask
+  const isFailed = result === "failed"
+  const resultAt = openAt + (isFailed ? FAIL.closeLag : resultLag)
+  const isSum = !isFailed && finish === "sum"
+  const confirmAt =
+    resultAt + (isSum ? PICK_SUM_LAG_MS[result] : CONFIRM_BACK_LAG_MS)
+  // 首頁播的那種：CONFIRM 脹縮剛好走完一輪才算播完，接著一直脹縮才不會跳
+  const endAt = isSum
+    ? confirmAt + CONFIRM_ON_MS + CONFIRM_PULSE.halfMs * 2
+    : getPickEndAt(resultAt, ask)
   /** 脹縮的時候，中間多大、往兩邊各走多少 */
   const pulseReach = (CONFIRM_PULSE.scale - 1) / 2
   const pressed: TrackKey[] = [
@@ -192,7 +210,7 @@ export const finishPickPlan = (
     confirmOff: isFailed
       ? locked
       : moveTrack(locked, confirmAt, CONFIRM_ON_MS, 0),
-    finish: "stamp",
+    finish,
     seenAt: findPickSeenAt(plan),
     resultAt,
     confirmAt,

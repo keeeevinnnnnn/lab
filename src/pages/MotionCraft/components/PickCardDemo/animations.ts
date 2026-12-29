@@ -323,7 +323,9 @@ export const buildPickReveal =
       play(".pickTable-face--bright", { opacity: [[0, 1]] }, (value) => value)
     if (result !== "failed") {
       playPickResult(play, stage, plan, result)
-      if (plan.sum) playSumMarks(play, plan.sum, unit)
+      // 對照頁的小格沒放結算金額，整個窗也不跟著推近
+      if (plan.sum && stage.querySelector(".sumMarks-dark"))
+        playSumMarks(play, plan.sum, unit)
       return
     }
     playClose(play, plan.resultAt)

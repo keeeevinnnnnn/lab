@@ -63,9 +63,11 @@ export type PickSumWay = Extract<SumWay, "clash" | "camera">
 /** 卡片上可以換的版本 */
 // prettier-ignore
 export const PICK_SUM_OPTIONS: { value: PickSumWay; label: string; note: string }[] = [
-  { value: "clash", label: "1 燈暗相撞", note: "贏了燈暗下來，獎金和加碼對撞，撞出總額" },
-  { value: "camera", label: "2 鏡頭帶路", note: "贏了鏡頭先看獎金與加碼，再帶到下面的總額" },
+  { value: "camera", label: "1 鏡頭帶路", note: "贏了鏡頭先看獎金與加碼，再帶到下面的總額" },
+  { value: "clash", label: "2 燈暗相撞", note: "贏了燈暗下來，獎金和加碼對撞，撞出總額" },
 ]
+/** 默認的版本，對照頁與給開發的文字也用這一版 */
+export const PICK_SUM_DEFAULT: PickSumWay = "camera"
 /** 慢放時多久就回，等待才不會拖太長（ms） */
 export const PICK_SLOW_REPLY_MS = 500
 

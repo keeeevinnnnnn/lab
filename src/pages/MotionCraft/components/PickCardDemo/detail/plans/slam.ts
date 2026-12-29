@@ -6,7 +6,11 @@ import {
   SUM_LOSE_RULE,
   SUM_WAYS,
 } from "../../../PickSumDemo/plans"
-import type { PickAsk, PickSumWay } from "../../constants"
+import {
+  PICK_SUM_DEFAULT,
+  type PickAsk,
+  type PickSumWay,
+} from "../../constants"
 import { createOtherPick, PICK_OTHER_SHADE } from "../../plans/common"
 import type { PickCardMotion, PickPlan } from "../../plans/types"
 import { getPickShakeKeys, WEIGH_RULE, weighPick } from "./raise"
@@ -27,7 +31,7 @@ const HIT_MS = 680
 const REST = { scale: 0.94, shade: 0.35, ms: 230 }
 /** 等的時候旁邊壓多暗、多久（ms），拍下後多久亮回來（ms） */
 const DARK = { value: 0.5, ms: 340, backMs: 200 }
-/** 贏了：旁邊的暗交給整個窗的暗接手，結果出現後多久開始、多久（ms） */
+/** 燈暗相撞：旁邊的暗交給整個窗的暗接手，結果出現後多久開始、多久（ms） */
 const SUM_DARK = { at: 170, ms: 210 }
 /** 兩張牌一起推近：等的時候多大、多久到（ms）、翻的時候再到多大、拍下後多久退回原本大小（ms） */
 const PUSH = { zoom: 1.06, ms: 430, more: 1.08, backMs: 140 }
@@ -56,9 +60,9 @@ export const SLAM_RESULT_RULE = `- 對手那張不管輸贏，翻開都是亮的
 - 贏了：自己那張放大到 ${WINNER.scale}、往上 ${-WINNER.y}px；對手那張縮到 ${RIVAL_LOST.scale}、往下 ${RIVAL_LOST.y}px、蓋 ${RIVAL_LOST.shade} 的黑
 - 輸了：對手那張落下就停在原本的大小，不再放大；自己那張往外 ${-MINE_LOST.x}px、往下 ${MINE_LOST.y}px，歪過頭一點再停在 ${MINE_LOST.tilt} 度，縮到 ${MINE_LOST.scale}、蓋 ${MINE_LOST.shade} 的黑
 - 拍下的同時退回原本大小；贏了隔 ${RESULT_LAG_MS.win}、輸了隔 ${RESULT_LAG_MS.lose} 出現結果的字
-- 輸了：拍下的同時燈亮回來
-- 贏了：拍下時旁邊不亮回來，結果出現 ${SUM_DARK.at} 後用 ${SUM_DARK.ms} 換成整個窗一起暗，一直到總額砸回原位才全亮。中間亮一下再暗會像閃爍
-${SUM_WAYS.clash.rule}
+- 不管輸贏，拍下的同時燈亮回來，用 ${DARK.backMs}
+- 贏了才有運鏡，輸了整個窗不動
+${SUM_WAYS[PICK_SUM_DEFAULT].rule}
 ${SUM_LOSE_RULE}`
 
 /** 往下拍的時候才走到最後的樣子，在那之前停在空中的值 */
@@ -78,7 +82,7 @@ const land = (
 export const buildSlam = (
   ask: PickAsk,
   {
-    sumWay = "clash",
+    sumWay = PICK_SUM_DEFAULT,
     isCalm = false,
   }: { sumWay?: PickSumWay; isCalm?: boolean } = {},
 ): PickPlan => {

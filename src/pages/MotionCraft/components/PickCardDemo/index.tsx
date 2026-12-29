@@ -25,6 +25,7 @@ import {
   PICK_REWARDS,
   PICK_SLOW_RATE,
   PICK_SLOW_REPLY_MS,
+  PICK_SUM_DEFAULT,
   PICK_SUM_OPTIONS,
   type PickResult,
   type PickSide,
@@ -62,7 +63,10 @@ const PickCardDemo = memo(() => {
   /** 結果站穩、可以按 CONFIRM 關窗的時刻（ms） */
   const confirmAtRef = useRef(0)
   /** 贏了之後，結算金額怎麼出場 */
-  const { variant, changeVariant } = useDemoVariant(PICK_SUM_OPTIONS, "clash")
+  const { variant, changeVariant } = useDemoVariant(
+    PICK_SUM_OPTIONS,
+    PICK_SUM_DEFAULT,
+  )
 
   useUnmount(() => stopAll())
   // 窗關掉了 → 畫面改由樣式維持，動畫收掉

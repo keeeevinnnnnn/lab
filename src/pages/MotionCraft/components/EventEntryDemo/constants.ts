@@ -28,7 +28,7 @@ export type EntryTrial = {
 /** 平常的播法：播完等使用者按 */
 export const ENTRY_NORMAL: EntryTrial = {
   label: "重播",
-  note: "0.08 秒就看得到 UP TO ₱100,000，全部 0.9 秒站好；右上角從頭到尾都能關",
+  note: "0.08 秒就看得到 UP TO ₱100,000，全部 1 秒站好；右上角從頭到尾都能關",
   rate: 1,
 }
 

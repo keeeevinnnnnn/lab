@@ -74,13 +74,8 @@ const getLetterGaps = (stage: HTMLElement, unit: number) =>
       FEED.slot.x * unit - offsetLeft - offsetWidth / 2,
   )
 
-/** 從 at 那一刻起，數字從最靠近投幣口的開始，一個一個往上跳、掉進小豬 */
-const playFeed = (
-  play: TrackPlayer,
-  gaps: number[],
-  at: number,
-  unit: number,
-) => {
+/** 數字從最靠近投幣口的開始，一個一個往上跳、掉進小豬 */
+const playFeed = (play: TrackPlayer, gaps: number[], unit: number) => {
   const { ms, lagMs, top, hideAt, slot } = FEED
   const order = gaps
     .map((_, index) => index)
@@ -88,7 +83,7 @@ const playFeed = (
   order.forEach((index, turn) => {
     const gap = gaps[index]
     const letter = `.bankWindow-letter:nth-child(${index + 1})`
-    const from = at + (lagMs * turn) / Math.max(1, gaps.length - 1)
+    const from = (lagMs * turn) / Math.max(1, gaps.length - 1)
     const [topAt, swapAt] = [from + ms * top.at, from + ms * hideAt]
     // 橫的走得比直的晚，每個字從自己那一邊畫弧線過來
     const go: TrackKey[] = [
@@ -143,5 +138,15 @@ export const buildBankScene = (
   Object.entries(motions).forEach(
     ([part, motion]) => motion && playMotion(play, part, motion, unit),
   )
-  if (gatherAt !== undefined) playFeed(play, gaps, gatherAt, unit)
+  if (gatherAt === undefined) return
+  // 數字到 gatherAt 才接手：一開窗就按的話，最後一個字還在落，太早接手會跳一下
+  const trackLater = (animation: Animation) => {
+    animation.effect?.updateTiming({ delay: gatherAt, fill: "forwards" })
+    track(animation)
+  }
+  playFeed(
+    createTrackPlayer({ stage, endAt: endAt - gatherAt, track: trackLater }),
+    gaps,
+    unit,
+  )
 }

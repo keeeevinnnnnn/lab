@@ -14,10 +14,15 @@ import {
 import type { YesterdayPlan } from "../YesterdayClaimDemo/plans/types"
 import { buildBankScene } from "./animations"
 import BankPhone from "./components/BankPhone"
-import { BANK_NORMAL, BANK_TRIALS } from "./constants"
+import { BANK_NORMAL, BANK_TRIALS, getBankLetters } from "./constants"
 import styles from "./index.module.scss"
-import { BANK_FLOW } from "./plans"
-import { useMemoizedFn, useTimeout, useUnmount } from "ahooks"
+import { BANK_FLOW, getBankOpen } from "./plans"
+import {
+  useMemoizedFn,
+  useTimeout,
+  useUnmount,
+  useUpdateLayoutEffect,
+} from "ahooks"
 import { noop } from "lodash"
 import { memo, useRef, useState } from "react"
 
@@ -25,7 +30,7 @@ import { memo, useRef, useState } from "react"
 const YesterdayBankDemo = memo(() => {
   /** 走到哪一步 */
   const [phase, setPhase] = useState<YesterdayPhase>("closed")
-  /** 這一次怎麼播 & Claim 是不是自動按 */
+  /** 這一次怎麼播 & Claim 是不是自動按，每打開一次窗就換一份 */
   const [run, setRun] = useState({ trial: BANK_NORMAL, isAuto: true })
   /** 要不要顯示沒領到的提示 */
   const [isFailed, setIsFailed] = useState(false)
@@ -37,6 +42,10 @@ const YesterdayBankDemo = memo(() => {
   const reopenMs = isFailed ? YESTERDAY_TOAST_MS : YESTERDAY_REOPEN_MS
 
   useUnmount(() => clear())
+  // 換了一份、金額的字也畫好了 → 從頭播開窗
+  useUpdateLayoutEffect(() => {
+    playOpen()
+  }, [run])
   // 自動播 → 可以按之後停一下，自己按 Claim
   useTimeout(
     () => claim(),
@@ -87,13 +96,19 @@ const YesterdayBankDemo = memo(() => {
     },
   )
 
-  /** 打開窗 → 可以按 Claim */
-  const open = useMemoizedFn(async (trial: YesterdayTrial, isAuto: boolean) => {
-    clear()
+  /** 打開窗：換一份播法，金額畫好就從頭播 */
+  const open = useMemoizedFn((trial: YesterdayTrial, isAuto: boolean) => {
     setRun({ trial, isAuto })
     setIsFailed(false)
     setPhase("opening")
-    if (await play(BANK_FLOW.open, trial.rate)) setPhase("idle")
+  })
+
+  /** 從頭播開窗，金額有幾個字就排幾個字 → 可以按 Claim */
+  const playOpen = useMemoizedFn(async () => {
+    const { amount, rate } = run.trial
+    clear()
+    const plan = getBankOpen(getBankLetters(amount).length)
+    if (await play(plan, rate)) setPhase("idle")
   })
 
   /** 按 Claim → 領到就換成今天的獎金與任務；沒領到就關窗、跳提示 */
@@ -124,12 +139,6 @@ const YesterdayBankDemo = memo(() => {
   /** 重播：從開窗自己播一次 */
   const handleReplay = useMemoizedFn(() => open(BANK_NORMAL, true))
 
-  /** 自己按 Claim → 後面也自己來 */
-  const handleClaim = useMemoizedFn(() => {
-    setRun(({ trial }) => ({ trial, isAuto: false }))
-    claim()
-  })
-
   return (
     <DemoCard
       className={styles.yesterdayBankDemo}
@@ -149,7 +158,7 @@ const YesterdayBankDemo = memo(() => {
           amount={run.trial.amount}
           phase={phase}
           isFailed={isFailed}
-          onClaim={handleClaim}
+          onClaim={claim}
           onView={close}
           onClose={close}
         />

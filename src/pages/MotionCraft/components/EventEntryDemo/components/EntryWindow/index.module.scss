@@ -11,72 +11,6 @@
   height: u($height);
 }
 
-// 火花閃
-// stylelint-disable-next-line keyframes-name-pattern
-@keyframes :global(entryWindow-flicker) {
-  0%,
-  100% {
-    rotate: 0deg;
-    scale: 1;
-  }
-
-  20% {
-    rotate: 14deg;
-    scale: 1.22;
-  }
-
-  42% {
-    rotate: 4deg;
-    scale: 0.9;
-  }
-
-  66% {
-    rotate: -10deg;
-    scale: 1.14;
-  }
-
-  84% {
-    rotate: -4deg;
-    scale: 0.96;
-  }
-}
-
-// 炸彈跳一下
-// stylelint-disable-next-line keyframes-name-pattern
-@keyframes :global(entryWindow-kick) {
-  0%,
-  7%,
-  100% {
-    rotate: 0deg;
-    scale: 1;
-  }
-
-  2.2% {
-    rotate: -7deg;
-    scale: 1.22;
-  }
-
-  4.7% {
-    rotate: 4deg;
-    scale: 1.05;
-  }
-}
-
-// 按鈕跟著頂一下
-// stylelint-disable-next-line keyframes-name-pattern
-@keyframes :global(entryWindow-nudge) {
-  0%,
-  2.5%,
-  9.2%,
-  100% {
-    scale: 1;
-  }
-
-  4.8% {
-    scale: 1.045;
-  }
-}
-
 .entryWindow {
   position: relative;
   width: u(356);
@@ -87,23 +21,6 @@
   &--closed {
     pointer-events: none;
     opacity: 0;
-  }
-
-  // 站好了，等使用者按：炸彈與按鈕每隔一陣子動一下，三次就停
-  &--idle {
-    :global {
-      .entryWindow-spark {
-        animation: entryWindow-flicker 0.9s linear infinite;
-      }
-
-      .entryWindow-bomb {
-        animation: entryWindow-kick 3.6s ease-in-out 2.4s 3;
-      }
-
-      .entryWindow-btn {
-        animation: entryWindow-nudge 3.6s ease-in-out 2.4s 3;
-      }
-    }
   }
 
   :global {
@@ -310,17 +227,6 @@
         position: absolute;
         inset: u(-10);
         content: "";
-      }
-    }
-  }
-
-  // 減少動態：一直在動的停下來
-  @media (prefers-reduced-motion: reduce) {
-    :global {
-      .entryWindow-spark,
-      .entryWindow-bomb,
-      .entryWindow-btn {
-        animation: none;
       }
     }
   }

@@ -27,11 +27,15 @@ const [slam, drop, swing, far, away] = [
 ]
 
 /** 標題砸到定位、炸彈開始掉、炸彈落進標題（ms） */
-const [SLAM_MS, BOMB_MS, LIT_MS] = [200, 320, 600]
+const [SLAM_MS, BOMB_MS, LIT_MS] = [200, 340, 680]
 /** 炸彈從缺口上方多高的地方開始掉，要高過手機上緣（px） */
 const BOMB_Y = -600
 /** 打開後全部播完（ms） */
-export const ENTRY_END_MS = 920
+export const ENTRY_END_MS = 1000
+/** 站好後的循環一輪多久（ms） */
+export const ENTRY_IDLE_MS = 2800
+/** 一輪裡火花熄滅、重新點著（ms） */
+const [OUT_MS, RELIT_MS] = [1860, 2010]
 /** 剛打開這麼久之內不收 VIEW EVENT：那時候的點擊多半是要點後面的頁面（ms） */
 export const ENTRY_GUARD_MS = 400
 /** 還沒播完就離開，剩下的用幾倍速度播：VIEW EVENT 趕快站好，關閉當場停住 */
@@ -163,40 +167,128 @@ export const ENTRY_OPEN: Record<string, ClaimMotion> = {
   corner: { opacity: fadeIn(0, 100) },
 }
 
-/** 按右上角關閉：整個窗往下沉一點淡掉 */
-const CLOSE_FRAMES: Record<string, ClaimFrame[]> = {
-  body: [
-    [0, {}],
-    [180, { y: 26, scale: 0.95, opacity: 0 }, away],
-  ],
-}
-/** 按 VIEW EVENT：按鈕彈起來，引信同時燒進炸彈 → 炸彈鼓起來 → 整個窗往前衝著淡掉 */
-const VIEW_FRAMES: Record<string, ClaimFrame[]> = {
-  button: [
-    [0, { scale: 0.94 }],
-    [80, { scale: 1.07 }, settle],
-    [180, { scale: 1 }, sway],
-  ],
+/** 站好後一輪的樣子：火花慢慢熄滅，炸彈抖兩下 → 炸彈壓扁再頂起來 → 按鈕跟著頂一下，火花重新點著 */
+const IDLE_FRAMES: Record<string, ClaimFrame[]> = {
   spark: [
-    [0, { scale: 1.3 }],
-    [45, { x: -4, y: 1, scale: 2.4 }, settle],
-    [120, { x: -9, y: 9, scale: 0 }, fall],
+    [0, {}],
+    [180, { scale: 1.22, tilt: 14 }],
+    [378, { scale: 0.9, tilt: 4 }],
+    [594, { scale: 1.14, tilt: -10 }],
+    [756, { scale: 0.96, tilt: -4 }],
+    [900, { scale: 1, tilt: 0 }],
+    [1120, { scale: 0.74, tilt: 10 }, sway],
+    [1300, { scale: 0.8, tilt: -6 }, sway],
+    [1520, { scale: 0.45, tilt: 6 }, sway],
+    [1660, { scale: 0.5, tilt: -4 }, sway],
+    [OUT_MS, { scale: 0, tilt: 0 }, fall],
+    [RELIT_MS, { tilt: -40 }],
+    [RELIT_MS + 130, { scale: 1.6, tilt: 20 }, settle],
+    [RELIT_MS + 390, { scale: 1, tilt: 0 }, sway],
+    [ENTRY_IDLE_MS, {}],
   ],
   bomb: [
-    [80, { opacity: 1 }],
-    [300, { scale: 2.2, tilt: -8 }, sway],
+    [0, {}],
+    [OUT_MS - 360, {}],
+    [OUT_MS - 270, { tilt: -7 }, sway],
+    [OUT_MS - 170, { tilt: 7 }, sway],
+    [OUT_MS - 70, { tilt: -5 }, sway],
+    [OUT_MS, { tilt: 0 }, sway],
+    [OUT_MS + 100, { scaleX: 1.14, scaleY: 0.82 }, sway],
+    [RELIT_MS + 80, { scaleX: 1.24, scaleY: 1.34, tilt: -7 }, settle],
+    [RELIT_MS + 220, { scaleX: 1.06, scaleY: 0.96, tilt: 4 }, sway],
+    [RELIT_MS + 350, { scaleX: 1, scaleY: 1, tilt: 0 }, sway],
+    [ENTRY_IDLE_MS, {}],
   ],
-  body: [
-    [130, {}],
-    [320, { scale: 1.16, opacity: 0 }, away],
+  button: [
+    [0, {}],
+    [RELIT_MS, {}],
+    [RELIT_MS + 140, { scale: 1.07 }, settle],
+    [RELIT_MS + 310, { scale: 0.99 }, sway],
+    [RELIT_MS + 440, { scale: 1 }, sway],
+    [ENTRY_IDLE_MS, {}],
   ],
 }
 
-/** 兩種離開各自的時間表與全長（ms） */
-export const ENTRY_LEAVE: Record<
-  EntryWay,
-  { motions: Record<string, ClaimMotion>; endAt: number }
-> = {
-  close: { motions: mapValues(CLOSE_FRAMES, toClaimMotion), endAt: 180 },
-  view: { motions: mapValues(VIEW_FRAMES, toClaimMotion), endAt: 320 },
+/** 一輪的樣子 → 關鍵影格，只有大小與角度會變 */
+const toLoop = (frames: ClaimFrame[]): Keyframe[] => {
+  let pose = { scale: 1, scaleX: 1, scaleY: 1, tilt: 0 }
+  return frames.map(([ms, next], index) => {
+    pose = { ...pose, ...next }
+    const { scale, scaleX, scaleY, tilt } = pose
+    return {
+      offset: ms / ENTRY_IDLE_MS,
+      transform: `rotate(${tilt}deg) scale(${scale * scaleX}, ${scale * scaleY})`,
+      // 關鍵影格的曲線要寫在出發的那一格
+      easing: frames[index + 1]?.[2]?.text ?? "linear",
+    }
+  })
 }
+
+/** 站好後一直循環：火花、炸彈、按鈕同一個節拍 */
+export const ENTRY_IDLE = mapValues(IDLE_FRAMES, toLoop)
+
+/** 一樣東西某一刻的樣子 */
+export type EntryPose = ClaimFrame[1]
+
+/** 原位、原本大小 */
+const REST: EntryPose = {
+  opacity: 1,
+  x: 0,
+  y: 0,
+  scaleX: 1,
+  scaleY: 1,
+  tilt: 0,
+}
+
+/**
+ * 兩種離開：
+ * close → 整個窗往下沉一點淡掉
+ * view → 按鈕彈起來，引信同時燒進炸彈 → 炸彈鼓到最大 → 整個窗往前衝著淡掉
+ **/
+const LEAVE_FRAMES: Record<EntryWay, Record<string, ClaimFrame[]>> = {
+  close: {
+    body: [
+      [0, {}],
+      [180, { y: 26, scale: 0.95, opacity: 0 }, away],
+    ],
+  },
+  view: {
+    button: [
+      [80, { scale: 1.07 }, settle],
+      [180, { scale: 1 }, sway],
+    ],
+    spark: [
+      [45, { x: -4, y: 1, scale: 2.4 }, settle],
+      [120, { x: -9, y: 9, scale: 0 }, fall],
+    ],
+    bomb: [
+      [40, {}],
+      [200, { scale: 2.2, tilt: -8 }, settle],
+      [320, { scale: 2.4 }],
+    ],
+    body: [
+      [190, {}],
+      [320, { scale: 1.16, opacity: 0 }, away],
+    ],
+  },
+}
+/** 兩種離開各播多久（ms） */
+export const ENTRY_LEAVE_MS: Record<EntryWay, number> = {
+  close: 180,
+  view: 320,
+}
+
+/** 離開的時間表：第一刻不是 0 的，從那樣東西現在的樣子接著走 */
+export const buildEntryLeave = (
+  way: EntryWay,
+  readPose: (part: string) => EntryPose,
+) =>
+  mapValues(LEAVE_FRAMES[way], (frames, part) => {
+    const [[ms, pose, ease], ...rest] = frames
+    if (!ms) return toClaimMotion(frames)
+    return toClaimMotion([
+      [0, readPose(part)],
+      [ms, { ...REST, ...pose }, ease],
+      ...rest,
+    ])
+  })

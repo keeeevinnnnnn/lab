@@ -1,6 +1,11 @@
 import { defineTrackEase, TRACK_EASE } from "../../tracks"
 import { defineYesterdayFlow } from "../YesterdayClaimDemo/plans/chain"
-import type { YesterdayFrame } from "../YesterdayClaimDemo/plans/types"
+import { toYesterdayMotion } from "../YesterdayClaimDemo/plans/shared"
+import type {
+  YesterdayFrame,
+  YesterdayPlan,
+} from "../YesterdayClaimDemo/plans/types"
+import { range } from "lodash"
 
 /**
  * 會動的部分：
@@ -90,21 +95,40 @@ const FINGER = { x: -20, y: -150 }
 const PUSH = 350
 /** 結果回來後：第一個數字進小豬、最後一個進去、小豬吞下去（ms） */
 const [FIRST_AT, LAST_AT, GULP_AT] = [245, 505, 585]
+/** 結果回來後標題換字（ms）：REWARD CLAIMED 快到位了才換 */
+const TITLE_AT = GULP_AT + 70
 /** 小豬吃到最胖是幾倍 */
 const FAT = 1.3
+/**
+ * 開窗時金額一個字一個字落下（ms）：
+ * firstAt → 第一個字開始落
+ * lagMs → 最後一個字最多比第一個晚多久，幾位數都一樣
+ * gapMs → 兩個字最多隔多久，位數少的不會拖
+ **/
+const LETTER = { firstAt: 380, lagMs: 180, gapMs: 60 }
 
 /** 從右邊滑進來，照標題速度線的方向 */
 const slideIn = (at: number): YesterdayFrame[] => [
   [at, { opacity: 0, x: 180 }],
-  [at + 90, { opacity: 1 }],
-  [at + 260, { x: 0 }, settle],
+  [at + 110, { opacity: 1 }],
+  [at + 340, { x: 0 }, settle],
 ]
 
 /** 從下面冒出來站好 */
 const popUp = (at: number): YesterdayFrame[] => [
   [at, { opacity: 0, y: 20, scale: 0.75 }],
+  [at + 100, { opacity: 1 }],
+  [at + 320, { y: 0, scale: 1 }, back],
+]
+
+/** 金額的一個字從上面落下來，著地壓一下 */
+const dropLetter = (at: number): YesterdayFrame[] => [
+  [at, { opacity: 0, y: -52, tilt: -8 }],
   [at + 80, { opacity: 1 }],
-  [at + 250, { y: 0, scale: 1 }, back],
+  [at + 200, { y: 0, tilt: 0 }, fall],
+  [at + 245, { scaleX: 1.12, scaleY: 0.84 }, settle],
+  [at + 310, { scaleX: 0.97, scaleY: 1.05 }, sway],
+  [at + 370, { scaleX: 1, scaleY: 1 }, sway],
 ]
 
 /** 指尖閃一下，金幣從那裡掉下來，停在投幣口上方 */
@@ -148,76 +172,74 @@ const hop = (at: number, y: number, tilt = 0): YesterdayFrame[] => [
 
 /** 投進小豬：按下先投那枚懸著的金幣 → 錢到了，數字一個一個跟著跳進去，小豬越吃越胖 → 吞下去，昨天被推走、今天進來 → 指尖放下今天的金幣 */
 export const BANK_FLOW = defineYesterdayFlow<BankPart>({
+  // 金額的字數每次不同，落下的時間另外照字數算
   open: {
-    readyAt: 320,
-    endAt: 730,
+    readyAt: 820,
+    endAt: 1130,
     script: {
       mask: [
         [0, { opacity: 0 }],
         [180, { opacity: 1 }],
       ],
+      // 開窗沒寫到的會當成看不見，不寫的話沒領到時整個窗會先消失
+      dialog: [[0, { opacity: 1 }]],
       girls: [
         [0, { opacity: 0, y: 34, scale: 0.88 }],
-        [90, { opacity: 1 }],
-        [300, { y: 0, scale: 1 }, back],
+        [110, { opacity: 1 }],
+        [380, { y: 0, scale: 1 }, back],
       ],
       coins: popUp(0),
-      list: popUp(30),
-      pig: popUp(50),
+      list: popUp(40),
+      pig: popUp(70),
       beam: [
-        [90, { opacity: 0, scale: 0.7 }],
-        [370, { opacity: 1, scale: 1 }, settle],
+        [100, { opacity: 0, scale: 0.7 }],
+        [480, { opacity: 1, scale: 1 }, settle],
       ],
       palmLeft: [
-        [110, { opacity: 0, tilt: -14 }],
-        [200, { opacity: 1 }],
-        [430, { tilt: 0 }, back],
+        [130, { opacity: 0, tilt: -14 }],
+        [240, { opacity: 1 }],
+        [540, { tilt: 0 }, back],
       ],
       palmRight: [
-        [110, { opacity: 0, tilt: 14 }],
-        [200, { opacity: 1 }],
-        [430, { tilt: 0 }, back],
+        [130, { opacity: 0, tilt: 14 }],
+        [240, { opacity: 1 }],
+        [540, { tilt: 0 }, back],
       ],
       cityLeft: [
-        [120, { opacity: 0, x: -26 }],
-        [380, { opacity: 1, x: 0 }, settle],
+        [140, { opacity: 0, x: -26 }],
+        [480, { opacity: 1, x: 0 }, settle],
       ],
       cityRight: [
-        [120, { opacity: 0, x: 26 }],
-        [380, { opacity: 1, x: 0 }, settle],
+        [140, { opacity: 0, x: 26 }],
+        [480, { opacity: 1, x: 0 }, settle],
       ],
-      yesterdayTop: slideIn(100),
-      yesterdayMain: slideIn(130),
-      amount: [
-        [190, { opacity: 0, scale: 1.25 }],
-        [260, { opacity: 1 }],
-        [390, { scale: 1 }, settle],
-      ],
-      ready: slideIn(200),
+      yesterdayTop: slideIn(140),
+      yesterdayMain: slideIn(180),
+      ready: slideIn(660),
       caption: [
-        [240, { opacity: 0 }],
-        [350, { opacity: 1 }],
+        [700, { opacity: 0 }],
+        [840, { opacity: 1 }],
       ],
       button: [
-        [210, { opacity: 0, y: 14 }],
-        [320, { opacity: 1 }],
-        [390, { y: 0 }, settle],
+        [700, { opacity: 0, y: 14 }],
+        [820, { opacity: 1 }],
+        [940, { y: 0 }, settle],
       ],
       claimLabel: [[0, { opacity: 1 }]],
       corner: [
         [200, { opacity: 0 }],
         [320, { opacity: 1 }],
       ],
-      starRing: [[280, { opacity: 0 }], [320, { opacity: 1 }], ...flash(330)],
+      starRing: [[700, { opacity: 0 }], [740, { opacity: 1 }], ...flash(760)],
       starLeft: [
-        [320, { opacity: 0 }],
-        [440, { opacity: 1 }],
+        [740, { opacity: 0 }],
+        [860, { opacity: 1 }],
       ],
       starRight: [
-        [360, { opacity: 0 }],
-        [480, { opacity: 1 }],
+        [780, { opacity: 0 }],
+        [900, { opacity: 1 }],
       ],
-      coin: [[0, { opacity: 0, ...FINGER }], ...dropCoin(380)],
+      coin: [[0, { opacity: 0, ...FINGER }], ...dropCoin(780)],
     },
   },
   press: {
@@ -254,7 +276,7 @@ export const BANK_FLOW = defineYesterdayFlow<BankPart>({
   claimed: {
     // 按鈕彈好才能按：前後兩顆在同一個位置，連點的人才不會直接按掉結果
     readyAt: GULP_AT + 240,
-    endAt: GULP_AT + 420,
+    endAt: GULP_AT + 430,
     script: {
       caption: [[120, { opacity: 0 }]],
       pig: [
@@ -293,10 +315,10 @@ export const BANK_FLOW = defineYesterdayFlow<BankPart>({
         [GULP_AT + 15, {}],
         [GULP_AT + 70, { opacity: 1 }],
       ],
-      yesterdayTop: pushOut(GULP_AT),
-      yesterdayMain: pushOut(GULP_AT + 30),
-      todayTop: pushIn(GULP_AT),
-      todayMain: pushIn(GULP_AT + 30),
+      yesterdayTop: pushOut(TITLE_AT),
+      yesterdayMain: pushOut(TITLE_AT + 30),
+      todayTop: pushIn(TITLE_AT),
+      todayMain: pushIn(TITLE_AT + 30),
       claimed: pushIn(GULP_AT + 20),
       list: hop(GULP_AT, 9, -5),
       coins: hop(GULP_AT, 4),
@@ -305,6 +327,7 @@ export const BANK_FLOW = defineYesterdayFlow<BankPart>({
       coin: dropCoin(GULP_AT + 70),
     },
   },
+  // 按鈕一路暗著到關窗，亮回來像在說可以再按一次
   failed: {
     toastAt: 330,
     script: {
@@ -320,16 +343,29 @@ export const BANK_FLOW = defineYesterdayFlow<BankPart>({
         [390, { y: 0, tilt: 0 }, sway],
       ],
       amount: [
-        [120, {}],
-        [170, { x: -6 }, sway],
-        [230, { x: 5 }, sway],
-        [290, { x: -3 }, sway],
-        [350, { x: 0 }, sway],
-      ],
-      button: [
-        [120, {}],
-        [260, { scale: 1, opacity: 1 }, settle],
+        [30, {}],
+        [80, { x: -6 }, sway],
+        [140, { x: 5 }, sway],
+        [200, { x: -3 }, sway],
+        [260, { x: 0 }, sway],
       ],
     },
   },
 })
+
+/** 打開窗的時間表，count 是金額有幾個字，₱ 也算 */
+export const getBankOpen = (count: number): YesterdayPlan => {
+  const { firstAt, lagMs, gapMs } = LETTER
+  /** 兩個字隔多久（ms） */
+  const gap = Math.min(gapMs, lagMs / Math.max(1, count - 1))
+  // 只有前面那一份落下，金豬後面那份照舊藏著
+  const letters = range(count).map((index) => [
+    `amount .bankWindow-letter:nth-child(${index + 1})`,
+    toYesterdayMotion(dropLetter(firstAt + gap * index)),
+  ])
+  const { open } = BANK_FLOW
+  return {
+    ...open,
+    motions: { ...open.motions, ...Object.fromEntries(letters) },
+  }
+}

@@ -78,7 +78,6 @@ const EntryWindow = memo(
         className={clsx(
           styles.entryWindow,
           !isOpen && styles["entryWindow--closed"],
-          step === "done" && styles["entryWindow--idle"],
         )}
       >
         <div className="entryWindow-body">

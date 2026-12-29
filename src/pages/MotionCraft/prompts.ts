@@ -3,6 +3,10 @@ import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
 import { PICK_CARD_PROMPTS } from "./components/PickCardDemo/prompts"
 import { PICK_SUM_PROMPTS } from "./components/PickSumDemo/prompts"
 import { SCENE_ENTER_PROMPT } from "./components/SceneEnterDemo/prompts"
+import {
+  YESTERDAY_DEV_NOTE,
+  YESTERDAY_PROMPT,
+} from "./components/YesterdayClaimDemo/prompts"
 
 /** 沒有分版本的卡片用這個當版本名 */
 export const MOTION_CRAFT_PROMPT_DEFAULT = "default"
@@ -341,6 +345,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
 - 圖從上面掉下來，落地壓扁一下再彈回來`,
   },
   claimAll: { default: CLAIM_ALL_PROMPT },
+  yesterdayClaim: { default: YESTERDAY_PROMPT },
 }
 
 /**
@@ -448,6 +453,7 @@ export const MOTION_CRAFT_DEV_NOTES: Record<string, string> = {
 - 再加一片直的側邊，比厚度窄一點，只在轉到 53～127 度時出現；正面時留著，金幣中間會露出一條細線
 - 透視距離（perspective）420
 - Flutter 沒有立體圖層：每一片用 Matrix4 自己算位置，透視那一格填 −1 ÷ 420（setEntry 3, 2），轉過 90 度就把前後順序倒過來。這條是推算的，還沒在 Flutter 跑過`,
+  yesterdayClaim: YESTERDAY_DEV_NOTE,
 }
 
 type PromptInput = {

@@ -1,0 +1,304 @@
+// 照正式專案的數字寫，一格多大由外層的 --yesterday-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--yesterday-unit, 1px) * #{$size});
+}
+
+// 蝙蝠上下飄
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(yesterdayWindow-float) {
+  from {
+    transform: translateY(u(3));
+  }
+
+  to {
+    transform: translateY(u(-3));
+  }
+}
+
+// 按鈕呼吸
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(yesterdayWindow-breathe) {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.06;
+  }
+}
+
+// 按鈕光暈呼吸
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(yesterdayWindow-shine) {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.yesterdayWindow {
+  position: absolute;
+  inset: 0;
+
+  :global {
+    // 每一層都跟窗一樣大，位置畫在圖裡
+    .yesterdayWindow-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transform-origin: 0 0;
+    }
+
+    // 領取前的底圖
+    .yesterdayWindow-back {
+      background: url("../../images/bg.webp") center / 100% 100% no-repeat;
+    }
+
+    // 領取後的底圖
+    .yesterdayWindow-today {
+      background: url("../../images/bg-claimed.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 名牌後面的光
+    .yesterdayWindow-glow {
+      background: url("../../images/star-glow.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 金豬後面的光
+    .yesterdayWindow-bigGlow {
+      background: url("../../images/star-glow-big.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 名牌
+    .yesterdayWindow-nameplate {
+      background: url("../../images/nameplate.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 名牌上的小字
+    .yesterdayWindow-caption {
+      background: url("../../images/nameplate-text.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 金額
+    .yesterdayWindow-amountText {
+      position: absolute;
+      top: u(253);
+      left: u(32);
+      width: u(302);
+      height: u(60);
+      font-size: u(40);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: u(60);
+      color: #643200;
+      text-align: center;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      paint-order: stroke fill;
+      -webkit-text-stroke: u(4) #fff0dc;
+    }
+
+    // 金額的一個字
+    .yesterdayWindow-letter {
+      position: relative;
+      display: inline-block;
+
+      // 貨幣符號，疊在數字上面
+      &--peso {
+        z-index: 1;
+        margin-right: u(8);
+        font-size: u(32);
+        font-weight: 700;
+      }
+    }
+
+    // 蝙蝠
+    .yesterdayWindow-bat {
+      // 領取前左邊那隻
+      &--left {
+        --bat-image: url("../../images/bat-left.webp");
+      }
+
+      // 領取前右邊那隻
+      &--right {
+        --bat-image: url("../../images/bat-right.webp");
+        --bat-delay: -1.5s;
+      }
+
+      // 領取後那一群
+      &--claimed {
+        --bat-image: url("../../images/bats-claimed.webp");
+
+        opacity: 0;
+      }
+    }
+
+    .yesterdayWindow-batFloat {
+      background: var(--bat-image) center / 100% 100% no-repeat;
+      animation: yesterdayWindow-float 3s ease-in-out var(--bat-delay, 0s)
+        infinite alternate;
+    }
+
+    // 任務剪貼板
+    .yesterdayWindow-missions {
+      background: url("../../images/mission-board.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 刮刮卡
+    .yesterdayWindow-tickets {
+      background: url("../../images/lucky-tickets.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // 硬幣
+    .yesterdayWindow-coin {
+      opacity: 0;
+      transform-style: preserve-3d;
+    }
+
+    // 硬幣的一面
+    .yesterdayWindow-face {
+      background: url("../../images/coin.webp") center / 100% 100% no-repeat;
+      backface-visibility: hidden;
+
+      // 背面，繞著硬幣中心轉
+      &--back {
+        transform: rotateY(180deg);
+        transform-origin: u(183) u(203);
+      }
+    }
+
+    // 金豬
+    .yesterdayWindow-pig {
+      background: url("../../images/pig.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 緞帶 READY TO CLAIM
+    .yesterdayWindow-ready {
+      background: url("../../images/ribbon-ready.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 緞帶 REWARD CLAIMED
+    .yesterdayWindow-claimed {
+      background: url("../../images/ribbon-claimed.webp") center / 100% 100%
+        no-repeat;
+      opacity: 0;
+    }
+
+    // CLAIM 的位置
+    .yesterdayWindow-claimSpot {
+      position: absolute;
+      bottom: u(6);
+      left: u(97);
+      width: u(172);
+      height: u(57);
+    }
+
+    // 領取後的按鈕
+    .yesterdayWindow-view {
+      opacity: 0;
+    }
+
+    .yesterdayWindow-viewSpot {
+      position: absolute;
+      bottom: u(6);
+      left: u(65);
+      width: u(235);
+      height: u(57);
+    }
+
+    // 兩顆按鈕
+    .yesterdayWindow-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      background: var(--btn-image) center / 100% 100% no-repeat;
+      border: none;
+      isolation: isolate;
+
+      // 靜態光暈
+      &::before {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background: var(--btn-image) center / 100% 100% no-repeat;
+        opacity: 0;
+        filter: drop-shadow(0 0 u(6) rgb(255 176 64 / 90%))
+          drop-shadow(0 0 u(16) rgb(255 110 20 / 45%));
+      }
+
+      &--claim {
+        --btn-image: url("../../images/claim-btn.webp");
+      }
+
+      &--view {
+        --btn-image: url("../../images/view-bonus-btn.webp");
+      }
+
+      // 可以按了
+      &--breathe {
+        pointer-events: auto;
+        cursor: pointer;
+        animation: yesterdayWindow-breathe 1.6s ease-in-out infinite;
+
+        &::before {
+          animation: yesterdayWindow-shine 1.6s ease-in-out infinite;
+        }
+      }
+    }
+
+    // 右上角關閉
+    .yesterdayWindow-closeSpot {
+      position: absolute;
+      top: 0;
+      right: u(9);
+      width: u(28);
+      height: u(28);
+    }
+
+    .yesterdayWindow-close {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      outline: none;
+      background: url("../../images/close-btn.webp") center / 100% 100%
+        no-repeat;
+      border: none;
+    }
+
+    // 減少動態：一直在動的都停下來
+    @media (prefers-reduced-motion: reduce) {
+      .yesterdayWindow-batFloat,
+      .yesterdayWindow-btn,
+      .yesterdayWindow-btn::before {
+        animation: none;
+      }
+
+      // 等結果的時候只變暗
+      .yesterdayWindow-btn--sent {
+        opacity: 0.45;
+      }
+    }
+  }
+}

@@ -1,0 +1,101 @@
+// 照手機寬 390 畫，一格多大由外層的 --yesterday-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--yesterday-unit, 1px) * #{$size});
+}
+
+.yesterdayPhone {
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  font-family: "Inter Variable", sans-serif;
+  user-select: none;
+  background: #0d0a1c;
+
+  :global {
+    // 整支手機
+    .yesterdayPhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(390);
+      height: u(600);
+    }
+
+    // 首頁
+    .yesterdayPhone-home {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-rows: u(36) u(150) repeat(3, u(118));
+      grid-template-columns: repeat(3, 1fr);
+      gap: u(12);
+      padding: u(16);
+      background: #1b1736;
+    }
+
+    .yesterdayPhone-bar,
+    .yesterdayPhone-banner {
+      grid-column: 1 / -1;
+      background: #37306a;
+      border-radius: u(12);
+    }
+
+    .yesterdayPhone-tile {
+      background: #2b2555;
+      border-radius: u(12);
+    }
+
+    // 壓暗
+    .yesterdayPhone-mask {
+      position: absolute;
+      inset: 0;
+      background: rgb(0 0 0 / 70%);
+    }
+
+    // 窗
+    .yesterdayPhone-dialog {
+      position: absolute;
+      top: u(71);
+      left: u(12);
+      width: u(366);
+      height: u(458);
+      transform-origin: 0 0;
+    }
+
+    // 沒領到的提示
+    .yesterdayPhone-toast {
+      position: absolute;
+      top: u(280);
+      left: 50%;
+      padding-block: u(8);
+      padding-inline: u(12);
+      font-size: u(12);
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      background: rgb(30 24 62 / 96%);
+      border: 1px solid rgb(180 160 255 / 60%);
+      border-radius: u(10);
+      opacity: 0;
+      translate: -50% 0;
+    }
+  }
+
+  // 窗關掉之後
+  &--closed {
+    :global(.yesterdayPhone-mask),
+    :global(.yesterdayPhone-dialog) {
+      visibility: hidden;
+    }
+  }
+
+  // 沒領到
+  &--failed {
+    :global(.yesterdayPhone-toast) {
+      opacity: 1;
+    }
+  }
+}

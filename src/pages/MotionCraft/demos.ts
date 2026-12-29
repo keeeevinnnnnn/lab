@@ -32,6 +32,7 @@ import TablePageDemo from "./components/TablePageDemo"
 import TaskCheckDemo from "./components/TaskCheckDemo"
 import TaskIslandDemo from "./components/TaskIslandDemo"
 import TaskToastDemo from "./components/TaskToastDemo"
+import YesterdayClaimDemo from "./components/YesterdayClaimDemo"
 import { DEMO_CATEGORY_TABS } from "./constants"
 import type { DemoCategory } from "./types"
 import type { ComponentType } from "react"
@@ -73,6 +74,7 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "pickCard", title: "二選一翻牌", category: "flow", Component: PickCardDemo },
   { name: "pickSum", title: "翻牌的結算金額", category: "flow", Component: PickSumDemo },
   { name: "claimAll", title: "一鍵領取", category: "flow", Component: ClaimAllDemo },
+  { name: "yesterdayClaim", title: "昨日獎金補領", category: "flow", Component: YesterdayClaimDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */

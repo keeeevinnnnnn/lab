@@ -1,0 +1,176 @@
+// 照手機寬 390 畫，一格多大由外層的 --result-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--result-unit, 1px) * #{$size});
+}
+
+// 一塊在窗裡的位置與大小
+@mixin spot($left, $top, $width, $height) {
+  top: u($top);
+  left: u($left);
+  width: u($width);
+  height: u($height);
+}
+
+// 真的斜體字，另取名字才不會改到其他卡
+@font-face {
+  font-family: "Inter Result";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-italic.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+.resultWindow {
+  width: u(240);
+  height: u(190);
+  pointer-events: none;
+
+  :global {
+    // 整個窗
+    .resultWindow-body {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 78%;
+    }
+
+    // 底框後面，底框中線以下裁掉
+    .resultWindow-stage {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(u(-140) u(-90) u(26) u(-90));
+    }
+
+    // 每一塊各自的框，還沒出場先藏著
+    .resultWindow-art {
+      position: absolute;
+      background: center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 椰子樹與夕陽
+    .resultWindow-scene {
+      @include spot(16, 96, 208, 52);
+
+      background-image: url("../../images/scene.webp");
+      transform-origin: 50% 100%;
+    }
+
+    // 放射光
+    .resultWindow-rays {
+      @include spot(34, 54, 183, 96);
+
+      background-image: url("../../images/rays.webp");
+      transform-origin: 50% 90%;
+    }
+
+    // X-BOMB 螢幕
+    .resultWindow-screen {
+      @include spot(190, 105, 29, 49);
+
+      background-image: url("../../images/screen.webp");
+      transform-origin: 50% 100%;
+    }
+
+    // 三位女生
+    .resultWindow-girls {
+      @include spot(30, 8, 180, 149);
+
+      background-image: url("../../images/girls.webp");
+      transform-origin: 50% 100%;
+    }
+
+    // 底框
+    .resultWindow-bar {
+      @include spot(7, 141, 228, 46);
+    }
+
+    // 半塊底框
+    .resultWindow-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+
+      i {
+        position: absolute;
+        top: 0;
+        width: u(228);
+        height: u(46);
+        background: url("../../images/bar.webp") center / 100% 100% no-repeat;
+      }
+
+      // 多蓋過中線一點，中間才不會露縫
+      &--left {
+        right: calc(50% - 0.6px);
+        left: 0;
+
+        i {
+          left: 0;
+        }
+      }
+
+      &--right {
+        right: 0;
+        left: 50%;
+
+        i {
+          right: 0;
+        }
+      }
+    }
+
+    // 金幣
+    .resultWindow-popCoin,
+    .resultWindow-coin {
+      @include spot(86.67, 94.17, 55.33, 52.67);
+
+      background-image: url("../../images/coin.webp");
+    }
+
+    // 後面那一枚與兩側的小金幣
+    .resultWindow-coins {
+      @include spot(73, 94, 86, 57);
+
+      background-image: url("../../images/coins.webp");
+    }
+
+    // 金額
+    .resultWindow-amount {
+      @include spot(11, 141, 220, 46);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    // 金額的字
+    .resultWindow-amountText {
+      padding-inline: u(4);
+      font-family: "Inter Result", "Inter Variable", sans-serif;
+      font-size: calc(#{u(32)} * var(--amount-scale));
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      white-space: nowrap;
+      background: linear-gradient(180deg, #fff479 25%, #ffce1f 81.818%);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    // 金幣旁的星光
+    .resultWindow-coinStars {
+      @include spot(68, 88, 97, 57);
+
+      background-image: url("../../images/star-coin.webp");
+    }
+
+    // 指尖的星光
+    .resultWindow-handStars {
+      @include spot(50, 34, 62, 63);
+
+      background-image: url("../../images/star-hand.webp");
+    }
+  }
+}

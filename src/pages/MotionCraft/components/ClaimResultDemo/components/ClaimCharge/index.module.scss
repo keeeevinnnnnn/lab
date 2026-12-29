@@ -1,0 +1,156 @@
+// 照手機寬 390 畫，一格多大由外層的 --result-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--result-unit, 1px) * #{$size});
+}
+
+// 一塊在手機裡的位置與大小
+@mixin spot($left, $top, $width, $height) {
+  position: absolute;
+  top: u($top);
+  left: u($left);
+  width: u($width);
+  height: u($height);
+}
+
+.claimCharge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  :global {
+    // 影子
+    .claimCharge-shade {
+      @include spot(193, 346.5, 38, 7);
+
+      background: radial-gradient(
+        closest-side,
+        rgb(20 4 40 / 60%) 30%,
+        rgb(20 4 40 / 0%)
+      );
+      opacity: 0;
+    }
+
+    // 變形中的按鈕
+    .claimCharge-chip {
+      @include spot(159, 325.9, 106, 30);
+
+      opacity: 0;
+      transform-origin: 50% 48%;
+    }
+
+    // 半顆按鈕
+    .claimCharge-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+
+      i {
+        position: absolute;
+        top: 0;
+        width: u(106);
+        height: u(30);
+        background: url("../../images/btn-claim.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      // 多蓋過中線一點，中間才不會露縫
+      &--left {
+        right: calc(50% - 0.6px);
+        left: 0;
+
+        i {
+          left: 0;
+        }
+      }
+
+      &--right {
+        right: 0;
+        left: 50%;
+
+        i {
+          right: 0;
+        }
+      }
+    }
+
+    // 按鈕的字
+    .claimCharge-text {
+      position: absolute;
+      inset: 0;
+      padding-right: u(2);
+      padding-bottom: u(7);
+      font-family: "Inter Result", "Inter Variable", sans-serif;
+      font-size: u(16);
+      font-style: italic;
+      font-weight: 800;
+      line-height: u(23);
+      color: #232425;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: u(0.3) u(0.3) 0 rgb(255 255 255 / 50%);
+    }
+
+    // 小鈕裡的三個點
+    .claimCharge-dots {
+      @include spot(192, 326.4, 40, 22);
+
+      display: flex;
+      gap: u(6);
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+
+      i {
+        width: u(5);
+        height: u(5);
+        background: #232425;
+        border-radius: 50%;
+      }
+    }
+
+    // 收成的圓，跟按鈕同色
+    .claimCharge-ball {
+      @include spot(197, 325.4, 30, 30);
+
+      background: linear-gradient(
+        180deg,
+        #febe3d 4%,
+        #fea327 34%,
+        #fb8e1f 56%,
+        #ff610e 94%
+      );
+      border-radius: 50%;
+      box-shadow:
+        inset 0 u(1) u(0.5) #ffffd1,
+        inset 0 u(-2) 0 #f0353f,
+        inset 0 u(-3) u(0.5) #ffcb65;
+      opacity: 0;
+    }
+
+    // 炸彈，轉軸在球的中心
+    .claimCharge-bomb {
+      @include spot(189.5, 301.9, 46, 60.2);
+
+      background: url("../../images/bomb.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+      transform-origin: 49% 60%;
+    }
+
+    // 火花
+    .claimCharge-spark {
+      @include spot(21.3, -13.2, 30, 30);
+
+      background: url("../../images/spark.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 小金幣，都從底框的正中間出發
+    .claimCharge-shard {
+      @include spot(185, 359.5, 20, 19);
+
+      background: url("../../images/coin.webp") center / 100% 100% no-repeat;
+      opacity: 0;
+    }
+  }
+}

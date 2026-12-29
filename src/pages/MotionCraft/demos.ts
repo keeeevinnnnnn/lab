@@ -4,6 +4,7 @@ import CheckInDemo from "./components/CheckInDemo"
 import ClaimAllDemo from "./components/ClaimAllDemo"
 import ClaimBankDemo from "./components/ClaimBankDemo"
 import ClaimCoinDemo from "./components/ClaimCoinDemo"
+import ClaimResultDemo from "./components/ClaimResultDemo"
 import CoinFlightDemo from "./components/CoinFlightDemo"
 import CompareTableDemo from "./components/CompareTableDemo"
 import DwellDemo from "./components/DwellDemo"
@@ -81,6 +82,7 @@ export const MOTION_CRAFT_DEMOS: { name: string; title: string; category: DemoCa
   { name: "yesterdayClaim", title: "昨日獎金補領", category: "flow", Component: YesterdayClaimDemo },
   { name: "yesterdayBank", title: "昨日獎金投進小豬", category: "flow", Component: YesterdayBankDemo },
   { name: "eventEntry", title: "活動入口彈窗", category: "flow", Component: EventEntryDemo },
+  { name: "claimResult", title: "單張領取彈窗", category: "flow", Component: ClaimResultDemo },
 ]
 
 /** 內容比展示區高、要在框裡捲的幾件：視窗不夠高時不放大 */

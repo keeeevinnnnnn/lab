@@ -1,0 +1,123 @@
+// 照手機寬 390 畫，一格多大由外層的 --result-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--result-unit, 1px) * #{$size});
+}
+
+.resultPhone {
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  user-select: none;
+  background: #dbe7ff;
+
+  :global {
+    // 整支手機
+    .resultPhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(390);
+      height: u(600);
+    }
+
+    // 壓暗
+    .resultPhone-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: rgb(0 0 0 / 75%);
+      opacity: 0;
+    }
+
+    // 結果窗，底框左右置中
+    .resultPhone-dialog {
+      position: absolute;
+      top: u(205);
+      left: u(74);
+      pointer-events: none;
+    }
+
+    // 點任一處收掉
+    .resultPhone-tap {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+    }
+
+    // 沒領到的提示
+    .resultPhone-toast {
+      position: absolute;
+      top: u(484);
+      left: 50%;
+      padding-block: u(12);
+      padding-inline: u(20);
+      font-family: "Inter Variable", sans-serif;
+      font-size: u(14);
+      font-weight: 400;
+      line-height: 1.3;
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      background: #1c1c1e;
+      border-radius: u(8);
+      box-shadow:
+        0 u(3) u(10) rgb(0 0 0 / 10%),
+        0 u(3) u(3) rgb(0 0 0 / 5%);
+      opacity: 0;
+      translate: -50% 0;
+      transition: opacity 0.18s ease-out;
+    }
+  }
+
+  // 等結果
+  &--waiting {
+    :global(.missionPage-card--main .missionPage-btnWrap) {
+      opacity: 0.72;
+    }
+  }
+
+  // 沒領到
+  &--failed {
+    :global(.resultPhone-toast) {
+      opacity: 1;
+    }
+  }
+
+  // 那一張已經領走
+  &--claimed {
+    :global(.missionPage-card--main) {
+      opacity: 0;
+    }
+
+    :global(.missionPage-card--next) {
+      transform: translateX(u(-258));
+    }
+  }
+
+  // 對照頁的小格
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+
+    // 金幣最高點到底框都要露出來：手機高度 158 到 394
+    :global(.resultPhone-view) {
+      --fit: min(0.5128, tan(atan2(var(--shot-view), 236px)));
+
+      transform: translate(
+          calc(100px - 195px * var(--fit)),
+          calc(71.67px - 276px * var(--fit))
+        )
+        scale(var(--fit));
+      transform-origin: 0 0;
+    }
+
+    // 手機兩側的空白一起壓暗
+    :global(.resultPhone-mask) {
+      inset: 0 -200px;
+    }
+  }
+}

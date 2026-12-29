@@ -22,9 +22,9 @@ const DIGIT_CELL_LEFT = 3.5
 /** 放金額的地方多寬 */
 const AMOUNT_WIDTH = 317
 
-/** 金額 → 一個字一格：₱、數字、逗號 */
+/** 金額四捨五入到整數 → 一個字一格：₱、數字、逗號 */
 export const getClaimChars = (amount: number) =>
-  Array.from(`₱${formatThousand(amount, 0)}`)
+  Array.from(`₱${formatThousand(Math.round(amount), 0)}`)
 
 /** 金額的每一格各在哪、整串多寬；isRolling 是還在往上加，每個數字一樣寬 */
 const layoutChars = (chars: string[], isRolling: boolean) => {

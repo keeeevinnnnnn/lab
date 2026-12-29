@@ -31,6 +31,8 @@ const YesterdayClaimDemo = memo(() => {
   const phoneRef = useRef<HTMLDivElement>(null)
   /** 這一輪播過的每一段，窗重新打開才一起收掉 */
   const motionsRef = useRef<PlayingTracks[]>([])
+  /** 窗關掉多久後再打開（ms），沒領到的等提示消失 */
+  const reopenMs = isFailed ? YESTERDAY_TOAST_MS : YESTERDAY_REOPEN_MS
 
   useUnmount(() => clear())
   // 自動播 → 可以按之後停一下，自己按 CLAIM
@@ -40,14 +42,10 @@ const YesterdayClaimDemo = memo(() => {
       ? YESTERDAY_LAG_MS / run.trial.rate
       : undefined,
   )
-  // 窗關掉過一陣子 → 再打開，換使用者自己按；沒領到的等提示消失
+  // 窗關掉過一陣子 → 再打開，換使用者自己按
   useTimeout(
     () => open(YESTERDAY_NORMAL, false),
-    phase === "closed" && motionsRef.current.length
-      ? isFailed
-        ? YESTERDAY_TOAST_MS
-        : YESTERDAY_REOPEN_MS
-      : undefined,
+    phase === "closed" && motionsRef.current.length ? reopenMs : undefined,
   )
 
   /** 收掉這一輪播過的每一段 */

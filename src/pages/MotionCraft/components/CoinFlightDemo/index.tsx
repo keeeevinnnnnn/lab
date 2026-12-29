@@ -12,6 +12,9 @@ import FlightPhone from "./components/FlightPhone"
 import {
   COIN_FLIGHT_ASK,
   COIN_FLIGHT_CARD_TOPS,
+  COIN_FLIGHT_EMPTY_BOARD,
+  COIN_FLIGHT_IDLE_PHASES,
+  COIN_FLIGHT_LAST_CARD,
   COIN_FLIGHT_NEXT_MS,
   COIN_FLIGHT_OPTIONS,
   COIN_FLIGHT_PRESS_MS,
@@ -29,19 +32,12 @@ import {
 import { noop } from "lodash"
 import { memo, useRef, useState } from "react"
 
-/** 三張都還沒領 */
-const IDLE_PHASES = COIN_FLIGHT_CARD_TOPS.map((): ClaimCoinPhase => "idle")
-/** 看板還沒入帳 */
-const EMPTY_BOARD = { from: 0, to: 0 }
-/** 最下面那張卡 */
-const LAST_CARD = COIN_FLIGHT_CARD_TOPS.length - 1
-
 /** 金幣飛進看板：看板 & 三張任務卡 */
 const CoinFlightDemo = memo(() => {
   /** 三張任務卡各在哪個階段，由上到下 */
-  const [phases, setPhases] = useState(IDLE_PHASES)
+  const [phases, setPhases] = useState(COIN_FLIGHT_IDLE_PHASES)
   /** 看板的金額從多少到多少 */
-  const [board, setBoard] = useState(EMPTY_BOARD)
+  const [board, setBoard] = useState(COIN_FLIGHT_EMPTY_BOARD)
   /** 看板上還能領的金額 */
   const [unclaimed, setUnclaimed] = useState(CLAIM_COIN_ALL)
   /** 手機畫面 */
@@ -107,8 +103,8 @@ const CoinFlightDemo = memo(() => {
   /** 回到可以領的樣子 */
   const reset = useMemoizedFn(() => {
     stopAll()
-    setPhases(IDLE_PHASES)
-    setBoard(EMPTY_BOARD)
+    setPhases(COIN_FLIGHT_IDLE_PHASES)
+    setBoard(COIN_FLIGHT_EMPTY_BOARD)
     setUnclaimed(CLAIM_COIN_ALL)
   })
 
@@ -178,10 +174,12 @@ const CoinFlightDemo = memo(() => {
     claim(card)
   })
   /** 重播：領最下面那張 */
-  const handleReplay = useMemoizedFn(() => autoClaim([LAST_CARD], 1))
+  const handleReplay = useMemoizedFn(() =>
+    autoClaim([COIN_FLIGHT_LAST_CARD], 1),
+  )
   /** 慢放：領最下面那張，整段放慢 */
   const handleSlow = useMemoizedFn(() =>
-    autoClaim([LAST_CARD], COIN_FLIGHT_SLOW_RATE),
+    autoClaim([COIN_FLIGHT_LAST_CARD], COIN_FLIGHT_SLOW_RATE),
   )
   /** 連領三張：由下往上 */
   const handleAll = useMemoizedFn(() =>
@@ -190,7 +188,7 @@ const CoinFlightDemo = memo(() => {
   /** 換一種飛法 → 領最下面那張 */
   const handleVariantChange = useMemoizedFn((value: string) => {
     changeVariant(value)
-    autoClaim([LAST_CARD], 1)
+    autoClaim([COIN_FLIGHT_LAST_CARD], 1)
   })
 
   return (

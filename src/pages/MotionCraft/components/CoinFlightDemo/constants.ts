@@ -1,3 +1,4 @@
+import type { ClaimCoinPhase } from "../ClaimCoinDemo/constants"
 import type { FlightAim } from "../ClaimCoinDemo/detail/flights/common"
 import type { ClaimAsk } from "../ClaimCoinDemo/detail/tracks"
 
@@ -24,6 +25,14 @@ export const COIN_FLIGHT_ASK: ClaimAsk = { replyMs: 200, isClaimed: true }
 
 /** 三張任務卡的上緣，由上到下（寬 390 時的 px） */
 export const COIN_FLIGHT_CARD_TOPS = [254, 368, 482]
+/** 最下面那張卡 */
+export const COIN_FLIGHT_LAST_CARD = COIN_FLIGHT_CARD_TOPS.length - 1
+/** 三張都還沒領 */
+export const COIN_FLIGHT_IDLE_PHASES = COIN_FLIGHT_CARD_TOPS.map(
+  (): ClaimCoinPhase => "idle",
+)
+/** 看板還沒入帳 */
+export const COIN_FLIGHT_EMPTY_BOARD = { from: 0, to: 0 }
 /** 領取鈕的中心：左右在哪、離任務卡上緣多遠 */
 const BUTTON = { x: 306, y: 69.5 }
 /** 看板上那堆金幣的中心 */

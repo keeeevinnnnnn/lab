@@ -1,19 +1,24 @@
-import { buildLandingScene } from "../landing"
+import { buildLandingScene, buildUnclaimedScene } from "../landing"
 import { CLAIM_TOAST_MS } from "./constants"
 import { readClaimFaces } from "./faces"
 import type { ClaimPlan } from "./plans"
 import { type ClaimAsk, type ClaimKey, readClaimTrack } from "./tracks"
+import { clamp } from "lodash"
 
 /** 有曲線的段落每隔幾毫秒取一格 */
 const SAMPLE_MS = 8
 /** 瞬間切換的前一格離切換那一刻多近（ms） */
 const STEP_MS = 0.01
-/** 兩頭各往中間移多少會剛好收成一顆圓，佔按鈕圖寬的百分比 */
-const GATHER_SHIFT = 32.1
+/** 兩頭各往中間移多少會剛好藏在補的那顆圓後面，佔按鈕圖寬的百分比 */
+const GATHER_SHIFT = 36.8
 /** 打開到幾成寬就換成整張圖，中間的字才不會缺一塊 */
 const WHOLE_WIDTH = 0.9
 /** 圓的半徑，壓扁時靠它讓下緣貼著原位 */
-const RADIUS = 16.5
+const RADIUS = 15
+/** 補的那顆圓：收合到幾成開始出現、到幾成完全蓋住兩頭 */
+const ROUND = { from: 0.55, full: 0.85 }
+/** 補的那顆圓剛出現時多大，跟按鈕看得到的高一樣 */
+const ROUND_SIZE = 0.83
 /** 離地超過這個高度就不用再貼著原位 */
 const LIFTED_Y = 8
 /** 離地多高時影子才完全出現 */
@@ -90,12 +95,21 @@ const createPlayer = ({ stage, plan, track }: ClaimSceneOptions) => {
   const gather = (selector: string, keys: ClaimKey[]) => {
     const read = readClaimTrack(keys)
     const times = getSampleTimes(keys)
+    /** 補的那顆圓出現了多少 */
+    const readRound = (ms: number) =>
+      clamp((read(ms) - ROUND.from) / (ROUND.full - ROUND.from), 0, 1)
     const slide = (side: "left" | "right", sign: number) =>
       play(`${selector} .taskCard-half--${side} i`, times, (ms) => ({
         transform: `translateX(${sign * read(ms) * GATHER_SHIFT}%)`,
+        // 圓完全出現之後兩頭不用留著，按鈕圖的影子才不會露在圓的下面
+        opacity: read(ms) > 0.98 ? 0 : 1,
       }))
     slide("left", 1)
     slide("right", -1)
+    play(`${selector} .taskCard-round`, times, (ms) => ({
+      opacity: readRound(ms),
+      transform: `scale(${ROUND_SIZE + (1 - ROUND_SIZE) * readRound(ms)})`,
+    }))
 
     const [openAt] = keys[keys.length - 2]
     const [, opened] = keys[keys.length - 1]
@@ -251,7 +265,7 @@ const animateToast = ({ play }: ClaimPlayer, { leaveAt, endAt }: ClaimPlan) => {
 /** 照時間表在一支手機上建立所有動畫，每一個都從第 0 毫秒播到全部播完 */
 export const buildClaimScene = (options: ClaimSceneOptions) => {
   const { stage, plan, ask, track } = options
-  const { claimed, hit, doneAt, endAt } = plan
+  const { claimed, hit, leaveAt, doneAt, endAt } = plan
   const player = createPlayer(options)
   // 上下翻時背面與側邊要換方向，樣式照這個屬性換
   stage.dataset.axis = plan.isVertical ? "x" : "y"
@@ -260,5 +274,6 @@ export const buildClaimScene = (options: ClaimSceneOptions) => {
   animateShadow(player, plan, ask)
   if (!claimed) return animateToast(player, plan)
   animateClaimed(player, claimed)
+  buildUnclaimedScene({ stage, at: leaveAt, endAt, track })
   buildLandingScene({ stage, hit, at: doneAt, endAt, track })
 }

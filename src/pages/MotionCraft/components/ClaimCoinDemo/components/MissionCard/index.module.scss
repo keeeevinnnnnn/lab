@@ -1,0 +1,373 @@
+// 真的斜體字，跟第 29 張同一個名字，手機畫面用它當字體
+@font-face {
+  font-family: "Inter Scene";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-ext-wght-italic.woff2")
+    format("woff2");
+  unicode-range: U+20A0-20AB, U+20AD-20C4;
+}
+
+@font-face {
+  font-family: "Inter Scene";
+  font-style: italic;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-italic.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+
+// 照手機寬 390 畫，放在手機畫面裡
+.missionCard {
+  position: relative;
+  width: 346px;
+  height: 94px;
+  background: url("../../../SceneEnterDemo/images/card.webp") -2px -2px / 350px
+    98px no-repeat;
+  isolation: isolate;
+
+  :global {
+    // 等級
+    .missionCard-level {
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      width: 70px;
+      height: 20px;
+      padding-right: 3px;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 19px;
+      text-align: center;
+      text-shadow: 1px 1px 0 #6a0a37;
+      background: url("../../../SceneEnterDemo/images/tag-level.webp") center /
+        100% 100% no-repeat;
+    }
+
+    // 加碼牌
+    .missionCard-bonus {
+      position: absolute;
+      top: 12px;
+      left: 76px;
+      width: 100px;
+      height: 16px;
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 15px;
+      color: #232425;
+      text-align: center;
+      text-shadow: 0.3px 0.3px 0 rgb(255 255 255 / 50%);
+      background: url("../../../SceneEnterDemo/images/tag-bonus.webp") center /
+        100% 100% no-repeat;
+    }
+
+    // 現在與目標
+    .missionCard-progress {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 15px;
+      color: #fdf4d4;
+      white-space: nowrap;
+    }
+
+    // 進度條
+    .missionCard-bar {
+      position: absolute;
+      top: 41px;
+      left: 11px;
+      width: 324px;
+      height: 8px;
+      background: linear-gradient(90deg, #fcf11d, #f0b);
+      border-radius: 12px;
+      box-shadow: inset 0 1px 1px rgb(255 255 255 / 70%);
+    }
+
+    // 獎金的金幣堆
+    .missionCard-coins {
+      position: absolute;
+      top: 59px;
+      left: 10px;
+      width: 34px;
+      height: 25px;
+      background: url("../../../SceneEnterDemo/images/coins.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 獎金
+    .missionCard-reward {
+      position: absolute;
+      top: 62px;
+      left: 46px;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 19px;
+      color: #fde91c;
+      white-space: nowrap;
+    }
+
+    // 按鈕的位置，看得到的按鈕只有上面 25
+    .missionCard-slot {
+      position: absolute;
+      top: 57px;
+      left: 231px;
+      width: 106px;
+      height: 30px;
+    }
+
+    // 領取鈕 & 半顆 & 整張，都是同一張圖加上字
+    .taskCard-btn,
+    .taskCard-half i,
+    .taskCard-whole {
+      display: block;
+      width: 106px;
+      height: 30px;
+      padding: 0 0 5px;
+      font-family: inherit;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 25px;
+      color: #232425;
+      text-align: center;
+      text-shadow: 0.3px 0.3px 0 rgb(255 255 255 / 50%);
+      background: url("../../../SceneEnterDemo/images/btn-orange.webp") center /
+        100% 100% no-repeat;
+      border: none;
+    }
+
+    // 領取鈕
+    .taskCard-btn {
+      cursor: pointer;
+      outline: none;
+
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+    }
+
+    // 半顆按鈕的框
+    .taskCard-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+
+      i {
+        position: absolute;
+        top: 0;
+      }
+
+      // 多蓋過中線一點，中間才不會露縫
+      &--left {
+        right: calc(50% - 0.6px);
+        left: 0;
+
+        i {
+          left: 0;
+        }
+      }
+
+      &--right {
+        right: 0;
+        left: 50%;
+
+        i {
+          right: 0;
+        }
+      }
+    }
+
+    // 整張按鈕圖
+    .taskCard-whole {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+    }
+
+    // 收合後的圓，跟按鈕同色
+    .taskCard-round {
+      position: absolute;
+      top: -2.5px;
+      left: 38px;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(
+        180deg,
+        #febe3d 4%,
+        #fea327 34%,
+        #fb8e1f 56%,
+        #ff610e 94%
+      );
+      border-radius: 50%;
+      box-shadow:
+        inset 0 1px 0.5px #ffffd1,
+        inset 0 -2px 0 #f0353f,
+        inset 0 -3px 0.5px #ffcb65;
+      opacity: 0;
+    }
+
+    // 已領的按鈕
+    .taskCard-opened {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transform-origin: 50% 12.5px;
+
+      .taskCard-half i,
+      .taskCard-whole {
+        background-image: url("../../../SceneEnterDemo/images/btn-gray.webp");
+      }
+
+      .taskCard-round {
+        background: linear-gradient(
+          180deg,
+          #cccccf 4%,
+          #b8b8b8 34%,
+          #acacac 56%,
+          #939393 94%
+        );
+        box-shadow:
+          inset 0 1px 0.5px #fff,
+          inset 0 -2px 0 #5b605e,
+          inset 0 -3px 0.5px #eff2f1;
+      }
+    }
+
+    // 金幣的影子
+    .taskCard-shadow {
+      position: absolute;
+      top: 20px;
+      left: 38px;
+      width: 30px;
+      height: 8px;
+      background: radial-gradient(
+        closest-side,
+        rgb(0 0 0 / 70%),
+        rgb(0 0 0 / 0%)
+      );
+      opacity: 0;
+    }
+
+    // 變形中的按鈕，由動畫決定看不看得到
+    .taskCard-morph {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .taskCard-lift,
+    .taskCard-spin,
+    .taskCard-ball {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 12.5px;
+    }
+
+    .taskCard-spin {
+      transform-style: preserve-3d;
+    }
+
+    // 按鈕收成的圓
+    .taskCard-ball {
+      backface-visibility: hidden;
+
+      &--front {
+        transform: translateZ(2px);
+      }
+
+      &--back {
+        opacity: 0;
+        transform: rotateY(180deg) translateZ(2px);
+      }
+    }
+
+    // 金幣
+    .taskCard-face {
+      position: absolute;
+      top: -2.5px;
+      left: 38px;
+      width: 30px;
+      height: 30px;
+      background: url("../../images/coin.webp") center / 100% 100% no-repeat;
+      backface-visibility: hidden;
+
+      &--front {
+        opacity: 0;
+        transform: translateZ(2px);
+      }
+
+      &--back {
+        transform: rotateY(180deg) translateZ(2px);
+      }
+    }
+
+    // 金幣的厚度 & 側邊
+    .taskCard-rim,
+    .taskCard-edge {
+      position: absolute;
+      top: -2.2px;
+      height: 29.4px;
+      background: linear-gradient(180deg, #ffe08a, #f2a52e 55%, #c4731a);
+      opacity: 0;
+    }
+
+    .taskCard-rim {
+      left: 38.3px;
+      width: 29.4px;
+      border-radius: 50%;
+      transform: translateZ(var(--z));
+    }
+
+    .taskCard-edge {
+      left: 51.5px;
+      width: 3px;
+      transform: rotateY(90deg);
+    }
+
+    // 已領的遮罩
+    .taskCard-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      background: rgb(10 4 40 / 50%);
+      opacity: 0;
+      mask: url("../../../SceneEnterDemo/images/card.webp") -2px -2px / 350px
+        98px no-repeat;
+    }
+  }
+
+  // 正在領
+  &--playing {
+    :global(.taskCard-btn) {
+      pointer-events: none;
+      opacity: 0;
+    }
+  }
+
+  // 已領
+  &--claimed {
+    :global(.taskCard-btn) {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    :global(.taskCard-opened),
+    :global(.taskCard-shade) {
+      opacity: 1;
+    }
+  }
+}

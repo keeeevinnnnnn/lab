@@ -67,7 +67,7 @@ const OPEN_MS = 280
 /** 整張卡變暗要多久（ms） */
 const SHADE_MS = 300
 /** 看板金額離按鈕多遠 */
-const TARGET = { x: 8, y: -388.5 }
+const TARGET = { x: 29.5, y: -378 }
 /** 往上飛 */
 const EASE_FLIGHT_UP = defineClaimEase(0.35, 0.2, 0.4, 1)
 /** 空殼從側面轉到正面 */

@@ -1,6 +1,10 @@
 import useDemoVariant from "../../hooks/useDemoVariant"
 import { type PlayingTracks, playTracks } from "../../tracks"
-import type { ClaimCoinPhase } from "../ClaimCoinDemo/constants"
+import {
+  CLAIM_COIN_ALL,
+  CLAIM_COIN_MISSIONS,
+  type ClaimCoinPhase,
+} from "../ClaimCoinDemo/constants"
 import { buildLandingScene, FLIGHT_LAND_MS } from "../ClaimCoinDemo/landing"
 import DemoCard from "../DemoCard"
 import { buildCoinScene } from "./animations"
@@ -12,7 +16,6 @@ import {
   COIN_FLIGHT_OPTIONS,
   COIN_FLIGHT_PRESS_MS,
   COIN_FLIGHT_RESET_MS,
-  COIN_FLIGHT_SHARE,
   COIN_FLIGHT_SLOW_RATE,
 } from "./constants"
 import { buildFlightPlan, FLIGHT_WAYS } from "./flights"
@@ -39,14 +42,16 @@ const CoinFlightDemo = memo(() => {
   const [phases, setPhases] = useState(IDLE_PHASES)
   /** 看板的金額從多少到多少 */
   const [board, setBoard] = useState(EMPTY_BOARD)
+  /** 看板上還能領的金額 */
+  const [unclaimed, setUnclaimed] = useState(CLAIM_COIN_ALL)
   /** 手機畫面 */
   const phoneRef = useRef<HTMLDivElement>(null)
   /** 播放速度 */
   const rateRef = useRef(1)
   /** 每一張卡正在播的那一次 */
   const coinsRef = useRef<PlayingTracks[]>([])
-  /** 數到入帳那一刻的計時 */
-  const landsRef = useRef<PlayingTracks[]>([])
+  /** 數到起飛與入帳那一刻的計時 */
+  const clocksRef = useRef<PlayingTracks[]>([])
   /** 看板正在播的那一次 */
   const boardRef = useRef<PlayingTracks | null>(null)
   /** 排好等一下要按的 */
@@ -90,13 +95,13 @@ const CoinFlightDemo = memo(() => {
   /** 停掉正在播的與排好的 */
   const stopAll = useMemoizedFn(() => {
     pressesRef.current.forEach((timer) => window.clearTimeout(timer))
-    ;[...coinsRef.current, ...landsRef.current].forEach((motion) =>
+    ;[...coinsRef.current, ...clocksRef.current].forEach((motion) =>
       motion?.stop(),
     )
     boardRef.current?.stop()
     pressesRef.current = []
     coinsRef.current = []
-    landsRef.current = []
+    clocksRef.current = []
   })
 
   /** 回到可以領的樣子 */
@@ -104,6 +109,7 @@ const CoinFlightDemo = memo(() => {
     stopAll()
     setPhases(IDLE_PHASES)
     setBoard(EMPTY_BOARD)
+    setUnclaimed(CLAIM_COIN_ALL)
   })
 
   /** 換某一張卡的階段 */
@@ -112,9 +118,9 @@ const CoinFlightDemo = memo(() => {
   )
 
   /** 看板入帳一次；減少動態時直接換成新的數 */
-  const land = useMemoizedFn((isCalm: boolean) =>
+  const land = useMemoizedFn((reward: number, isCalm: boolean) =>
     setBoard(({ to }) => {
-      const next = to + COIN_FLIGHT_SHARE
+      const next = to + reward
       return { from: isCalm ? next : to, to: next }
     }),
   )
@@ -125,11 +131,15 @@ const CoinFlightDemo = memo(() => {
       `[data-card="${card}"]`,
     )
     if (!element || phases[card] !== "idle") return
+    const { reward } = CLAIM_COIN_MISSIONS[card]
+    /** 錢離開待領金額 */
+    const leave = () => setUnclaimed((prev) => prev - reward)
     changePhase(card, "playing")
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const timer = window.setTimeout(() => {
         changePhase(card, "claimed")
-        land(true)
+        leave()
+        land(reward, true)
       }, COIN_FLIGHT_ASK.replyMs)
       pressesRef.current.push(timer)
       return
@@ -141,10 +151,12 @@ const CoinFlightDemo = memo(() => {
       rate,
       build: (track) => buildCoinScene(element, plan, track),
     })
+    const leaving = playTracks({ endAt: plan.leaveAt, rate, build: noop })
     const landing = playTracks({ endAt: plan.doneAt, rate, build: noop })
     coinsRef.current[card] = coin
-    landsRef.current[card] = landing
-    if (await landing.finished) land(false)
+    clocksRef.current.push(leaving, landing)
+    if (await leaving.finished) leave()
+    if (await landing.finished) land(reward, false)
     if (await coin.finished) changePhase(card, "claimed")
   })
 
@@ -201,6 +213,7 @@ const CoinFlightDemo = memo(() => {
           ref={phoneRef}
           from={board.from}
           to={board.to}
+          unclaimed={[unclaimed, unclaimed]}
           phases={phases}
           onClaim={handleClaim}
         />

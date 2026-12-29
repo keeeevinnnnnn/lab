@@ -4,7 +4,8 @@
   width: 390px;
   height: 600px;
   overflow: hidden;
-  font-family: "Inter Variable", sans-serif;
+  font-family: "Inter Scene", "Inter Variable", sans-serif;
+  color: #fff;
   user-select: none;
 
   :global {
@@ -15,45 +16,32 @@
       left: 0;
       width: 390px;
       height: 600px;
-      background: #661708 url("../../images/wall.webp") center / 100% auto;
+      background: #6a3fb4 url("../../../SceneEnterDemo/images/page-bg.webp")
+        0 -40px / 390px 972px no-repeat;
     }
 
     // 任務卡的位置
     .claimScreen-card {
       position: absolute;
-      bottom: 40px;
+      bottom: 24px;
       left: 22px;
-    }
-
-    // 變形那一顆由動畫決定看不看得到
-    .taskCard-morph {
-      visibility: visible;
-      opacity: 0;
-    }
-
-    .taskCard-shade {
-      transition: none;
     }
 
     // 沒領到的提示
     .claimScreen-toast {
       position: absolute;
-      bottom: 150px;
+      bottom: 134px;
       left: 50%;
       padding-block: 8px;
       padding-inline: 12px;
       font-size: 12px;
       font-weight: 600;
       line-height: 1.4;
-      color: #fff7dc;
+      color: #fdf4d4;
       white-space: nowrap;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgb(146 18 22 / 96%) 0%,
-        rgb(94 6 12 / 96%) 100%
-      );
-      border: 1px solid rgb(255 214 120 / 75%);
+      background: #110c43;
+      border: 1px solid #cb4ccd;
       border-radius: 10px;
       opacity: 0;
       transform: translateX(-50%);
@@ -71,7 +59,7 @@
     height: 143.33px;
 
     :global(.claimScreen-view) {
-      top: -433.33px;
+      top: -449.33px;
       left: -190px;
     }
   }
@@ -84,9 +72,9 @@
     }
 
     :global(.taskCard-edge) {
-      top: 16.4px;
-      left: 37.3px;
-      width: 31.4px;
+      top: 11px;
+      left: 38.3px;
+      width: 29.4px;
       height: 3px;
       background: linear-gradient(90deg, #e09a2a, #ffe08a 50%, #e09a2a);
       transform: rotateX(90deg);

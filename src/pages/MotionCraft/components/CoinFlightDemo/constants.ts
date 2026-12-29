@@ -13,8 +13,8 @@ export type FlightWay = "arc" | "loop" | "dash" | "now"
 /** 卡片上可以換的飛法，順序跟對照頁一樣 */
 // prettier-ignore
 export const COIN_FLIGHT_OPTIONS: { value: FlightWay; label: string; note: string }[] = [
-  { value: "arc", label: "1 弧線落袋", note: "往左上劃一道弧，掉進金額左邊那堆金幣" },
-  { value: "loop", label: "2 繞頂落入", note: "從金額旁邊繞上去，過了看板頂端再掉進金額" },
+  { value: "arc", label: "1 弧線落袋", note: "往左上劃一道弧，掉進看板最左邊那堆金幣" },
+  { value: "loop", label: "2 繞頂落入", note: "從金額旁邊繞上去，高過金額再掉進來" },
   { value: "dash", label: "3 蓄力直衝", note: "先往下一沉，直直往上撞進金額" },
   { value: "now", label: "4 原本那版", note: "對照用：直上直下，中途會先蓋過金額" },
 ]
@@ -23,20 +23,18 @@ export const COIN_FLIGHT_OPTIONS: { value: FlightWay; label: string; note: strin
 export const COIN_FLIGHT_ASK: ClaimAsk = { replyMs: 200, isClaimed: true }
 
 /** 三張任務卡的上緣，由上到下（寬 390 時的 px） */
-export const COIN_FLIGHT_CARD_TOPS = [238, 352, 466]
+export const COIN_FLIGHT_CARD_TOPS = [254, 368, 482]
 /** 領取鈕的中心：左右在哪、離任務卡上緣多遠 */
-const BUTTON = { x: 305, y: 72.5 }
+const BUTTON = { x: 306, y: 69.5 }
 /** 看板上那堆金幣的中心 */
-const PILE = { x: 157, y: 149 }
+const PILE = { x: 39, y: 173 }
 /** 看板金額的上下中線 */
-const AMOUNT_Y = 150
+const AMOUNT_Y = 173.5
 
-/** 每領一次多少 */
-export const COIN_FLIGHT_SHARE = 18
 /** 看板原本有多少：金額的中心與左緣在哪 */
 export const COIN_FLIGHT_TOTALS = {
-  small: { from: 0, x: 313, left: 282 },
-  large: { from: 12580, x: 294, left: 247 },
+  small: { from: 0, x: 340.5, left: 317 },
+  large: { from: 12580, x: 318, left: 271.5 },
 }
 /** 看板原本的金額大小 */
 export type FlightTotal = keyof typeof COIN_FLIGHT_TOTALS

@@ -4,7 +4,8 @@
   width: 390px;
   height: 600px;
   overflow: hidden;
-  font-family: "Inter Variable", sans-serif;
+  font-family: "Inter Scene", "Inter Variable", sans-serif;
+  color: #fff;
   user-select: none;
 
   :global {
@@ -15,8 +16,8 @@
       left: 0;
       width: 390px;
       height: 600px;
-      background: #661708 url("../../../ClaimCoinDemo/images/wall.webp")
-        center / 100% auto;
+      background: #6a3fb4 url("../../../SceneEnterDemo/images/page-bg.webp")
+        0 -40px / 390px 972px no-repeat;
     }
 
     // 金幣的路線
@@ -43,48 +44,29 @@
       &--rest {
         z-index: 0;
       }
-
-      // 第二張 & 第三張的等級
-      &[data-card="1"] .taskCard-level {
-        background-image: url("../../../ClaimAllDemo/images/level-2.webp");
-      }
-
-      &[data-card="2"] .taskCard-level {
-        background-image: url("../../../ClaimAllDemo/images/level-3.webp");
-      }
     }
 
     // 只是一張圖的領取鈕
     .flightPhone-btnStill {
       cursor: default;
     }
-
-    // 變形那一顆由動畫決定看不看得到
-    .taskCard-morph {
-      visibility: visible;
-      opacity: 0;
-    }
-
-    .taskCard-shade {
-      transition: none;
-    }
   }
 
-  // 整頁縮小，露出看板頂端到最下面那張卡：手機高度 24 到 566
+  // 整頁縮小，露出看板頂端到最下面那張卡：手機高度 20 到 579
   &--mini {
     width: 200px;
     height: 143.33px;
-    background: #661708 url("../../../ClaimCoinDemo/images/wall.webp") center /
-      var(--shot-view) auto;
+    background: #6a3fb4 url("../../../SceneEnterDemo/images/page-bg.webp")
+      center / 200px auto;
 
     :global {
       .flightPhone-view {
-        --fit: tan(atan2(var(--shot-view), 542px));
+        --fit: tan(atan2(var(--shot-view), 559px));
 
         background: none;
         transform: translate(
             calc(100px - 195px * var(--fit)),
-            calc((143.33px - var(--shot-view)) / 2 - 24px * var(--fit))
+            calc((143.33px - var(--shot-view)) / 2 - 20px * var(--fit))
           )
           scale(var(--fit));
         transform-origin: 0 0;

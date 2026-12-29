@@ -1,7 +1,12 @@
 import { formatTrack, type TrackKey } from "../../../tracks"
+import {
+  CLAIM_COIN_ALL,
+  CLAIM_COIN_MISSIONS,
+} from "../../ClaimCoinDemo/constants"
 import type { ClaimPlan } from "../../ClaimCoinDemo/detail/plans"
 import {
   buildLandingScene,
+  buildUnclaimedScene,
   FLIGHT_LAND_MS,
   formatLanding,
 } from "../../ClaimCoinDemo/landing"
@@ -13,11 +18,7 @@ import type {
   CompareTiming,
 } from "../../ComparePage/types"
 import { buildCoinScene, getFlightTrace } from "../animations"
-import {
-  COIN_FLIGHT_SHARE,
-  COIN_FLIGHT_TOTALS,
-  type FlightTotal,
-} from "../constants"
+import { COIN_FLIGHT_TOTALS, type FlightTotal } from "../constants"
 import { buildFlightPlan, FLIGHT_WAYS } from "../flights"
 import {
   FLIGHT_CONDITIONS,
@@ -34,11 +35,17 @@ const POSE_LAGS = [340, 390, 390]
 export const readFlightAsk = ({ card, total }: CompareAsk) => {
   const size: FlightTotal = total === "large" ? "large" : "small"
   const { from } = COIN_FLIGHT_TOTALS[size]
+  const { reward } = CLAIM_COIN_MISSIONS[Number(card)]
+  const unclaimed: [before: number, after: number] = [
+    CLAIM_COIN_ALL,
+    CLAIM_COIN_ALL - reward,
+  ]
   return {
     card: Number(card),
     total: size,
     from,
-    to: from + COIN_FLIGHT_SHARE,
+    to: from + reward,
+    unclaimed,
   }
 }
 
@@ -134,9 +141,10 @@ export const buildFlightCompare = ({
   ...config
 }: CompareBuildContext) => {
   const { card, plan, endAt } = readPlan(config)
-  const { hit, doneAt } = plan
+  const { hit, leaveAt, doneAt } = plan
   const element = stage.querySelector<HTMLElement>(`[data-card="${card}"]`)
   if (element) buildCoinScene(element, plan, track)
+  buildUnclaimedScene({ stage, at: leaveAt, endAt, track })
   buildLandingScene({ stage, hit, at: doneAt, endAt, track })
   stage
     .querySelector(".flightPhone-trace path")

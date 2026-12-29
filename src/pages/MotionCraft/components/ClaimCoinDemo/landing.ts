@@ -134,7 +134,7 @@ type LandingSceneOptions = {
   stage: HTMLElement
   /** 怎麼撞 */
   hit?: FlightHit
-  /** 碰到看板的時刻（ms） */
+  /** 碰到看板或金幣飛走的時刻（ms） */
   at: number
   /** 全部播完（ms） */
   endAt: number
@@ -173,6 +173,29 @@ export const buildLandingScene = ({
     }))
 }
 
+/** 金幣飛走的那一刻，看板的待領金額換成剩下的 */
+export const buildUnclaimedScene = ({
+  stage,
+  at,
+  endAt,
+  track,
+}: Omit<LandingSceneOptions, "hit">) => {
+  const play = createTrackPlayer({ stage, endAt, track })
+  const swap = (name: string, from: number, to: number) =>
+    play(
+      `.missionBoard-unclaimed--${name}`,
+      {
+        opacity: [
+          [0, from],
+          [at, to, TRACK_EASE.step],
+        ],
+      },
+      (value) => value,
+    )
+  swap("before", 1, 0)
+  swap("after", 0, 1)
+}
+
 /** 看板每一樣東西的時間，寫成給開發看的文字，從入帳算起 */
 export const formatLanding = (hit?: FlightHit) => {
   const { amount, board, light, figure } = buildFlightLanding(hit, 0)
@@ -191,7 +214,7 @@ export const formatLanding = (hit?: FlightHit) => {
       : []),
     ...(figure
       ? [
-          "下面三條是看板上的角色，看板沒有角色就整段不做",
+          "下面三條的「角色」是看板上的人物或金幣堆，都沒有就整段不做",
           ...formatTrack("角色：上下位移（px）", figure.y),
           ...formatTrack("角色：寬，底邊不動", figure.wide),
           ...formatTrack("角色：高，底邊不動", figure.tall),

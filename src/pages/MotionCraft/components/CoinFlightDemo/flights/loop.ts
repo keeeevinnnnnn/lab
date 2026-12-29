@@ -29,7 +29,7 @@ const STRAIGHT_MS = 40
 /** 翻面：衝出去就開始翻，快到時慢下來 */
 const EASE_TURN = defineTrackEase(0.3, 0.3, 0.6, 1)
 
-/** 繞頂落入：沉一下 → 從金額左邊繞上去 → 過了看板頂端直直掉進金額 */
+/** 繞頂落入：沉一下 → 從金額左邊繞上去 → 過了最高點直直掉進金額 */
 export const FLIGHT_LOOP: FlightWayPlan = {
   build:
     ({ amount, amountLeft }) =>

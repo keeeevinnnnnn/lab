@@ -68,7 +68,7 @@ export const FLIGHT_ARC: FlightWayPlan = {
       }
     },
   hit: { spot: "pile", kick: 3, punch: 1.2 },
-  rule: `- 落點：金額左邊那堆金幣的中心，不是數字
+  rule: `- 落點：今日已領那一列最左邊那堆金幣的中心，不是數字
 - 起飛前用 ${DIP.ms} 往下沉 ${DIP.y}
 - 最高點：比落點高 ${OVER}
 - 往上花 ${WEIGHT} × √往上的距離，落下花 ${WEIGHT} × √${OVER}，遠近都用同一組數字

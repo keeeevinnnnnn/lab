@@ -1,0 +1,243 @@
+// 照手機寬 390 畫，放在手機畫面裡
+.missionBoard {
+  position: absolute;
+  top: 24px;
+  left: 22px;
+  width: 346px;
+  height: 170px;
+
+  :global {
+    // 整張看板
+    .rewardBoard-body {
+      position: absolute;
+      inset: 0;
+      background: url("../../../SceneEnterDemo/images/board.webp") -2px -2px /
+        350px 174px no-repeat;
+    }
+
+    // 寶箱
+    .missionBoard-chest {
+      position: absolute;
+      top: 34px;
+      left: 4px;
+      width: 122px;
+      height: 100px;
+      background: url("../../../SceneEnterDemo/images/chest.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 標題牌
+    .missionBoard-plate {
+      position: absolute;
+      top: -3px;
+      left: 48px;
+      width: 238px;
+      height: 36px;
+      background: url("../../../SceneEnterDemo/images/plate.webp") center / 100%
+        100% no-repeat;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      path {
+        fill: none;
+      }
+
+      text {
+        font-size: 11.45px;
+        font-style: italic;
+        font-weight: 800;
+        text-shadow: 0 1px 0 #e5303f;
+        text-anchor: middle;
+        fill: #fff;
+        transform: translate(-0.3px, -0.5px);
+      }
+    }
+
+    // 待領金額的膠囊
+    .missionBoard-pill {
+      position: absolute;
+      top: 39px;
+      left: 109px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      justify-content: flex-end;
+      width: 206px;
+      height: 30px;
+      padding-right: 8px;
+      background: #110c43;
+      border: 1px solid #cb4ccd;
+      border-radius: 100px;
+    }
+
+    .missionBoard-coin {
+      width: 23px;
+      height: 17px;
+      background: url("../../../SceneEnterDemo/images/coin-pair.webp") center /
+        100% 100% no-repeat;
+    }
+
+    // 待領金額：領之前與領之後疊在同一格
+    .missionBoard-money {
+      display: grid;
+      font-size: 20px;
+      font-style: italic;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 24px;
+      color: #fde91c;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .missionBoard-unclaimed {
+      grid-area: 1 / 1;
+      opacity: 0;
+
+      &--on {
+        opacity: 1;
+      }
+    }
+
+    // 一鍵領取
+    .missionBoard-claimAll {
+      position: absolute;
+      top: 81px;
+      left: 147.5px;
+      width: 126px;
+      height: 30px;
+      padding-bottom: 5px;
+      font-size: 16px;
+      font-style: italic;
+      font-weight: 800;
+      line-height: 25px;
+      color: #232425;
+      text-align: center;
+      text-shadow: 0.3px 0.3px 0 rgb(255 255 255 / 50%);
+      background: url("../../../SceneEnterDemo/images/btn-all.webp") center /
+        100% 100% no-repeat;
+    }
+
+    // 重置倒數
+    .missionBoard-reset {
+      position: absolute;
+      top: 115px;
+      left: 131px;
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      width: 162px;
+      height: 14px;
+      padding-left: 26px;
+      font-size: 8px;
+      font-style: italic;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #fdf4d4;
+      white-space: nowrap;
+      background: linear-gradient(
+        90deg,
+        rgb(70 7 12 / 0%) 0%,
+        rgb(70 7 12 / 67%) 25%,
+        rgb(70 7 12 / 67%) 75%,
+        rgb(70 7 12 / 0%) 100%
+      );
+
+      b {
+        font-weight: inherit;
+        color: #feec7d;
+      }
+    }
+
+    // 鬧鐘
+    .missionBoard-clock {
+      position: absolute;
+      top: -3px;
+      left: 6px;
+      width: 20px;
+      height: 20px;
+      background: url("../../../SceneEnterDemo/images/clock.webp") center / 100%
+        100% no-repeat;
+    }
+
+    // 今日已領
+    .missionBoard-today {
+      position: absolute;
+      top: 138px;
+      left: 2px;
+      display: flex;
+      align-items: center;
+      width: 340px;
+      height: 23px;
+      font-size: 14px;
+      font-style: italic;
+      font-weight: 700;
+      color: #fdf4d4;
+      white-space: nowrap;
+    }
+
+    // 金幣堆
+    .rewardBoard-figure {
+      width: 30px;
+      height: 22px;
+      background: url("../../../SceneEnterDemo/images/coins.webp") center / 100%
+        100% no-repeat;
+      transform-origin: center bottom;
+    }
+
+    // 金幣碰到的地方亮起來的光
+    .rewardBoard-light {
+      position: absolute;
+      top: -20px;
+      width: 64px;
+      height: 64px;
+      background: radial-gradient(
+        closest-side,
+        rgb(255 250 214 / 95%) 0%,
+        rgb(255 206 84 / 62%) 34%,
+        rgb(255 168 40 / 0%) 100%
+      );
+      opacity: 0;
+
+      &--pile {
+        left: -17px;
+      }
+
+      &--amount {
+        right: -26px;
+        width: 104px;
+      }
+    }
+
+    // 今天領到的金額：一次露一格，左右留給斜體
+    .rewardBoard-amount {
+      position: relative;
+      height: 19px;
+      padding-right: 4px;
+      padding-left: 2px;
+      margin-right: -4px;
+      margin-left: auto;
+      overflow: hidden;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+      line-height: 19px;
+      color: #fde91c;
+      text-align: right;
+      transform-origin: calc(100% - 4px) center;
+    }
+
+    .rewardBoard-strip {
+      display: block;
+    }
+
+    .rewardBoard-row {
+      display: block;
+      height: 19px;
+    }
+  }
+}

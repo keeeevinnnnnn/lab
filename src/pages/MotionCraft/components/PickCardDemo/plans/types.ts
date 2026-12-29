@@ -1,4 +1,5 @@
 import type { TrackKey } from "../../../tracks"
+import type { SumPlan } from "../../PickSumDemo/plans/types"
 
 /** 一張牌怎麼動，時刻從按下 CONFIRM 算起 */
 export type PickCardMotion = {
@@ -24,7 +25,7 @@ export type PickCardMotion = {
  * stamp → 底圖一下換掉，字同一刻蓋上去，下面的金額跑完上面才換
  * sum → 底圖與字同 stamp，下面先寫算式再拍下總額
  * text → 底圖與字同 stamp，不管金額
- * calm → 全部原地淡入，金額直接是最後的數
+ * calm → 底圖與字原地淡入，不管金額
  **/
 export type PickFinish = "soft" | "stamp" | "sum" | "text" | "calm"
 
@@ -52,6 +53,8 @@ export type PickPlan = {
   confirmOff: TrackKey[]
   /** 結果怎麼出現 */
   finish: PickFinish
+  /** 結算金額另外用「翻牌的結算金額」那一套 */
+  sum?: SumPlan
   /** 兩張牌面都讀得出來、知道輸贏的時刻（ms）；沒領到就沒有 */
   seenAt?: number
   /** 開始出現結果的時刻（ms）；沒領到就是開始關窗的時刻 */

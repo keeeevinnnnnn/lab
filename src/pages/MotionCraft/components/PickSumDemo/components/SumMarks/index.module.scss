@@ -9,6 +9,14 @@
   pointer-events: none;
 
   :global {
+    // 壓暗整個窗，連手機四周都蓋住
+    .sumMarks-dark {
+      position: absolute;
+      inset: u(-60) u(-180);
+      background: #000;
+      opacity: 0;
+    }
+
     // 飛的字
     .sumMarks-fly {
       position: absolute;

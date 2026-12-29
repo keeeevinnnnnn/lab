@@ -4,6 +4,7 @@ import {
   type TrackKey,
   type TrackPlayer,
 } from "../../tracks"
+import { playSumMarks } from "../PickSumDemo/playMarks"
 import {
   PICK_BONUS_ROLL,
   PICK_COUNTS,
@@ -302,7 +303,7 @@ export const buildPickReveal =
     // 兩張牌一起放大 & 旁邊壓暗 & 整個窗震一下 & 補一行字，沒用到的不建立
     if (zoom.length > 1)
       play(".pickTable-cards", { zoom }, (value) => ({
-        transform: `scale(${value.zoom})`,
+        scale: `${value.zoom}`,
       }))
     if (dark.length > 1)
       play(".pickTable-dark", { opacity: dark }, (value) => value)
@@ -320,7 +321,11 @@ export const buildPickReveal =
     )
     if (plan.isOtherBright)
       play(".pickTable-face--bright", { opacity: [[0, 1]] }, (value) => value)
-    if (result !== "failed") return playPickResult(play, stage, plan, result)
+    if (result !== "failed") {
+      playPickResult(play, stage, plan, result)
+      if (plan.sum) playSumMarks(play, plan.sum, unit)
+      return
+    }
     playClose(play, plan.resultAt)
     play(
       ".pickPhone-toast",

@@ -7,7 +7,7 @@ import type {
   CompareTiming,
 } from "../../ComparePage/types"
 import { getPickSumTracks } from "../../PickCardDemo/playSum"
-import { buildSumScene, SUM_PARTS } from "../animations"
+import { buildSumScene } from "../animations"
 import {
   SUM_AMOUNTS,
   SUM_RESULT_AT,
@@ -17,6 +17,7 @@ import {
 } from "../constants"
 import { buildSumPlan, SUM_LOSE_RULE, SUM_WAYS } from "../plans"
 import type { SumPlan, SumPose } from "../plans/types"
+import { SUM_PARTS } from "../playMarks"
 import {
   SUM_CONDITIONS,
   SUM_DEV_GUIDE,
@@ -79,11 +80,17 @@ export const getSumTiming = (config: CompareConfig): CompareTiming => {
   }
 }
 
-/** 噴開的星星 & 射出的星星 & 上面換成總額 & CONFIRM */
-const formatExtras = (
-  { bursts, shots, totalStep, swap, confirmAt }: SumPlan,
+/** 金額每一段的時間：會動的部分 & 噴開的星星 & 射出的星星 & 上面換成總額 */
+export const formatSumPlan = (
+  { motions, bursts, shots, totalStep, swap }: SumPlan,
   { figures }: SumAmount,
 ) => {
+  const parts = SUM_PARTS.flatMap(({ part, label }) =>
+    POSE_LABELS.flatMap(([name, text]) => {
+      const keys = motions[part]?.[name]
+      return keys ? formatTrack(`${label}：${text}`, keys) : []
+    }),
+  )
   const groups = bursts.map(({ at, x, y, count, reach, flat, ms, ring }) =>
     [
       `星星噴開：${Math.round(at)}`,
@@ -106,10 +113,7 @@ const formatExtras = (
     groups.push(
       `上面的獎金換成總額\n- ${Math.round(swap.at)} ${swap.ms ? `起用 ${swap.ms} 往上換一格` : "直接換掉（那時候它是空的）"}，從 ${figures.bonus} 換成 ${figures.total}`,
     )
-  return [
-    ...groups,
-    `CONFIRM\n- 一開始是暗的、縮到 0.95 倍；${Math.round(confirmAt)} 起用 180 亮回來、放回原本大小，那一刻起可以按`,
-  ]
+  return [...parts, ...groups]
 }
 
 /** 算式版的每一段時間 */
@@ -145,14 +149,9 @@ export const getSumDevText = (config: CompareConfig) => {
     ...(way === "now" ? [] : [`輸了\n${SUM_LOSE_RULE}`]),
     ...(way === "now" ? [] : [`下面的數字怎麼讀\n${SUM_DEV_GUIDE}`]),
     "每一段的時間",
-    ...SUM_PARTS.flatMap(({ part, label }) =>
-      POSE_LABELS.flatMap(([name, text]) => {
-        const keys = plan.motions[part]?.[name]
-        return keys ? formatTrack(`${label}：${text}`, keys) : []
-      }),
-    ),
     ...(plan.isFormula ? formatFormula() : []),
-    ...formatExtras(plan, amount),
+    ...formatSumPlan(plan, amount),
+    `CONFIRM\n- 一開始是暗的、縮到 0.95 倍；${Math.round(plan.confirmAt)} 起用 180 亮回來、放回原本大小，那一刻起可以按`,
   ].join("\n\n")
 }
 

@@ -210,39 +210,3 @@ export const playPickSum = (
   unit: number,
   result: Outcome,
 ) => (result === "win" ? playWinSum : playLoseSum)(play, at, unit)
-
-/** 減少動態：金額原地淡入，直接是最後的樣子 */
-export const playPickCalm = (
-  play: TrackPlayer,
-  at: number,
-  unit: number,
-  result: Outcome,
-) => {
-  const opacity: TrackKey[] = [
-    [at, 0],
-    [at + 150, 1],
-  ]
-  if (result === "lose") {
-    play(".pickTable-keep", { opacity }, (value) => value)
-    play(
-      ".pickTable-value--boost",
-      { opacity: getPickSumTracks(at).boostOff },
-      (value) => value,
-    )
-    return
-  }
-  play(".pickTable-sumShade, .pickTable-total", { opacity }, (value) => value)
-  play(".pickTable-sum", { opacity }, (value) => ({
-    opacity: value.opacity,
-    transform: `translateY(${YIELD.y * unit}px) scale(${YIELD.scale})`,
-  }))
-  playPickRoll(
-    play,
-    ".pickTable-value--bonus",
-    [
-      [0, PICK_ROLL_STEPS],
-      [at, TOTAL_ROW, TRACK_EASE.step],
-    ],
-    PICK_BONUS_ROLL.length,
-  )
-}

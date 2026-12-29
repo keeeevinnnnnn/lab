@@ -17,7 +17,7 @@ export const PICK_WAY_OPTIONS: (CompareWay & { value: PickWay })[] = [
       },
       {
         label: "代價",
-        text: "對手的牌要多一套亮的牌面；金額會壓到牌的下緣。",
+        text: "對手的牌要多一套亮的牌面；贏了確認鈕較晚亮。",
       },
     ],
     isSuggested: true,

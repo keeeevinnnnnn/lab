@@ -1,5 +1,7 @@
 import { type PlayingTracks, playTracks } from "../../tracks"
 import DemoCard from "../DemoCard"
+import SumMarks from "../PickSumDemo/components/SumMarks"
+import { SUM_AMOUNTS } from "../PickSumDemo/constants"
 import {
   buildPickClose,
   buildPickConfirm,
@@ -159,7 +161,7 @@ const PickCardDemo = memo(() => {
     if (step !== "pick" || !side) return
     const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const ask = { replyMs: rate < 1 ? PICK_SLOW_REPLY_MS : reply.ms, result }
-    const slam = buildSlam(ask)
+    const slam = buildSlam(ask, isCalm)
     const plan = isCalm ? calmPickPlan(slam, ask) : slam
     confirmAtRef.current = plan.confirmAt
     setStep("reveal")
@@ -260,7 +262,9 @@ const PickCardDemo = memo(() => {
             onPick={handlePick}
             onConfirm={handleConfirm}
             onClose={handleLeave}
-          />
+          >
+            <SumMarks amount={SUM_AMOUNTS.normal} />
+          </PickTable>
         </PickPhone>
       </DemoCard.Col>
     </DemoCard>

@@ -17,7 +17,7 @@ import {
   PICK_ROLL_MS,
   playPickRoll,
 } from "./playRoll"
-import { playPickCalm, playPickSum } from "./playSum"
+import { playPickSum } from "./playSum"
 
 /** 星火：往哪個角度（度）、飛多遠（px）、多大、晚多久（ms） */
 const SPARKS: [angle: number, distance: number, size: number, lag: number][] = [
@@ -276,9 +276,8 @@ export const playPickResult = (
       transform: `translateY(${y * unit}px) scale(${scale})`,
     }),
   )
-  if (finish === "calm") return playPickCalm(play, resultAt, unit, result)
+  if (finish === "calm" || finish === "text") return
   if (finish === "sum") return playPickSum(play, resultAt, unit, result)
-  if (finish === "text") return
   play(
     `.pickTable-amount--${result}`,
     { opacity: amountOpacity, scale: amountScale, y: amountY },

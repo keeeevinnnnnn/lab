@@ -15,7 +15,6 @@ import {
   PICK_OTHER_SHADE,
 } from "../../plans/common"
 import type { PickCardMotion, PickPlan } from "../../plans/types"
-import { PICK_SUM_LAG_MS } from "../../playSum"
 import { mapValues } from "lodash"
 
 const { out, inOut, quadOut, quadIn } = TRACK_EASE
@@ -144,7 +143,10 @@ export const standPicks = (
 
 type FinishOptions = Pick<PickPlan, "mine" | "other"> &
   Partial<
-    Pick<PickPlan, "zoom" | "dark" | "shake" | "finish" | "isOtherBright">
+    Pick<
+      PickPlan,
+      "zoom" | "dark" | "shake" | "finish" | "sum" | "isOtherBright"
+    >
   > & {
     /** 開始比大小，或沒領到開始收的時刻（ms） */
     openAt: number
@@ -165,11 +167,10 @@ export const finishPickPlan = (
   const { result } = ask
   const isFailed = result === "failed"
   const resultAt = openAt + (isFailed ? FAIL.closeLag : resultLag)
-  const isSum = !isFailed && finish === "sum"
-  const confirmAt =
-    resultAt + (isSum ? PICK_SUM_LAG_MS[result] : CONFIRM_BACK_LAG_MS)
+  const { sum } = plan
+  const confirmAt = sum?.confirmAt ?? resultAt + CONFIRM_BACK_LAG_MS
   // 首頁播的那種：CONFIRM 脹縮剛好走完一輪才算播完，接著一直脹縮才不會跳
-  const endAt = isSum
+  const endAt = sum
     ? confirmAt + CONFIRM_ON_MS + CONFIRM_PULSE.halfMs * 2
     : getPickEndAt(resultAt, ask)
   /** 脹縮的時候，中間多大、往兩邊各走多少 */

@@ -1,4 +1,6 @@
 import type { CompareSceneProps } from "../../../../ComparePage/types"
+import SumMarks from "../../../../PickSumDemo/components/SumMarks"
+import { SUM_AMOUNTS } from "../../../../PickSumDemo/constants"
 import PickPhone from "../../../components/PickPhone"
 import PickTable from "../../../components/PickTable"
 import { PICK_FACE_ROUNDS } from "../../../constants"
@@ -14,7 +16,10 @@ const PickScene = memo(({ isMini, onPlay }: CompareSceneProps) => (
       isTimed
       isMini={isMini}
       onConfirm={onPlay}
-    />
+    >
+      {/* 結算金額：小格只看翻牌，不放 */}
+      {!isMini && <SumMarks amount={SUM_AMOUNTS.normal} />}
+    </PickTable>
   </PickPhone>
 ))
 

@@ -4,7 +4,12 @@ import {
   PICK_SUM_RULE,
   PICK_SUM_SETTLE_MS,
 } from "../../PickCardDemo/playSum"
-import type { SumAmount, SumOutcome, SumWay } from "../constants"
+import {
+  SUM_TOTAL_SPOT,
+  type SumAmount,
+  type SumOutcome,
+  type SumWay,
+} from "../constants"
 import { SUM_CAMERA } from "./camera"
 import { SUM_CLASH } from "./clash"
 import { SUM_FALL } from "./fall"
@@ -74,6 +79,23 @@ const buildLosePlan = (at: number, isFormula: boolean): SumPlan => {
     confirmAt,
     doneAt: confirmAt + PICK_SUM_SETTLE_MS,
   }
+}
+
+/** 系統設定減少動態時：什麼都不飛，結果出現的同時原地淡入最後的樣子 */
+export const buildCalmSumPlan = (at: number, outcome: SumOutcome): SumPlan => {
+  const { motions, ...rest } = buildLosePlan(at, false)
+  const { x, y } = SUM_TOTAL_SPOT
+  const show = toSumMotion([
+    [at, { opacity: 0 }],
+    [at + 150, { opacity: 1 }],
+  ])
+  return outcome === "lose"
+    ? { ...rest, motions: { keep: show, boost: motions.boost } }
+    : {
+        ...rest,
+        motions: { total: { ...show, x: [[0, x]], y: [[0, y]] } },
+        swap: { at, ms: 0 },
+      }
 }
 
 type SumPlanOptions = {

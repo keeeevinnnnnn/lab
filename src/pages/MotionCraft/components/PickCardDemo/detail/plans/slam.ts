@@ -1,8 +1,14 @@
 import { moveTrack, TRACK_EASE, type TrackKey } from "../../../../tracks"
+import { SUM_AMOUNTS } from "../../../PickSumDemo/constants"
+import {
+  buildCalmSumPlan,
+  buildSumPlan,
+  SUM_LOSE_RULE,
+  SUM_WAYS,
+} from "../../../PickSumDemo/plans"
 import type { PickAsk } from "../../constants"
 import { createOtherPick, PICK_OTHER_SHADE } from "../../plans/common"
 import type { PickCardMotion, PickPlan } from "../../plans/types"
-import { PICK_SUM_RULE } from "../../playSum"
 import { getPickShakeKeys, WEIGH_RULE, weighPick } from "./raise"
 import { finishPickPlan, getPickGoAt, PICK_EASE, returnPick } from "./shared"
 
@@ -21,6 +27,8 @@ const HIT_MS = 680
 const REST = { scale: 0.94, shade: 0.35, ms: 230 }
 /** 等的時候旁邊壓多暗、多久（ms），拍下後多久亮回來（ms） */
 const DARK = { value: 0.5, ms: 340, backMs: 200 }
+/** 贏了：旁邊的暗交給整個窗的暗接手，結果出現後多久開始、多久（ms） */
+const SUM_DARK = { at: 170, ms: 210 }
 /** 兩張牌一起推近：等的時候多大、多久到（ms）、翻的時候再到多大、拍下後多久退回原本大小（ms） */
 const PUSH = { zoom: 1.06, ms: 430, more: 1.08, backMs: 140 }
 /** 沒領到：放回桌上要多久（ms） */
@@ -47,8 +55,11 @@ export const SLAM_RESULT_RULE = `- 對手那張不管輸贏，翻開都是亮的
 - 對手的點數只抽中間的 6～10：它先翻開，太小讓人覺得穩贏，輸了像被坑
 - 贏了：自己那張放大到 ${WINNER.scale}、往上 ${-WINNER.y}px；對手那張縮到 ${RIVAL_LOST.scale}、往下 ${RIVAL_LOST.y}px、蓋 ${RIVAL_LOST.shade} 的黑
 - 輸了：對手那張落下就停在原本的大小，不再放大；自己那張往外 ${-MINE_LOST.x}px、往下 ${MINE_LOST.y}px，歪過頭一點再停在 ${MINE_LOST.tilt} 度，縮到 ${MINE_LOST.scale}、蓋 ${MINE_LOST.shade} 的黑
-- 拍下的同時燈亮回來、退回原本大小；贏了隔 ${RESULT_LAG_MS.win}、輸了隔 ${RESULT_LAG_MS.lose} 出現結果的字
-${PICK_SUM_RULE}`
+- 拍下的同時退回原本大小；贏了隔 ${RESULT_LAG_MS.win}、輸了隔 ${RESULT_LAG_MS.lose} 出現結果的字
+- 輸了：拍下的同時燈亮回來
+- 贏了：拍下時旁邊不亮回來，結果出現 ${SUM_DARK.at} 後用 ${SUM_DARK.ms} 換成整個窗一起暗，一直到總額砸回原位才全亮。中間亮一下再暗會像閃爍
+${SUM_WAYS.clash.rule}
+${SUM_LOSE_RULE}`
 
 /** 往下拍的時候才走到最後的樣子，在那之前停在空中的值 */
 const land = (
@@ -59,8 +70,8 @@ const land = (
   [hitAt, value, PICK_EASE.fall],
 ]
 
-/** 拿起拍下：整張拿起來等 → 結果回來兩張在空中翻面 → 一起拍回桌上，落下就分出輸贏 */
-export const buildSlam = (ask: PickAsk): PickPlan => {
+/** 拿起拍下：整張拿起來等 → 結果回來兩張在空中翻面 → 一起拍回桌上，落下就分出輸贏 → 結算金額；isCalm 是減少動態 */
+export const buildSlam = (ask: PickAsk, isCalm = false): PickPlan => {
   const { result } = ask
   const goAt = getPickGoAt(ask, TURN_AT)
   const raised = weighPick(goAt)
@@ -95,6 +106,9 @@ export const buildSlam = (ask: PickAsk): PickPlan => {
   const isWin = result === "win"
   const fallAt = goAt + FALL_MS
   const hitAt = goAt + HIT_MS
+  const resultAt = hitAt + RESULT_LAG_MS[result]
+  /** 贏了接著要壓得更暗，中間不亮回來 */
+  const isSumDark = isWin && !isCalm
   const time = { fallAt, hitAt }
   const mineAt = goAt + TURN.lag
   const mine: PickCardMotion = {
@@ -176,11 +190,25 @@ export const buildSlam = (ask: PickAsk): PickPlan => {
       ...moveTrack(zoom, goAt, FALL_MS, PUSH.more, inOut),
       [hitAt + PUSH.backMs, 1, out],
     ],
-    dark: [...dark, [fallAt, DARK.value], [hitAt + DARK.backMs, 0, out]],
+    dark: isSumDark
+      ? [
+          ...dark,
+          [resultAt + SUM_DARK.at, DARK.value],
+          [resultAt + SUM_DARK.at + SUM_DARK.ms, 0],
+        ]
+      : [...dark, [fallAt, DARK.value], [hitAt + DARK.backMs, 0, out]],
     shake: getPickShakeKeys(hitAt),
     openAt: hitAt,
     resultLag: RESULT_LAG_MS[result],
-    finish: "sum",
+    finish: "text",
+    sum: isCalm
+      ? buildCalmSumPlan(resultAt, result)
+      : buildSumPlan({
+          way: "clash",
+          outcome: result,
+          amount: SUM_AMOUNTS.normal,
+          at: resultAt,
+        }),
     isOtherBright: true,
   })
 }

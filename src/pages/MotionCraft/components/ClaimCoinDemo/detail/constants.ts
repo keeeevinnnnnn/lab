@@ -8,11 +8,14 @@ export const CLAIM_WAY_OPTIONS: (CompareWay & { value: ClaimWay })[] = [
     label: "空中分開",
     desc: "往上拋，在最高點分開：空殼掉回原位變成已領，金幣直直往上衝進看板。",
     points: [
-      { label: "沒領到時", text: "不分開，整顆掉回原位，打開變回按鈕。" },
+      {
+        label: "沒領到時",
+        text: "不分開，往下掉的途中翻回圓，落地打開變回按鈕。",
+      },
       { label: "好在", text: "按鈕留在原位、金幣飛走，兩件事各自交代清楚。" },
       {
         label: "代價",
-        text: "等結果時一直蓋住右上角的進度；掉下來的灰色圓像一顆石頭。",
+        text: "還不知道結果就先變金幣，沒領到要收回去；等結果時會蓋住進度；灰色圓像石頭。",
       },
     ],
     isSuggested: true,

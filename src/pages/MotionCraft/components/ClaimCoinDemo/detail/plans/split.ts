@@ -34,12 +34,12 @@ const BOB = 3
 /** 結果還沒回來時怎麼做，給開發看的規則 */
 export const SPLIT_WAIT = `${getClaimHoverWait(BOB)}
 - 領到：轉快，到下一次側過來就分開
-- 沒領到：整顆掉回原位（${FALL_MS}），打開`
+- 沒領到：整顆掉回原位（${FALL_MS}），途中側過來那一刻換回圓，落地打開；落地時要正對著人，而且至少再轉 90 度，才一定會側過來`
 
 /**
- * 往上拋，在最高點分開。
+ * 往上拋，第一次側過來就換成金幣，在最高點分開。
  * 領到 → 金幣留在上面，空殼掉回原位變成已領，金幣再飛走。
- * 沒領到 → 整顆掉回原位，打開成按鈕
+ * 沒領到 → 整顆掉回原位，途中側過來那一刻換回圓，落地打開成按鈕
  */
 export const buildSplit = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
   const spin = buildClaimSpin({ startAt: START_AT, turn: 540, turnMs: 470 })
@@ -100,12 +100,14 @@ export const buildSplit = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
       scaleY: [...scaleY, [leaveAt, SIZE]],
       decideAt: splitAt,
       endAt: leaveAt,
+      coinFrom: "early",
       launch: "stretch",
       shell: { from: splitAt, land: landAt },
     }
   }
 
-  const front = isLate ? Math.ceil((edge + 60) / 180) * 180 : edge + 90
+  // 落地時正對著人；至少再轉 90 度，途中才一定會側過來換回圓
+  const front = isLate ? Math.ceil((edge + 90) / 180) * 180 : edge + 90
   return {
     gatherMs: START_AT + 5,
     angle: [
@@ -127,5 +129,6 @@ export const buildSplit = ({ replyMs, isClaimed }: ClaimAsk): ClaimMove => {
     ],
     decideAt: splitAt,
     endAt: landAt + 40,
+    coinFrom: "early",
   }
 }

@@ -17,7 +17,7 @@ type FileItemOptions = {
 }
 
 /**
- * 清單的一節：編號、更改前、更改後、兩種譯文、備註。
+ * 清單的一節：更改前、更改後、三種譯文、編號、備註。
  * 編號只有試算表的才放，整節都沒有備註就不放備註欄
  */
 const toFileItem = (
@@ -40,6 +40,7 @@ const toFileItem = (
           "更改前",
           "更改後",
           "Filipino",
+          "Cebuano",
           "Taglish",
           ...(isSheet ? ["編號"] : []),
           ...(hasNote ? ["備註"] : []),
@@ -179,7 +180,7 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["sport.userAccount", "Member", "Username"],
     ["sport.orderTime", "Order Time", "Bet Time"],
     ["sport.content", "Detail", "Bet Detail"],
-    ["constants.winAll1", "Profit", "Win", "近期注單電腦版的 Profit/Loss 是兩筆拼的，改這一筆就變成 Win/Loss。匯出檔的欄名會變成 Win。另一筆 Loss 英文不用改，譯文要補：Filipino 是 Talo，Taglish 照英文"],
+    ["constants.winAll1", "Profit", "Win", "近期注單電腦版的 Profit/Loss 是兩筆拼的，改這一筆就變成 Win/Loss。匯出檔的欄名會變成 Win。另一筆 Loss 英文不用改，譯文要補：Filipino 是 Talo，Cebuano 是 Pildi，Taglish 照英文"],
     ["netAmount", "Profit/Loss", "Win/Loss", "三方投注記錄，與近期注單的手機版"],
     ["sport.rebateAmount", "Rebate Amount", "Player Rebate Amount", "會員報表的手機版明細也用這筆"],
     ["firmCodeOption", "Game selection", "Game"],
@@ -192,7 +193,7 @@ const LOCAL_ITEMS: SpecItem[] = [
   ]),
 ]
 
-/** 要改試算表的字：只有代理後台用 → 玩家網站也用 → 要新增一筆 → 先不要改 */
+/** 要改試算表的字：只有代理後台用 → 玩家網站也用 → 要新增一筆 → 先不要改 → Cebuano 翻錯的 */
 // prettier-ignore
 const SHEET_ITEMS: SpecItem[] = [
   toFileItem("17.1", "只有代理後台在用，直接改", [
@@ -239,6 +240,32 @@ const SHEET_ITEMS: SpecItem[] = [
     ["B771", "Turnover plan", "Turnover Commission Plan", "運營標可選，等回覆[[15.3#5|第 5 題]]"],
     ["B789", "Please select settlement status", "All Status", "三方投注記錄的狀態篩選。畫面上看到的是選項 All，不是這一筆，只改這裡看不出變化，要動程式"],
   ], { isSheet: true }),
+  {
+    no: "17.5",
+    title: "Cebuano 本來就翻錯的",
+    blocks: [
+      {
+        type: "text",
+        text: "這幾筆英文不用改，是試算表的 Cebuano 那一欄翻錯了意思，開放 Cebuano 之前要先改好。\n標「玩家網站也在用」的，改了之後玩家網站下次同步也會一起變對。\n這裡只看過代理後台用到的字，沒有逐筆校對，可能還有別的。",
+      },
+      {
+        type: "table",
+        head: ["英文", "現在的 Cebuano", "實際意思", "改成", "編號", "備註"],
+        rows: [
+          { cells: ["Success", "Napakyas", "失敗", "Malampuson", "B346", "投注站兌換記錄的狀態。失敗也叫 Napakyas，成功與失敗分不出來。玩家網站也在用"] },
+          { cells: ["Withdrawal Amount", "Libre nga Paikot", "免費旋轉", "Kantidad sa Pag-withdraw", "Q083", "代理報表的資金報表、佣金提現的表單"] },
+          { cells: ["Transfer Amount", "Sulod sa dula", "遊戲裡面", "Kantidad sa Pagbalhin", "B623", "佣金轉帳的金額欄。玩家網站也在用"] },
+          { cells: ["Amount", "Gibanabana", "大約、估計", "Kantidad", "B379", "資金明細、佣金明細的金額篩選。玩家網站也在用"] },
+          { cells: ["Please enter address", "Palihug pilia ang lungsod", "請選擇城市", "Palihug isulod ang address", "B688", "實名驗證的地址欄。玩家網站也在用"] },
+          { cells: ["Rebate", "Rebate sa Ahente", "代理返水", "Rebate", "TR0060", "資金明細的交易類型"] },
+          { cells: ["Slot", "Puwang", "空隙", "Slot", "B04", "佣金報表的遊戲類型。Filipino 也翻錯，一樣改成 Slot"] },
+          { cells: ["Send Gift Money", "Magpadala og Pula", "送出紅色", "Pagpadala og Regalo", "TR0023", "資金明細的交易類型。Filipino 也翻錯，改成 Pagpapadala ng Regalo"] },
+          { cells: ["Receive Gift", "Dawat Pula", "收到紅色", "Pagdawat og Regalo", "TR0038", "資金明細的交易類型。Filipino 也翻錯，改成 Pagtanggap ng Regalo"] },
+          { cells: ["Please select settlement status", "Palihug isulod ang match ID", "請輸入比賽 ID", "Palihug pilia ang kahimtang sa settlement", "B789", "三方投注記錄的狀態篩選。畫面上顯示的是選項 All，現在還看不到這一筆"] },
+        ],
+      },
+    ],
+  },
 ]
 
 /** 改字清單：只改前端檔案的一章、要改試算表的一章 */
@@ -249,7 +276,7 @@ export const PORTAL_WORDING_FILES: SpecSection[] = [
     change: "en/old.json",
     group: "改字清單",
     summary:
-      "英文在 src/i18n/en/old.json，把舊的字換成新的就好，不用動程式，改完重新打包部署才看得到。Filipino 與 Taglish 現在還沒有這份檔，要各新增一份。\n兩種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[15.1#1|第 1 題]]。\n一筆字好幾頁共用時只列一次，寫在第一個用到的那一頁。要先拆成兩筆[[2.4]]或要動版面的字，不在這一章。",
+      "英文在 src/i18n/en/old.json，把舊的字換成新的就好，不用動程式，改完重新打包部署才看得到。三種新語言現在都還沒有這份檔，要各新增一份。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[15.1#1|第 1 題]]。\n一筆字好幾頁共用時只列一次，寫在第一個用到的那一頁。要先拆成兩筆[[2.4]]或要動版面的字，不在這一章。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
     items: LOCAL_ITEMS,
   },
@@ -259,7 +286,7 @@ export const PORTAL_WORDING_FILES: SpecSection[] = [
     change: "en/common.json",
     group: "改字清單",
     summary:
-      "這些字從試算表同步到 src/i18n/en/common.json，直接改檔會被下一次同步蓋掉。要改試算表，同步之後再重新打包部署。「編號」是試算表的第一欄，用它找到那一列。\n試算表的 Filipino 那一欄現在放的是舊英文的譯文，要一起換；Taglish 還沒有欄位，要新增一欄。\n兩種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[15.1#1|第 1 題]]。",
+      "這些字從試算表同步到 src/i18n/en/common.json，直接改檔會被下一次同步蓋掉。要改試算表，同步之後再重新打包部署。「編號」是試算表的第一欄，用它找到那一列。\n試算表的 Filipino 與 Cebuano 兩欄現在放的是舊英文的譯文，要一起換，空著的補上；Taglish 還沒有欄位，要新增一欄。前端現在只有 Filipino 的檔，Cebuano 與 Taglish 要各新增一份。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[15.1#1|第 1 題]]。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
     items: SHEET_ITEMS,
   },

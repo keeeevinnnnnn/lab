@@ -160,7 +160,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             // prettier-ignore
             rows: [
               { cells: ["Filipino", "172 筆", "514 筆，約四分之三"], scene: "lang.mixed" },
-              { cells: ["Cebuano", "0 筆", "686 筆"] },
+              { cells: ["Cebuano", "160 筆，都在試算表裡，還沒有同步到前端", "526 筆，約四分之三"] },
               { cells: ["Taglish", "0 筆", "686 筆"] },
             ],
           },
@@ -168,6 +168,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             type: "notes",
             items: [
               "已有的 Filipino 譯文讀起來比較像 Taglish，而且有一部分跟英文一模一樣，要算哪一種還沒定。",
+              "已有的 Cebuano 譯文有幾筆翻錯意思，開放之前要先改好[[17.5]]。",
               "英文改了意思的字，舊譯文也要跟著改，不能直接沿用。",
             ],
           },

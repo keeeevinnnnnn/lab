@@ -64,7 +64,7 @@ const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
   crumb: "麵包屑",
 }
 
-/** 內容的三個分類 */
+/** 內容的四個分類 */
 export const PORTAL_WORDING_GROUPS: Record<string, SpecBookGroup> = {
   語言切換: { lead: "有哪幾種語言、在哪裡切、切了之後哪些字會變。" },
   英文用字: {
@@ -73,6 +73,9 @@ export const PORTAL_WORDING_GROUPS: Record<string, SpecBookGroup> = {
   整理稿: {
     lead: "這一區是我們整理的，不是規格：對照線上畫面與程式之後，還要產品或運營回答的事。",
     isNotes: true,
+  },
+  改字清單: {
+    lead: "給改檔的人照著改，從前面各章整理出來，一筆字只列一次。先列只改前端檔案的，再列要改試算表的。",
   },
 }
 

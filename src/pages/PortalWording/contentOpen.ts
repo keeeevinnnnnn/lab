@@ -103,6 +103,8 @@ export const PORTAL_WORDING_OPEN: SpecSection[] = [
               { cells: ["6", "代理的會員頁把 Online／Offline 換成 Activated／Deactivated，會員列表只寫了欄名。會員列表的值要不要一起換？", "[[5.1#Online（欄名）]]", "運營"] },
               { cells: ["7", "麵包屑第一層叫 Home，選單第一項現在叫 Main，改名表沒有列到它。要不要一起改成 Home？參考圖畫的是 Home", "[[2.2]]", "運營"] },
               { cells: ["8", "實名驗證頁的 Action 整欄拿掉，充值表單與提現表單有一樣的一欄，運營沒有寫。一起拿掉，還是改成 Manage？", "[[11.6#Action]]", "產品"] },
+              { cells: ["9", "子帳號管理的兩個頁籤，新的麵包屑叫 Team Accounts、Role Permissions，頁籤現在叫 Sub-Account Management、Sub- Account Permission Management，運營沒有寫頁籤要不要改。要不要一起改成麵包屑的名字？", "[[12.1]]\n[[12.2]]", "運營"] },
+              { cells: ["10", "代理報表的第三個頁籤現在叫 Funds Report，運營文件寫 Fund Reports，但沒有列成要改的字。要不要改？", "[[8.3]]", "運營"] },
             ],
           },
         ],

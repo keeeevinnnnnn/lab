@@ -16,6 +16,11 @@
       &--center {
         text-align: center;
       }
+
+      // 三個選項橫排
+      &--wide {
+        max-width: 720px;
+      }
     }
 
     // 標題
@@ -99,8 +104,9 @@
     // 單選
     .dialogShot-radios {
       display: grid;
-      gap: 12px;
-      padding-block: 6px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-block: 10px 6px;
     }
 
     .dialogShot-radio {
@@ -125,6 +131,14 @@
         margin: 6px 0 0;
         font-size: 12px;
         color: #6d7693;
+      }
+
+      .board-pair--stacked {
+        align-items: flex-start;
+
+        .board-word {
+          text-align: left;
+        }
       }
     }
 

@@ -1,4 +1,4 @@
-import type { PortalWordPage } from "./types"
+import type { PortalWordCase, PortalWordPage } from "./types"
 
 /** 要改的字：選單與麵包屑 */
 // prettier-ignore
@@ -74,40 +74,68 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
   ],
 }
 
+/** 帳號狀態那一欄會出現的字 */
+// prettier-ignore
+const STATE_CASES: PortalWordCase[] = [
+  { when: "正常", now: "Normal", after: "Normal" },
+  { when: "凍結", now: "Frozen", after: "Freeze" },
+  { when: "停用", now: "Disabled", after: "Deactivated" },
+  { when: "整線停用", now: "DisabledAll", note: "運營沒有寫到" },
+]
+
+/** 距上次登入那一欄會出現的字 */
+// prettier-ignore
+const LOGIN_CASES: PortalWordCase[] = [
+  { when: "從來沒有登入過", now: "Not logged", after: "–" },
+  { when: "最後登入到現在不滿 24 小時", now: "Today", after: "Today" },
+  { when: "滿 24 小時，不滿 48 小時", now: "1 day ago", after: "1 day ago" },
+  { when: "滿 48 小時以上，沒有上限", now: "{天數} days ago，例 393 days ago", after: "{天數} days ago，例 393 days ago" },
+]
+
 /** 要改的字：直屬代理管理 */
 // prettier-ignore
 export const PORTAL_WORDS_AGENT: PortalWordPage = {
   no: "4",
   title: "直屬代理管理",
   change: "R8 · Main Agent Management",
-  summary: "代理列表、充值與改狀態的彈窗，以及從列表點進去看的代理會員頁。",
+  summary: "",
   crumbNow: "Agent Management",
   crumb: "Home > Main Agent Management",
+  isCard: true,
   blocks: [
     {
       no: "4.1",
       title: "代理列表",
+      crumbCases: [
+        { when: "投注站登入", now: "Location > Agent Management", after: "Home > Main Agent Management" },
+        { when: "大代理登入", now: "Location > Agent Management", after: "Home > Agent Management" },
+      ],
+      decided: ["大代理登入時，麵包屑寫 Home > Agent Management，跟大代理看到的選單一樣[[19.3#27|第 27 條]]"],
       words: [
-        { now: "Account/Name/Email", after: "Enter username, name, email or phone", look: "hint", note: "兩個搜尋欄合成一個是功能調整，這裡只定提示文字" },
+        { now: "Account/Name/Email", after: "Enter username, name, email or phone", look: "hint", wait: "搜尋欄合併成一個，而且搜得到電話", note: "先換字的話，照著提示輸入電話會搜不到" },
         { now: "Number of Players", after: "No. of Players" },
         { now: "Number of Downline Agents", after: "Sub-Agents" },
-        { now: "nation", after: "Country", note: "新增代理的表單也會一起變" },
-        { now: "Add Time", after: "Date Created" },
-        { now: "Since Last Login", after: "Last Active", note: "運營看到的舊字：Last Login。「393days ago」少一個空格的問題，線上已經修好" },
-        { now: "Not logged", after: "–", look: "value", note: "從來沒登入過的代理。代理的會員頁、會員列表也會一起變。運營看到的舊字：Not logged in" },
-        { now: "Note", after: "Remarks" },
-        { now: "Action", after: "Manage" },
-        { now: "Recharge", after: "Deposit", look: "button", note: "電腦版列表上這顆鈕已經是 Deposit，剩手機明細裡還是 Recharge" },
+        { now: "Status", after: "Status", cases: STATE_CASES, also: "上面 Status 篩選的選項、代理的會員頁、會員列表、改狀態的彈窗[[4.4]]。停用的字，子帳號也用同一筆" },
+        { now: "nation", after: "Country", also: "新增代理的表單" },
+        { now: "Add Time", after: "Date Created", also: "代理的會員頁、子帳號管理的兩個頁籤" },
+        { now: "Since Last Login", after: "Last Active", note: "運營文件的舊字寫 Last Login、Not logged in。「393days ago」少的空格，線上已經補上", cases: LOGIN_CASES, also: "代理的會員頁、會員列表" },
+        { now: "Note", after: "Remarks", note: "不要直接改 B382，佣金提現和玩家網站還在用", also: "投注站兌換記錄、投注記錄、個人中心、出款彈窗" },
+        { now: "Action", after: "Manage", also: "每一頁的操作欄。實名驗證頁是整個拿掉[[11.6#Action]]" },
+        { now: "Recharge", after: "Deposit", look: "button", note: "電腦版列表上這顆鈕已經是 Deposit", also: "代理充值彈窗的標題、充值頁的頁籤" },
+        { now: "Change password", after: "", look: "button", wait: "「忘記密碼」的需求上線，到時這顆鈕會拿掉", note: "手機版明細的同一顆鈕叫 Edit Password" },
       ],
     },
     {
       no: "4.2",
       title: "代理的充值彈窗",
+      lead: "在代理列表按 Deposit 開的彈窗，按下確定再跳第二個。",
+      decided: ["第二個彈窗的那一句，照運營在會員彈窗寫的新句子[[19.3#25|第 25 條]]"],
       words: [
-        { now: "Recharge", after: "Deposit", look: "title" },
+        { now: "Recharge", after: "Deposit", look: "title", also: "手機版明細的按鈕[[4.1#Recharge]]、充值頁的頁籤" },
         { now: "Agent Account", after: "Agent", note: "跟會員充值彈窗的「Agent Account」要分開成兩個字" },
-        { now: "Recharge Amount", after: "Deposit Amount" },
-        { now: "Confirm if you are deposite to Affiliate agent001?", after: "You are about to deposit ₱1,000.00 to affiliate agent001. Please confirm to proceed.", look: "line", note: "按下確定後的第二個彈窗。**這一句是我們推的**：運營只在會員的彈窗寫了新句子，代理的先照同一句。**不只換字**：現在是「一句話 + 帳號 + 問號」拼起來的，要改成整句帶金額與帳號" },
+        { now: "Recharge Amount", after: "Deposit Amount", note: "兩個彈窗都有這個字", also: "會員的充值彈窗、充值表單、代理報表" },
+        { now: "Please enter the deposit amount", after: "Enter amount", look: "hint", also: "會員的充值彈窗[[5.2#Please enter the deposit amount]]" },
+        { now: "Confirm if you are deposite to Affiliate agent001?", after: "You are about to deposit ₱1,000.00 to affiliate agent001. Please confirm to proceed.", look: "line", note: "第二個彈窗的那一句，**不只換字**：現在是「一句話 + 帳號 + 問號」拼起來的，要改成整句帶金額與帳號" },
       ],
     },
     {
@@ -116,23 +144,34 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
       lead: "在代理列表點 No. of Players 進來的這一頁。",
       crumbNow: "Username",
       crumb: "Home > Main Agent Management > No. of Players",
+      crumbCases: [
+        { when: "投注站登入", now: "Location > Username", after: "Home > Main Agent Management > No. of Players" },
+        { when: "大代理登入", now: "Location > Username", after: "Home > Agent Management > No. of Players" },
+      ],
+      decided: ["大代理登入時，麵包屑的第二層寫 Agent Management，跟代理列表一樣[[19.3#27|第 27 條]]"],
       words: [
-        { now: "Online（欄名）", after: "Active Status", note: "欄名和它的值現在是同一個字，要先拆開，不然欄名一改，值也跟著變成 Active Status" },
-        { now: "Online", after: "Activated", look: "value" },
-        { now: "Offline", after: "Deactivated", look: "value" },
-        { now: "Add Time", after: "Date Created" },
-        { now: "Since Last Login", after: "Last Active", note: "運營看到的舊字：Last Login" },
+        {
+          now: "Online（欄名）", after: "Active Status", note: "欄名和格子裡的 Online 現在是同一筆字，要先拆開，不然欄名一改，格子裡也跟著變成 Active Status",
+          cases: [
+            { when: "會員現在在線上", now: "Online", note: "運營寫 Activated" },
+            { when: "會員現在不在線上", now: "Offline", note: "運營寫 Deactivated" },
+          ],
+        },
+        { now: "Current Balance", after: "Balance", also: "會員列表[[5.1#Current Balance]]、個人中心" },
+        { now: "Status", after: "Status", cases: STATE_CASES, also: "代理列表[[4.1#Status]]、會員列表、改狀態的彈窗[[4.4]]。停用的字，子帳號也用同一筆" },
+        { now: "Add Time", after: "Date Created", also: "代理列表、子帳號管理的兩個頁籤" },
+        { now: "Since Last Login", after: "Last Active", cases: LOGIN_CASES, also: "代理列表、會員列表" },
       ],
     },
     {
       no: "4.4",
       title: "代理的帳號狀態變更彈窗",
-      lead: "在代理列表按 Status 開的彈窗，三個選項選一個。運營要求每個選項底下多一行說明，說明的字取自參考圖。",
+      lead: "在代理列表按 Status 開的彈窗。每個選項底下多一行說明，版面要跟著改，說明的字取自參考圖。",
       words: [
         { now: "Change Status", after: "Change Account Status", look: "title" },
-        { now: "Normal", after: "Normal\nAccount is active and fully operational.", look: "value", note: "**不只換字**：多一行說明" },
-        { now: "Frozen", after: "Freeze\nTemporarily suspend account activity.", look: "value", note: "**不只換字**：多一行說明。代理列表與會員列表的狀態也會一起變" },
-        { now: "Disabled", after: "Deactivated\nPermanently disable account access.", look: "value", note: "**不只換字**：多一行說明。代理列表、會員列表、子帳號的狀態也會一起變" },
+        { now: "Normal", after: "Normal\nAccount is active and fully operational.", look: "value" },
+        { now: "Frozen", after: "Freeze\nTemporarily suspend account activity.", look: "value", also: "代理列表[[4.1#Status]]、代理的會員頁、會員列表的狀態" },
+        { now: "Disabled", after: "Deactivated\nPermanently disable account access.", look: "value", also: "代理列表[[4.1#Status]]、代理的會員頁、會員列表、子帳號的狀態" },
       ],
     },
   ],

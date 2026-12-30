@@ -11,12 +11,14 @@ type CellProps = {
   line?: number
   /** 格子窄，舊字與新字上下排 */
   isStacked?: boolean
+  /** 舊字在畫面上另有樣子時，例狀態的色塊 */
+  oldClassName?: string
 }
 
-/** 圖上的一格字：沒變的只有字，要改的寫成舊字 → 新字 */
-const Cell = memo(({ cell, line, isStacked }: CellProps) => {
+/** 圖上的一格字：沒變的只有字，要改的寫成舊字 → 新字，還不能動的只寫現在的字 */
+const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
   /** 這張大圖的字 & 展開哪一個 */
-  const { lines, openId } = useBoard()
+  const { isCard, lines, openId } = useBoard()
 
   if (typeof cell === "string") return cell
 
@@ -24,27 +26,45 @@ const Cell = memo(({ cell, line, isStacked }: CellProps) => {
   const items = lines.get(getPortalCellKey(cell)) ?? []
 
   return (line === undefined ? items : items.slice(line, line + 1)).map(
-    (item, i) =>
-      typeof item === "string" ? (
-        <Fragment key={i}>{item}</Fragment>
-      ) : (
+    (item, i) => {
+      if (typeof item === "string") return <Fragment key={i}>{item}</Fragment>
+
+      const { id, row, now, after, pending } = item
+      // 名稱不變，只有格子裡的字會變
+      if (isCard && now === after)
+        return (
+          <span key={i} data-row={row}>
+            {now}
+          </span>
+        )
+
+      return (
         <span
           key={i}
-          data-row={item.row}
+          data-row={row}
           className={clsx(
             "board-pair",
-            (isStacked || isPortalLongWord(item.after)) &&
-              "board-pair--stacked",
-            openId === item.id && "board-pair--open",
+            (isStacked || isPortalLongWord(after)) && "board-pair--stacked",
+            openId === id && "board-pair--open",
           )}
         >
-          <span className={item.now ? "board-old" : "board-none"}>
-            {item.now || "現在沒有"}
-          </span>
-          <span className="board-arrow">→</span>
+          {isCard ? (
+            now &&
+            !pending && <s className={clsx("board-old", oldClassName)}>{now}</s>
+          ) : (
+            <>
+              <span
+                className={clsx(now ? "board-old" : "board-none", oldClassName)}
+              >
+                {now || "現在沒有"}
+              </span>
+              <span className="board-arrow">→</span>
+            </>
+          )}
           <Word word={item} />
         </span>
-      ),
+      )
+    },
   )
 })
 

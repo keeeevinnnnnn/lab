@@ -1,0 +1,68 @@
+// 圖下方的短清單
+.notes {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 2px 0 0;
+  font-size: var(--ui-label-size);
+  line-height: 22px;
+  color: var(--ui-text);
+  list-style: none;
+
+  :global {
+    li {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    // 哪個字
+    .notes-word {
+      margin-right: 10px;
+      font-weight: 700;
+    }
+
+    .notes-tag {
+      justify-self: start;
+      padding-inline: 7px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--ui-text-2);
+      white-space: nowrap;
+      background: var(--ui-well);
+      border-radius: 5px;
+
+      // 跟圖上還不能動的字同色
+      &--pending {
+        color: #6b3d00;
+        background: #ffdf9c;
+      }
+    }
+
+    // 去哪一題
+    .notes-go {
+      padding: 0;
+      margin-left: 8px;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ui-link);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+  }
+}

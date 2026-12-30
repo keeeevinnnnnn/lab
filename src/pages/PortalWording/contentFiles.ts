@@ -82,7 +82,7 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["rechargeAmount", "Recharge Amount", "Deposit Amount", "會員的充值彈窗、充值表單、代理報表也用這筆"],
     ["global.changeStateTitle", "Change Status", "Change Account Status"],
     ["frozen", "Frozen", "Freeze", "代理列表、會員列表的狀態也用這筆。選項底下多的那行說明要另外動程式[[4.4]]"],
-    ["deactivated", "Disabled", "Deactivated", "代理列表、會員列表、新增子帳號的狀態也用這筆。選項底下多的那行說明要另外動程式[[4.4]]。等回覆[[18.1#5|第 5 題]]"],
+    ["deactivated", "Disabled", "Deactivated", "代理列表、會員列表、新增子帳號的狀態也用這筆。選項底下多的那行說明要另外動程式[[4.4]]"],
   ]),
   toFileItem("15.3", "直屬會員管理", [
     ["currentAmount", "Current Balance", "Balance", "代理的會員頁、個人中心也用這筆。等回覆[[18.1#12|第 12 題]]"],
@@ -149,7 +149,7 @@ const LOCAL_ITEMS: SpecItem[] = [
   ]),
   toFileItem("15.9", "充值、提現與實名驗證", [
     ["global.rechAddTime", "Recharge Time", "Deposit Time"],
-    ["global.rechUserCount", "Total number of top-ups", "Deposit Count", "等回覆[[18.3#18|第 18 題]]"],
+    ["global.rechUserCount", "Total number of top-ups", "Deposit Count", "等回覆[[18.3#19|第 19 題]]"],
     ["global.rechFavourableSum", "Top up Bonus", "Deposit Bonus"],
     ["global.rechMoneySum", "Total recharge", "Total Deposit Amount"],
     ["realName", "Real Name", "Full Name", "出款彈窗也用這筆"],
@@ -223,7 +223,7 @@ const SHEET_ITEMS: SpecItem[] = [
     ["Q091", "Please select a game", "All Games", "三方投注記錄的篩選"],
     ["P887", "League Name", "League", "近期注單的篩選"],
     ["P463", "Total Valid Bet", "Valid Bet Amount", "佣金報表的流水報表"],
-  ], { isSheet: true, lead: "這一節要走哪一種還沒決定，等回覆[[18.2#16|第 16 題]]。\n· 直接改這一筆：玩家網站下次同步時，同一個字也會一起變\n· 新增一筆只給代理後台用：玩家網站不變，程式要跟著換成新的那一筆" }),
+  ], { isSheet: true, lead: "這一節要走哪一種還沒決定，等回覆[[18.2#17|第 17 題]]。\n· 直接改這一筆：玩家網站下次同步時，同一個字也會一起變\n· 新增一筆只給代理後台用：玩家網站不變，程式要跟著換成新的那一筆" }),
   toFileItem("16.3", "要新增一筆，程式也要跟著換", [
     ["B736", "Bet Count", "Bets Placed", "· 用新的一筆：代理報表的手機版明細\n· 留在原本：會員報表的手機版明細"],
     ["B736", "Bet Count", "Bets Placed/Count", "會員報表的手機版明細，直接改原本這一筆"],

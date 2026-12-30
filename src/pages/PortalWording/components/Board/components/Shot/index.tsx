@@ -5,6 +5,7 @@ import DialogShot from "../DialogShot"
 import FormShot from "../FormShot"
 import LoginShot from "../LoginShot"
 import Rows from "../Rows"
+import ScreenShot from "../ScreenShot"
 import Table from "../Table"
 import { memo } from "react"
 
@@ -17,6 +18,8 @@ const Shot = memo(({ shot }: ShotProps) => {
   switch (shot.kind) {
     case "page":
       return <Table columns={shot.columns} />
+    case "screen":
+      return <ScreenShot shot={shot} />
     case "rows":
       return <Rows shot={shot} />
     case "dialog":

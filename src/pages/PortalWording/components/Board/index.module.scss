@@ -72,6 +72,7 @@
       }
 
       // 後台的畫面固定是白底，標記不跟著深淺換
+      &--screen,
       &--dialog,
       &--form,
       &--login,
@@ -79,7 +80,9 @@
         --ui-diff-ink: #6b0f76;
         --ui-diff-cell: #f3c9f8;
         --ui-diff-hover: #ebabf2;
+        --ui-diff-line: #b01fc0;
         --ui-diff-solid: #a313b3;
+        --ui-diff-wash: #fdf4fe;
         --board-line: currentcolor;
 
         font-family: Roboto, "Inter Variable", sans-serif;

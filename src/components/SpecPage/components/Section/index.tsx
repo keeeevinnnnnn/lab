@@ -491,9 +491,12 @@ const Section = memo(({ section, index, aside }: SectionProps) => {
           <span className="specSection-hint">{section.hint}</span>
         )}
       </header>
-      <p className="specSection-summary">
-        <Rich text={section.summary} />
-      </p>
+      {/* 章節摘要：有寫才顯示 */}
+      {section.summary && (
+        <p className="specSection-summary">
+          <Rich text={section.summary} />
+        </p>
+      )}
 
       {/* 小節：有右半時左邊小節、右邊這一章的畫面 */}
       {aside ? (

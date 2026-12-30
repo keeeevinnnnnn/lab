@@ -46,7 +46,7 @@ const Row = memo(({ row }: RowProps) => {
                 {/* 選項 & 底下多一行的說明 */}
                 <Cell cell={option} line={0} />
                 <p>
-                  <Cell cell={option} line={1} />
+                  <Cell cell={option} line={1} isStacked />
                 </p>
               </div>
             </div>
@@ -81,6 +81,8 @@ const DialogShot = memo(({ shot }: DialogShotProps) => (
       className={clsx(
         "dialogShot-card",
         !shot.title && "dialogShot-card--center",
+        shot.rows.some(({ type }) => type === "radios") &&
+          "dialogShot-card--wide",
       )}
     >
       {shot.title ? (

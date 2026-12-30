@@ -35,9 +35,9 @@ const Details = memo(({ words }: DetailsProps) => {
                 ))}
                 <td>
                   {!sources.length && "—"}
-                  {sources.map(({ no, row, way }) => (
+                  {sources.map(({ no, row, way, sheet }) => (
                     <button
-                      key={`${no}-${row}-${way}`}
+                      key={`${no}-${row}-${way}-${sheet}`}
                       type="button"
                       className="details-go"
                       onClick={(event) =>
@@ -46,7 +46,7 @@ const Details = memo(({ words }: DetailsProps) => {
                     >
                       {/* 麵包屑一層一列，要寫是哪一層 */}
                       {sources.length > 1 && row !== now && `${row}：`}
-                      {way}
+                      {[way, sheet].filter(Boolean).join(" ")}
                       <span className="details-goNo">{no} ›</span>
                     </button>
                   ))}

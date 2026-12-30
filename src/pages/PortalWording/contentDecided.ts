@@ -86,6 +86,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
             { cells: ["24", "充值表單與提現表單的 Action", "留著，跟其他頁一起變成 Manage", "實名驗證頁是整個拿掉，這兩個表單運營沒有寫[[11.6#Action]]", "產品"] },
             { cells: ["25", "代理的充值確認句", "用會員那一句新的", "運營只在會員的彈窗寫了新句子[[4.2#Confirm if you are deposite to Affiliate agent001?|代理充值的確認句]]", "運營"] },
             { cells: ["26", "運營沒有列到的頁，麵包屑開頭", "一起改成 Home，佣金提現除外", "有投注站投注記錄、密碼管理、下級代理頁[[2.3]]", "產品"] },
+            { cells: ["27", "大代理登入時，代理列表與代理會員頁的麵包屑", "照選單的名字，第二層寫 Agent Management", "投注站的選單叫 Main Agent Management，大代理的叫 Agent Management，運營只寫了前一種[[4.1]][[4.3]]", "運營"] },
           ],
         },
       ],

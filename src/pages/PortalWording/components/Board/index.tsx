@@ -1,20 +1,17 @@
-import { PORTAL_BOARDS } from "../../board"
 import { PORTAL_BOARD_ALL_WORDS } from "../../constants"
-import type { PortalBoardAsk } from "../../types"
 import { BoardContext } from "./boardContext"
 import AskList from "./components/AskList"
 import Cell from "./components/Cell"
 import Details from "./components/Details"
 import Shot from "./components/Shot"
 import styles from "./index.module.scss"
+import useBoardState from "./useBoardState"
 import { SPEC_SCREEN_FOLD } from "@/components/SpecPage/animations"
 import Rich from "@/components/SpecPage/components/Rich"
-import { getSpecIndexKey } from "@/components/SpecPage/constants"
-import { useSpec } from "@/components/SpecPage/context"
 import { useMemoizedFn, useUpdateEffect } from "ahooks"
 import clsx from "clsx"
 import { AnimatePresence, motion } from "framer-motion"
-import { useId, useMemo, useRef, useState } from "react"
+import { useRef, useState } from "react"
 
 type BoardProps = {
   /** 小節編號 */
@@ -23,16 +20,13 @@ type BoardProps = {
 
 /** 一節的大圖：現在與改版後畫在同一張，點改過的字看譯文與改哪個檔 */
 const Board = ({ no }: BoardProps) => {
-  /** 整份內容的索引 */
-  const { index } = useSpec()
-  /** 展開哪一個字，沒有就是收著 */
-  const [openId, setOpenId] = useState<string>()
   /** 手機版的另一批字展開了 */
   const [isPhoneOpen, setIsPhoneOpen] = useState(false)
   /** 展開的譯文 */
   const detailsRef = useRef<HTMLDivElement>(null)
-  /** 展開列的 id，給點得開的字指過去 */
-  const detailsId = useId()
+  /** 這一節的圖與字 & 展開狀態 */
+  const { board, context } = useBoardState(no)
+  const { asks, openId, detailsId, onToggle } = context
 
   /** 只展開一個字時，把它的譯文帶進畫面 */
   const revealDetails = useMemoizedFn(() => {
@@ -42,44 +36,6 @@ const Board = ({ no }: BoardProps) => {
 
   // 換一個字看 → 譯文跟著進畫面
   useUpdateEffect(() => revealDetails(), [openId])
-
-  /** 這一節的圖與字 */
-  const board = PORTAL_BOARDS[no]
-  /** 這一節等回覆的題目：問到圖上某個字的照出現的順序，問整節的排最後 */
-  const asks = useMemo<PortalBoardAsk[]>(() => {
-    const byRow = [
-      ...new Set((board?.words ?? []).flatMap(({ row }) => row ?? [])),
-    ].map((row) => ({
-      row,
-      links: index?.backlinks.get(getSpecIndexKey(no, row)) ?? [],
-    }))
-    const links = byRow.flatMap((it) => it.links)
-    return [...new Set([...links, ...(index?.backlinks.get(no) ?? [])])].map(
-      (link) => ({
-        link,
-        rows: byRow
-          .filter((it) => it.links.includes(link))
-          .map(({ row }) => row),
-      }),
-    )
-  }, [board, index, no])
-
-  /** 點一個字 → 展開它，再點一次收起 */
-  const handleToggle = useMemoizedFn((id: string) =>
-    setOpenId((prev) => (prev === id ? undefined : id)),
-  )
-
-  /** 圖上的字用的：每一格、題目、展開哪一個 */
-  const context = useMemo(
-    () => ({
-      lines: board?.lines ?? new Map(),
-      asks,
-      openId,
-      detailsId,
-      onToggle: handleToggle,
-    }),
-    [asks, board, detailsId, handleToggle, openId],
-  )
 
   if (!board) return null
 
@@ -149,7 +105,7 @@ const Board = ({ no }: BoardProps) => {
             className="board-more"
             aria-expanded={openId === PORTAL_BOARD_ALL_WORDS}
             aria-controls={detailsId}
-            onClick={() => handleToggle(PORTAL_BOARD_ALL_WORDS)}
+            onClick={() => onToggle(PORTAL_BOARD_ALL_WORDS)}
           >
             一次看 {words.length} 個字的譯文
             <i className="board-moreArrow" />

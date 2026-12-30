@@ -656,7 +656,7 @@ export const formatSpecText = (
       "",
       `# ${section.no} ${section.title}${section.tone === "ask" ? "〔整章待產品確認〕" : ""}`,
       ...(section.copyNote ? [`〔${section.copyNote}〕`] : []),
-      section.summary,
+      ...(section.summary ? [section.summary] : []),
       ...section.items.flatMap((item) => {
         const marks = getSpecMarks(item, index)
 

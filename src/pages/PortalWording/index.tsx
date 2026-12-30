@@ -1,4 +1,6 @@
+import { PORTAL_BOARDS } from "./board"
 import Board from "./components/Board"
+import CardBoard from "./components/CardBoard"
 import Overview from "./components/Overview"
 import Screen from "./components/Screen"
 import {
@@ -19,8 +21,10 @@ const PortalWording = () => {
     return state && <Screen state={state} />
   })
 
-  /** 畫出某一節的大圖 */
-  const renderBoard = useMemoizedFn((no: string) => <Board no={no} />)
+  /** 畫出某一節的大圖，照後台畫的用字卡版 */
+  const renderBoard = useMemoizedFn((no: string) =>
+    PORTAL_BOARDS[no]?.isCard ? <CardBoard no={no} /> : <Board no={no} />,
+  )
 
   return (
     <SpecBook

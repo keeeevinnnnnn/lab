@@ -8,13 +8,17 @@ export type PortalPair = {
   fileNo?: string
 }
 
+/** 第幾個字的其中一種情況，now 是那種情況現在顯示的字 */
+export type PortalCaseCell = { of: number; now: string }
+
 /**
  * 圖上的一格字：
  * 數字 → 這一塊要改的第幾個字，從 1 起算，跟規格表的列同一個順序
+ * 一種情況 → 那個字的格子裡會出現的字，點了開那個字的字卡
  * 一對字 → 別的小節在改的字
  * 字串 → 這次不改的字
  */
-export type PortalCell = number | string | PortalPair
+export type PortalCell = number | string | PortalPair | PortalCaseCell
 
 /** 表格的一欄 */
 export type PortalColumn = {
@@ -30,6 +34,41 @@ export type PortalStrip = { place: string; cells: PortalCell[] }
 
 /** 電腦版的一張表 */
 export type PortalPageShot = { kind: "page"; columns: PortalColumn[] }
+
+/** 篩選列的一格 */
+export type PortalScreenFilter = {
+  icon: PortalIconName
+  name: string
+  hint: PortalCell
+  /** 下拉選單 */
+  isSelect?: boolean
+}
+
+/**
+ * 格子裡的一行字，look 是它的樣子：
+ * link → 藍色連結
+ * green、red、gray → 狀態的色塊
+ */
+export type PortalScreenLine = {
+  text: PortalCell
+  look?: "link" | "green" | "red" | "gray"
+}
+
+/** 照後台畫的一欄 */
+export type PortalScreenColumn = {
+  name: PortalCell
+  /** 一筆示意資料一格，一格好幾行寫成陣列 */
+  values: (PortalScreenLine | PortalScreenLine[] | string)[]
+}
+
+/** 照後台真的畫面畫的一頁：麵包屑 → 返回鈕 → 篩選列 → 表格 */
+export type PortalScreenShot = {
+  kind: "screen"
+  /** 從別頁點進來的，有一顆返回鈕 */
+  hasBack?: boolean
+  filters?: PortalScreenFilter[]
+  columns: PortalScreenColumn[]
+}
 
 /**
  * 彈窗裡的一列：
@@ -102,6 +141,7 @@ export type PortalRowsShot = { kind: "rows"; cells: number[] }
 /** 一張示意圖，現在與改版後畫在同一張 */
 export type PortalShot = (
   | PortalPageShot
+  | PortalScreenShot
   | PortalDialogShot
   | PortalFormShot
   | PortalLoginShot

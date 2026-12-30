@@ -8,7 +8,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
     change: "R1、R2",
     group: "語言切換",
     summary:
-      "介面語言從英文、中文兩種，改成英文、Filipino、Cebuano、Taglish 四種。切換的地方搬到 Account 選單，國旗全部拿掉。\n運營寫代理後台的電腦版與手機版、管理後台（BO）都要改。這份只對照過代理後台的程式，管理後台怎麼排還沒定[[18.2#15|第 15 題]]。",
+      "介面語言從英文、中文兩種，改成英文、Filipino、Cebuano、Taglish 四種。切換的地方搬到 Account 選單，國旗全部拿掉。\n運營寫代理後台的電腦版與手機版、管理後台（BO）都要改。這份只對照過代理後台的程式，管理後台怎麼排還沒定[[18.2#16|第 16 題]]。",
     scene: "lang.where",
     isSceneLocal: true,
     items: [
@@ -54,7 +54,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             rows: [
               { cells: ["1　搬位置","**登入後切換語言的地方，從側邊欄最後一項搬到 Account 選單，選項叫 Language Preference。側邊欄那一項拿掉。**\nAccount 選單是點頭像出來的那一個：電腦版在側邊欄上方，手機版在頂欄右上角。現在有三項：Personal Center、Change password、Log Out。新的這一項排在 Change password 下面。"] },
               { cells: ["2　換清單","**點開從 English、简体中文兩種，換成 English、Filipino、Cebuano、Taglish 四種。**"] },
-              { cells: ["3　拿掉國旗","**登入後的語言清單、登入頁右上角的下拉，都不再有國旗。**\n用到國旗的只有這兩個地方，拿掉之後整個後台就沒有國旗了。手機版登入頁那顆鈕裡只有一面國旗，拿掉後顯示什麼還沒定[[18.2#14|第 14 題]]。"] },
+              { cells: ["3　拿掉國旗","**登入後的語言清單、登入頁右上角的下拉，都不再有國旗。**\n用到國旗的只有這兩個地方，拿掉之後整個後台就沒有國旗了。手機版登入頁那顆鈕裡只有一面國旗，拿掉後顯示什麼還沒定[[18.2#15|第 15 題]]。"] },
             ],
           },
           {

@@ -1,7 +1,19 @@
-import type { PortalShotPlan } from "./shotTypes"
+import type { PortalScreenLine, PortalShotPlan } from "./shotTypes"
 
 /** 表格最後一欄的欄名，每一頁共用同一個字 */
 const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
+
+/** 代理列表的操作欄 */
+const AGENT_ACTIONS: PortalScreenLine[] = [
+  { text: "Deposit", look: "link" },
+  { text: 11, look: "link" },
+  { text: "Commission setting", look: "link" },
+  { text: "Status", look: "link" },
+]
+/** 人數是 0，一樣點得開 */
+const ZERO: PortalScreenLine = { text: "0", look: "link" }
+/** 跟上面幾列一樣，不重複畫 */
+const SAME = "⋯"
 
 /** 每一節怎麼畫：選單與麵包屑、登入頁、直屬代理管理、直屬會員管理、邀請碼管理、子帳號管理 */
 // prettier-ignore
@@ -33,24 +45,26 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "2.3": { shots: [{ kind: "rows", cells: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] }] },
   "3.1": { shots: [{ kind: "login", label: 1, hint: 2 }] },
   "4.1": {
-    strips: [
-      { place: "搜尋欄的提示文字", cells: [1] },
-      { place: "手機版明細的按鈕", cells: [10] },
-    ],
+    strips: [{ place: "手機版明細的按鈕", cells: [10] }],
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [
+          { icon: "info", name: "Status", hint: "All Status", isSelect: true },
+          { icon: "user", name: "Username", hint: "Select Account", isSelect: true },
+          { icon: "pen", name: "Manual Input", hint: 1 },
+        ],
         columns: [
-          { name: "Agent", value: "agent001" },
-          { name: 2, value: "128" },
-          { name: 3, value: "12" },
-          { name: "Status", value: "Normal" },
-          { name: 4, value: "PH" },
-          { name: "Currency", value: "PHP" },
-          { name: 5, value: ["2026-10-02", "14:20"] },
-          { name: 6, value: ["393 days ago", 7] },
-          { name: 8, value: "-" },
-          { name: 9, value: ["Deposit", "Change password", "Commission setting", "Status"] },
+          { name: "Agent", values: ["agent001", "agent002", "agent003", "agent004"] },
+          { name: 2, values: [{ text: "128", look: "link" }, ZERO, ZERO, ZERO] },
+          { name: 3, values: [{ text: "12", look: "link" }, ZERO, ZERO, ZERO] },
+          { name: 4, values: [{ text: "Normal", look: "green" }, { text: { of: 4, now: "Frozen" }, look: "red" }, { text: { of: 4, now: "Disabled" }, look: "gray" }, { text: { of: 4, now: "DisabledAll" }, look: "gray" }] },
+          { name: 5, values: ["Philippines", "Philippines", "Philippines", "Philippines"] },
+          { name: "Currency", values: ["PHP", "PHP", "PHP", "PHP"] },
+          { name: 6, values: ["2025-10-02 14:20", "2026-12-01 10:05", "2026-11-18 09:30", "2026-11-02 16:45"] },
+          { name: 7, values: ["393 days ago", { text: { of: 7, now: "Not logged" } }, "Today", "1 day ago"] },
+          { name: 8, values: ["-", "-", "-", "-"] },
+          { name: 9, values: [AGENT_ACTIONS, SAME, SAME, SAME] },
         ],
       },
     ],
@@ -63,7 +77,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         title: 1,
         rows: [
           { type: "account", name: 2, value: "agent001" },
-          { type: "input", name: 3, hint: { now: "Please enter the deposit amount", after: "Enter amount" } },
+          { type: "input", name: 3, hint: 4 },
           { type: "sum", text: "Credit Balance: 1,200.50" },
         ],
       },
@@ -72,7 +86,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         name: "按下確定後的第二個彈窗",
         rows: [
           { type: "amount", name: 3, value: "1,000.00" },
-          { type: "text", text: 4 },
+          { type: "text", text: 5 },
         ],
       },
     ],
@@ -80,14 +94,15 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "4.3": {
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        hasBack: true,
         columns: [
-          { name: 1, value: [2, 3] },
-          { name: "Username", value: "player001" },
-          { name: { now: "Current Balance", after: "Balance" }, value: "2,450.00" },
-          { name: "Status", value: "Normal" },
-          { name: 4, value: "2026-10-02 14:20" },
-          { name: 5, value: "2 days ago" },
+          { name: 1, values: [{ text: { of: 1, now: "Online" } }, { text: { of: 1, now: "Offline" } }, SAME, SAME] },
+          { name: "Username", values: ["player001", "player002 (Ana R.)", "player003", "player004"] },
+          { name: 2, values: ["2,450.00", "0.00", "120.00", "0.00"] },
+          { name: 3, values: [{ text: "Normal", look: "green" }, { text: { of: 3, now: "Frozen" }, look: "red" }, { text: { of: 3, now: "Disabled" }, look: "gray" }, { text: { of: 3, now: "DisabledAll" }, look: "gray" }] },
+          { name: 4, values: ["2026-10-02 14:20", "2026-12-01 10:05", "2026-11-18 09:30", "2026-11-02 16:45"] },
+          { name: 5, values: ["Today", { text: { of: 5, now: "Not logged" } }, "1 day ago", "20 days ago"] },
         ],
       },
     ],

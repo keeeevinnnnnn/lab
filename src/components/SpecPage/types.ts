@@ -276,6 +276,7 @@ export type SpecSection<Scene extends string = string> = {
   title: string
   /** 章節名稱下的小字 */
   change: string
+  /** 章節摘要，空字串就不顯示 */
   summary: string
   /** 卡頭最右邊的操作提示，只在畫面上看得到，不進複製全文 */
   hint?: string

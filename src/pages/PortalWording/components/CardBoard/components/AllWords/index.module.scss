@@ -1,0 +1,82 @@
+// 全部列出來
+.allWords {
+  padding-top: 10px;
+
+  :global {
+    table {
+      width: 100%;
+      font-size: var(--ui-label-size);
+      line-height: 20px;
+      color: var(--ui-text);
+      text-align: left;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--ui-line);
+    }
+
+    thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ui-text-2);
+      white-space: nowrap;
+    }
+
+    small {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 18px;
+      color: var(--ui-text-2);
+      white-space: pre-line;
+    }
+
+    // 改哪裡
+    .allWords-group th {
+      font-weight: 700;
+      background: var(--ui-well);
+
+      > span {
+        margin-left: 10px;
+        font-weight: 500;
+        color: var(--ui-text-2);
+      }
+
+      > button {
+        padding: 0;
+        margin-left: 10px;
+        font: inherit;
+        font-weight: 600;
+        color: var(--ui-link);
+        cursor: pointer;
+        outline: none;
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--ui-spot-edge);
+        }
+      }
+    }
+
+    .allWords-after {
+      font-weight: 700;
+      color: var(--ui-diff-ink);
+    }
+
+    .allWords-also {
+      width: 26%;
+      vertical-align: top;
+      color: var(--ui-text-2);
+    }
+  }
+}

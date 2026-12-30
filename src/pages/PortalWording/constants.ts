@@ -8,8 +8,10 @@ import { PORTAL_SHOTS_ACCOUNT } from "./shotsAccount"
 import { PORTAL_SHOTS_RECORD } from "./shotsRecord"
 import { PORTAL_SHOTS_REPORT } from "./shotsReport"
 import type {
+  PortalPending,
   PortalWord,
   PortalWordBlock,
+  PortalWordCase,
   PortalWordingState,
   PortalWordLook,
   PortalWordPage,
@@ -21,6 +23,7 @@ import {
   PORTAL_WORDS_PLAYER,
   PORTAL_WORDS_SUB,
 } from "./wordsAccount"
+import { PORTAL_LOCAL_WORDS } from "./wordsLocal"
 import { PORTAL_WORDS_CASHIER, PORTAL_WORDS_RECORD } from "./wordsRecord"
 import {
   PORTAL_WORDS_AGENT_REPORT,
@@ -30,7 +33,11 @@ import {
   PORTAL_WORDS_STATION,
 } from "./wordsReport"
 import type { SpecBookGroup } from "@/components/SpecBook/types"
-import type { SpecItem, SpecSection } from "@/components/SpecPage/types"
+import type {
+  SpecBlock,
+  SpecItem,
+  SpecSection,
+} from "@/components/SpecPage/types"
 
 /** 每一頁要改的字，照章號排 */
 export const PORTAL_WORD_PAGES: PortalWordPage[] = [
@@ -117,6 +124,20 @@ export const PORTAL_WORDING_SCENES = Object.entries(STATES).map(
 export const isPortalHold = ({ note }: PortalWord) =>
   !!note?.includes("**這次不做**")
 
+/** 第幾個小節最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
+export const getPortalCrumb = (
+  { crumbNow, crumb, blocks }: PortalWordPage,
+  at: number,
+): PortalPair | undefined => {
+  const block = blocks[at]
+  const after = block?.crumb ?? crumb
+  if (!after) return undefined
+  if (blocks.slice(0, at).some((prev) => (prev.crumb ?? crumb) === after))
+    return undefined
+
+  return { now: `Location > ${block?.crumbNow ?? crumbNow}`, after }
+}
+
 /** 小節名稱旁的小籤：有表格的寫改了幾欄，不在欄名上的字另外算；沒有表格的寫改了幾個字 */
 const getPortalBadge = ({ no, words }: PortalWordBlock) => {
   const shot = PORTAL_SHOTS[no]?.shots[0]
@@ -135,14 +156,143 @@ const getPortalBadge = ({ no, words }: PortalWordBlock) => {
   return `改 ${names.length} 欄，共 ${shot.columns.length} 欄${rest ? `，另改 ${rest} 個字` : ""}`
 }
 
+/** 改版後清單的四種語言，照這個順序 */
+export const PORTAL_LANGS_AFTER = ["English", "Filipino", "Cebuano", "Taglish"]
+
+/** 要翻的三種新語言，跟譯文同一個順序 */
+export const PORTAL_LOCAL_LANGS = PORTAL_LANGS_AFTER.slice(1)
+
+/** 新英文 → 三種譯文 */
+const LOCALS = new Map<string, string[]>(Object.entries(PORTAL_LOCAL_WORDS))
+
+/** 一個新字的三種譯文，沒有譯文的三格都寫同一句 */
+const getPortalLocals = (after: string, rest: string) =>
+  LOCALS.get(after) ?? PORTAL_LOCAL_LANGS.map(() => rest)
+
+/** 一處會出現的每一種情況 → 一張表，名稱寫這是哪一處；格子裡的字才接著列譯文 */
+const toPortalCaseBlocks = (
+  name: string,
+  cases: PortalWordCase[] = [],
+  hasLocals = false,
+): SpecBlock[] =>
+  cases.length
+    ? [
+        { type: "text", text: `「${name}」有 ${cases.length} 種情況：` },
+        {
+          type: "table",
+          head: [
+            "什麼情況",
+            "現在",
+            "改版後",
+            ...(hasLocals ? PORTAL_LOCAL_LANGS : []),
+          ],
+          rows: cases.map(({ when, now, after = "還沒決定", note }) => ({
+            cells: [
+              when,
+              now,
+              [after, note].filter(Boolean).join("。"),
+              ...(hasLocals
+                ? getPortalLocals(after, now === after ? "英文不變" : after)
+                : []),
+            ],
+          })),
+        },
+      ]
+    : []
+
+/** 一個字 → 連譯文的一列；底下多一行的，那一行自己一列 */
+const toPortalCardRows = (word: PortalWord) => {
+  const { now, after, look = "field", note, also, cases } = word
+  const [first = "", ...lines] = after.split("\n")
+  const isSame = now === first
+
+  return [
+    {
+      cells: [
+        now || PORTAL_NONE,
+        first,
+        ...getPortalLocals(first, isSame ? "英文不變" : ""),
+        [
+          PORTAL_LOOK_LABELS[look],
+          isSame && cases && "名稱不變，格子裡的字會變",
+          note,
+          also && `一起變的：${also}`,
+        ]
+          .filter(Boolean)
+          .join("。"),
+      ],
+    },
+    ...lines.map((line) => ({
+      cells: [
+        PORTAL_NONE,
+        line,
+        ...getPortalLocals(line, ""),
+        `${first} 底下多的一行`,
+      ],
+    })),
+  ]
+}
+
+/** 字卡版一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 我們先定的 */
+const toPortalCardBlocks = ({
+  lead,
+  words,
+  crumbCases,
+  decided = [],
+}: PortalWordBlock): SpecBlock[] => {
+  /** 要等別的功能的字 */
+  const waits = words.filter(({ wait }) => wait)
+
+  return [
+    ...(lead ? [{ type: "text" as const, text: lead }] : []),
+    ...toPortalCaseBlocks("麵包屑", crumbCases),
+    {
+      type: "table",
+      head: ["現在", "改版後", ...PORTAL_LOCAL_LANGS, "說明"],
+      rows: words.filter(({ wait }) => !wait).flatMap(toPortalCardRows),
+    },
+    ...words.flatMap(({ after, cases }) =>
+      toPortalCaseBlocks(after, cases, true),
+    ),
+    ...(waits.length
+      ? [
+          { type: "text" as const, text: "這次先不要改的：" },
+          {
+            type: "table" as const,
+            head: ["現在", "之後改成", ...PORTAL_LOCAL_LANGS, "要等什麼"],
+            rows: waits.map(({ now, after, wait, note }) => ({
+              cells: [
+                now,
+                after || "（拿掉）",
+                ...getPortalLocals(after, "（拿掉）"),
+                [wait, note].filter(Boolean).join("。"),
+              ],
+            })),
+          },
+        ]
+      : []),
+    ...(decided.length
+      ? [
+          { type: "text" as const, text: "運營沒寫，沒有意見就照做的：" },
+          { type: "notes" as const, items: decided },
+        ]
+      : []),
+  ]
+}
+
 /** 一塊要改的字 → 規格的一個小節：畫面上是大圖，表格給複製全文、參照與指回來的句子用 */
-const toPortalItem = (block: PortalWordBlock): SpecItem => {
+const toPortalItem = (block: PortalWordBlock, isCard = false): SpecItem => {
   const { no, title, lead, words, phoneWords = [] } = block
+  if (isCard)
+    return { no, title, isBoard: true, blocks: toPortalCardBlocks(block) }
+
   /** 這一塊混著好幾種東西，要在說明開頭標出是什麼 */
   const isMixed = new Set(words.map(({ look }) => look)).size > 1
   /** 每個字的說明 */
-  const notes = words.map(({ look = "field", note }) =>
-    [isMixed && PORTAL_LOOK_LABELS[look], note].filter(Boolean).join("。"),
+  const notes = words.map(({ now, after, note, look = "field" }) =>
+    [isMixed && now !== after && PORTAL_LOOK_LABELS[look], note]
+      .filter(Boolean)
+      .join("。"),
   )
   /** 這一塊有沒有說明 */
   const hasNote = notes.some(Boolean)
@@ -188,8 +338,10 @@ export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   change: page.change,
   group: "英文用字",
   summary: page.summary,
-  hint: "點粉紫色的字，看三種譯文與改哪個檔",
-  items: page.blocks.map(toPortalItem),
+  hint: page.isCard
+    ? "紫色是這次要改的字，橘色是還不能改的，點了看說明"
+    : "點粉紫色的字，看三種譯文與改哪個檔",
+  items: page.blocks.map((block) => toPortalItem(block, page.isCard)),
 })
 
 /** 每一頁的字，一頁一章 */
@@ -197,20 +349,23 @@ export const PORTAL_WORDING_PAGE_SECTIONS =
   PORTAL_WORD_PAGES.map(toPortalSection)
 
 /** 圖上一格要改的字的代號 */
-export const getPortalCellKey = (cell: Exclude<PortalCell, string>) =>
-  typeof cell === "number" ? `${cell}` : `${cell.now} → ${cell.after}`
+export const getPortalCellKey = (cell: Exclude<PortalCell, string>) => {
+  if (typeof cell === "number") return `${cell}`
+  if ("of" in cell) return `${cell.of} ${cell.now}`
+  return `${cell.now} → ${cell.after}`
+}
+
+/** 圖上還不能動的字，旁邊標的字 */
+export const PORTAL_PENDING_LABELS: Record<PortalPending, string> = {
+  wait: "先不要改",
+  ask: "還沒決定",
+}
 
 /** 整句的新字，跟舊字上下排才放得下 */
 export const isPortalLongWord = (after: string) => after.length > 60
 
 /** 大圖一次展開全部的字時的代號 */
 export const PORTAL_BOARD_ALL_WORDS = "all"
-
-/** 改版後清單的四種語言，照這個順序 */
-export const PORTAL_LANGS_AFTER = ["English", "Filipino", "Cebuano", "Taglish"]
-
-/** 要翻的三種新語言，跟譯文同一個順序 */
-export const PORTAL_LOCAL_LANGS = PORTAL_LANGS_AFTER.slice(1)
 
 /** 現在清單的兩種語言，照線上的順序 */
 export const PORTAL_LANGS_NOW = ["简体中文", "English"]

@@ -21,7 +21,7 @@ export const isResultCalm = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** 讓一樣東西照時間表動，有寫到的才建立；unit 是設計稿 1px 在畫面上是幾 px */
-const playMotion = (
+export const playMotion = (
   play: TrackPlayer,
   selector: string,
   { opacity, ...motion }: ResultMotion,

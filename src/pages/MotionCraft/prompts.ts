@@ -3,6 +3,7 @@ import {
   CLAIM_BANK_DEV_NOTE,
   CLAIM_BANK_PROMPT,
 } from "./components/ClaimBankDemo/prompts"
+import { CLAIM_FEATURED_PROMPTS } from "./components/ClaimFeaturedDemo/prompts"
 import { CLAIM_RESULT_PROMPTS } from "./components/ClaimResultDemo/prompts"
 import { COIN_FLIGHT_PROMPTS } from "./components/CoinFlightDemo/prompts"
 import {
@@ -363,6 +364,7 @@ export const MOTION_CRAFT_PROMPT_BODIES: Record<
   yesterdayBank: { default: BANK_PROMPT },
   eventEntry: { default: EVENT_ENTRY_PROMPT },
   claimResult: CLAIM_RESULT_PROMPTS,
+  claimFeatured: CLAIM_FEATURED_PROMPTS,
 }
 
 /**

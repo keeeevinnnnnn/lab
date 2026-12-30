@@ -1,0 +1,395 @@
+// 照手機寬 390 畫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+// 領取鈕的光暈
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(featuredPage-glow) {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.featuredPage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: "Inter Window", "Inter Variable", sans-serif;
+  background: linear-gradient(180deg, #dbe7ff 0%, #f3f6fd 60%);
+
+  :global {
+    // 頂列
+    .featuredPage-header {
+      display: flex;
+      gap: u(8);
+      align-items: center;
+      height: u(44);
+      padding-inline: u(14);
+      font-family: "Inter Variable", sans-serif;
+      font-weight: 600;
+    }
+
+    // 頭像
+    .featuredPage-avatar {
+      width: u(26);
+      height: u(26);
+      background: linear-gradient(135deg, #7fb2ff, #3f6fe0);
+      border-radius: 50%;
+    }
+
+    // 餘額
+    .featuredPage-balance {
+      flex: 1;
+      font-size: u(14);
+      font-variant-numeric: tabular-nums;
+      color: #1c2b4a;
+    }
+
+    // 充值
+    .featuredPage-deposit {
+      height: u(26);
+      padding-inline: u(12);
+      font-size: u(12);
+      line-height: u(26);
+      color: #fff;
+      background: #2f6bff;
+      border-radius: u(8);
+    }
+
+    // 大精選
+    .featuredPage-main {
+      position: relative;
+      width: u(370);
+      height: u(322);
+      margin-inline: u(10);
+      overflow: hidden;
+      background: url("../../../ClaimResultDemo/images/main.webp") center / 100%
+        100% no-repeat;
+      border-radius: u(16);
+    }
+
+    // 卡片列
+    .featuredPage-row {
+      position: absolute;
+      top: u(192);
+      left: u(10);
+      display: flex;
+      gap: u(10);
+
+      &--after {
+        pointer-events: none;
+        opacity: 0;
+      }
+    }
+
+    // 卡片
+    .featuredPage-card {
+      position: relative;
+      display: flex;
+      flex-shrink: 0;
+      flex-direction: column;
+      width: u(248);
+      height: u(120);
+      font-style: italic;
+
+      // 一鍵領取卡
+      &--all {
+        align-items: center;
+        padding: u(33) u(15) 0 u(83);
+        background: url("../../images/claim-all.webp") center / 100% 100%
+          no-repeat;
+      }
+
+      // 任務卡
+      &--mission {
+        padding: u(9) u(7) 0;
+        background: url("../../../ClaimResultDemo/images/mission-card.webp")
+          center / 100% 100% no-repeat;
+      }
+    }
+
+    // 可以領的總額
+    .featuredPage-total {
+      display: flex;
+      flex-shrink: 0;
+      gap: u(4);
+      align-items: center;
+      justify-content: center;
+      width: u(150);
+      height: u(23);
+      background: #110c43;
+      border: 1px solid #cb4ccd;
+      border-radius: u(92);
+    }
+
+    .featuredPage-totalCoin {
+      flex-shrink: 0;
+      width: u(23);
+      height: u(17);
+      background: url("../../images/claim-all-coin.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    .featuredPage-totalText {
+      font-size: u(14);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #fde91c;
+      white-space: nowrap;
+    }
+
+    // 領取鈕的位置
+    .featuredPage-btnWrap {
+      flex-shrink: 0;
+      margin-top: u(8);
+    }
+
+    // 按鈕
+    .featuredPage-btn {
+      position: relative;
+      display: block;
+      width: u(106);
+      height: u(30);
+      padding: 0 u(2) u(7) 0;
+      font-family: inherit;
+      font-size: u(16);
+      font-style: italic;
+      font-weight: 800;
+      line-height: u(23);
+      color: #232425;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: u(0.3) u(0.3) 0 rgb(255 255 255 / 50%);
+      outline: none;
+      background: url("../../../ClaimResultDemo/images/btn-claim.webp") center /
+        100% 100% no-repeat;
+      border: none;
+
+      &--gray {
+        background-image: url("../../../ClaimResultDemo/images/btn-gray.webp");
+      }
+
+      &--glow {
+        isolation: isolate;
+
+        &::before {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          content: "";
+          background: url("../../../ClaimResultDemo/images/btn-claim.webp")
+            center / 100% 100% no-repeat;
+          opacity: 0;
+          filter: drop-shadow(0 0 u(4) rgb(255 200 90 / 90%))
+            drop-shadow(0 0 u(10) rgb(255 120 40 / 50%));
+          animation: featuredPage-glow 1.6s ease-in-out infinite;
+        }
+      }
+    }
+
+    button.featuredPage-btn {
+      cursor: pointer;
+    }
+
+    // 重置倒數
+    .featuredPage-countdown {
+      position: absolute;
+      top: u(99);
+      left: u(66);
+      display: flex;
+      align-items: center;
+      width: u(181);
+      height: u(12);
+      font-size: u(10);
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      background: linear-gradient(
+        90deg,
+        rgb(70 7 12 / 0%),
+        rgb(70 7 12 / 50%) 20%,
+        rgb(70 7 12 / 67%) 36%,
+        rgb(70 7 12 / 67%) 64%,
+        rgb(70 7 12 / 50%) 80%,
+        rgb(70 7 12 / 0%)
+      );
+    }
+
+    // 鬧鐘
+    .featuredPage-clock {
+      flex-shrink: 0;
+      width: u(16);
+      height: u(16);
+      margin-left: u(-1);
+      background: url("../../images/claim-all-clock.webp") center / 100% 100%
+        no-repeat;
+    }
+
+    // 倒數時間
+    .featuredPage-time {
+      margin-left: u(2);
+      font-variant-numeric: tabular-nums;
+      color: #feec7d;
+    }
+
+    // 等級牌
+    .featuredPage-level {
+      flex-shrink: 0;
+      width: u(50);
+      height: u(16);
+      padding-left: u(11);
+      font-size: u(12);
+      font-weight: 800;
+      line-height: u(15);
+      color: #fff;
+      white-space: nowrap;
+      background: url("../../../ClaimResultDemo/images/mission-level.webp")
+        center / 100% 100% no-repeat;
+    }
+
+    // 進度條
+    .featuredPage-bar {
+      position: relative;
+      flex-shrink: 0;
+      height: u(8);
+      margin-top: u(24);
+      overflow: hidden;
+      background: #110c43;
+      border-radius: u(12);
+      box-shadow: 0 0 0 u(0.5) #cb4ccd;
+
+      &::before {
+        position: absolute;
+        inset: 0;
+        width: calc(var(--done) * 100%);
+        content: "";
+        background: linear-gradient(90deg, #fcf11d 0%, #f0b 100%);
+        border-radius: inherit;
+        box-shadow: inset 0 u(1) u(1) rgb(255 255 255 / 70%);
+      }
+    }
+
+    // 投注進度
+    .featuredPage-progress {
+      flex-shrink: 0;
+      height: u(15);
+      margin-top: u(4);
+      font-size: u(12);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      line-height: u(15);
+      color: #fff19b;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    // 底列
+    .featuredPage-footer {
+      display: flex;
+      flex-shrink: 0;
+      gap: u(2);
+      align-items: center;
+      margin-inline: u(-4);
+      margin-top: u(14);
+    }
+
+    // 金幣堆
+    .featuredPage-coin {
+      flex-shrink: 0;
+      width: u(29);
+      height: u(22);
+      margin: 0 u(-2) u(-3);
+      background: url("../../../ClaimResultDemo/images/mission-coin.webp")
+        center / 100% 100% no-repeat;
+    }
+
+    // 獎金的字
+    .featuredPage-reward {
+      flex: 1;
+      font-size: u(12);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: u(15);
+      color: #fde91c;
+      white-space: nowrap;
+    }
+
+    // 已經領走的任務卡
+    .featuredPage-card--done {
+      opacity: 0.5;
+    }
+
+    // 小精選
+    .featuredPage-tiles {
+      display: flex;
+      gap: u(10);
+      padding: u(14) u(12) 0;
+    }
+
+    // 小精選的一格
+    .featuredPage-tile {
+      flex: 1;
+      height: u(70);
+      background: linear-gradient(160deg, #c3d3f7, #a8bdf0);
+      border-radius: u(14);
+
+      &:nth-child(2) {
+        background: linear-gradient(160deg, #d6cbf6, #bba9ee);
+      }
+
+      &:nth-child(3) {
+        background: linear-gradient(160deg, #f7d3d8, #efb1bd);
+      }
+
+      &:nth-child(4) {
+        background: linear-gradient(160deg, #fbe3bf, #f3c98a);
+      }
+    }
+
+    // 分類
+    .featuredPage-tabs {
+      display: flex;
+      gap: u(8);
+      padding: u(14) u(12) 0;
+    }
+
+    .featuredPage-tab {
+      height: u(30);
+      padding-inline: u(16);
+      font-family: "Inter Variable", sans-serif;
+      font-size: u(13);
+      font-weight: 600;
+      line-height: u(30);
+      color: #5b6b8c;
+      background: #fff;
+      border-radius: u(15);
+
+      &--active {
+        color: #fff;
+        background: #2f6bff;
+      }
+    }
+
+    // 活動
+    .featuredPage-event {
+      display: block;
+      height: u(180);
+      margin: u(14) u(10) 0;
+      background: linear-gradient(120deg, #4a2560, #2a1a4d 60%, #1c1238);
+      border-radius: u(16);
+    }
+
+    // 減少動態：光暈停下來
+    @media (prefers-reduced-motion: reduce) {
+      .featuredPage-btn--glow::before {
+        animation: none;
+      }
+    }
+  }
+}

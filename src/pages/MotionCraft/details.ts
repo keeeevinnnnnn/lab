@@ -1,5 +1,6 @@
 import { CLAIM_ALL_WAY_OPTIONS } from "./components/ClaimAllDemo/detail/constants"
 import { CLAIM_WAY_OPTIONS } from "./components/ClaimCoinDemo/detail/constants"
+import { FEATURED_WAY_OPTIONS } from "./components/ClaimFeaturedDemo/detail/constants"
 import { RESULT_WAY_OPTIONS } from "./components/ClaimResultDemo/detail/constants"
 import { FLIGHT_WAY_OPTIONS } from "./components/CoinFlightDemo/detail/constants"
 import { GAME_WAY_OPTIONS } from "./components/GameListDemo/detail/constants"
@@ -48,5 +49,9 @@ export const MOTION_CRAFT_DETAILS: Record<string, MotionCraftDetail> = {
   claimResult: {
     count: RESULT_WAY_OPTIONS.length,
     load: () => import("./components/ClaimResultDemo/detail"),
+  },
+  claimFeatured: {
+    count: FEATURED_WAY_OPTIONS.length,
+    load: () => import("./components/ClaimFeaturedDemo/detail"),
   },
 }

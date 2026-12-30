@@ -1,0 +1,129 @@
+// 照手機寬 390 畫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+.featuredPhone {
+  position: relative;
+  width: u(390);
+  height: u(600);
+  overflow: hidden;
+  user-select: none;
+  background: #dbe7ff;
+
+  :global {
+    // 整支手機
+    .featuredPhone-view {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: u(390);
+      height: u(600);
+    }
+
+    // 壓暗
+    .featuredPhone-mask {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: rgb(0 0 0 / 80%);
+      opacity: 0;
+    }
+
+    // 一鍵領取的窗，關著時點得到後面
+    .featuredPhone-dialog {
+      position: absolute;
+      top: u(50);
+      left: u(17);
+      pointer-events: none;
+    }
+
+    // 沒領到的提示
+    .featuredPhone-toast {
+      position: absolute;
+      top: u(484);
+      left: 50%;
+      padding-block: u(12);
+      padding-inline: u(20);
+      font-family: "Inter Variable", sans-serif;
+      font-size: u(14);
+      font-weight: 400;
+      line-height: 1.3;
+      color: #fff;
+      white-space: nowrap;
+      pointer-events: none;
+      background: #1c1c1e;
+      border-radius: u(8);
+      box-shadow:
+        0 u(3) u(10) rgb(0 0 0 / 10%),
+        0 u(3) u(3) rgb(0 0 0 / 5%);
+      opacity: 0;
+      translate: -50% 0;
+      transition: opacity 0.18s ease-out;
+    }
+  }
+
+  // 沒領到
+  &--failed {
+    :global(.featuredPhone-toast) {
+      opacity: 1;
+    }
+  }
+
+  // 減少動態：等結果、開著窗時按鈕變淡
+  &--busy {
+    @media (prefers-reduced-motion: reduce) {
+      :global(.featuredPage-btnWrap) {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  // 第一關那一枚由外面的金幣掉進去，窗自己的不畫
+  &--carried {
+    :global(.claimAllWindow-drop[data-drop="0"]) {
+      visibility: hidden;
+    }
+  }
+
+  // 收完了：領完的卡不在，後面的補上來
+  &--claimed {
+    :global(.featuredPage-row--before) {
+      visibility: hidden;
+    }
+
+    :global(.featuredPage-row--after) {
+      opacity: 1;
+    }
+  }
+
+  // 對照頁：畫面停在同一刻，一直在動的不要動
+  &--compare {
+    :global(.claimAllWindow-coinFloat) {
+      animation: none;
+    }
+  }
+
+  // 對照頁的小格
+  &--mini {
+    width: 200px;
+    height: 143.33px;
+
+    // 金幣最高點到小豬的腳都要露出來：手機高度 150 到 450
+    :global(.featuredPhone-view) {
+      --fit: min(0.5128, tan(atan2(var(--shot-view), 300px)));
+
+      transform: translate(
+          calc(100px - 195px * var(--fit)),
+          calc(71.67px - 300px * var(--fit))
+        )
+        scale(var(--fit));
+      transform-origin: 0 0;
+    }
+
+    // 手機兩側的空白一起壓暗
+    :global(.featuredPhone-mask) {
+      inset: 0 -200px;
+    }
+  }
+}

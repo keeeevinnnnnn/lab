@@ -1,0 +1,25 @@
+.claimFeaturedDemo {
+  --window-unit: 0.87rem;
+
+  // 矮視窗等比縮小
+  @media (min-width: $breakpoint-desktop) {
+    --window-unit: clamp(
+      0.6px,
+      calc((100vh - 249px) / 600 / var(--demo-zoom, 1)),
+      1px
+    );
+  }
+
+  :global {
+    .demoCard-colBody {
+      display: flex;
+      justify-content: center;
+    }
+
+    // 快捲到才載圖
+    [data-morph="card"] {
+      content-visibility: auto;
+      border-radius: 14px;
+    }
+  }
+}

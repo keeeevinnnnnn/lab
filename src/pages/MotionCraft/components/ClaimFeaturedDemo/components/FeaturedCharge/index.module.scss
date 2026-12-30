@@ -1,0 +1,173 @@
+// 照手機寬 390 畫，一格多大由外層的 --window-unit 決定，沒給就是 1px
+@function u($size) {
+  @return calc(var(--window-unit, 1px) * #{$size});
+}
+
+// 一塊離領取鈕左上角多遠、多大
+@mixin spot($left, $top, $width, $height) {
+  position: absolute;
+  top: u($top);
+  left: u($left);
+  width: u($width);
+  height: u($height);
+}
+
+// 剛好蓋在領取鈕上，裡面的位置都從領取鈕的左上角算
+.featuredCharge {
+  @include spot(125, 300, 106, 30);
+
+  pointer-events: none;
+
+  :global {
+    // 寶箱的金幣，從金幣堆的正中間出發
+    .featuredCharge-pop {
+      @include spot(-72, 12, 14, 13.3);
+
+      background: url("../../../ClaimResultDemo/images/coin.webp") center / 100%
+        100% no-repeat;
+      opacity: 0;
+    }
+
+    // 影子
+    .featuredCharge-shade {
+      @include spot(34, 20.6, 38, 7);
+
+      background: radial-gradient(
+        closest-side,
+        rgb(20 4 40 / 60%) 30%,
+        rgb(20 4 40 / 0%)
+      );
+      opacity: 0;
+    }
+
+    // 變形中的按鈕
+    .featuredCharge-chip {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform-origin: 50% 48%;
+    }
+
+    // 半顆按鈕
+    .featuredCharge-half {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      overflow: hidden;
+
+      i {
+        position: absolute;
+        top: 0;
+        width: u(106);
+        height: u(30);
+        background: url("../../../ClaimResultDemo/images/btn-claim.webp")
+          center / 100% 100% no-repeat;
+      }
+
+      // 多蓋過中線一點，中間才不會露縫
+      &--left {
+        right: calc(50% - 0.6px);
+        left: 0;
+
+        i {
+          left: 0;
+        }
+      }
+
+      &--right {
+        right: 0;
+        left: 50%;
+
+        i {
+          right: 0;
+        }
+      }
+    }
+
+    // 按鈕的字
+    .featuredCharge-text {
+      position: absolute;
+      inset: 0;
+      padding-right: u(2);
+      padding-bottom: u(7);
+      font-family: "Inter Window", "Inter Variable", sans-serif;
+      font-size: u(16);
+      font-style: italic;
+      font-weight: 800;
+      line-height: u(23);
+      color: #232425;
+      text-align: center;
+      white-space: nowrap;
+      text-shadow: u(0.3) u(0.3) 0 rgb(255 255 255 / 50%);
+    }
+
+    // 小鈕裡的三個點
+    .featuredCharge-dots {
+      @include spot(33, 0.5, 40, 22);
+
+      display: flex;
+      gap: u(6);
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+
+      i {
+        width: u(5);
+        height: u(5);
+        background: #232425;
+        border-radius: 50%;
+      }
+    }
+
+    // 小鈕翻成的等級牌，跟窗裡的那一塊完全重疊
+    .featuredCharge-level {
+      @include spot(9, -101, 112, 32);
+
+      padding-right: u(5);
+      font-family: "Inter Window", "Inter Variable", sans-serif;
+      font-size: u(24);
+      font-style: italic;
+      font-weight: 800;
+      line-height: u(31);
+      color: #fff;
+      text-align: center;
+      text-shadow: u(1) u(1) 0 #6a0a37;
+      background: url("../../../ClaimBankDemo/images/tag-level.webp") center /
+        100% 100% no-repeat;
+      opacity: 0;
+    }
+
+    // 收成的圓，跟按鈕同色
+    .featuredCharge-ball {
+      @include spot(38, -0.5, 30, 30);
+
+      background: linear-gradient(
+        180deg,
+        #febe3d 4%,
+        #fea327 34%,
+        #fb8e1f 56%,
+        #ff610e 94%
+      );
+      border-radius: 50%;
+      box-shadow:
+        inset 0 u(1) u(0.5) #ffffd1,
+        inset 0 u(-2) 0 #f0353f,
+        inset 0 u(-3) u(0.5) #ffcb65;
+      opacity: 0;
+    }
+
+    // 掉進小豬的金幣，跟窗裡的是同一張圖
+    .featuredCharge-coin {
+      @include spot(1.67, -28.07, 55.33, 55.33);
+
+      background: url("../../../ClaimBankDemo/images/peso.webp") center / 100%
+        100% no-repeat;
+      opacity: 0;
+
+      // 寶箱裡的金幣是另一種
+      &--chest {
+        background-image: url("../../../ClaimResultDemo/images/coin.webp");
+      }
+    }
+  }
+}

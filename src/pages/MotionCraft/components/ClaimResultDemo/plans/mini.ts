@@ -25,9 +25,9 @@ const { step, quadIn, quadOut } = TRACK_EASE
 const { settle, rise, fall, sway } = RESULT_CURVE
 
 /** 按鈕縮完後每一半還露多少（px） */
-const KEEP = 30
+export const KEEP = 30
 /** 三個點：從哪一刻開始跳、一輪多久、一個比一個晚多久（ms）、跳多高（px）、隔多開（px） */
-const DOTS = { fromMs: 280, everyMs: 820, lagMs: 110, y: -6, gap: 11 }
+export const DOTS = { fromMs: 280, everyMs: 820, lagMs: 110, y: -6, gap: 11 }
 /** 領到：蹲下、翻到側面換成底框、底框打開、金額蓋到底的時刻（ms） */
 const TURN = { crouchMs: 70, edgeMs: 130, openMs: 215, hitMs: 335 }
 /** 翻到側面時離原位多高（px） */
@@ -38,7 +38,9 @@ const MIN_WAIT_MS = 620
 const BACK_MS = 80
 
 /** 三個點各自的樣子 */
-const eachDot = (build: (index: number) => ResultFrames[`dot${number}`]) =>
+export const eachDot = (
+  build: (index: number) => ResultFrames[`dot${number}`],
+) =>
   Object.fromEntries(
     range(RESULT_DOT_COUNT).map((index) => [`dot${index}`, build(index)]),
   ) as ResultFrames

@@ -29,15 +29,15 @@ const { settle, back, sway, even } = RESULT_CURVE
 /** 按鈕收完後每一半還露多少（px） */
 const KEEP = 15
 /** 第一次拋起：起跳、到最高點、落回按鈕位置的時刻（ms），拋多高（px） */
-const TOSS = { fromMs: 170, topMs: 400, landMs: 550, y: -46 }
+export const TOSS = { fromMs: 170, topMs: 400, landMs: 550, y: -46 }
 /** 第一次側過來的時刻，在這裡把圓換成金幣（ms） */
-const EDGE_MS = Math.round(
+export const EDGE_MS = Math.round(
   TOSS.fromMs + (TOSS.topMs - TOSS.fromMs) * (1 - Math.SQRT1_2),
 )
 /** 金幣是停好時的幾倍：跟圓一樣大、第一次拋到最高點、坐在按鈕的位置、領到後跳到最高點 */
 const SCALE = { ball: 0.54, top: 0.74, rest: 0.62, jump: 0.86 }
 /** 坐在按鈕的位置時，離停好的位置多遠（px） */
-const REST_Y = 10
+export const REST_Y = 10
 /** 拋到最高點時，離停好的位置多遠（px） */
 const TOP_Y = RESULT_COIN_SPOT.y + TOSS.y
 /** 等的時候一輪：壓扁、彈回、蹲下、起跳、最高點、落地，從上一次落地算起（ms） */
@@ -152,7 +152,7 @@ const buildWait = (until: number) =>
   )
 
 /** 接上結果那一刻，金幣多高、多大、翻了幾個半圈、是不是在第一次拋起的最高點、是不是在半空 */
-const readCoin = (heardAt: number) => {
+export const readCoin = (heardAt: number) => {
   const waiting = buildWait(heardAt)
   const read = (name: "y" | "scale" | "flip") =>
     readResultValue(waiting, "coin", name, heardAt)

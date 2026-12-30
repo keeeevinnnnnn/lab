@@ -1,6 +1,9 @@
 import type {
+  SpecBacklink,
   SpecBlock,
   SpecChoiceBlock,
+  SpecIndex,
+  SpecItem,
   SpecLang,
   SpecLayer,
   SpecMark,
@@ -81,6 +84,10 @@ export const getSpecItemLink = (no: string) => {
 /** 規則表一列的名字：第一格去掉參照與粗體記號後的字，給參照指過來用 */
 export const getSpecRowKey = (cell: string) =>
   cell.replace(SPEC_REF_ALL, "").replace(/\*\*/g, "").trim()
+
+/** 索引的 key：小節編號，指到列就加上列名 */
+export const getSpecIndexKey = (no: string, row?: string) =>
+  row ? `${no}#${row}` : no
 
 /** 規格文字裡的粗體記號 **文字** */
 export const SPEC_BOLD_PATTERN = /\*\*([^*]+)\*\*/
@@ -450,8 +457,45 @@ export const getSpecSwitchCombos = (items: SpecSwitch[]): number[][] =>
 const toSpecLine = (cells: string[]) =>
   cells.map((cell) => cell.replace(/\n/g, " ／ ")).join("｜")
 
-/** 一塊內容寫成純文字，分頁與可以撥的內容全部展開 */
-const formatSpecBlock = (block: SpecBlock): string[] => {
+/**
+ * 一個小節還沒定案的事寫成純文字：
+ * getRow → 規則表某一列的，接在那一列後面，只寫出處
+ * rest → 沒有指到哪一列的，寫在小節標題下，連問的話一起寫
+ */
+const getSpecMarks = (item: SpecItem, index: SpecIndex) => {
+  /** 某一列指回來的每一句 */
+  const getLinks = (cells: string[]) =>
+    index.backlinks.get(
+      getSpecIndexKey(item.no, getSpecRowKey(cells[0] ?? "")),
+    ) ?? []
+  /** 已經接在某一列後面的 */
+  const placed = new Set<SpecBacklink>(
+    item.blocks.flatMap((block) =>
+      block.type === "table"
+        ? block.rows.flatMap((row) => getLinks(row.cells))
+        : [],
+    ),
+  )
+
+  return {
+    getRow: (cells: string[]) =>
+      getLinks(cells)
+        .map((link) => `〔${link.label}：見 ${link.name}〕`)
+        .join(""),
+    rest: (index.backlinks.get(item.no) ?? [])
+      .filter((link) => !placed.has(link))
+      .map((link) => `〔${link.label}：${link.text}（見 ${link.name}）〕`),
+  }
+}
+
+/**
+ * 一塊內容寫成純文字，分頁與可以撥的內容全部展開。
+ * getMark → 規則表某一列還沒定案時，接在那一列後面的字
+ */
+const formatSpecBlock = (
+  block: SpecBlock,
+  getMark: (cells: string[]) => string,
+): string[] => {
   if (block.type === "text")
     return [block.tag ? `【${block.tag.label}】${block.text}` : block.text]
   if (block.type === "notes") return block.items.map((item) => `- ${item}`)
@@ -462,7 +506,9 @@ const formatSpecBlock = (block: SpecBlock): string[] => {
       toSpecLine(block.head),
       ...block.rows.map(
         (row) =>
-          toSpecLine(row.cells) + (row.note ? `（調整：${row.note}）` : ""),
+          toSpecLine(row.cells) +
+          (row.note ? `（調整：${row.note}）` : "") +
+          getMark(row.cells),
       ),
     ]
   if (block.type === "compare")
@@ -543,22 +589,40 @@ const formatSpecBlock = (block: SpecBlock): string[] => {
 /**
  * 整份規格寫成純文字：每一步、每一條路、每一種條件組合都展開。
  * 用在導覽的「複製全文」，給要把規格交給 AI 讀的人。
- * 我們整理的小節，標題後面標明不是原文
+ * 我們整理的小節，標題後面標明不是原文。
+ * 還沒定案的小節與列，標明問題寫在哪裡
  */
-export const formatSpecText = (title: string, sections: SpecSection[]) =>
+export const formatSpecText = (
+  title: string,
+  sections: SpecSection[],
+  index: SpecIndex,
+) =>
   [
     `${title}（規格書全文，步驟與條件組合全部展開）`,
+    // 整份都定案就不用寫這一句
+    ...(index.backlinks.size
+      ? [
+          "結尾帶〔〕並寫著「見 某節」的列或小節還沒有定案，要先看它指到的地方，不要直接拿來寫測試或開工。",
+        ]
+      : []),
     ...sections.flatMap((section) => [
       "",
       `# ${section.no} ${section.title}${section.tone === "ask" ? "〔整章待產品確認〕" : ""}`,
       ...(section.copyNote ? [`〔${section.copyNote}〕`] : []),
       section.summary,
-      ...section.items.flatMap((item) => [
-        "",
-        `## ${item.isLegacy && !item.keepNo ? "" : `${item.no} `}${item.title}${item.isDigest ? "〔整理，原文沒有這一節〕" : ""}${item.isLegacy ? "〔第一期已上線，本期不變動〕" : ""}`,
-        ...(item.copyNote ? [`〔${item.copyNote}〕`] : []),
-        ...item.blocks.flatMap(formatSpecBlock),
-      ]),
+      ...section.items.flatMap((item) => {
+        const marks = getSpecMarks(item, index)
+
+        return [
+          "",
+          `## ${item.isLegacy && !item.keepNo ? "" : `${item.no} `}${item.title}${item.isDigest ? "〔整理，原文沒有這一節〕" : ""}${item.isLegacy ? "〔第一期已上線，本期不變動〕" : ""}`,
+          ...(item.copyNote ? [`〔${item.copyNote}〕`] : []),
+          ...marks.rest,
+          ...item.blocks.flatMap((block) =>
+            formatSpecBlock(block, marks.getRow),
+          ),
+        ]
+      }),
     ]),
   ]
     .map(toSpecPlain)

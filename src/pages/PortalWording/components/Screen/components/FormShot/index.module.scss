@@ -1,0 +1,119 @@
+// 框線表單
+.formShot {
+  padding: 12px;
+  font-size: 12px;
+  line-height: 16px;
+
+  :global {
+    .formShot-name,
+    .formShot-button {
+      --word-align: center;
+    }
+
+    // 表單標題
+    .formShot-title {
+      padding: 2px 3px 10px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 18px;
+      color: #0d2245;
+    }
+
+    // 餘額：名稱連冒號 → 數字
+    .formShot-sum {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 4px;
+
+      span {
+        white-space: nowrap;
+      }
+    }
+
+    .formShot-table {
+      border: 1px solid #d3dbea;
+      border-radius: 8px;
+    }
+
+    .formShot-row {
+      display: grid;
+      grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+      min-height: 42px;
+
+      + .formShot-row {
+        border-top: 1px solid #d3dbea;
+      }
+    }
+
+    // 欄名
+    .formShot-name {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+      background: #f8faff;
+      border-right: 1px solid #d3dbea;
+      border-radius: 8px 0 0 8px;
+    }
+
+    // 值
+    .formShot-value {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      align-items: center;
+      padding: 6px;
+      color: #0d2245;
+    }
+
+    .formShot-text--ok {
+      color: #1bc870;
+    }
+
+    .formShot-text--red {
+      font-style: normal;
+      color: #ff4343;
+    }
+
+    .formShot-text--link {
+      color: #0050c8;
+    }
+
+    .formShot-radio {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+
+      i {
+        flex: none;
+        width: 13px;
+        height: 13px;
+        border: 1px solid #bec7dc;
+        border-radius: 50%;
+      }
+
+      .is-checked {
+        border: 4px solid #0050c8;
+      }
+    }
+
+    // 輸入框的提示
+    .formShot-hint {
+      flex: 1 0 70px;
+      color: #a3b0cc;
+    }
+
+    .formShot-button {
+      --mark-now-line: rgb(255 255 255 / 70%);
+
+      padding: 5px 7px;
+      font-weight: 500;
+      color: #fff;
+      text-align: center;
+      background: #0050c8;
+      border-radius: 6px;
+    }
+  }
+}

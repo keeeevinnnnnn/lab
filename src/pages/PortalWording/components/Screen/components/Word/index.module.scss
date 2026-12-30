@@ -1,0 +1,16 @@
+// 一格字，兩個版本疊在同一格
+.word {
+  display: inline-grid;
+  place-items: center var(--word-align, start);
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// 另一個版本的字，只佔位置
+.wordGhost {
+  display: grid;
+  visibility: hidden;
+  padding-inline: 3px;
+}

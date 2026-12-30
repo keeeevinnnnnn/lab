@@ -1,0 +1,87 @@
+// 示意畫面上方的說明
+.note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: var(--note-height, 38px);
+  padding: 8px 12px 8px 15px;
+  margin-bottom: 12px;
+  background: var(--ui-panel-bg);
+  border-radius: 4px 10px 10px 4px;
+  box-shadow: inset 3px 0 0 var(--ui-mark-line);
+
+  // 還沒定的做法
+  &--open {
+    background: var(--diff-open-bg);
+    box-shadow: inset 3px 0 0 #e0a93a;
+  }
+
+  :global {
+    // 還沒定
+    .note-open {
+      flex: none;
+      padding: 0 9px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 21px;
+      color: var(--ui-tag-ask-text);
+      background: var(--ui-tag-ask-bg);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-tag-ask-shadow);
+    }
+
+    .note-text {
+      margin: 0;
+      font-size: var(--ui-label-size);
+      font-weight: 600;
+      line-height: 22px;
+      color: var(--ui-text);
+    }
+
+    // 欄位小條
+    .note-strip {
+      display: flex;
+      flex: 1;
+      gap: 2px;
+      min-width: 60px;
+      margin-inline: 8px 6px;
+    }
+
+    .note-column {
+      flex: 1;
+      height: 8px;
+      background: var(--diff-same);
+      border-radius: 2px;
+
+      &--changed {
+        background: var(--diff-line);
+      }
+
+      &--focus {
+        background: var(--diff-solid);
+        box-shadow:
+          0 0 0 1.5px var(--diff-gap),
+          0 0 0 3px var(--diff-solid-ring);
+      }
+    }
+
+    // 改了多少，跟標記同色
+    .note-count {
+      flex: none;
+      padding-inline: 7px;
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--diff-ink);
+      background: var(--diff-cell);
+      border-radius: 4px;
+    }
+
+    .note-total {
+      flex: none;
+      font-size: 12px;
+      color: var(--ui-text-2);
+    }
+  }
+}

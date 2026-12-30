@@ -1,0 +1,109 @@
+// 一張示意畫面
+.pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+
+  // 改版後：改過的字是淡紫底，正在講的是實心紫
+  &--after {
+    --mark-under: transparent;
+    --mark-text: var(--diff-ink);
+    --mark-tint: var(--diff-soft);
+    --mark-line: var(--diff-line);
+    --mark-solid: var(--diff-solid);
+    --mark-ring: 0 0 0 2px #fff, 0 6px 14px -2px var(--diff-glow);
+    --mark-hatch: var(--diff-hatch);
+    --mark-dash: var(--diff-line);
+    --pane-frame:
+      0 0 0 2px var(--ui-mark-line), 0 18px 34px -18px rgb(47 107 255 / 55%);
+  }
+
+  // 還沒定的做法，外框換成琥珀虛線
+  &--open {
+    --pane-frame: none;
+    --pane-outline: 2px dashed #e0a93a;
+  }
+
+  :global {
+    // 畫面外的標頭
+    .pane-head {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 26px;
+    }
+
+    // 現在、改版後
+    .pane-tag {
+      flex: none;
+      padding: var(--ui-tag-padding);
+      font-size: var(--ui-tag-size);
+      font-weight: var(--ui-tag-weight);
+      letter-spacing: var(--ui-tag-spacing);
+      border-radius: var(--ui-radius-pill);
+
+      &--now {
+        color: #fff;
+        background: #6b7480;
+      }
+
+      &--after {
+        color: var(--ui-tag-bright-text);
+        background: var(--ui-tag-bright-bg);
+        box-shadow: var(--ui-tag-bright-shadow);
+      }
+    }
+
+    // 正在講的字
+    .pane-word {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: var(--ui-label-size);
+      font-weight: 600;
+      color: var(--ui-text);
+      white-space: nowrap;
+    }
+
+    // 不只換字的短標
+    .pane-mark {
+      flex: none;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ui-text-2);
+      border: 1px solid var(--ui-text-3);
+      border-radius: 6px;
+
+      &--ask {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--ui-ask-ink);
+        white-space: nowrap;
+        background: var(--ui-ask-soft);
+        border-color: var(--ui-ask-line);
+      }
+    }
+
+    // 後台的畫面
+    .pane-body {
+      display: grid;
+      flex: 1;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: hidden;
+      font-size: 13px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+      line-height: 18px;
+      color: #606266;
+      outline: var(--pane-outline, none);
+      outline-offset: 2px;
+      background: var(--ui-demo-bg);
+      border-radius: 10px;
+      box-shadow: var(--pane-frame, var(--ui-demo-shadow));
+    }
+  }
+}

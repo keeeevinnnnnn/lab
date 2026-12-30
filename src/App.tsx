@@ -23,6 +23,8 @@ const MotionCraftDetail = lazy(
 )
 /** MysteryBox 動效預覽 */
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
+/** 代理後台語言切換與英文用字規格書 */
+const PortalWording = lazy(() => import("@/pages/PortalWording"))
 /** 周卡改版待確認事項 */
 const WeeklyCardDeposit = lazy(() => import("@/pages/WeeklyCardDeposit"))
 /** 周卡活動 v3 規格書 */
@@ -58,6 +60,7 @@ const App = memo(() => {
             />
             <Route path="/weekly-pass" element={<WeeklyPass />} />
             <Route path="/biometric-login" element={<BiometricLogin />} />
+            <Route path="/agent-portal-wording" element={<PortalWording />} />
             {IgamingReport && (
               <Route
                 path="/igaming-report/:page?"

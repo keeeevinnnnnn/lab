@@ -1,0 +1,79 @@
+// 後台的側邊欄
+.sidebar {
+  --mark-now-line: rgb(255 255 255 / 70%);
+  --mark-shift: -5px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 12px;
+  line-height: 16px;
+  color: #fff;
+  background: linear-gradient(180deg, #0050c8 30%, #3157e0);
+
+  :global {
+    // 頭像
+    .sidebar-user {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      background: #1e44ad;
+
+      small {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 400;
+      }
+    }
+
+    .sidebar-avatar {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+      color: #6d86d6;
+      background: #dfe6fb;
+      border-radius: 50%;
+    }
+
+    .sidebar-menu {
+      flex: 1;
+      padding: 8px 10px;
+    }
+
+    // 一項
+    .sidebar-item {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 34px;
+      padding: 4px 8px;
+      font-weight: 500;
+    }
+
+    .sidebar-icon {
+      flex: none;
+      font-size: 16px;
+      color: #e3e9fa;
+    }
+
+    // 登出
+    .sidebar-logout {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 14px;
+      margin: 0 6px 8px;
+      font-weight: 500;
+      background: #013176;
+      border-radius: 6px;
+    }
+  }
+}

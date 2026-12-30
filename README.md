@@ -20,6 +20,9 @@ https://keeeevinnnnnn.github.io/lab/#/weekly-card-deposit
 周卡活動 v3 規格書：
 https://keeeevinnnnnn.github.io/lab/#/weekly-pass
 
+代理後台語言與英文用字規格書：
+https://keeeevinnnnnn.github.io/lab/#/agent-portal-wording
+
 ## 指令
 
 ```bash

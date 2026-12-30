@@ -1,4 +1,5 @@
 import {
+  getSpecIndexKey,
   getSpecRowKey,
   getSpecRowNo,
   getSpecStackAt,
@@ -8,7 +9,6 @@ import {
   SPEC_VAR_PATTERN,
 } from "../../constants"
 import { SpecContext, useSpec } from "../../context"
-import { getSpecIndexKey } from "../../specIndex"
 import type {
   SpecBlock,
   SpecJumpFrom,

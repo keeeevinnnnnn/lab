@@ -1,4 +1,5 @@
 import { formatSpecText } from "../../constants"
+import { getSpecIndex } from "../../specIndex"
 import type { SpecSection } from "../../types"
 import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn, useTimeout } from "ahooks"
@@ -21,7 +22,9 @@ const CopyText = memo(({ title, sections }: CopyTextProps) => {
   /** 點複製 → 全文寫進剪貼簿 */
   const handleCopy = useMemoizedFn(async () => {
     try {
-      await navigator.clipboard.writeText(formatSpecText(title, sections))
+      await navigator.clipboard.writeText(
+        formatSpecText(title, sections, getSpecIndex(sections)),
+      )
       setResult("已複製")
     } catch {
       setResult("複製失敗")

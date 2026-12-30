@@ -1,5 +1,6 @@
 import {
   getSpecHeadPunct,
+  getSpecIndexKey,
   getSpecRefChip,
   getSpecRefText,
   parseSpecRef,
@@ -8,7 +9,6 @@ import {
   stopSpecClick,
 } from "../../constants"
 import { useSpec } from "../../context"
-import { getSpecIndexKey } from "../../specIndex"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
 import { memo, useState, type FC, type MouseEvent } from "react"

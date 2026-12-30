@@ -1,4 +1,5 @@
 import {
+  getSpecIndexKey,
   getSpecRowKey,
   getSpecRowNo,
   isSpecIndexCell,
@@ -10,10 +11,8 @@ import type { SpecBacklink, SpecIndex, SpecQuote, SpecSection } from "./types"
 
 /** 整章要對方回覆的章，指回各節時標籤上的字 */
 const SPEC_ASK_LABEL = "待確認"
-
-/** 索引的 key：小節編號，指到列就加上列名 */
-export const getSpecIndexKey = (no: string, row?: string) =>
-  row ? `${no}#${row}` : no
+/** 整格只有題號的寫法，例「Q3」 */
+const SPEC_ASK_NO_PATTERN = /^Q\d+$/
 
 /**
  * 整份內容算一次索引，讀本外殼用：
@@ -100,7 +99,11 @@ export const getSpecIndex = (sections: SpecSection[]): SpecIndex => {
             name: isIndex
               ? `${item.no} 第 ${first} 條`
               : `${item.no}「${first}」`,
-            text: toSpecPlain(row.cells[isIndex ? 1 : 0] ?? ""),
+            // 第一格只是編號（3、Q3）→ 問的話在第二格
+            text:
+              isIndex || SPEC_ASK_NO_PATTERN.test(first)
+                ? toSpecPlain(row.cells[1] ?? "")
+                : first,
           }
           add(row.cells.join("\n"), link, own)
         })

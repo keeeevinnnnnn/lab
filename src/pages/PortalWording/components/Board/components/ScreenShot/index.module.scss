@@ -32,7 +32,7 @@
     .screenShot-filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 16px;
+      gap: 10px 14px;
       align-items: center;
       margin-bottom: 14px;
     }
@@ -57,12 +57,115 @@
       color: #9dabc9;
     }
 
+    // 快捷鈕
+    .screenShot-quick {
+      padding: 4px 10px;
+      margin-right: -6px;
+      color: #6d7693;
+      border: 1px solid #d3dbea;
+      border-radius: 7px;
+
+      &.is-on {
+        color: #fff;
+        background: #0050c8;
+        border-color: #0050c8;
+      }
+    }
+
+    // 日期區間
+    .screenShot-dates {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      color: #0d2245;
+
+      i {
+        position: relative;
+        padding: 4px 10px;
+        font-style: normal;
+        border: 1px solid #d3dbea;
+        border-radius: 7px;
+      }
+
+      i + i::before {
+        position: absolute;
+        left: -13px;
+        content: "-";
+      }
+    }
+
+    // 勾選框
+    .screenShot-check {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: #0d2245;
+
+      &::before {
+        width: 13px;
+        height: 13px;
+        content: "";
+        border: 1px solid #9dabc9;
+        border-radius: 3px;
+      }
+    }
+
     .screenShot-button {
       padding: 5px 16px;
       font-weight: 500;
       color: #fff;
       background: #0050c8;
       border-radius: 7px;
+
+      // 藍底上的舊字
+      .board-old:not(.screenShot-look) {
+        color: #fff;
+      }
+    }
+
+    // 頁籤
+    .screenShot-tabs {
+      display: flex;
+      padding: 5px;
+      margin-bottom: 12px;
+      color: #6d7693;
+      background: #fff;
+      border-radius: 40px;
+      box-shadow: inset 0 0 0 1px #d3dbea;
+
+      > span {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        min-height: 30px;
+        padding: 4px 12px;
+        text-align: center;
+      }
+
+      > .is-on {
+        color: #fff;
+        background: #0050c8;
+        border-radius: 40px;
+
+        .board-old:not(.screenShot-look) {
+          color: #fff;
+        }
+      }
+    }
+
+    // 總計
+    .screenShot-totals {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+      margin-bottom: 12px;
+
+      b {
+        font-weight: 500;
+        color: #0050c8;
+      }
     }
 
     // 新舊欄名同一格的表
@@ -94,10 +197,11 @@
         padding: 6px;
         border: 1px solid #bec7dc;
         border-width: 0 1px 1px 0;
+      }
 
-        &:first-child {
-          border-left-width: 1px;
-        }
+      tr:first-child > :first-child,
+      tbody td:first-child {
+        border-left-width: 1px;
       }
 
       th {
@@ -105,6 +209,9 @@
         font-weight: 700;
         vertical-align: bottom;
         background: #e0eaff;
+      }
+
+      tr:first-child > th {
         border-top-width: 1px;
       }
     }
@@ -153,6 +260,20 @@
       }
     }
 
+    // 還不能改的欄名
+    .screenShot-scroll .screenShot-cell--pending {
+      background: #ffdf9c;
+
+      &:hover {
+        background: #ffd073;
+      }
+
+      &.screenShot-cell--open,
+      &.screenShot-cell--open:hover {
+        background: #8a4f00;
+      }
+    }
+
     .screenShot-cell--new .board-word::after,
     .screenShot-line .board-word::after {
       position: absolute;
@@ -168,6 +289,12 @@
       &:nth-child(even) {
         background: #f8faff;
       }
+    }
+
+    // 總計列
+    .screenShot-scroll tbody .screenShot-total td {
+      font-weight: 500;
+      background: #f1f1f3;
     }
 
     // 點開的那一欄
@@ -198,9 +325,32 @@
         color: #0050c8;
       }
 
+      &--up {
+        color: #1bc870;
+      }
+
+      &--down {
+        color: #ef4444;
+      }
+
+      &--info {
+        color: #3b82f6;
+      }
+
+      &--warn {
+        color: #f59e0b;
+      }
+
+      &--violet {
+        color: #8b5cf6;
+      }
+
       &--green,
       &--red,
-      &--gray {
+      &--blue,
+      &--gray,
+      &--orange,
+      &--yellow {
         display: inline-block;
         padding-inline: 5px;
         color: #fff;
@@ -215,8 +365,20 @@
         background: #ff4343;
       }
 
+      &--blue {
+        background: #3b82f6;
+      }
+
       &--gray {
         background: #9dabc9;
+      }
+
+      &--orange {
+        background: #ffa500;
+      }
+
+      &--yellow {
+        background: #eab308;
       }
     }
   }

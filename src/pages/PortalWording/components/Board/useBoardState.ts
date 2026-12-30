@@ -48,7 +48,6 @@ const useBoardState = (no: string) => {
   /** 圖上的字用的：麵包屑、每一格、題目、展開哪一個 */
   const context = useMemo(
     () => ({
-      isCard: board?.isCard,
       crumb: board?.crumb,
       lines: board?.lines ?? new Map(),
       asks,

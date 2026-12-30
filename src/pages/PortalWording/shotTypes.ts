@@ -6,6 +6,8 @@ export type PortalPair = {
   after: string
   /** 在改字清單不只一節時，寫明是哪一節 */
   fileNo?: string
+  /** 同一節的試算表有好幾筆一樣的字時，寫明是哪一筆 */
+  sheet?: string
 }
 
 /** 第幾個字的其中一種情況，now 是那種情況現在顯示的字 */
@@ -20,54 +22,76 @@ export type PortalCaseCell = { of: number; now: string }
  */
 export type PortalCell = number | string | PortalPair | PortalCaseCell
 
-/** 表格的一欄 */
-export type PortalColumn = {
-  name: PortalCell
-  /** 欄名上面跨欄的分組標題，相鄰同一個的合成一格 */
-  group?: PortalCell
-  /** 一筆示意資料：一格有好幾行寫成陣列，一欄拆成幾欄就照順序各放一個 */
-  value: PortalCell | PortalCell[]
-}
-
-/** 表格上方的一排：不是欄名的字，place 是它在畫面的哪裡 */
+/** 圖下方的一排：圖上看不到的字，place 是它在畫面的哪裡 */
 export type PortalStrip = { place: string; cells: PortalCell[] }
 
-/** 電腦版的一張表 */
-export type PortalPageShot = { kind: "page"; columns: PortalColumn[] }
-
-/** 篩選列的一格 */
-export type PortalScreenFilter = {
-  icon: PortalIconName
-  name: string
-  hint: PortalCell
-  /** 下拉選單 */
-  isSelect?: boolean
-}
+/**
+ * 篩選列的一格：
+ * 有 icon → 輸入框，isSelect 是下拉選單。提示文字跟名稱是同一筆要改的字時不寫 hint
+ * quicks → 日期的快捷鈕，第一顆是選中的，isNoneOn 是一顆都沒選
+ * dates → 日期區間，起與訖
+ * check → 勾選框
+ * button → 按鈕
+ */
+export type PortalScreenFilter =
+  | {
+      icon: PortalIconName
+      name: PortalCell
+      hint?: PortalCell
+      isSelect?: boolean
+    }
+  | { quicks: PortalCell[]; isNoneOn?: boolean }
+  | { dates: string[] }
+  | { check: PortalCell }
+  | { button: PortalCell }
 
 /**
  * 格子裡的一行字，look 是它的樣子：
  * link → 藍色連結
- * green、red、gray → 狀態的色塊
+ * green、red、blue、gray、orange、yellow → 狀態的色塊
+ * up、down、info、warn、violet → 綠、紅、藍、黃、紫的字
  */
 export type PortalScreenLine = {
   text: PortalCell
-  look?: "link" | "green" | "red" | "gray"
+  look?:
+    | "link"
+    | "green"
+    | "red"
+    | "blue"
+    | "gray"
+    | "orange"
+    | "yellow"
+    | "up"
+    | "down"
+    | "info"
+    | "warn"
+    | "violet"
 }
 
 /** 照後台畫的一欄 */
 export type PortalScreenColumn = {
   name: PortalCell
+  /** 一欄拆成兩欄時的第二欄 */
+  isSecond?: boolean
+  /** 欄名上面跨欄的分組標題，相鄰同一個的合成一格 */
+  group?: PortalCell
   /** 一筆示意資料一格，一格好幾行寫成陣列 */
-  values: (PortalScreenLine | PortalScreenLine[] | string)[]
+  values: (PortalScreenLine | string | (PortalScreenLine | string)[])[]
 }
 
-/** 照後台真的畫面畫的一頁：麵包屑 → 返回鈕 → 篩選列 → 表格 */
+/** 照後台真的畫面畫的一頁：麵包屑 → 返回鈕 → 篩選列 → 頁籤 → 總計 → 表格 */
 export type PortalScreenShot = {
   kind: "screen"
   /** 從別頁點進來的，有一顆返回鈕 */
   hasBack?: boolean
   filters?: PortalScreenFilter[]
-  columns: PortalScreenColumn[]
+  /** 頁籤，isOn 是目前停在哪一個 */
+  tabs?: { name: PortalCell; isOn?: boolean }[]
+  /** 表格上方的總計，button 是旁邊的按鈕 */
+  totals?: ({ name: PortalCell; value: string } | { button: PortalCell })[]
+  columns?: PortalScreenColumn[]
+  /** 表格的最後一列是總計 */
+  hasTotal?: boolean
 }
 
 /**
@@ -140,7 +164,6 @@ export type PortalRowsShot = { kind: "rows"; cells: number[] }
 
 /** 一張示意圖，現在與改版後畫在同一張 */
 export type PortalShot = (
-  | PortalPageShot
   | PortalScreenShot
   | PortalDialogShot
   | PortalFormShot

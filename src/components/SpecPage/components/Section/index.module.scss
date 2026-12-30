@@ -186,19 +186,6 @@
       font-weight: var(--ui-subtitle-weight);
     }
 
-    // 名稱最右邊的小籤
-    .specSection-badge {
-      flex: none;
-      padding: 1px 10px;
-      margin-left: auto;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 20px;
-      color: var(--ui-diff-ink);
-      background: var(--ui-diff-cell);
-      border-radius: 6px;
-    }
-
     // 既有規則的說明
     .specSection-itemSub {
       font-size: var(--ui-label-size);

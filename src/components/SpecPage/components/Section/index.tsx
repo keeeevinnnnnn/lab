@@ -449,9 +449,6 @@ const Section = memo(({ section, index, aside }: SectionProps) => {
               第一期已上線，本期不變動
             </span>
           )}
-          {item.badge && (
-            <span className="specSection-badge">{item.badge}</span>
-          )}
         </Head>
 
         <div className="specSection-body">

@@ -264,8 +264,6 @@ export type SpecItem<Scene extends string = string> = {
   copyNote?: string
   /** 讀本外殼：整節由頁面自己畫，blocks 只給複製全文、參照與指回來的句子用 */
   isBoard?: boolean
-  /** 小節名稱最右邊的一顆小籤，例「改 7 欄，共 10 欄」 */
-  badge?: string
   blocks: SpecBlock<Scene>[]
 }
 

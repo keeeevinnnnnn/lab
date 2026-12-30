@@ -36,23 +36,32 @@ export type PortalWordCase = {
 
 /** 一個要改的字：now 是空字串就是現在沒有；after 換行是拆成幾個，空字串是拿掉 */
 export type PortalWord = PortalPair & {
+  /** 新字底下多出來的一行 */
+  below?: string
   /** 要留意的 */
   note?: string
   look?: PortalWordLook
   /** 這個位置會出現的每一種情況 */
   cases?: PortalWordCase[]
-  /** 要等什麼，等到了才能換 */
-  wait?: string
+  /** 這次先不要改的原因，一句完整的話 */
+  hold?: string
+  /** 手機版的同一欄存的是另一筆字，那幾筆現在的字 */
+  phone?: PortalWordPhone[]
   /** 還有哪裡會一起變 */
   also?: string
 }
 
+/** 手機版的另一筆字，place 沒寫就是在明細裡 */
+export type PortalWordPhone = Omit<PortalPair, "after"> & {
+  place?: string
+}
+
 /**
  * 還不能動的字，為什麼：
- * wait → 要等別的功能
+ * hold → 這次先不要改
  * ask → 還沒有人決定
  */
-export type PortalPending = "wait" | "ask"
+export type PortalPending = "hold" | "ask"
 
 /** 畫面上的一塊，對應規格的一個小節 */
 export type PortalWordBlock = {
@@ -70,8 +79,6 @@ export type PortalWordBlock = {
   /** 運營沒寫、我們先定的，沒有意見就照做 */
   decided?: string[]
   words: PortalWord[]
-  /** 手機版明細的同一批欄位，存的是另一筆字 */
-  phoneWords?: PortalPair[]
 }
 
 /** 一個頁面，對應規格的一章 */
@@ -86,8 +93,6 @@ export type PortalWordPage = {
   crumbNow: string
   /** 改版後的麵包屑 */
   crumb: string
-  /** 圖照後台真的畫面畫，點開一個字是一張字卡 */
-  isCard?: boolean
   blocks: PortalWordBlock[]
 }
 
@@ -114,7 +119,7 @@ export type PortalBoardCase = PortalWordCase & {
 }
 
 /** 大圖上可以點開的一個字 */
-export type PortalBoardWord = Pick<PortalWord, "wait" | "also"> & {
+export type PortalBoardWord = Pick<PortalWord, "hold" | "also"> & {
   /** 這張大圖裡唯一的代號 */
   id: string
   /** 規格表的哪一列，別的小節在改的字沒有 */
@@ -123,10 +128,6 @@ export type PortalBoardWord = Pick<PortalWord, "wait" | "also"> & {
   now: string
   /** 空字串是拿掉 */
   after: string
-  /** 除了換字，還要改版面或程式 */
-  isMore: boolean
-  /** 運營寫了，但這次不做 */
-  isHold: boolean
   /** Filipino、Cebuano、Taglish，沒有新字就是空的 */
   locals: string[]
   sources: PortalWordSource[]
@@ -135,6 +136,8 @@ export type PortalBoardWord = Pick<PortalWord, "wait" | "also"> & {
   cases?: PortalBoardCase[]
   /** 還不能動的原因，圖上標的是現在的字 */
   pending?: PortalPending
+  /** 手機版的另外幾筆字，新字跟這一個一樣 */
+  phone: { place: string; now: string; sources: PortalWordSource[] }[]
   /** 格子裡的一種情況，點了開的是整欄的那張字卡 */
   isPart?: boolean
 }
@@ -148,6 +151,8 @@ export type PortalBoardRow = Pick<
   key: string
   /** 新字底下的小字：什麼情況、在畫面的哪裡 */
   hint?: string
+  /** 手機版存的另一筆，圖上沒有畫 */
+  isPhone?: boolean
   source?: PortalWordSource
 }
 
@@ -166,20 +171,19 @@ export type PortalBoardAsk = { link: SpecBacklink; rows: string[] }
 /** 一節的大圖 */
 export type PortalBoard = {
   lead?: string
+  /** 先不要改的字，圖上沒有這個字的也在裡面 */
+  holds: PortalWord[]
   decided: string[]
   /** 畫在圖裡的麵包屑，沒有就是這張圖不畫 */
   crumb?: PortalPair
-  isCard: boolean
   strips: PortalStrip[]
   shots: PortalShot[]
   /** 圖上每一格要改的字，key 是那一格的代號 */
   lines: Map<string, PortalBoardLine[]>
   /** 圖上每一個點得開的字，照出現的順序 */
   words: PortalBoardWord[]
-  /** 這次要改的每一個字，照改的地方分組，字卡版才有 */
+  /** 這次要改的每一個字，照改的地方分組 */
   groups: PortalBoardGroup[]
-  /** 手機版明細存的另一批字 */
-  phoneWords: PortalBoardWord[]
 }
 
 /**

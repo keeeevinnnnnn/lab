@@ -1,6 +1,7 @@
 import {
   PORTAL_LANGS_AFTER,
   PORTAL_LOCAL_LANGS,
+  PORTAL_NONE,
   PORTAL_PENDING_LABELS,
 } from "../../../../constants"
 import type { PortalBoardCase, PortalBoardWord } from "../../../../types"
@@ -97,16 +98,32 @@ type WordCardProps = {
   word: PortalBoardWord
 }
 
-/** 點開的一個字：四種語言 → 什麼情況顯示什麼 → 要等什麼、改哪裡、一起變、留意，沒有的不出現 */
+/** 點開的一個字：四種語言 → 什麼情況顯示什麼 → 為什麼先不改、改哪裡、手機版、一起變、留意，沒有的不出現 */
 const WordCard = memo(({ word }: WordCardProps) => {
-  const { now, after, locals, sources, cases, wait, also, note } = word
+  const { now, after, locals, sources, cases, hold, phone, also, note } = word
+  /** 還有題目沒回的字 */
+  const isAsked = word.pending === "ask"
 
   /** 旁邊要知道的事，有寫的才列 */
   const facts = [
-    { name: "要等什麼", content: wait && <Rich text={wait} /> },
+    { name: "先不要改", content: hold && <Rich text={hold} /> },
     {
       name: "改哪裡",
       content: sources.length > 0 && <Sources sources={sources} />,
+    },
+    {
+      name: "手機版",
+      content: phone.length > 0 && (
+        <>
+          存的是另一筆字，要一起換
+          {phone.map(({ place, now, sources }, i) => (
+            <div key={i}>
+              {place}：{now}
+              <Sources sources={sources} />
+            </div>
+          ))}
+        </>
+      ),
     },
     { name: "一起變", content: also && <Rich text={also} /> },
     { name: "留意", content: note && <Rich text={note} /> },
@@ -119,7 +136,17 @@ const WordCard = memo(({ word }: WordCardProps) => {
         <dl className="wordCard-langs">
           <dt>English</dt>
           <dd>
-            <Change now={now} after={after} />
+            {isAsked ? (
+              <>
+                {now || PORTAL_NONE}
+                <i className="wordCard-pending wordCard-pending--inline">
+                  {PORTAL_PENDING_LABELS.ask}
+                </i>
+                運營寫 {after}
+              </>
+            ) : (
+              <Change now={now} after={after} />
+            )}
           </dd>
           {locals.map((local, i) => (
             <Fragment key={i}>

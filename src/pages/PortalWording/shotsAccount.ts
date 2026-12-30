@@ -1,6 +1,6 @@
 import type { PortalScreenLine, PortalShotPlan } from "./shotTypes"
 
-/** 表格最後一欄的欄名，每一頁共用同一個字 */
+/** 表格最後一欄的欄名，這兩頁的表格沒有列到它 */
 const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
 
 /** 代理列表的操作欄 */
@@ -9,6 +9,12 @@ const AGENT_ACTIONS: PortalScreenLine[] = [
   { text: 11, look: "link" },
   { text: "Commission setting", look: "link" },
   { text: "Status", look: "link" },
+]
+/** 看、改、刪三個操作 */
+const EDIT_ACTIONS: PortalScreenLine[] = [
+  { text: "View", look: "link" },
+  { text: "Edit", look: "link" },
+  { text: "Delete", look: "link" },
 ]
 /** 人數是 0，一樣點得開 */
 const ZERO: PortalScreenLine = { text: "0", look: "link" }
@@ -37,12 +43,13 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { icon: "coin", name: 6 },
           { icon: "coin", name: "Withdrawal Record" },
           { icon: "shield", name: 7 },
+          { icon: "book", name: "Bet Record" },
           { icon: "users", name: "Sub-Account Management" },
         ],
       },
     ],
   },
-  "2.3": { shots: [{ kind: "rows", cells: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] }] },
+  "2.3": { shots: [{ kind: "rows", cells: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] }] },
   "3.1": { shots: [{ kind: "login", label: 1, hint: 2 }] },
   "4.1": {
     strips: [{ place: "手機版明細的按鈕", cells: [10] }],
@@ -53,6 +60,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { icon: "info", name: "Status", hint: "All Status", isSelect: true },
           { icon: "user", name: "Username", hint: "Select Account", isSelect: true },
           { icon: "pen", name: "Manual Input", hint: 1 },
+          { button: "Search" },
         ],
         columns: [
           { name: "Agent", values: ["agent001", "agent002", "agent003", "agent004"] },
@@ -78,7 +86,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         rows: [
           { type: "account", name: 2, value: "agent001" },
           { type: "input", name: 3, hint: 4 },
-          { type: "sum", text: "Credit Balance: 1,200.50" },
+          { type: "sum", text: "Credit Balance: 12,345.00" },
         ],
       },
       {
@@ -120,34 +128,40 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
     ],
   },
   "5.1": {
-    strips: [{ place: "搜尋欄的提示文字", cells: [1] }],
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [
+          { icon: "info", name: "All Status", hint: "Please Select Status", isSelect: true },
+          { icon: "user", name: "Username", hint: "Select Account", isSelect: true },
+          { icon: "pen", name: "Manual Input", hint: 1 },
+          { icon: "book", name: "Time", hint: "Please Select", isSelect: true },
+          { dates: ["Start Time", "End Time"] },
+          { button: "Search" },
+        ],
         columns: [
-          { name: 2, value: "Online" },
-          { name: "Username", value: "player001" },
-          { name: "Agent", value: "agent001" },
-          { name: 3, value: "2,450.00" },
-          { name: "Status", value: "Normal" },
-          { name: 4, value: "AB12CD" },
-          { name: 5, value: ["2026-08-15", "09:12"] },
-          { name: "First Deposit Time", value: ["2026-08-15", "09:40"] },
-          { name: "Last Login Time", value: ["2026-12-28", "20:14"] },
-          { name: 6, value: ["2 days", "ago"] },
-          { name: 7, value: "8 / 3" },
-          { name: 8, value: "12,000.00" },
-          { name: 9, value: "4,500.00" },
-          { name: 10, value: "10.0.0.8" },
-          { name: 11, value: "10.0.0.2" },
-          { name: "KYC Status", value: [12, 13] },
-          { name: 14, value: "Deposit" },
+          { name: 2, values: [{ text: { of: 2, now: "Online" } }, { text: { of: 2, now: "Offline" } }, SAME, SAME, SAME, SAME] },
+          { name: "Username", values: ["player001", "player002", "player003", "player004", "player005", "player006"] },
+          { name: "Agent", values: ["agent001", SAME, SAME, SAME, SAME, SAME] },
+          { name: 3, values: ["2,450", "0", "120", "0", "0", "0"] },
+          { name: 4, values: [{ text: "Normal", look: "green" }, { text: { of: 4, now: "Frozen" }, look: "blue" }, { text: { of: 4, now: "Disabled" }, look: "red" }, { text: { of: 4, now: "DisabledAll" }, look: "red" }, { text: "Under Review", look: "orange" }, { text: "Removed", look: "gray" }] },
+          { name: 5, values: ["AB12CD", SAME, SAME, SAME, SAME, SAME] },
+          { name: 6, values: ["2026-08-15 09:12", SAME, SAME, SAME, SAME, SAME] },
+          { name: "First Deposit Time", values: ["2026-08-15 09:40", "--", SAME, SAME, SAME, SAME] },
+          { name: "Last Login Time", values: ["2026-12-28 20:14", "--", SAME, SAME, SAME, SAME] },
+          { name: 7, values: ["2 days ago", { text: { of: 7, now: "Not logged" } }, "Today", "1 day ago", SAME, SAME] },
+          { name: 8, values: ["8 / 3", "0 / 0", SAME, SAME, SAME, SAME] },
+          { name: 9, values: ["12,000", "0", SAME, SAME, SAME, SAME] },
+          { name: 10, values: ["4,500", "0", SAME, SAME, SAME, SAME] },
+          { name: 11, values: ["10.0.0.8", "", SAME, SAME, SAME, SAME] },
+          { name: 12, values: ["10.0.0.2", SAME, SAME, SAME, SAME, SAME] },
+          { name: 13, values: [{ text: { of: 13, now: "verified" }, look: "up" }, { text: { of: 13, now: "Not vertified" }, look: "down" }, { text: "Review pending", look: "info" }, { text: "Verification failed", look: "down" }, { text: "Additional Info", look: "warn" }, { text: "Under Review", look: "violet" }] },
+          { name: 14, values: [{ text: "Deposit", look: "link" }, SAME, SAME, SAME, SAME, SAME] },
         ],
       },
     ],
   },
   "5.2": {
-    strips: [{ place: "運營有寫、線上沒有的欄", cells: [6] }],
     shots: [
       {
         kind: "dialog",
@@ -156,7 +170,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { type: "account", name: 1, value: "player001" },
           { type: "input", name: 2, hint: 3 },
           { type: "sum", text: 4 },
-          { type: "input", name: 5, hint: "Please enter your password" },
+          { type: "input", name: 5, hint: "Please Enter Your Password" },
         ],
       },
     ],
@@ -165,32 +179,35 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
     shots: [
       {
         kind: "dialog",
-        name: "充值的確認彈窗",
         title: 1,
         rows: [
           { type: "text", text: 2 },
           { type: "amount", name: { now: "Recharge Amount", after: "Deposit Amount" }, value: "1,000" },
         ],
       },
-      {
-        kind: "dialog",
-        name: "提款的確認彈窗，線上還沒有",
-        title: "Confirmation",
-        rows: [{ type: "text", text: 3 }],
-      },
     ],
   },
   "6.1": {
-    strips: [{ place: "新增彈窗的標題", cells: [1] }],
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        name: "列表",
+        filters: [{ button: "+ Add" }],
         columns: [
-          { name: { now: "Invitation Code", after: "Invite Code" }, value: "AB12CD" },
-          { name: "Member Type", value: "Normal user" },
-          { name: 2, value: "36" },
-          { name: "Date Created", value: "2026-10-02 14:20:30" },
-          { name: 3, value: [4, 5] },
+          { name: 1, values: ["AB12CD", "EF34GH"] },
+          { name: "Member Type", values: ["Normal user", "DL user"] },
+          { name: 2, values: [{ text: "36", look: "link" }, "0"] },
+          { name: "Date Created", values: ["2026-10-02 14:20:30", "2026-11-18 09:30:12"] },
+          { name: 3, values: [[{ text: 4, look: "link" }, { text: 5, look: "link" }], SAME] },
+        ],
+      },
+      {
+        kind: "dialog",
+        name: "按 Add 開的彈窗",
+        title: 6,
+        rows: [
+          { type: "text", text: "Blank automatically generated" },
+          { type: "input", name: 1, hint: "Enter 4–16 Letters, Numbers, Or Underscores" },
         ],
       },
     ],
@@ -198,15 +215,23 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "12.1": {
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [
+          { icon: "user", name: "Account", hint: "Account" },
+          { icon: "user", name: "Name", hint: "Name" },
+          { icon: "user", name: "Status", hint: "All", isSelect: true },
+          { button: "Search" },
+          { button: "+ Add" },
+        ],
+        tabs: [{ name: "Sub-Account Management", isOn: true }, { name: "Sub- Account Permission Management" }],
         columns: [
-          { name: "Account", value: "staff001" },
-          { name: "Name", value: "Ana R." },
-          { name: 1, value: "Cashier" },
-          { name: "Status", value: "Normal" },
-          { name: 2, value: "2026-10-02 14:20" },
-          { name: "Remarks", value: "-" },
-          { name: ACTION, value: ["View", "Edit", "Delete", 3] },
+          { name: "Account", values: ["staff001", "staff002"] },
+          { name: "Name", values: ["Ana R.", "Ben T."] },
+          { name: 1, values: ["Cashier", "Manager"] },
+          { name: 2, values: [{ text: "Normal", look: "green" }, { text: { of: 2, now: "Block Up" }, look: "red" }] },
+          { name: 3, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
+          { name: "Remarks", values: ["-", "-"] },
+          { name: ACTION, values: [[...EDIT_ACTIONS, { text: 4, look: "link" }], SAME] },
         ],
       },
     ],
@@ -214,12 +239,14 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "12.2": {
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [{ icon: "user", name: 1 }, { button: "Search" }, { button: "+ Add" }],
+        tabs: [{ name: "Sub-Account Management" }, { name: "Sub- Account Permission Management", isOn: true }],
         columns: [
-          { name: 1, value: "Cashier" },
-          { name: 2, value: "2026-10-02 14:20" },
-          { name: "Remarks", value: "-" },
-          { name: ACTION, value: ["View", "Edit", "Delete"] },
+          { name: 1, values: ["Cashier", "Manager"] },
+          { name: 2, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
+          { name: "Remarks", values: ["-", "-"] },
+          { name: ACTION, values: [EDIT_ACTIONS, SAME] },
         ],
       },
     ],

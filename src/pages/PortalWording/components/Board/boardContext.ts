@@ -2,8 +2,6 @@ import type { PortalBoard, PortalBoardAsk } from "../../types"
 import { createContext, useContext } from "react"
 
 type BoardContextValue = {
-  /** 字卡版：舊字劃掉，還不能動的字標橘色 */
-  isCard?: boolean
   /** 畫在圖裡的麵包屑 */
   crumb?: PortalBoard["crumb"]
   /** 圖上每一格要改的字，key 是那一格的代號 */

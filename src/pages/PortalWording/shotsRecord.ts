@@ -1,9 +1,25 @@
-import type { PortalFormRow, PortalShotPlan } from "./shotTypes"
+import type {
+  PortalFormRow,
+  PortalScreenFilter,
+  PortalShotPlan,
+} from "./shotTypes"
 
 /** 表格與表單最後一欄的欄名，每一頁共用同一個字 */
 const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
 /** 充值與提現的表單前面都是同樣七列，畫在 11.3 */
-const VERIFY_ROW: PortalFormRow = { see: "會員資料與實名認證的七列[[11.3]]" }
+const VERIFY_ROW: PortalFormRow = {
+  see: "會員資料與實名認證的七列[[11.3]]",
+}
+/** 日期區間，預設是今天 */
+const TODAY: PortalScreenFilter = { dates: ["2026-12-1", "2026-12-1"] }
+/** 充值記錄與提現記錄的帳號篩選 */
+const ACCOUNT: PortalScreenFilter = {
+  icon: "user",
+  name: "Username",
+  hint: "Please Enter Account",
+}
+/** 跟上面幾列一樣，不重複畫 */
+const SAME = "⋯"
 
 /** 每一節怎麼畫：三張交易記錄、充值、提現與實名驗證 */
 // prettier-ignore
@@ -11,37 +27,53 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
   "10.1": {
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [
+          { icon: "swap", name: "Transaction Type", hint: "All Transactions Types", isSelect: true },
+          TODAY,
+          { icon: "book", name: 3 },
+          { dates: ["Min amount", "Max amount"] },
+          { button: "Search" },
+          { button: "Export" },
+        ],
         columns: [
-          { name: "Order date", value: "2026-12-01 20:14" },
-          { name: 1, value: "player001" },
-          { name: 3, value: "TH2026120100" },
-          { name: "Transaction Type", value: "Deposit" },
-          { name: "Transaction Amount", value: "1,000.00" },
-          { name: 2, value: "2,450.00" },
-          { name: "Remarks", value: "-" },
+          { name: "Order date", values: ["2026-12-01 20:14:05", "2026-12-01 19:40:51"] },
+          { name: 1, values: ["player001", "player002"] },
+          { name: 3, values: ["TH2026120100", "TH2026120099"] },
+          { name: "Transaction Type", values: ["Deposit", "Withdrawal"] },
+          { name: "Transaction Amount", values: ["1000", "-500"] },
+          { name: 2, values: ["2450", "1200"] },
+          { name: "Remarks", values: ["", ""] },
         ],
       },
     ],
   },
   "10.2": {
-    strips: [
-      { place: "篩選", cells: [{ now: "Order Number", after: "Order No.", fileNo: "16.3" }, 6] },
-      { place: "列表上方的總計", cells: [7, 8] },
-    ],
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [
+          { icon: "swap", name: 2, isSelect: true },
+          { icon: "swap", name: 3, isSelect: true },
+          { icon: "info", name: "Status", hint: "Status", isSelect: true },
+          { icon: "user", name: "Account", hint: "Account" },
+          { icon: "book", name: { now: "Order Number", after: "Order No.", fileNo: "16.3" } },
+          { dates: ["2026-11-30", "2026-12-1"] },
+          { icon: "users", name: "Upline", hint: "Upline" },
+          { check: 6 },
+          { button: "Search" },
+        ],
+        totals: [{ name: 7, value: "0.00(PHP)" }, { button: 8 }],
         columns: [
-          { name: "Username", value: "player001" },
-          { name: 5, value: "ST2026120100" },
-          { name: 1, value: "2026-12-01 20:14" },
-          { name: 2, value: "Station A" },
-          { name: 3, value: "Station B" },
-          { name: "Transaction Amount", value: "500.00" },
-          { name: "Status", value: "Success" },
-          { name: "Date Processed", value: "2026-12-01 20:15" },
-          { name: 4, value: "-" },
+          { name: "Username", values: ["player001", "player002", "player003"] },
+          { name: 5, values: ["ST2026120100", "ST2026120099", "ST2026120098"] },
+          { name: 1, values: ["2026-12-01 20:14:05", "2026-12-01 19:40:51", "2026-12-01 18:02:33"] },
+          { name: 2, values: ["Station A", "Station C", "Station A"] },
+          { name: 3, values: ["Station B", "Station A", "Station C"] },
+          { name: "Transaction Amount", values: [["500.00 (PHP)", "500.00 (PHP)"], SAME, SAME] },
+          { name: "Status", values: ["Success", "In progress", "Fail"] },
+          { name: "Date Processed", values: ["2026-12-01 20:15:10", "", SAME] },
+          { name: 4, values: ["-", "-", "-"] },
         ],
       },
     ],
@@ -49,35 +81,43 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
   "10.3": {
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [
+          { icon: "swap", name: "Transaction Type", hint: "All Transactions Types", isSelect: true },
+          TODAY,
+          { icon: "coin", name: 3 },
+          { icon: "user", name: "Username", hint: "Username" },
+          { button: "Search" },
+          { button: "Export" },
+        ],
         columns: [
-          { name: "Transaction Time", value: "2026-12-01 20:14" },
-          { name: 1, value: "CB2026120100" },
-          { name: "Transaction Type", value: "Member Top Up" },
-          { name: "Username", value: "player001" },
-          { name: 2, value: "2,350.00" },
-          { name: 3, value: "100.00" },
-          { name: 4, value: "2,450.00" },
-          { name: "Remarks", value: "-" },
+          { name: "Transaction Time", values: ["2026-12-01 20:14:05", "2026-12-01 19:40:51"] },
+          { name: 1, values: ["CB2026120100", "CB2026120099"] },
+          { name: "Transaction Type", values: ["Member top up", "Member cash out"] },
+          { name: "Username", values: ["player001", "player002"] },
+          { name: 2, values: ["2,350.00", "2,450.00"] },
+          { name: 3, values: ["100.00", "100.00"] },
+          { name: 4, values: ["2,450.00", "2,350.00"] },
+          { name: "Remarks", values: ["-", "-"] },
         ],
       },
     ],
   },
   "11.1": {
-    strips: [
-      { place: "頁籤", cells: [1, 2] },
-      { place: "列表上方的總計", cells: [5, 6, 7] },
-    ],
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [ACCOUNT, { dates: ["2026-12-1", "2026-12-28"] }, { button: "Search" }, { button: "Export" }],
+        tabs: [{ name: 1, isOn: true }, { name: 2 }],
+        totals: [{ name: 6, value: "12" }, { name: 7, value: "100.00" }, { name: 8, value: "12,000.00" }],
         columns: [
-          { name: 3, value: "2026-12-01 20:14" },
-          { name: "Username", value: "player001" },
-          { name: { now: "Order No", after: "Order No." }, value: "DP2026120100" },
-          { name: 4, value: ["1,000.00", "0.00"] },
-          { name: "State", value: "Success" },
-          { name: "Remark", value: "-" },
+          { name: 3, values: ["2026-12-01 20:14:05", "2026-12-01 19:40:51", "2026-12-01 18:02:33", "2026-12-01 17:20:08"] },
+          { name: "Username", values: ["player001", "player002", "player003", "player004"] },
+          { name: 4, values: ["DP2026120100", "DP2026120099", "DP2026120098", "DP2026120097"] },
+          { name: 5, values: [{ text: "1,000.00", look: "down" }, SAME, SAME, SAME] },
+          { name: 5, isSecond: true, values: ["10.00", SAME, SAME, SAME] },
+          { name: "State", values: [{ text: "Top up successfully", look: "green" }, { text: "Not accepted", look: "gray" }, { text: "Recharging", look: "blue" }, { text: "Recharge failed", look: "red" }] },
+          { name: 9, values: ["-", "-", "-", "-"] },
         ],
       },
     ],
@@ -89,7 +129,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
         title: 1,
         rows: [
           VERIFY_ROW,
-          { name: 2, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: "Credit Balance", value: "1,200.50" }] },
+          { name: 2, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: "Credit Balance", value: "10,000.00" }] },
           { name: "Remarks", parts: [{ type: "hint", text: "Please enter…" }] },
           { name: ACTION, parts: [{ type: "button", name: "Submit" }] },
         ],
@@ -100,48 +140,46 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
     shots: [
       {
         kind: "form",
-        name: "選手機驗證",
+        name: "充值與提現表單，選手機驗證",
         rows: [
           { name: "Username", parts: [{ type: "text", text: "player001" }] },
           { name: 1, parts: [{ type: "text", text: "Juan D." }] },
-          { name: "Account Status", parts: [{ type: "text", text: "Normal", tone: "ok" }] },
-          { name: 2, isRequired: true, parts: [{ type: "text", text: 3, tone: "red" }] },
-          { name: 4, parts: [{ type: "radio", name: 8, isOn: true }, { type: "radio", name: "ID Verification" }] },
-          { name: 5, parts: [{ type: "hint", text: "Please enter" }, { type: "button", name: "Send Code" }] },
-          { name: 6, parts: [{ type: "button", name: "Check" }] },
+          { name: 2, parts: [{ type: "text", text: { of: 2, now: "Deactivate" }, tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
+          { name: 3, isRequired: true, parts: [{ type: "text", text: { of: 3, now: "Not vertified" }, tone: "red" }, { type: "text", text: "Go to verification", tone: "link" }] },
+          { name: 4, parts: [{ type: "radio", name: 5, isOn: true }, { type: "radio", name: "ID Verification" }] },
+          { name: 6, parts: [{ type: "hint", text: "Please enter" }, { type: "button", name: "Send Code" }] },
+          { name: 7, parts: [{ type: "button", name: "Check" }] },
         ],
       },
       {
         kind: "form",
         name: "選證件驗證，前四列一樣",
         rows: [
-          { name: 4, parts: [{ type: "radio", name: 8 }, { type: "radio", name: "ID Verification", isOn: true }] },
-          { name: 7, parts: [{ type: "button", name: "View" }] },
+          { name: 4, parts: [{ type: "radio", name: 5 }, { type: "radio", name: "ID Verification", isOn: true }] },
+          { name: 8, parts: [{ type: "button", name: "View" }] },
           { name: "Verification Result", parts: [{ type: "button", name: "Verification passed" }] },
         ],
       },
     ],
   },
   "11.4": {
-    strips: [
-      { place: "頁籤", cells: [1] },
-      { place: "篩選", cells: [2] },
-      { place: "列表上方的總計", cells: [10] },
-    ],
     shots: [
       {
-        kind: "page",
+        kind: "screen",
+        filters: [ACCOUNT, { icon: "info", name: 2, hint: "All Status", isSelect: true }, TODAY, { button: "Search" }, { button: "Export" }],
+        tabs: [{ name: 1, isOn: true }, { name: "Withdraw" }],
+        totals: [{ name: 10, value: "5,000.00" }],
         columns: [
-          { name: 3, value: ["2026-12-01", "20:14"] },
-          { name: 4, value: "WD2026120100" },
-          { name: "Status", value: "Success" },
-          { name: 5, value: ["Member full name：", "player001"] },
-          { name: 6, value: "950.00" },
-          { name: 7, value: "1,000.00" },
-          { name: 8, value: "Outlets Reserve" },
-          { name: 9, value: "-" },
-          { name: "Withdrawal Remarks", value: "-" },
-          { name: ACTION, value: "View" },
+          { name: 3, values: ["2026-12-01 20:14:05", "2026-12-01 19:40:51", "2026-12-01 18:02:33", "2026-12-01 17:20:08"] },
+          { name: 4, values: ["WD261201", "WD261202", "WD261203", "WD261204"] },
+          { name: "Status", values: [{ text: "Pending Payment", look: "yellow" }, { text: "Processing", look: "blue" }, { text: "Payment successful", look: "green" }, { text: "Payment failed", look: "red" }] },
+          { name: 5, values: [["Member full name：", "player001"], SAME, SAME, SAME] },
+          { name: 6, values: [{ text: "950.00", look: "down" }, SAME, SAME, SAME] },
+          { name: 7, values: [{ text: "1,000.00", look: "down" }, SAME, SAME, SAME] },
+          { name: 8, values: [["Outlets Reserve", "Appointment：2026-12-01", "Outlet appointment：Station A"], SAME, SAME, SAME] },
+          { name: 9, values: ["-", "-", "-", "-"] },
+          { name: "Withdrawal Remarks", values: ["-", "-", "-", "-"] },
+          { name: ACTION, values: [[{ text: "Withdrawal", look: "link" }, { text: "Reject", look: "down" }], { text: "Unlock", look: "link" }, "", ""] },
         ],
       },
     ],
@@ -154,7 +192,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
         rows: [
           VERIFY_ROW,
           { name: 2, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: 3, value: "2,450.00" }] },
-          { name: 4, parts: [{ type: "text", text: "-500.00", tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
+          { name: 4, parts: [{ type: "text", text: "-50.00", tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
           { name: "Remarks", parts: [{ type: "hint", text: "Please enter…" }] },
           { name: ACTION, parts: [{ type: "button", name: "Submit" }] },
         ],

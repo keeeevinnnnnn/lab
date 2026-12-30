@@ -1,59 +1,15 @@
-// 字卡版的大圖，底子跟一般的大圖共用
+// 一節的大圖，連圖下方的說明
 .cardBoard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
   :global {
-    // 會被換掉的字
-    .board-old {
-      text-decoration: line-through 1px;
-
-      // 狀態色塊留著原本的白字
-      &:not(.screenShot-look) {
-        font-weight: 400;
-        color: #6d7693;
-      }
-    }
-
-    // 還不能動的字
-    .board-pair .board-word--pending {
-      color: #6b3d00;
-      background: #ffdf9c;
-
-      &:hover {
-        background: #ffd073;
-      }
-    }
-
-    .board-pair--open .board-word--pending,
-    .board-pair--open .board-word--pending:hover {
-      color: #fff;
-      background: #8a4f00;
-    }
-
-    // 為什麼還不能動
-    .board-pending {
-      padding-left: 7px;
-      margin-left: 7px;
-      font-size: 12px;
-      font-style: normal;
-      font-weight: 600;
-      white-space: nowrap;
-      border-left: 1px solid currentcolor;
-    }
-
-    .board-pair--stacked .board-pending {
-      display: block;
-      padding-left: 0;
-      margin-left: 0;
-      border-left: none;
-    }
-
-    // 圖上看不到的字
-    .cardBoard-strip {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding: 0 12px 12px;
-      color: #606266;
-      background: #fff;
+    .cardBoard-lead {
+      max-width: 72ch;
+      font-size: var(--ui-body-size);
+      line-height: 24px;
+      color: var(--ui-text-2);
     }
 
     // 圖下方的面板
@@ -75,6 +31,49 @@
       pointer-events: none;
       background: var(--ui-well);
       clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .cardBoard-fold {
+      overflow: hidden;
+    }
+
+    // 全部列出來
+    .cardBoard-more {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 4px 12px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      line-height: 20px;
+      color: var(--ui-text-2);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-pill);
+      transition: background-color 0.15s ease-out;
+
+      &:hover {
+        background: var(--ui-chip);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+
+      &[aria-expanded="true"] .cardBoard-moreArrow {
+        transform: rotate(225deg) translate(-2px, -2px);
+      }
+    }
+
+    .cardBoard-moreArrow {
+      width: 6px;
+      height: 6px;
+      border-right: 1.5px solid currentcolor;
+      border-bottom: 1.5px solid currentcolor;
+      transform: rotate(45deg) translate(-1px, -1px);
+      transition: transform 0.2s ease-out;
     }
   }
 }

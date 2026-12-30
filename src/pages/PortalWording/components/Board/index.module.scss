@@ -1,47 +1,10 @@
-// 一節的大圖：新舊畫在同一張
+// 一節的示意圖
 .board {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  overflow: hidden;
+  border: 1px solid var(--ui-line);
+  border-radius: 14px;
 
   :global {
-    .board-lead {
-      max-width: 72ch;
-      margin: 0 0 2px;
-      font-size: var(--ui-body-size);
-      line-height: 24px;
-      color: var(--ui-text-2);
-    }
-
-    .board-frame {
-      overflow: hidden;
-      border: 1px solid var(--ui-line);
-      border-radius: 14px;
-    }
-
-    // 圖以外的字
-    .board-strip {
-      display: flex;
-      gap: 16px;
-      align-items: baseline;
-      padding: 10px 14px;
-      font-size: var(--ui-label-size);
-      line-height: 20px;
-      border-bottom: 1px solid var(--ui-line);
-    }
-
-    .board-place {
-      flex: none;
-      font-size: 12px;
-      color: var(--ui-text-2);
-    }
-
-    .board-stripCells {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 20px;
-    }
-
     // 好幾張並排
     .board-shots--side {
       display: grid;
@@ -52,11 +15,21 @@
       }
     }
 
+    // 後台固定白底，標記不跟著深淺換
     .board-shot {
+      --ui-diff-ink: #6b0f76;
+      --ui-diff-cell: #f3c9f8;
+      --ui-diff-hover: #ebabf2;
+      --ui-diff-solid: #a313b3;
+
       display: flex;
       flex-direction: column;
       min-width: 0;
       margin: 0;
+      font-family: Roboto, "Inter Variable", sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 18px;
 
       > :last-child {
         flex: 1;
@@ -64,31 +37,12 @@
 
       figcaption {
         padding: 9px 14px;
+        font-family: var(--ui-font);
         font-size: var(--ui-label-size);
         font-weight: 600;
         line-height: 20px;
         color: var(--ui-text);
         border-bottom: 1px solid var(--ui-line);
-      }
-
-      // 後台的畫面固定是白底，標記不跟著深淺換
-      &--screen,
-      &--dialog,
-      &--form,
-      &--login,
-      &--menu {
-        --ui-diff-ink: #6b0f76;
-        --ui-diff-cell: #f3c9f8;
-        --ui-diff-hover: #ebabf2;
-        --ui-diff-line: #b01fc0;
-        --ui-diff-solid: #a313b3;
-        --ui-diff-wash: #fdf4fe;
-        --board-line: currentcolor;
-
-        font-family: Roboto, "Inter Variable", sans-serif;
-        font-size: 13px;
-        font-weight: 400;
-        line-height: 18px;
       }
 
       &--menu {
@@ -104,6 +58,25 @@
           border-radius: 10px;
         }
       }
+    }
+
+    // 圖上看不到的字
+    .board-strip {
+      flex-flow: row wrap;
+      gap: 8px 14px;
+      align-items: center;
+      padding: 0 12px 12px;
+      color: #606266;
+      background: #fff;
+
+      > :last-child {
+        flex: none;
+      }
+    }
+
+    // 在畫面的哪裡
+    .board-place {
+      color: #6d7693;
     }
 
     // 一組舊字與新字
@@ -123,25 +96,24 @@
         transition: background-color 0.15s ease-out;
       }
 
-      // 這次不做
-      .board-word--hold {
-        font-weight: 500;
-        background: transparent;
-        border: 1px dashed currentcolor;
-      }
-
       .board-word:hover {
         background: var(--ui-diff-hover);
+      }
+
+      // 還不能動的字
+      .board-word--pending {
+        color: #6b3d00;
+        background: #ffdf9c;
+
+        &:hover {
+          background: #ffd073;
+        }
       }
 
       // 上下排
       &--stacked {
         display: flex;
         flex-direction: column;
-
-        .board-arrow {
-          transform: rotate(90deg);
-        }
 
         .board-old,
         .board-word {
@@ -151,12 +123,24 @@
         .board-word {
           padding: 5px 12px;
         }
+
+        .board-pending {
+          display: block;
+          padding-left: 0;
+          margin-left: 0;
+          border-left: none;
+        }
       }
 
       &--open .board-word,
       &--open .board-word:hover {
         color: #fff;
         background: var(--ui-diff-solid);
+      }
+
+      &--open .board-word--pending,
+      &--open .board-word--pending:hover {
+        background: #8a4f00;
       }
 
       // 參照跳過來
@@ -169,171 +153,16 @@
 
     // 會被換掉的字
     .board-old {
-      text-decoration: underline;
-      text-decoration-color: var(--board-line, var(--ui-text-3));
-      text-underline-offset: 4px;
-    }
+      text-decoration: line-through 1px;
 
-    // 現在沒有
-    .board-none {
-      padding: 0 6px;
-      font-size: 12px;
-      border: 1px dashed currentcolor;
-      border-radius: 5px;
-      opacity: 0.75;
-    }
-
-    .board-arrow {
-      color: var(--board-line, var(--ui-text-3));
-    }
-
-    // 新舊同一張的表
-    .board-scroll {
-      overflow-x: auto;
-
-      // 一直看得到，才知道右邊還有
-      &::-webkit-scrollbar {
-        height: 9px;
-      }
-
-      &::-webkit-scrollbar-track {
-        background: var(--ui-diff-old);
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background: var(--ui-text-3);
-        border-radius: 9px;
+      // 狀態色塊留著原本的白字
+      &:not(.screenShot-look) {
+        font-weight: 400;
+        color: #6d7693;
       }
     }
 
-    .board-scroll table {
-      width: 100%;
-      font-size: 12.5px;
-      line-height: 17px;
-      text-align: center;
-      border-collapse: collapse;
-    }
-
-    .board-scroll th,
-    .board-scroll td {
-      padding: 9px 6px;
-      vertical-align: middle;
-      border-left: 1px solid var(--ui-line);
-    }
-
-    .board-scroll tr > :first-child {
-      width: 64px;
-      padding: 0 7px;
-      border-left: none;
-    }
-
-    // 分組標題
-    .board-groups th {
-      padding-block: 8px;
-      font-weight: 600;
-      background: var(--ui-diff-head);
-    }
-
-    // 現在
-    .board-now th {
-      font-weight: 500;
-      color: var(--ui-text-2);
-      background: var(--ui-diff-old);
-
-      &:first-child {
-        background: transparent;
-      }
-
-      &[data-landed] {
-        box-shadow: inset 0 0 0 2px var(--ui-mark-line);
-      }
-    }
-
-    .board-now .board-cell--changed {
-      color: var(--ui-text);
-    }
-
-    // 改版後
-    .board-after th {
-      font-weight: 400;
-      color: var(--ui-text-3);
-    }
-
-    .board-after .board-cell--changed {
-      position: relative;
-      background: var(--ui-diff-cell);
-      box-shadow: inset 0 -2px 0 var(--ui-diff-line);
-      transition: background-color 0.15s ease-out;
-
-      &:hover {
-        background: var(--ui-diff-hover);
-      }
-    }
-
-    .board-after .board-cell--open,
-    .board-after .board-cell--open:hover {
-      background: var(--ui-diff-solid);
-
-      .board-word {
-        color: #fff;
-      }
-    }
-
-    // 示意資料
-    .board-scroll tbody td {
-      color: var(--ui-text-2);
-      white-space: nowrap;
-      border-top: 1px solid var(--ui-line);
-    }
-
-    .board-scroll tbody .board-cell--changed {
-      background: var(--ui-diff-wash);
-    }
-
-    .board-scroll tbody .board-pair {
-      flex-wrap: nowrap;
-      margin-block: 2px;
-    }
-
-    // 一列一個字
-    .board-rows {
-      width: 100%;
-      font-size: var(--ui-label-size);
-      line-height: 20px;
-      text-align: left;
-      border-collapse: collapse;
-
-      th,
-      td {
-        width: 50%;
-        padding: 7px 14px;
-        border-bottom: 1px solid var(--ui-line);
-      }
-
-      tbody tr:last-child td {
-        border-bottom: none;
-      }
-
-      td:first-child {
-        color: var(--ui-text-2);
-      }
-
-      // 一個拆成幾個，一行一個
-      .board-pair {
-        display: flex;
-        width: fit-content;
-      }
-
-      .board-pair + .board-pair {
-        margin-top: 6px;
-      }
-
-      tr[data-landed] {
-        box-shadow: inset 0 0 0 2px var(--ui-mark-line);
-      }
-    }
-
-    // 點得開的新字
+    // 點得開的字
     .board-word {
       padding: 0;
       font: inherit;
@@ -349,127 +178,59 @@
       }
     }
 
-    .board-after .board-word::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-    }
-
-    .board-pair .board-word:focus-visible,
-    .board-after .board-word:focus-visible::after {
+    .board-pair .board-word:focus-visible {
       outline: 2px solid var(--ui-mark-line);
       outline-offset: -2px;
     }
 
-    // 不只換字
-    .board-extra {
-      display: inline-block;
-      padding-inline: 5px;
-      margin-left: 5px;
-      font-size: 11px;
+    // 為什麼還不能動
+    .board-pending {
+      padding-left: 7px;
+      margin-left: 7px;
+      font-size: 12px;
       font-style: normal;
       font-weight: 600;
-      line-height: 16px;
       white-space: nowrap;
-      border: 1px solid currentcolor;
-      border-radius: 4px;
+      border-left: 1px solid currentcolor;
     }
 
-    // 等回覆的數字
-    .board-askNo {
-      display: inline-block;
-      min-width: 18px;
-      padding-inline: 5px;
-      margin-left: 5px;
-      font-size: 11px;
-      font-style: normal;
-      font-weight: 700;
-      line-height: 18px;
-      color: var(--ui-tag-ask-text);
-      text-align: center;
-      white-space: nowrap;
-      background: var(--ui-tag-ask-bg);
-      border-radius: var(--ui-radius-pill);
+    // 藍底選單上的舊字
+    .board-shot--menu .board-old:not(.screenShot-look) {
+      color: rgb(255 255 255 / 72%);
     }
 
-    // 現在、改版後
-    .board-tag {
-      display: inline-block;
-      padding-inline: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 18px;
-      color: var(--ui-ver-tag-text);
-      white-space: nowrap;
-      border-radius: var(--ui-radius-pill);
-
-      &--now {
-        background: var(--ui-ver-now-tag);
-      }
-
-      &--after {
-        background: var(--ui-ver-after-tag);
-      }
-    }
-
-    .board-details {
-      scroll-margin-block: 24px;
-    }
-
-    .board-fold {
-      overflow: hidden;
-    }
-
-    // 收著的兩樣
-    .board-foot {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .board-more {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      padding: 4px 12px;
-      font: inherit;
-      font-size: var(--ui-label-size);
+    // 一列一個字
+    .board-rows {
+      width: 100%;
+      padding: 6px 0;
       line-height: 20px;
-      color: var(--ui-text-2);
-      cursor: pointer;
-      outline: none;
-      background: var(--ui-surface);
-      border: 1px solid var(--ui-line);
-      border-radius: var(--ui-radius-pill);
-      transition: background-color 0.15s ease-out;
+      background: #fff;
 
-      &:hover {
-        background: var(--ui-chip);
+      > div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        padding: 6px 14px;
       }
 
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
+      > div + div {
+        border-top: 1px solid #e6eaf3;
       }
 
-      &[aria-expanded="true"] .board-moreArrow {
-        transform: rotate(225deg) translate(-2px, -2px);
+      // 一個拆成幾個，一行一個
+      .board-pair {
+        display: flex;
+        width: fit-content;
       }
-    }
 
-    .board-moreArrow {
-      width: 6px;
-      height: 6px;
-      border-right: 1.5px solid currentcolor;
-      border-bottom: 1.5px solid currentcolor;
-      transform: rotate(45deg) translate(-1px, -1px);
-      transition: transform 0.2s ease-out;
-    }
+      .board-pair + .board-pair {
+        margin-top: 6px;
+      }
 
-    // 手機版的另一批字
-    .board-phone {
-      overflow: hidden;
-      border: 1px solid var(--ui-line);
-      border-radius: 14px;
+      [data-landed] {
+        box-shadow: inset 0 0 0 2px var(--ui-mark-line);
+      }
     }
   }
 }

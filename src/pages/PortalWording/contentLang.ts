@@ -53,7 +53,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             // prettier-ignore
             rows: [
               { cells: ["1　搬位置","**登入後切換語言的地方，從側邊欄最後一項搬到 Account 選單，選項叫 Language Preference。側邊欄那一項拿掉。**\nAccount 選單是點頭像出來的那一個：電腦版在側邊欄上方，手機版在頂欄右上角。現在有三項：Personal Center、Change password、Log Out。新的這一項排在 Change password 下面。"] },
-              { cells: ["2　換清單","**點開從 English、简体中文兩種，換成 English、Filipino、Cebuano、Taglish 四種。**"] },
+              { cells: ["2　換清單","**點開從 简体中文、English 兩種，換成 English、Filipino、Cebuano、Taglish 四種。**"] },
               { cells: ["3　拿掉國旗","**登入後的語言清單、登入頁右上角的下拉，都不再有國旗。**\n用到國旗的只有這兩個地方，拿掉之後整個後台就沒有國旗了。手機版登入頁那顆鈕裡只有一面國旗，拿掉後顯示什麼還沒定[[18.2#15|第 15 題]]。"] },
             ],
           },
@@ -82,7 +82,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
         blocks: [
           {
             type: "text",
-            text: "下面三件現在就是這樣，運營沒有要求改，照舊。",
+            text: "下面四件現在就是這樣，運營沒有要求改，照舊。",
           },
           {
             type: "notes",
@@ -90,6 +90,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
               "畫面上的字立刻換成選的語言，不用重新整理。",
               "選擇記在這台裝置的瀏覽器裡，不跟著帳號走：換一台電腦要重選，同一台電腦換帳號登入會沿用上一個人選的。",
               "登出再登入，還是上次選的語言。",
+              "從帶 ?lang= 的網址進來的，換了語言之後，同一個分頁重新整理會回到網址指定的那一種。",
             ],
           },
         ],
@@ -105,7 +106,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             rows: [
               { cells: ["第一次來、沒有選過", "English", "現在就是這樣"] },
               { cells: ["原本選英文", "English", ""] },
-              { cells: ["原本選中文", "English", "**參考做法**：設定一起改成 English。現在的程式不檢查存下來的語言還在不在，不處理的話這些人會卡在一個已經不存在的語言"] },
+              { cells: ["原本選中文", "English", "**參考做法**：設定一起改成 English。現在的程式不檢查存下來的語言還在不在，不處理的話：\n· 畫面的字是英文，後端回的訊息、球種、隊名還是中文\n· 登入頁的語言下拉是空白的"] },
               { cells: ["網址帶 ?lang=zh", "照原本的設定", "現在的程式會略過不支援的語言，拿掉中文之後就是當作沒帶"] },
             ],
           },
@@ -122,12 +123,12 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             rows: [
               { cells: ["選單、欄名、按鈕、頁籤、提示文字", "會", "沒有譯文的顯示英文"] },
               { cells: ["匯出檔的欄名與檔名", "會", "跟畫面用的是同一批字"] },
-              { cells: ["日曆的月份與星期", "會", "由瀏覽器提供，三種新語言各家瀏覽器支不支援要實測"] },
-              { cells: ["成功與失敗的訊息", "看後端", "大多是後端直接回的字。前端會告訴後端現在是哪種語言"] },
+              { cells: ["日曆的月份與星期", "看瀏覽器", "由瀏覽器提供，不在語系檔裡：\n· Filipino：Chrome 有，語言代碼要用 fil，用 ph 不會生效\n· Cebuano、Taglish：Chrome 沒有，不處理的話會顯示電腦自己的語言，例如中文的月份\n**參考做法**：這兩種指定用英文。Safari 還沒有測"] },
+              { cells: ["成功與失敗的訊息", "看後端", "大多是後端直接回的字。前端會告訴後端現在是哪種語言；第一次來、沒有選過語言的人不會帶，回什麼語言要看後端"] },
               { cells: ["球種、玩法、聯賽、隊名", "看後端", "後端給什麼就顯示什麼"] },
               { cells: ["角色權限裡的選單名稱", "看後端", "後端給什麼就顯示什麼"] },
               { cells: ["帳號、姓名、備註", "不會", "使用者自己填的"] },
-              { cells: ["寫死在程式裡的英文", "不會", "投注記錄的 Jackpot 與 Jackpot Bonus、佣金報表的 GGR 欄、個人中心的圖表標題、圖片編輯器。這次只處理投注記錄那兩個[[14.2#Jackpot]]"] },
+              { cells: ["寫死在程式裡的字", "不會", "這次只處理投注記錄的這兩處：\n· Jackpot 與 Jackpot Bonus[[14.2#Jackpot]]\n· 近期注單手機版明細的 [主]、[客]，寫死的是中文，拿掉中文之後英文介面還是看得到[[17.3]]\n其他先不動：佣金報表的 GGR 欄與 Perya、費率彈窗的 NO Data、佣金配置的 None、個人中心的圖表標題與選項"] },
             ],
           },
         ],
@@ -138,16 +139,16 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
         blocks: [
           {
             type: "text",
-            text: "沒有譯文就顯示英文，同一個畫面上會兩種語言混在一起。下面用程式現在用到的 686 筆固定字算，不含這次的新英文。",
+            text: "沒有譯文就顯示英文，同一個畫面上會兩種語言混在一起。下面用程式現在用到的 841 筆固定字算，含資金明細的 93 種交易類型，不含這次的新英文。",
           },
           {
             type: "table",
             head: ["語言", "已有譯文", "還沒有譯文"],
             // prettier-ignore
             rows: [
-              { cells: ["Filipino", "172 筆", "514 筆，約四分之三"], scene: "lang.mixed" },
-              { cells: ["Cebuano", "160 筆，都在試算表裡，還沒有同步到前端", "526 筆，約四分之三"] },
-              { cells: ["Taglish", "0 筆", "686 筆"] },
+              { cells: ["Filipino", "275 筆", "566 筆，約三分之二"], scene: "lang.mixed" },
+              { cells: ["Cebuano", "263 筆，都在試算表裡，還沒有同步到前端", "578 筆，約三分之二"] },
+              { cells: ["Taglish", "0 筆", "841 筆"] },
             ],
           },
           {

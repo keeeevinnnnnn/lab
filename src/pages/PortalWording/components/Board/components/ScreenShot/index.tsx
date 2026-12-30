@@ -1,64 +1,76 @@
-import { getPortalCellKey } from "../../../../constants"
-import type { PortalScreenLine, PortalScreenShot } from "../../../../shotTypes"
+import type {
+  PortalScreenFilter,
+  PortalScreenShot,
+} from "../../../../shotTypes"
 import Icon from "../../../Icon"
 import { useBoard } from "../../boardContext"
 import Cell from "../Cell"
+import Table from "../Table"
 import styles from "./index.module.scss"
-import Rich from "@/components/SpecPage/components/Rich"
 import clsx from "clsx"
 import { memo } from "react"
 
-type LineProps = {
-  line: PortalScreenLine | string
+type FilterProps = {
+  filter: PortalScreenFilter
 }
 
-/** 格子裡的一行：字，或舊字 → 新字 */
-const Line = memo(({ line }: LineProps) => {
-  const { text, look }: PortalScreenLine =
-    typeof line === "string" ? { text: line } : line
-  /** 這行字在後台的樣子 */
-  const lookClass = look && `screenShot-look screenShot-look--${look}`
+/** 篩選列的一格：快捷鈕、日期、勾選框、按鈕、輸入框 */
+const Filter = memo(({ filter }: FilterProps) => {
+  if ("quicks" in filter)
+    return filter.quicks.map((name, i) => (
+      <span
+        key={i}
+        className={clsx("screenShot-quick", !i && !filter.isNoneOn && "is-on")}
+      >
+        <Cell cell={name} />
+      </span>
+    ))
+  if ("dates" in filter)
+    return (
+      <span className="screenShot-dates">
+        {filter.dates.map((date, i) => (
+          <i key={i}>{date}</i>
+        ))}
+      </span>
+    )
+  if ("check" in filter)
+    return (
+      <span className="screenShot-check">
+        <Cell cell={filter.check} />
+      </span>
+    )
+  if ("button" in filter)
+    return (
+      <span className="screenShot-button">
+        <Cell cell={filter.button} />
+      </span>
+    )
 
+  const { icon, name, hint, isSelect } = filter
   return (
-    <div className="screenShot-line">
-      {typeof text === "string" ? (
-        <span className={lookClass}>{text}</span>
-      ) : (
-        <Cell
-          cell={text}
-          isStacked={look !== "link"}
-          oldClassName={lookClass}
-        />
-      )}
-    </div>
+    <span className="screenShot-filter">
+      <Icon name={icon} className="screenShot-filterIcon" />
+      <b>
+        <Cell cell={name} />
+      </b>
+      {hint && <Cell cell={hint} />}
+      {isSelect && <Icon name="down" className="screenShot-filterDown" />}
+    </span>
   )
 })
 
-Line.displayName = "Line"
+Filter.displayName = "Filter"
 
 type ScreenShotProps = {
   shot: PortalScreenShot
 }
 
-/** 照後台畫的一頁：麵包屑 → 返回鈕 → 篩選列 → 新舊欄名寫在同一格的表 */
+/** 照後台畫的一頁：麵包屑 → 返回鈕 → 篩選列 → 頁籤 → 總計 → 表格 */
 const ScreenShot = memo(({ shot }: ScreenShotProps) => {
-  const { filters, hasBack, columns } = shot
+  const { filters, hasBack, tabs, totals, columns, hasTotal } = shot
 
-  /** 這張大圖的字 & 展開哪一個 */
-  const { crumb, lines, openId } = useBoard()
-
-  /** 每一欄：欄名、示意資料、名稱要不要改、點開的是不是這一欄 */
-  const cols = columns.map(({ name, values }) => {
-    const items =
-      typeof name === "string" ? [] : (lines.get(getPortalCellKey(name)) ?? [])
-    const word = items.find((item) => typeof item !== "string")
-    return {
-      name,
-      values,
-      isNew: !!word && word.now !== word.after,
-      isOpen: !!word && openId === word.id,
-    }
-  })
+  /** 畫在圖裡的麵包屑 */
+  const { crumb } = useBoard()
 
   return (
     <div className={styles.screenShot}>
@@ -80,62 +92,41 @@ const ScreenShot = memo(({ shot }: ScreenShotProps) => {
       {/* 篩選列 */}
       {filters && (
         <div className="screenShot-filters">
-          {filters.map(({ icon, name, hint, isSelect }) => (
-            <span key={name} className="screenShot-filter">
-              <Icon name={icon} className="screenShot-filterIcon" />
-              <b>{name}</b>
-              <Cell cell={hint} />
-              {isSelect && (
-                <Icon name="down" className="screenShot-filterDown" />
-              )}
-            </span>
+          {filters.map((filter, i) => (
+            <Filter key={i} filter={filter} />
           ))}
-          <span className="screenShot-button">Search</span>
         </div>
       )}
 
-      <div className="screenShot-scroll">
-        <table>
-          {/* 欄名：舊的 → 新的，沒改的只寫一次 */}
-          <thead>
-            <tr>
-              {cols.map(({ name, isNew, isOpen }, i) => (
-                <th
-                  key={i}
-                  className={clsx(
-                    isNew && "screenShot-cell--new",
-                    isOpen && "screenShot-cell--open",
-                  )}
-                >
-                  {typeof name === "string" ? (
-                    <Rich text={name} isSlashBreak />
-                  ) : (
-                    <Cell cell={name} isStacked />
-                  )}
-                </th>
-              ))}
-            </tr>
-          </thead>
+      {/* 頁籤 */}
+      {tabs && (
+        <div className="screenShot-tabs">
+          {tabs.map(({ name, isOn }, i) => (
+            <span key={i} className={clsx(isOn && "is-on")}>
+              <Cell cell={name} />
+            </span>
+          ))}
+        </div>
+      )}
 
-          {/* 示意資料 */}
-          <tbody>
-            {columns[0]?.values.map((_, at) => (
-              <tr key={at}>
-                {cols.map(({ values, isOpen }, i) => (
-                  <td
-                    key={i}
-                    className={clsx(isOpen && "screenShot-cell--tint")}
-                  >
-                    {[values[at] ?? ""].flat().map((line, k) => (
-                      <Line key={k} line={line} />
-                    ))}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {/* 表格上方的總計 */}
+      {totals && (
+        <div className="screenShot-totals">
+          {totals.map((total, i) =>
+            "button" in total ? (
+              <span key={i} className="screenShot-button">
+                <Cell cell={total.button} />
+              </span>
+            ) : (
+              <span key={i}>
+                <Cell cell={total.name} />: <b>{total.value}</b>
+              </span>
+            ),
+          )}
+        </div>
+      )}
+
+      {columns && <Table columns={columns} hasTotal={hasTotal} />}
     </div>
   )
 })

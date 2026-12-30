@@ -9,7 +9,7 @@ import type {
   SpecSection,
 } from "@/components/SpecPage/types"
 import { useMemoizedFn } from "ahooks"
-import { useMemo, useState, type ReactNode } from "react"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
 
 type ChapterProps<Scene extends string> = {
   /** 這一章的內容 */
@@ -42,6 +42,18 @@ const Chapter = <Scene extends string>({
   const [shown, setShown] = useState<(SpecPickFrom & { scene: string }) | null>(
     null,
   )
+
+  // 點出來的畫面只陪著那一列的章：那一列捲出畫面 → 換回一開始那張
+  useEffect(() => {
+    if (!section.isSceneLocal || !shown?.row) return
+    const row = document.getElementById(shown.row)
+    if (!row) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry && !entry.isIntersecting) setShown(null)
+    })
+    observer.observe(row)
+    return () => observer.disconnect()
+  }, [section, shown])
 
   /** 這一章一開始顯示的畫面 */
   const startScene = useMemo(

@@ -45,14 +45,18 @@ export type PortalColumnState = "same" | "changed" | "focus"
  * 篩選列的一項：
  * select → 下拉
  * input → 輸入框
- * date → 起訖日期
+ * box → 前面沒有名稱的輸入框，框裡只有提示文字
+ * date → 日期，name 是前面的名稱，days 是框裡的字，沒寫就是一段起訖
  * chip → 白底的快捷鈕
+ * check → 勾選框
  * button → 藍底按鈕
  */
 export type PortalFilter =
   | { type: "select" | "input"; name: PortalCell; hint: PortalCell }
-  | { type: "date" }
+  | { type: "box"; hint: PortalCell }
+  | { type: "date"; name?: PortalCell; days?: string[] }
   | { type: "chip"; name: PortalCell; isOn?: boolean }
+  | { type: "check"; name: PortalCell }
   | { type: "button"; name: PortalCell }
 
 /** 電腦版的一頁：麵包屑 → 篩選 → 頁籤 → 統計 → 表格 */
@@ -60,7 +64,8 @@ export type PortalPageShot = {
   kind: "page"
   filters?: PortalFilter[]
   tabs?: { names: PortalCell[]; active: number }
-  stats?: { name: PortalCell; value: string }[]
+  /** 統計，button 是數字後面的按鈕 */
+  stats?: { name: PortalCell; value: string; button?: PortalCell }[]
   columns?: PortalColumn[]
 }
 
@@ -102,7 +107,12 @@ export type PortalPhoneShot = {
 }
 
 /** 側邊欄的一項 */
-export type PortalMenuItem = { icon: PortalIconName; name: PortalCell }
+export type PortalMenuItem = {
+  icon: PortalIconName
+  name: PortalCell
+  /** 目前就在這一頁 */
+  isActive?: boolean
+}
 
 /** 側邊欄選單 */
 export type PortalMenuShot = {

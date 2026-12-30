@@ -121,6 +121,23 @@ export type SpecOption<Scene extends string = string> = {
  */
 export type SpecTag = { label: string; tone: "soft" | "bright" | "ask" }
 
+/**
+ * 新舊對照：哪一欄是現在、哪一欄是改版後，從 0 起算。
+ * 這兩欄的欄名畫成標籤，欄名裡空一格之後的字畫成標籤旁的小字（「現在 English」）
+ */
+export type SpecVersions = {
+  /** 現在的在第幾欄 */
+  now: number
+  /** 改版後的在第幾欄 */
+  after: number
+  /** 改版後右邊連著幾欄譯文 */
+  locals?: number
+  /** 先不要改的：改版後那一欄不上色 */
+  isHold?: boolean
+  /** 改版後那一格夾著別的字：只有標粗的算新字 */
+  isMixed?: boolean
+}
+
 /** 對照表：幾個對象各有同樣幾版做法，一格一張畫面 */
 export type SpecCompareBlock<Scene extends string = string> = {
   type: "compare"
@@ -136,13 +153,29 @@ export type SpecCompareBlock<Scene extends string = string> = {
   }[]
 }
 
+/** 還沒定的一件事，幾種做法並排，只看不能點 */
+export type SpecPlansBlock = {
+  type: "plans"
+  tag?: SpecTag
+  /** 要決定的是哪一件事 */
+  lead: string
+  items: {
+    name: string
+    /** 選了會怎樣 */
+    text: string
+    /** 原文裡相關的話 */
+    source?: string
+  }[]
+}
+
 /**
  * 規格內容的一塊，文字裡的 [[4.3.5]] 是參照：
- * text → 一段話，可以掛一顆段落標籤
+ * text → 一段話，可以掛一顆段落標籤；字留空就只有標籤
  * notes → 幾條補充
  * conditions → 要全部滿足的條件
  * table → 規則表，帶 scene 的列可以點了看畫面
  * compare → 對照表：對象 × 做法，每一格可以點了看畫面
+ * plans → 還沒定的一件事，幾種做法並排，只看不能點
  * matrix → 總覽表：情況 × 元素
  * template → 文案模板，{名稱} 是變數
  * statuses → 狀態圖例，sample 對應頁面傳進來的樣本
@@ -158,8 +191,12 @@ export type SpecBlock<Scene extends string = string> =
   | {
       type: "table"
       head: string[]
+      /** 畫面上不畫欄名那一列；複製全文與原地展開照樣帶欄名 */
+      isHeadHidden?: boolean
       /** 欄多又窄時：前兩欄內容疊成上下兩行（序號欄不算），其餘欄照舊排在右邊 */
       stack?: boolean
+      /** 新舊對照的表才寫 */
+      versions?: SpecVersions
       rows: {
         cells: string[]
         scene?: Scene
@@ -169,6 +206,7 @@ export type SpecBlock<Scene extends string = string> =
       }[]
     }
   | SpecCompareBlock<Scene>
+  | SpecPlansBlock
   | {
       type: "matrix"
       head: string[]
@@ -248,6 +286,8 @@ export type SpecSection<Scene extends string = string> = {
   group?: string
   /** 讀到這一章時右側換成哪張畫面，沒寫就取這一章第一張 */
   scene?: Scene
+  /** 讀本外殼：點出來的畫面只陪著那一列，那一列捲出畫面就換回這一章一開始那張 */
+  isSceneLocal?: boolean
   /** 複製全文時寫在這一章標題下的一句，例「提案，尚未定案，不是本期規格」 */
   copyNote?: string
   items: SpecItem<Scene>[]

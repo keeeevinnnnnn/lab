@@ -242,7 +242,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
       lead: "設定權限時勾選的那棵選單樹，名稱是後端給的。前端改了選單名，這裡不會跟著變，要後端一起改。",
       crumb: "Home > Sub-Account Management > Role Permissions",
       words: [
-        { now: "Role name", after: "Role" },
+        { now: "Role name", after: "Role", note: "列表的欄名。篩選的名稱與提示文字也是這個字，會一起變" },
         { now: "Add Time", after: "Date Created" },
       ],
     },

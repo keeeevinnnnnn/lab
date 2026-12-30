@@ -13,8 +13,9 @@
     --mark-line: var(--diff-line);
     --mark-solid: var(--diff-solid);
     --mark-ring: 0 0 0 2px #fff, 0 6px 14px -2px var(--diff-glow);
-    --mark-hatch: var(--diff-hatch);
     --mark-dash: var(--diff-line);
+    --mark-empty-bg: var(--diff-wash);
+    --mark-empty-ink: var(--diff-ink);
     --pane-frame:
       0 0 0 2px var(--ui-mark-line), 0 18px 34px -18px rgb(47 107 255 / 55%);
   }
@@ -25,6 +26,13 @@
     --pane-outline: 2px dashed #e0a93a;
   }
 
+  // 標頭在左、畫面在右
+  &--row {
+    flex-direction: row;
+    gap: 12px;
+    align-items: center;
+  }
+
   :global {
     // 畫面外的標頭
     .pane-head {
@@ -32,6 +40,13 @@
       gap: 8px;
       align-items: center;
       min-height: 26px;
+
+      &--row {
+        flex: 0 0 104px;
+        flex-direction: column;
+        gap: 4px;
+        align-items: flex-start;
+      }
     }
 
     // 現在、改版後
@@ -52,6 +67,13 @@
         color: var(--ui-tag-bright-text);
         background: var(--ui-tag-bright-bg);
         box-shadow: var(--ui-tag-bright-shadow);
+      }
+
+      // 還沒定的做法
+      &--open {
+        color: var(--ui-tag-ask-text);
+        background: var(--ui-tag-ask-bg);
+        box-shadow: var(--ui-tag-ask-shadow);
       }
     }
 

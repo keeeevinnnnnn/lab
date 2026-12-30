@@ -2,7 +2,6 @@ import Nav from "./components/Nav"
 import SceneBar from "./components/SceneBar"
 import Section from "./components/Section"
 import {
-  formatSpecAnswers,
   getSpecChapterScene,
   getSpecChoices,
   getSpecLocalRefs,
@@ -11,6 +10,7 @@ import {
 } from "./constants"
 import { SpecContext } from "./context"
 import styles from "./index.module.scss"
+import { formatSpecAnswers } from "./specAnswers"
 import type {
   SpecContextValue,
   SpecPickFrom,

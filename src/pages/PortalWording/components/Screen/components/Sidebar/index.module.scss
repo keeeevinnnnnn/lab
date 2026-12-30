@@ -10,7 +10,17 @@
   font-size: 12px;
   line-height: 16px;
   color: #fff;
-  background: linear-gradient(180deg, #0050c8 30%, #3157e0);
+  background:
+    url("./images/water.svg") center 85% / 100% auto no-repeat,
+    linear-gradient(
+      180deg,
+      #0050c8 64%,
+      #0b57cf 69%,
+      #3b74dc 75.5%,
+      #2d6cdc 79%,
+      #1b54cd 85.5%,
+      #2b56db
+    );
 
   :global {
     // 頭像
@@ -62,6 +72,17 @@
       flex: none;
       font-size: 16px;
       color: #e3e9fa;
+    }
+
+    // 目前這一頁
+    .sidebar-item--active {
+      color: #0050c8;
+      background: #fff;
+      border-radius: 6px;
+
+      .sidebar-icon {
+        color: #0050c8;
+      }
     }
 
     // 登出

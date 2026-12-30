@@ -13,6 +13,7 @@ import type {
   SpecSwitch,
   SpecSwitchCase,
   SpecTheme,
+  SpecVersions,
 } from "./types"
 import type { SyntheticEvent } from "react"
 
@@ -72,6 +73,36 @@ export const getSpecHeadPunct = (text: string | undefined) =>
 export const getSpecStackAt = (stack: boolean | undefined, firstCell = "") => {
   if (!stack) return -1
   return isSpecIndexCell(firstCell) ? 1 : 0
+}
+
+/**
+ * 新舊對照表的一欄是哪一種，其餘的欄沒有：
+ * now → 現在
+ * after → 改版後
+ * hold → 改版後，但先不要改
+ * local → 改版後的譯文
+ */
+export const getSpecVersion = (
+  versions: SpecVersions | undefined,
+  i: number,
+) => {
+  if (!versions) return undefined
+  const { now, after, locals = 0, isHold } = versions
+  if (i === now) return "now"
+  if (i === after) return isHold ? "hold" : "after"
+  if (!isHold && i > after && i <= after + locals) return "local"
+  return undefined
+}
+
+/** 新舊對照表的一欄要掛的 class，上色的最後一欄多一個收尾的圓角 */
+export const getSpecVersionClass = (
+  versions: SpecVersions | undefined,
+  i: number,
+) => {
+  const version = getSpecVersion(versions, i)
+  if (!versions || !version) return undefined
+  const isEnd = i === versions.after + (versions.locals ?? 0)
+  return `specSection-ver--${version}${isEnd ? " specSection-ver--end" : ""}`
 }
 
 /** 某個小節的網址，貼給別人打開就到那一節 */
@@ -518,6 +549,14 @@ const formatSpecBlock = (
         toSpecLine([row.label, ...row.cells.map((cell) => cell.text)]),
       ),
     ]
+  if (block.type === "plans")
+    return [
+      `${block.tag ? `【${block.tag.label}】` : ""}${block.lead}`,
+      ...block.items.map(
+        (item) =>
+          `- ${item.name}。${item.text}${item.source ? `（${item.source}）` : ""}`,
+      ),
+    ]
   if (block.type === "matrix")
     return [
       toSpecLine(block.head),
@@ -661,23 +700,3 @@ export const SPEC_FIT_MIN_SCALE = 0.7
 
 /** 放大看的畫面跟視窗左右一共留多少 */
 export const SPEC_FIT_MODAL_GAP = 96
-
-/**
- * 把每一題選了什麼整理成純文字，沒選的列成「未決定」。
- * 用在頁面最下面的「複製我的決定」
- */
-export const formatSpecAnswers = (
-  title: string,
-  sections: SpecSection[],
-  answers: Record<string, string>,
-) =>
-  [
-    title,
-    ...getSpecChoices(sections).map(({ item, block }) => {
-      const picked = block.options.find(
-        (option) => option.value === answers[block.id],
-      )
-      const name = block.title ? `${item.title} · ${block.title}` : item.title
-      return `${item.no} ${name}：${picked?.label ?? "未決定"}`
-    }),
-  ].join("\n")

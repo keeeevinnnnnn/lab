@@ -10,23 +10,15 @@
   --diff-line: #c23ad1;
   --diff-solid: #a818b8;
   --diff-glow: rgb(168 24 184 / 55%);
-  --diff-hatch: rgb(194 58 209 / 24%);
   --diff-wash: #fdf4fe;
   --diff-wash-focus: #f8e2fb;
 
   // 上方說明用的，深淺各一個
   --diff-same: rgb(10 18 34 / 13%);
-  --diff-stripe: rgb(10 18 34 / 7%);
   --diff-gap: #fff;
   --diff-solid-ring: var(--diff-solid);
-  --diff-open-bg: #fff6e2;
 
   :global {
-    // 說明留兩行高
-    .portalScreen-lang {
-      --note-height: 60px;
-    }
-
     // 後台畫面裡的字
     .pane-body {
       font-family: Roboto, "Inter Variable", sans-serif;
@@ -36,8 +28,6 @@
 
 :root[data-spec-theme="dark"] .portalScreen {
   --diff-same: rgb(255 255 255 / 20%);
-  --diff-stripe: rgb(255 255 255 / 9%);
   --diff-gap: #1a1f3a;
   --diff-solid-ring: #fff;
-  --diff-open-bg: rgb(255 185 56 / 13%);
 }

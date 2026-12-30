@@ -3,6 +3,7 @@ import {
   getSpecRowKey,
   getSpecRowNo,
   getSpecStackAt,
+  getSpecVersionClass,
   isSpecIndexCell,
   isSpecShortCell,
   SPEC_CHAPTER_HUE_COUNT,
@@ -21,10 +22,12 @@ import Compare from "../Compare"
 import CopyLink from "../CopyLink"
 import History from "../History"
 import Journey from "../Journey"
+import Plans from "../Plans"
 import Play from "../Play"
 import Rich from "../Rich"
 import Steps from "../Steps"
 import Switches from "../Switches"
+import VersionHead from "../VersionHead"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
@@ -60,6 +63,7 @@ const SceneRow = ({ scene, no, rowKey, children }: SceneRowProps) => {
 
   return (
     <tr
+      id={scene && rowId}
       data-item={no}
       data-row={rowKey}
       className={clsx(
@@ -80,7 +84,7 @@ type RowMarkProps = {
   rowKey: string
 }
 
-/** 規則表的一列還有事沒定：列名下標一顆，沒有就不顯示 */
+/** 規則表的一列還有事沒定：列名下標一顆，新舊對照的表標在新字下面，沒有就不顯示 */
 const RowMark = ({ rowKey }: RowMarkProps) => {
   /** 現在畫的小節 & 整份內容的索引 */
   const { itemNo, index } = useSpec()
@@ -124,7 +128,7 @@ const Block = ({ block }: BlockProps) => {
         <span className={`specSection-tag specSection-tag--${block.tag.tone}`}>
           {block.tag.label}
         </span>
-        {text}
+        {block.text && text}
       </div>
     )
   }
@@ -229,6 +233,8 @@ const Block = ({ block }: BlockProps) => {
 
   if (block.type === "compare") return <Compare block={block} />
 
+  if (block.type === "plans") return <Plans block={block} />
+
   if (block.type === "matrix")
     return (
       <div className="specSection-tableWrap">
@@ -272,17 +278,30 @@ const Block = ({ block }: BlockProps) => {
 
   /** 兩行排法從第幾欄開始疊，-1 是不疊 */
   const stackAt = getSpecStackAt(block.stack, block.rows[0]?.cells[0])
+  /** 這張表是新舊對照時，哪一欄是現在、哪一欄是改版後 */
+  const { versions } = block
 
   return (
     <div className="specSection-tableWrap">
-      <table className="specSection-table">
-        <thead>
+      <table
+        className={clsx(
+          "specSection-table",
+          versions && "specSection-table--versions",
+          block.head.length > 4 && "specSection-table--wide",
+          versions?.isMixed && "specSection-table--mixed",
+        )}
+      >
+        <thead hidden={block.isHeadHidden}>
           <tr>
             {block.head.map((name, i) => {
               if (i === stackAt + 1 && stackAt >= 0) return null
               return (
-                <th key={name}>
-                  {i === stackAt ? `${name}／${block.head[i + 1]}` : name}
+                <th key={name} className={getSpecVersionClass(versions, i)}>
+                  {i === stackAt ? (
+                    `${name}／${block.head[i + 1]}`
+                  ) : (
+                    <VersionHead name={name} versions={versions} index={i} />
+                  )}
                 </th>
               )
             })}
@@ -320,10 +339,13 @@ const Block = ({ block }: BlockProps) => {
                       i === 0 &&
                         isSpecIndexCell(cell) &&
                         "specSection-cell--index",
+                      getSpecVersionClass(versions, i),
                     )}
                   >
-                    <Rich text={cell} />
-                    {i === 0 && <RowMark rowKey={getSpecRowKey(cell)} />}
+                    <Rich text={cell} isSlashBreak={!!versions} />
+                    {i === (versions?.after ?? 0) && (
+                      <RowMark rowKey={getSpecRowKey(row.cells[0] ?? "")} />
+                    )}
                     {row.isSuggested && i === 0 && (
                       <span className="specSection-suggest">參考做法</span>
                     )}

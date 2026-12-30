@@ -17,6 +17,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       words: [
         { now: "Account Info", after: "Account" },
         { now: "Amount after transaction", after: "Balance", note: "現金額度報表的同一個字要改成 Balance After，要分開。運營看到的舊字：Trading amount" },
+        { now: "Order No", after: "Order No.", note: "運營寫在篩選那一段，列表的欄名用同一個字。充值記錄、投注記錄的手機版也會一起變" },
       ],
     },
     {
@@ -27,9 +28,13 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       crumb: "Home > Station Transfer History",
       words: [
         { now: "Time", after: "Transfer Time", note: "提現記錄的同一個字要改成 Withdrawal Time，要分開" },
-        { now: "Transfer Out Platform", after: "Source Station" },
-        { now: "Transfer In Platform", after: "Destination Station" },
+        { now: "Transfer Out Platform", after: "Source Station", note: "列表的欄名。篩選的名稱與提示文字也是這個字，會一起變" },
+        { now: "Transfer In Platform", after: "Destination Station", note: "列表的欄名。篩選的名稱與提示文字也是這個字，會一起變" },
         { now: "Note", after: "Remarks" },
+        { now: "Order No", after: "Order No.", note: "列表的欄名。篩選的訂單號現在是 Order Number，也改成 Order No." },
+        { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data", note: "篩選的勾選框。代理報表的篩選也會一起變" },
+        { now: "Total Transaction Amount", after: "Total Amount", note: "列表上方的總計" },
+        { now: "Total Results", after: "View Total", look: "button", note: "總計旁邊，按了才算總計" },
       ],
     },
     {
@@ -41,7 +46,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       words: [
         { now: "Order Number", after: "Order No." },
         { now: "Amount before transaction", after: "Balance Before" },
-        { now: "Transaction amount", after: "Transaction Amount" },
+        { now: "Transaction amount", after: "Transaction Amount", note: "列表的欄名。篩選的名稱與提示文字也是這個字，會一起變" },
         { now: "Amount after transaction", after: "Balance After", note: "資金明細的同一個字要改成 Balance，要分開。運營看到的舊字：Trading amount" },
       ],
     },
@@ -86,7 +91,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     {
       no: "11.3",
       title: "實名認證的欄位（三頁共用）",
-      lead: "充值表單、提現表單、實名驗證頁用的是同一組欄位，改一次三頁一起變。運營在 R17、R18、R19 各寫了一次，內容一致。",
+      lead: "充值表單、提現表單、實名驗證頁共用這些欄位，改一次三頁一起變。只有實名驗證頁少了驗證方式與 ID Verification Details 這兩列，那一頁只有手機驗證。運營在 R17、R18、R19 各寫了一次，內容一致。",
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
       words: [
@@ -97,6 +102,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "Mobile Verification Code", after: "Mobile OTP" },
         { now: "Verification code check", after: "Verify Code" },
         { now: "Real name authentication information", after: "ID Verification Details" },
+        { now: "Mobile phone verification", after: "Mobile OTP", look: "value", note: "驗證方式的其中一個選項，運營只在 R19 的版面那一段寫到" },
       ],
     },
     {
@@ -139,7 +145,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       crumb: "Home > KYC",
       words: [
         { now: "Real-name authentication", after: "Start KYC Verification", look: "button", note: "充值頁查看 KYC 的彈窗標題現在用同一個字，要分開，不跟著變" },
-        { now: "Action", after: "", note: "**不只換字**：整欄拿掉，按鈕本身已經說明用途。充值表單與提現表單也有一樣的一欄，用的是同一個字，運營沒有寫那兩欄要不要拿掉" },
+        { now: "Action", after: "", note: "**不只換字**：只拿掉左邊的 Action，右邊的按鈕留著，按鈕本身已經說明用途。充值表單與提現表單也有一樣的 Action，用的是同一個字，運營沒有寫那兩個要不要拿掉" },
       ],
     },
   ],

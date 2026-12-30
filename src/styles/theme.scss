@@ -261,6 +261,14 @@
   --ui-quote-bg: rgb(47 107 255 / 6%);
   --ui-quote-line: rgb(47 107 255 / 45%);
 
+  // 規格書：新舊對照表，現在是灰、改版後是藍
+  --ui-ver-tag-text: #fff;
+  --ui-ver-now-tag: #6b7280;
+  --ui-ver-after-tag: #2f6bff;
+  --ui-ver-now: #667085;
+  --ui-ver-after-bg: #e9f1ff;
+  --ui-ver-local-bg: #f5f8ff;
+
   // 樣品頁：深色版（預設），淺色版在檔尾
   --ui-lab-bg: #0f1218;
   --ui-lab-text: #fff;
@@ -572,4 +580,9 @@
   --ui-ask-ink: #ffc766;
   --ui-quote-bg: rgb(110 160 255 / 9%);
   --ui-quote-line: rgb(110 160 255 / 55%);
+
+  // 新舊對照表：標籤跟淺色同一組
+  --ui-ver-now: #98a2b8;
+  --ui-ver-after-bg: rgb(92 140 255 / 17%);
+  --ui-ver-local-bg: rgb(92 140 255 / 7%);
 }

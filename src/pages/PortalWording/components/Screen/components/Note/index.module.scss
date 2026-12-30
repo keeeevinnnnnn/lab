@@ -3,33 +3,14 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  min-height: var(--note-height, 38px);
+  min-height: 38px;
   padding: 8px 12px 8px 15px;
   margin-bottom: 12px;
   background: var(--ui-panel-bg);
   border-radius: 4px 10px 10px 4px;
   box-shadow: inset 3px 0 0 var(--ui-mark-line);
 
-  // 還沒定的做法
-  &--open {
-    background: var(--diff-open-bg);
-    box-shadow: inset 3px 0 0 #e0a93a;
-  }
-
   :global {
-    // 還沒定
-    .note-open {
-      flex: none;
-      padding: 0 9px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 21px;
-      color: var(--ui-tag-ask-text);
-      background: var(--ui-tag-ask-bg);
-      border-radius: var(--ui-radius-pill);
-      box-shadow: var(--ui-tag-ask-shadow);
-    }
-
     .note-text {
       margin: 0;
       font-size: var(--ui-label-size);

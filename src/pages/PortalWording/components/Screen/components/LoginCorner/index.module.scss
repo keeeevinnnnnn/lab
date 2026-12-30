@@ -1,0 +1,41 @@
+// 登入頁的上緣
+.loginCorner {
+  padding: 10px 18px 0;
+  background: linear-gradient(135deg, #7f8ff5, #4d6cf0 45%, #2f59d9);
+
+  :global {
+    // 右上角的語言
+    .loginCorner-lang {
+      --mark-now-line: rgb(255 255 255 / 70%);
+      --mark-dash: #fff;
+      --mark-empty-bg: rgb(255 255 255 / 16%);
+      --mark-empty-ink: #fff;
+      --mark-empty-halo: transparent;
+
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    // 卡片上緣的頁籤
+    .loginCorner-tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      max-width: 320px;
+      padding: 10px 24px 8px;
+      margin-inline: auto;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0d2245;
+      white-space: nowrap;
+      background: rgb(255 255 255 / 66%);
+      border-radius: 16px 16px 0 0;
+
+      b {
+        font-weight: 500;
+        color: #0050c8;
+      }
+    }
+  }
+}

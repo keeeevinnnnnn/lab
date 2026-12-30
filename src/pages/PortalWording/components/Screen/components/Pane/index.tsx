@@ -18,25 +18,38 @@ type PaneProps = {
   asks?: string[]
   /** 整張是還沒定的做法 */
   isOpen?: boolean
+  /** 標頭放在畫面左邊，矮的畫面用 */
+  isRow?: boolean
   children: ReactNode
 }
 
 /** 一張示意畫面：是哪個版本、正在講的字 → 畫面 */
 const Pane = memo(
-  ({ isAfter, label, word, marks, asks, isOpen, children }: PaneProps) => (
+  ({
+    isAfter,
+    label,
+    word,
+    marks,
+    asks,
+    isOpen,
+    isRow,
+    children,
+  }: PaneProps) => (
     <section
       className={clsx(
         styles.pane,
         isAfter && styles["pane--after"],
         isOpen && styles["pane--open"],
+        isRow && styles["pane--row"],
       )}
     >
-      <div className="pane-head">
+      <div className={clsx("pane-head", isRow && "pane-head--row")}>
         {/* 現在或改版後 */}
         <span
           className={clsx(
             "pane-tag",
             isAfter ? "pane-tag--after" : "pane-tag--now",
+            isOpen && "pane-tag--open",
           )}
         >
           {label ?? (isAfter ? "改版後" : "現在")}

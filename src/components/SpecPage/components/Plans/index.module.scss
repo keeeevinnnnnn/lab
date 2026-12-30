@@ -1,0 +1,52 @@
+// 幾種做法並排
+.specPlans {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+
+  :global {
+    // 要決定的事
+    .specPlans-lead {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .specPlans-title {
+      font-size: var(--ui-body-size);
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--ui-text);
+    }
+
+    .specPlans-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    // 一種做法
+    .specPlans-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 10px 14px 12px;
+      border: 1.5px dashed var(--ui-ask-line);
+      border-radius: var(--ui-radius-stage);
+    }
+
+    .specPlans-text {
+      font-size: var(--ui-body-size);
+      line-height: 1.65;
+      color: var(--ui-text-2);
+    }
+
+    // 原文相關的話
+    .specPlans-source {
+      font-size: var(--ui-label-size);
+      line-height: 1.65;
+      color: var(--ui-text-2);
+    }
+  }
+}

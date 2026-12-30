@@ -11,7 +11,7 @@ import {
 import { useSpec } from "../../context"
 import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
-import { memo, useState, type FC, type MouseEvent } from "react"
+import { Fragment, memo, useState, type FC, type MouseEvent } from "react"
 
 type RefProps = {
   /** 參照記號裡的字 */
@@ -134,13 +134,33 @@ const Quote = memo(({ token }: QuoteProps) => {
   )
 })
 
+type SlashTextProps = {
+  text: string
+}
+
+/** 斜線後面可以換行的字：很長的欄名才不會把表格撐開 */
+const SlashText = memo(({ text }: SlashTextProps) =>
+  text.split("/").map((piece, i) => (
+    <Fragment key={i}>
+      {i > 0 && (
+        <>
+          /<wbr />
+        </>
+      )}
+      {piece}
+    </Fragment>
+  )),
+)
+
 type LineProps = {
   /** 一行規格文字，記號還沒拆 */
   line: string
+  /** 斜線後面可以換行 */
+  isSlashBreak?: boolean
 }
 
 /** 規格文字的一行：參照攤開的原文接在這一行下面 */
-const Line = memo(({ line }: LineProps) => {
+const Line = memo(({ line, isSlashBreak }: LineProps) => {
   /** 攤開的是哪一顆參照 */
   const [openToken, setOpenToken] = useState<string>()
 
@@ -174,9 +194,15 @@ const Line = memo(({ line }: LineProps) => {
           )
         // 開頭的標點已經跟前面的參照放在一起
         const rest = i ? part.slice(getSpecHeadPunct(part).length) : part
-        return rest
-          .split(SPEC_BOLD_PATTERN)
-          .map((piece, j) => (j % 2 ? <b key={`${i}-${j}`}>{piece}</b> : piece))
+        return rest.split(SPEC_BOLD_PATTERN).map((piece, j) => {
+          const key = `${i}-${j}`
+          const text = isSlashBreak ? (
+            <SlashText key={key} text={piece} />
+          ) : (
+            piece
+          )
+          return j % 2 ? <b key={key}>{text}</b> : text
+        })
       })}
       {openToken && <Quote token={openToken} />}
     </span>
@@ -194,13 +220,15 @@ type RichProps = {
    * **文字** → 粗體
    */
   text: string
+  /** 斜線後面可以換行 */
+  isSlashBreak?: boolean
 }
 
 /** 規格裡的一段文字 */
-const Rich: FC<RichProps> = memo(({ text }) => (
+const Rich: FC<RichProps> = memo(({ text, isSlashBreak }) => (
   <>
     {text.split("\n").map((line, index) => (
-      <Line key={index} line={line} />
+      <Line key={index} line={line} isSlashBreak={isSlashBreak} />
     ))}
   </>
 ))

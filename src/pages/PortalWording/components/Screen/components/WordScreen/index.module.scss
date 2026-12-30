@@ -13,45 +13,5 @@
         gap: 12px;
       }
     }
-
-    // 怎麼看這兩張
-    .wordScreen-foot {
-      display: grid;
-      gap: 6px;
-      margin-top: 14px;
-      font-size: 12px;
-      line-height: 20px;
-      color: var(--ui-text-2);
-    }
-
-    // 圖例，跟畫面上的標記同一個長相
-    .wordScreen-legend {
-      display: flex;
-      gap: 10px;
-    }
-
-    .wordScreen-sample {
-      padding-inline: 7px;
-      font-weight: 600;
-      color: var(--diff-ink);
-      background: var(--diff-soft);
-      border-radius: 4px;
-
-      &--focus {
-        color: #fff;
-        background: var(--diff-solid);
-      }
-
-      &--empty {
-        color: var(--ui-text);
-        outline: 1.5px dashed var(--ui-text-2);
-        outline-offset: -1.5px;
-        background: repeating-linear-gradient(
-          135deg,
-          var(--diff-stripe) 0 4px,
-          transparent 4px 8px
-        );
-      }
-    }
   }
 }

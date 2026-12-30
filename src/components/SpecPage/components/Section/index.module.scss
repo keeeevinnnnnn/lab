@@ -647,12 +647,12 @@
       }
     }
 
-    // 讀本的列不鋪底
+    // 讀本的列不鋪底，新字那幾欄維持自己的底
     .specSection-row--quiet {
       &:hover td,
       &.specSection-row--active td,
       &.specSection-row--active:hover td {
-        background: transparent;
+        background: var(--ver-bg, transparent);
       }
 
       &.specSection-row--active td:first-child {
@@ -663,6 +663,124 @@
         color: var(--ui-text);
         border-color: var(--ui-text-3);
       }
+    }
+
+    // 新舊對照表
+    .specSection-table--versions {
+      th {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ui-ver-now);
+        letter-spacing: 0.02em;
+      }
+
+      // 現在
+      td.specSection-ver--now {
+        font-weight: 500;
+        color: var(--ui-ver-now);
+      }
+
+      // 改版後
+      .specSection-ver--after {
+        --ver-bg: var(--ui-ver-after-bg);
+
+        background: var(--ver-bg);
+      }
+
+      td.specSection-ver--after {
+        font-weight: 700;
+        color: var(--ui-text);
+      }
+
+      // 先不要改的
+      td.specSection-ver--hold {
+        color: var(--ui-text);
+      }
+
+      // 譯文
+      .specSection-ver--local {
+        --ver-bg: var(--ui-ver-local-bg);
+
+        background: var(--ver-bg);
+      }
+
+      td.specSection-ver--local {
+        color: var(--ui-text);
+      }
+
+      // 上色那幾欄的四個角
+      th.specSection-ver--after {
+        border-top-left-radius: 8px;
+      }
+
+      th.specSection-ver--end {
+        border-top-right-radius: 8px;
+      }
+
+      tr:last-child td.specSection-ver--after {
+        border-bottom-left-radius: 8px;
+      }
+
+      tr:last-child td.specSection-ver--end {
+        border-bottom-right-radius: 8px;
+      }
+    }
+
+    // 欄位少的，新舊兩欄一樣寬
+    .specSection-table--versions:not(.specSection-table--wide) {
+      .specSection-ver--now,
+      .specSection-ver--after,
+      .specSection-ver--hold {
+        width: 30%;
+      }
+    }
+
+    // 新字夾著位置的要寬一點
+    .specSection-table--mixed:not(.specSection-table--wide) {
+      .specSection-ver--after {
+        width: 44%;
+      }
+    }
+
+    // 只有標粗的是新字
+    .specSection-table--mixed td.specSection-ver--after {
+      font-weight: 500;
+      color: var(--ui-ver-now);
+
+      b {
+        display: inline-block;
+      }
+    }
+
+    // 現在、改版後的標籤
+    .specSection-verTag {
+      display: inline-block;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+      color: var(--ui-ver-tag-text);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      border-radius: var(--ui-radius-pill);
+
+      &--now {
+        background: var(--ui-ver-now-tag);
+      }
+
+      &--after {
+        background: var(--ui-ver-after-tag);
+      }
+
+      &--hold {
+        color: var(--ui-ver-now);
+        box-shadow: inset 0 0 0 1px currentcolor;
+      }
+    }
+
+    // 標籤旁的小字
+    .specSection-verSub {
+      margin-left: 6px;
     }
 
     // 參照落點

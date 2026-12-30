@@ -2,7 +2,6 @@ import type { PortalCell } from "../../../../shotTypes"
 import Icon from "../Icon"
 import Word from "../Word"
 import styles from "./index.module.scss"
-import type { ReactNode } from "react"
 import { memo } from "react"
 
 type LoginShotProps = {
@@ -10,15 +9,11 @@ type LoginShotProps = {
   label: PortalCell
   /** Google 驗證碼欄位的提示文字 */
   hint: PortalCell
-  /** 右上角的語言下拉 */
-  lang?: ReactNode
 }
 
-/** 登入頁：右上角語言 → 兩個頁籤 → 三個輸入框 → 登入鈕 */
-const LoginShot = memo(({ label, hint, lang }: LoginShotProps) => (
+/** 登入頁：兩個頁籤 → 三個輸入框 → 登入鈕 */
+const LoginShot = memo(({ label, hint }: LoginShotProps) => (
   <div className={styles.loginShot}>
-    {lang && <div className="loginShot-lang">{lang}</div>}
-
     <div className="loginShot-card">
       <div className="loginShot-tabs">
         <b>Account Login</b>

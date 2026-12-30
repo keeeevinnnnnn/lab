@@ -68,47 +68,23 @@ const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
 export const PORTAL_WORDING_GROUPS: Record<string, SpecBookGroup> = {
   語言切換: { lead: "有哪幾種語言、在哪裡切、切了之後哪些字會變。" },
   英文用字: {
-    lead: "英文版每一頁要改的字，一頁一章。點任一列，右邊會標出那個字。",
+    lead: "英文版每一頁要改的字，一頁一章。點任一列，右邊會標出那個字。右邊是照後台重畫的圖，不是截圖，數字是假的。",
   },
   整理稿: {
     lead: "這一區是我們整理的，不是規格：對照線上畫面與程式之後，還要產品或運營回答的事。",
     isNotes: true,
   },
   改字清單: {
-    lead: "給改檔的人照著改，從前面各章整理出來，一筆字只列一次。先列只改前端檔案的，再列要改試算表的。",
+    lead: "給改檔的人照著改，從前面各章整理出來，一筆字只列一次。先列只改前端檔案的，再列要改試算表的，最後列要先動程式的。",
   },
 }
 
 /** 語言切換的示意畫面 */
 const LANG_STATES: Record<string, PortalWordingState> = {
-  "lang.list.now": {
+  "lang.where": {
     kind: "lang",
-    view: "listNow",
-    caption:
-      "現在：語言在側邊欄最後一項，點開是英文與簡體中文，前面各有一面國旗。",
-  },
-  "lang.list.after": {
-    kind: "lang",
-    view: "listAfter",
-    caption:
-      "改版後：點頭像，選單裡多一項 Language Preference，點開是四種語言，沒有國旗。",
-  },
-  "lang.login.now": {
-    kind: "lang",
-    view: "loginNow",
-    caption: "現在：登入頁右上角可以切語言，手機版只顯示一面國旗。",
-  },
-  "lang.login.keep": {
-    kind: "lang",
-    view: "loginKeep",
-    caption: "做法之一：語言下拉留著，換成四種語言，拿掉國旗。",
-    isOpen: true,
-  },
-  "lang.login.after": {
-    kind: "lang",
-    view: "loginAfter",
-    caption: "做法之一：語言下拉整個拿掉，登入之後才能切。",
-    isOpen: true,
+    view: "where",
+    caption: "在哪裡切換語言：登入後與登入頁",
   },
   "lang.mixed": {
     kind: "lang",
@@ -167,10 +143,18 @@ export const PORTAL_WORDING_SCENES = Object.entries(STATES).map(
   }),
 )
 
-/** 一塊要改的字 → 規格的一個小節：現在的字、改成、說明 */
+/** 一塊要改的字 → 規格的一個小節：現在、改版後、說明，整塊都沒有說明就不放那一欄 */
 const toPortalItem = (block: PortalWordBlock): SpecItem => {
   /** 這一塊混著好幾種東西，不是欄名的要在說明開頭標出來 */
   const isMixed = new Set(block.words.map((word) => word.look)).size > 1
+  /** 每個字的說明 */
+  const notes = block.words.map((word) =>
+    [isMixed && word.look && PORTAL_LOOK_LABELS[word.look], word.note]
+      .filter(Boolean)
+      .join("。"),
+  )
+  /** 這一塊有沒有說明 */
+  const hasNote = notes.some(Boolean)
 
   return {
     no: block.no,
@@ -179,14 +163,13 @@ const toPortalItem = (block: PortalWordBlock): SpecItem => {
       ...(block.lead ? [{ type: "text" as const, text: block.lead }] : []),
       {
         type: "table",
-        head: ["現在的字", "改成", "說明"],
+        head: ["現在", "改版後", ...(hasNote ? ["說明"] : [])],
+        versions: { now: 0, after: 1 },
         rows: block.words.map((word, i) => ({
           cells: [
             word.now || "（現在沒有）",
             word.after || "（拿掉）",
-            [isMixed && word.look && PORTAL_LOOK_LABELS[word.look], word.note]
-              .filter(Boolean)
-              .join("。"),
+            ...(hasNote ? [notes[i] ?? ""] : []),
           ],
           scene: `${block.no}#${i}`,
         })),

@@ -1,16 +1,26 @@
-// 語言切換的示意畫面，兩張上下疊
+// 語言切換的示意畫面，由上往下疊
 .langScreen {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 
-  // 左右並排
-  &:global(.langScreen--side) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
   :global {
+    // 在哪個畫面
+    .langScreen-title {
+      margin: 0 0 -6px;
+      font-size: var(--ui-label-size);
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--ui-text);
+    }
+
+    // 左右並排
+    .langScreen-side {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
     // 語言下拉
     .langScreen-drop {
       display: flex;

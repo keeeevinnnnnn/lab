@@ -54,11 +54,14 @@ const WordScreen = memo(({ page, block, focus }: WordScreenProps) => {
     const isSame = lastShotRef.current === shot
     lastShotRef.current = shot
 
-    const marks = board?.querySelectorAll("[data-focus]") ?? []
-    if (!board || !marks[0]) return
+    const marks = Array.from(board?.querySelectorAll("[data-focus]") ?? [])
+    if (!board || !marks.length) return
+    // 篩選列也有同一個字時，以表格裡的為主：左右捲找它，上下放不下也先顯示它
+    const cells = marks.filter((el) => el.closest("[data-scroll]"))
+    const others = marks.filter((el) => !cells.includes(el))
     release()
-    scrollPortalColumn(board, marks[0], isSame)
-    Array.from(marks).reverse().forEach(revealPortalWord)
+    if (cells[0]) scrollPortalColumn(board, cells[0], isSame)
+    ;[...others.reverse(), ...cells.reverse()].forEach(revealPortalWord)
   }, [shot, focus, release])
 
   if (!shot) return null
@@ -163,20 +166,6 @@ const WordScreen = memo(({ page, block, focus }: WordScreenProps) => {
             </Pane>
           </ShotContext.Provider>
         ))}
-      </div>
-
-      {/* 圖例 → 補充 */}
-      <div className="wordScreen-foot">
-        <div className="wordScreen-legend">
-          <span className="wordScreen-sample">改過的字</span>
-          <span className="wordScreen-sample wordScreen-sample--focus">
-            正在講的
-          </span>
-          <span className="wordScreen-sample wordScreen-sample--empty">
-            沒有這個字
-          </span>
-        </div>
-        示意畫面，字以左邊的表為準。沒畫出來的欄位不是拿掉。
       </div>
     </div>
   )

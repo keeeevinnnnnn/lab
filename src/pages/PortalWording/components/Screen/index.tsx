@@ -14,11 +14,11 @@ type ScreenProps = {
 const Screen = memo(({ state }: ScreenProps) => (
   <div className={styles.portalScreen}>
     {state.kind === "lang" ? (
-      <div className="portalScreen-lang">
-        {/* 這個畫面在示意什麼 */}
-        <Note text={state.caption} isOpen={state.isOpen} />
+      <>
+        {/* 點了哪一列才出現的畫面，要說明它在示意什麼 */}
+        {state.view === "mixed" && <Note text={state.caption} />}
         <LangScreen view={state.view} />
-      </div>
+      </>
     ) : (
       <WordScreen page={state.page} block={state.block} focus={state.focus} />
     )}

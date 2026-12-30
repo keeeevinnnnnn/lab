@@ -1,25 +1,20 @@
 import type { PortalColumnState } from "../../../../shotTypes"
 import styles from "./index.module.scss"
 import { SPEC_SCREEN_CAPTION_SWAP } from "@/components/SpecPage/animations"
-import clsx from "clsx"
 import { motion } from "framer-motion"
 import { memo } from "react"
 
 type NoteProps = {
   text: string
-  /** 講的是還沒定的做法 */
-  isOpen?: boolean
   /** 表格每一欄的狀態，沒有表格就不畫小條 */
   columns?: PortalColumnState[]
   /** 改了幾欄或幾處 */
   count?: number
 }
 
-/** 示意畫面上方的說明：還沒定的標籤 → 這一張是什麼 → 改在哪幾欄 → 改了多少 */
-const Note = memo(({ text, isOpen, columns, count = 0 }: NoteProps) => (
-  <div className={clsx(styles.note, isOpen && styles["note--open"])}>
-    {isOpen && <span className="note-open">還沒定</span>}
-
+/** 示意畫面上方的說明：這一張是什麼 → 改在哪幾欄 → 改了多少 */
+const Note = memo(({ text, columns, count = 0 }: NoteProps) => (
+  <div className={styles.note}>
     <motion.p key={text} className="note-text" {...SPEC_SCREEN_CAPTION_SWAP}>
       {text}
     </motion.p>

@@ -4,18 +4,6 @@
   background: linear-gradient(135deg, #7f8ff5, #4d6cf0 45%, #2f59d9);
 
   :global {
-    // 右上角的語言
-    .loginShot-lang {
-      --mark-now-line: rgb(255 255 255 / 70%);
-      --mark-dash: #fff;
-      --mark-hatch: rgb(255 255 255 / 26%);
-      --mark-empty-halo: transparent;
-
-      display: flex;
-      justify-content: flex-end;
-      margin-bottom: 8px;
-    }
-
     .loginShot-card {
       max-width: 320px;
       padding: 14px 30px 16px;

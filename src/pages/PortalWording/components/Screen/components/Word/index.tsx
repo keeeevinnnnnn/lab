@@ -32,6 +32,8 @@ const Word = memo(({ cell, line, isBare, render }: WordProps) => {
 
   /** 這個版本的字 */
   const lines = renderLines(isAfter)
+  /** 這個版本沒有這個字時，虛線框裡寫的 */
+  const emptyText = isAfter ? "拿掉" : "現在沒有"
   /** 另一個版本的字，看不見，只佔位置 */
   const ghost = (
     <span className={styles.wordGhost} aria-hidden>
@@ -43,7 +45,7 @@ const Word = memo(({ cell, line, isBare, render }: WordProps) => {
     <span className={styles.word}>
       <Mark
         isFocused={focus !== null && cell === focus + 1}
-        isEmpty={!lines.length}
+        emptyText={lines.length ? undefined : emptyText}
       >
         {lines.length ? lines : ghost}
       </Mark>

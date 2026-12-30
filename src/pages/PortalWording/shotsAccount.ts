@@ -14,7 +14,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         kind: "menu",
         name: "側邊欄",
         items: [
-          { icon: "home", name: "Main" },
+          { icon: "home", name: "Main", isActive: true },
           { icon: "users", name: "Main Agent Management" },
           { icon: "user", name: "Player Management" },
           { icon: "code", name: 1 },
@@ -142,6 +142,8 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { type: "select", name: "All Status", hint: "Please select status" },
           { type: "select", name: "Username", hint: "Select Account" },
           { type: "input", name: "Manual Input", hint: 1 },
+          { type: "select", name: "Time", hint: "Please select" },
+          { type: "date", days: ["Start Time", "End Time"] },
           { type: "button", name: "Search" },
         ],
         columns: [
@@ -232,6 +234,13 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版列表",
+        filters: [
+          { type: "input", name: "Account", hint: "Account" },
+          { type: "input", name: "Name", hint: "Name" },
+          { type: "select", name: "Status", hint: "All" },
+          { type: "button", name: "Search" },
+          { type: "button", name: "+ Add" },
+        ],
         tabs: { names: ["Sub-Account Management", "Sub- Account Permission Management"], active: 0 },
         columns: [
           { name: "Account", values: ["staff001", "staff002"] },
@@ -250,6 +259,11 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版列表",
+        filters: [
+          { type: "input", name: 1, hint: 1 },
+          { type: "button", name: "Search" },
+          { type: "button", name: "+ Add" },
+        ],
         tabs: { names: ["Sub-Account Management", "Sub- Account Permission Management"], active: 1 },
         columns: [
           { name: 1, values: ["Cashier", "Supervisor"] },

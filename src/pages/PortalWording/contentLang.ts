@@ -9,7 +9,8 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
     group: "語言切換",
     summary:
       "介面語言從英文、中文兩種，改成英文、Filipino、Cebuano、Taglish 四種。切換的地方搬到 Account 選單，國旗全部拿掉。\n運營寫代理後台的電腦版與手機版、管理後台（BO）都要改。這份只對照過代理後台的程式，管理後台怎麼排還沒定[[15.1#8|第 8 題]]。",
-    scene: "lang.list.after",
+    scene: "lang.where",
+    isSceneLocal: true,
     items: [
       {
         no: "1.1",
@@ -17,21 +18,21 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
         blocks: [
           {
             type: "table",
-            head: ["語言", "現在", "改版後", "程式用的代碼"],
-            // prettier-ignore
+            head: ["語言", "現在", "改版後"],
+            versions: { now: 1, after: 2 },
             rows: [
-              { cells: ["English", "有，預設", "保留，預設", "en"] },
-              { cells: ["简体中文", "有", "移除", "zh"] },
-              { cells: ["Filipino", "沒有開放", "新增", "fil"] },
-              { cells: ["Cebuano", "沒有", "新增", "ceb"] },
-              { cells: ["Taglish", "沒有", "新增", "fil-taglish"] },
+              { cells: ["English", "有，預設", "保留，預設"] },
+              { cells: ["简体中文", "有", "移除"] },
+              { cells: ["Filipino", "沒有開放", "新增"] },
+              { cells: ["Cebuano", "沒有", "新增"] },
+              { cells: ["Taglish", "沒有", "新增"] },
             ],
           },
           {
             type: "notes",
             items: [
               "運營寫明：要新增哪幾種，看技術上做不做得到，納入之前先由技術確認。",
-              "清單照上面的順序排，每一種都用自己的英文名稱顯示。「程式用的代碼」是我們補的，運營沒寫。",
+              "清單照上面的順序排，每一種都用自己的英文名稱顯示。",
             ],
           },
         ],
@@ -41,51 +42,36 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
         title: "在哪裡切換",
         blocks: [
           {
-            type: "compare",
-            head: ["位置", "現在", "改版後"],
-            rows: [
-              {
-                label: "登入後",
-                cells: [
-                  {
-                    text: "側邊欄最後一項，點開是兩種語言，各有一面國旗",
-                    scene: "lang.list.now",
-                  },
-                  {
-                    text: "Account 選單多一項 Language Preference，點開是四種語言，沒有國旗",
-                    scene: "lang.list.after",
-                  },
-                ],
-              },
-              {
-                label: "登入頁",
-                cells: [
-                  {
-                    text: "右上角有語言下拉，手機版只顯示一面國旗",
-                    scene: "lang.login.now",
-                  },
-                  {
-                    text: "還沒定，運營沒有寫到登入頁。下面兩種做法選一種",
-                    scene: "lang.login.keep",
-                  },
-                ],
-              },
-            ],
+            type: "text",
+            tag: { label: "這次要改", tone: "bright" },
+            text: "",
           },
           {
             type: "table",
-            head: ["登入頁的做法", "會怎樣", "原文怎麼寫"],
+            head: ["改什麼", "怎麼改"],
+            isHeadHidden: true,
             // prettier-ignore
             rows: [
-              { cells: ["留著下拉，拿掉國旗", "還沒登入也能切，清單換成四種語言", "「移除語言選擇器及其他位置的所有國旗圖示」。登入頁的參考圖右上角也畫了一顆地球圖示"], scene: "lang.login.keep", isSuggested: true },
-              { cells: ["下拉整個拿掉", "登入之前不能切，顯示上次選的語言，沒選過就是英文", "「語言切換（Account 選單 > Language Preference）」，只寫了這一個地方"], scene: "lang.login.after" },
+              { cells: ["1　搬位置","**登入後切換語言的地方，從側邊欄最後一項搬到 Account 選單，選項叫 Language Preference。側邊欄那一項拿掉。**\nAccount 選單是點頭像出來的那一個：電腦版在側邊欄上方，手機版在頂欄右上角。現在有三項：Personal Center、Change password、Log Out。"] },
+              { cells: ["2　換清單","**點開從 English、简体中文兩種，換成 English、Filipino、Cebuano、Taglish 四種。**"] },
+              { cells: ["3　拿掉國旗","**登入後的語言清單、登入頁右上角的下拉，都不再有國旗。**\n用到國旗的只有這兩個地方，拿掉之後整個後台就沒有國旗了。手機版登入頁那顆鈕裡只有一面國旗，拿掉後顯示什麼還沒定[[15.1#4|第 4 題]]。"] },
             ],
           },
           {
-            type: "notes",
+            type: "plans",
+            tag: { label: "還沒定", tone: "ask" },
+            lead: "登入頁右上角的語言下拉，留不留？",
             items: [
-              "Account 選單是點頭像出來的那一個：電腦版在側邊欄上方，手機版在頂欄右上角。現在有三項：Personal Center、Change password、Log Out。",
-              "用到國旗的只有上面兩個地方，拿掉之後整個後台就沒有國旗了。",
+              {
+                name: "做法一：留著下拉",
+                text: "還沒登入也能切。",
+                source: "運營的手機版參考圖，同一個位置畫了一顆地球圖示",
+              },
+              {
+                name: "做法二：下拉整個拿掉",
+                text: "登入之後才能切。",
+                source: "運營寫切換的地方，只寫了 Account 選單",
+              },
             ],
           },
         ],

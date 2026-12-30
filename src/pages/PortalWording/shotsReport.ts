@@ -1,4 +1,9 @@
-import type { PortalCell, PortalColumn, PortalShotPlan } from "./shotTypes"
+import type {
+  PortalCell,
+  PortalColumn,
+  PortalFilter,
+  PortalShotPlan,
+} from "./shotTypes"
 
 /** 代理報表的三個頁籤 */
 const AGENT_TABS = ["Sports", "3rd Party Games", "Funds Report"]
@@ -15,6 +20,45 @@ const COMMISSION_TABS = [
 const SETTLED_AREA = "Settled Area (by Time)"
 /** 代理報表投注區的分組標題 */
 const BETTING_AREA = "Betting Area (by time of bet)"
+
+/** 代理報表與會員報表篩選列的前半段：日期快捷鈕 → 起訖日期 → 帳號 → 過濾測試帳號 */
+const REPORT_FILTERS: PortalFilter[] = [
+  { type: "chip", name: "Today", isOn: true },
+  { type: "chip", name: "Yesterday" },
+  { type: "chip", name: "This Week" },
+  { type: "chip", name: "This Month" },
+  { type: "chip", name: "Last Month" },
+  { type: "date", days: ["2026-12-30", "2026-12-30"] },
+  { type: "input", name: "Username", hint: "Please enter account" },
+  { type: "check", name: "Filter test account" },
+]
+/** 查詢與匯出 */
+const SEARCH_EXPORT: PortalFilter[] = [
+  { type: "button", name: "Search" },
+  { type: "button", name: "Export" },
+]
+/** 代理報表的篩選列，三個頁籤共用；含下級的字在 10.2 那一塊 */
+const AGENT_FILTERS: PortalFilter[] = [
+  ...REPORT_FILTERS,
+  {
+    type: "check",
+    name: {
+      now: "Contains sub Affiliate data",
+      after: "Contains Sub-Agent Data",
+    },
+  },
+  ...SEARCH_EXPORT,
+]
+/** 會員報表體育報表頁籤的篩選列 */
+const PLAYER_SPORT_FILTERS: PortalFilter[] = [
+  ...REPORT_FILTERS,
+  ...SEARCH_EXPORT,
+]
+/** 會員報表第三方遊戲報表頁籤的篩選列，沒有過濾測試帳號與匯出 */
+const PLAYER_THIRD_FILTERS: PortalFilter[] = [
+  ...REPORT_FILTERS.filter(({ type }) => type !== "check"),
+  { type: "button", name: "Search" },
+]
 
 /** 9.1 要改的字，9.2 的畫面也有這幾欄 */
 const PLAYER_BET_CELLS: PortalCell[] = [
@@ -111,6 +155,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版報表",
+        filters: AGENT_FILTERS,
         tabs: { names: AGENT_TABS, active: 0 },
         columns: [
           { name: "Agent Account", values: ["agent001", "agent002"] },
@@ -132,6 +177,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版報表",
+        filters: AGENT_FILTERS,
         tabs: { names: AGENT_TABS, active: 1 },
         columns: [
           { name: "Account", values: ["agent001", "agent002"] },
@@ -154,6 +200,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版報表",
+        filters: AGENT_FILTERS,
         tabs: { names: AGENT_TABS, active: 2 },
         columns: [
           { name: "Account", values: ["agent001", "agent002"] },
@@ -173,6 +220,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版報表",
+        filters: PLAYER_SPORT_FILTERS,
         tabs: { names: GAME_TABS, active: 0 },
         columns: getPlayerSportColumns([1, 2, 3, 4, 5, 6], PLAYER_SETTLED_CELLS),
       },
@@ -184,6 +232,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版報表",
+        filters: PLAYER_SPORT_FILTERS,
         tabs: { names: GAME_TABS, active: 0 },
         columns: getPlayerSportColumns(PLAYER_BET_CELLS, [1, 2, 3]),
       },
@@ -194,6 +243,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版報表",
+        filters: PLAYER_THIRD_FILTERS,
         tabs: { names: GAME_TABS, active: 1 },
         columns: [
           { name: "Username", values: ["player001", "player002"] },
@@ -222,6 +272,13 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "page",
         name: "電腦版流水報表",
+        filters: [
+          { type: "input", name: "Agent Account", hint: "Agent Account" },
+          { type: "select", name: "Settlement cycle", hint: "All Settlement Cycles" },
+          { type: "date", name: "Time", days: ["Select Date"] },
+          { type: "check", name: "Filter users with no commission data" },
+          { type: "button", name: "Search" },
+        ],
         tabs: { names: COMMISSION_TABS, active: 1 },
         columns: [
           { name: 1, values: ["2026-11-30", "2026-11-23"] },

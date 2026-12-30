@@ -63,15 +63,10 @@ export type PortalWordPage = {
 
 /**
  * 語言切換的示意畫面：
- * listNow → 側邊欄裡的語言清單，現在的樣子
- * listAfter → Account 選單裡的語言清單，改版後
- * loginNow → 登入頁，現在的樣子
- * loginKeep → 登入頁，改版後留著語言下拉、拿掉國旗
- * loginAfter → 登入頁，改版後連語言下拉一起拿掉
+ * where → 在哪裡切換，登入後與登入頁
  * mixed → 切到菲律賓語，沒有譯文的字顯示英文
  */
-export type PortalLangView =
-  "listNow" | "listAfter" | "loginNow" | "loginKeep" | "loginAfter" | "mixed"
+export type PortalLangView = "where" | "mixed"
 
 /** 示意畫面的狀態：語言切換，或某一塊的字（focus 是正在講的那一個） */
 export type PortalWordingState =
@@ -79,8 +74,6 @@ export type PortalWordingState =
       kind: "lang"
       view: PortalLangView
       caption: string
-      /** 這個做法還沒定 */
-      isOpen?: boolean
     }
   | {
       kind: "word"

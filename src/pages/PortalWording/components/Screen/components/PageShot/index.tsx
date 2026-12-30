@@ -16,10 +16,36 @@ type FilterProps = {
 
 /** 篩選列的一項 */
 const Filter = memo(({ filter }: FilterProps) => {
-  if (filter.type === "date")
+  if (filter.type === "date") {
+    const [start, end] = filter.days ?? ["2026-12-01", "2026-12-30"]
     return (
       <span className="pageShot-date">
-        <i>2026-12-01</i>—<i>2026-12-30</i>
+        {filter.name && (
+          <b>
+            <Word cell={filter.name} />
+          </b>
+        )}
+        <i>{start}</i>
+        {end && (
+          <>
+            —<i>{end}</i>
+          </>
+        )}
+      </span>
+    )
+  }
+
+  if (filter.type === "box")
+    return (
+      <span className="pageShot-box">
+        <Word cell={filter.hint} />
+      </span>
+    )
+
+  if (filter.type === "check")
+    return (
+      <span className="pageShot-check">
+        <Word cell={filter.name} />
       </span>
     )
 
@@ -102,6 +128,11 @@ const PageShot = memo(({ shot, crumb }: PageShotProps) => (
             {shot.stats.map((stat, i) => (
               <span key={i}>
                 <Word cell={stat.name} isBare />：<em>{stat.value}</em>
+                {stat.button !== undefined && (
+                  <span className="pageShot-button">
+                    <Word cell={stat.button} />
+                  </span>
+                )}
               </span>
             ))}
           </div>

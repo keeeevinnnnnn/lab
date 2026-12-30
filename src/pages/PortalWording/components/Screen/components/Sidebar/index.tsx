@@ -2,6 +2,7 @@ import type { PortalMenuItem } from "../../../../shotTypes"
 import Icon from "../Icon"
 import Word from "../Word"
 import styles from "./index.module.scss"
+import clsx from "clsx"
 import type { ReactNode } from "react"
 import { memo } from "react"
 
@@ -33,7 +34,13 @@ const Sidebar = memo(({ items, footer, account }: SidebarProps) => (
     {/* 選單 */}
     <div className="sidebar-menu">
       {items.map((item, i) => (
-        <div key={i} className="sidebar-item">
+        <div
+          key={i}
+          className={clsx(
+            "sidebar-item",
+            item.isActive && "sidebar-item--active",
+          )}
+        >
           <Icon name={item.icon} className="sidebar-icon" />
           <Word cell={item.name} />
         </div>

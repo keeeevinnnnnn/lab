@@ -64,6 +64,20 @@
         border: 1px solid #ebeef5;
         border-radius: 3px;
       }
+
+      b {
+        font-weight: 400;
+        color: #0d2245;
+      }
+    }
+
+    // 沒有名稱的輸入框
+    .pageShot-box {
+      min-width: 96px;
+      padding: 4px 10px;
+      color: #a3b0cc;
+      border: 1px solid #ebeef5;
+      border-radius: 3px;
     }
 
     // 白底快捷鈕
@@ -77,6 +91,23 @@
         color: #fff;
         background: #0050c8;
         border-color: #0050c8;
+      }
+    }
+
+    // 勾選框
+    .pageShot-check {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      color: #6d7693;
+
+      &::before {
+        flex: none;
+        width: 12px;
+        height: 12px;
+        content: "";
+        border: 1px solid #c0c4cc;
+        border-radius: 3px;
       }
     }
 
@@ -143,6 +174,11 @@
       em {
         font-style: normal;
         color: #ff4343;
+      }
+
+      .pageShot-button {
+        display: inline-block;
+        margin-left: 8px;
       }
     }
 

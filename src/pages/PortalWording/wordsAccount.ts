@@ -1,6 +1,6 @@
 import type { PortalWordPage } from "./types"
 
-/** 要改的字：選單與麵包屑、登入頁、代理管理、會員管理、邀請碼、子帳號 */
+/** 要改的字：選單與麵包屑 */
 // prettier-ignore
 export const PORTAL_WORDS_SHELL: PortalWordPage = {
   no: "2",
@@ -39,9 +39,9 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
         { now: "Location > Funds Details", after: "Home > Transaction History", look: "crumb" },
         { now: "Location > Betting Station Redemption Records", after: "Home > Station Transfer History", look: "crumb" },
         { now: "Location > Cash Balance Report", after: "Home > Balance Ledger", look: "crumb" },
-        { now: "Location > Recharge Record", after: "Home > Deposit Record", look: "crumb", note: "停在紀錄頁籤時" },
+        { now: "Location > Recharge Record", after: "Home > Deposit Record", look: "crumb", note: "停在記錄頁籤時" },
         { now: "Location > Recharge", after: "Home > Deposit Record > Deposit", look: "crumb", note: "停在充值頁籤時" },
-        { now: "Location > Withdrawal Record", after: "Home > Withdrawal Record", look: "crumb", note: "停在紀錄頁籤時" },
+        { now: "Location > Withdrawal Record", after: "Home > Withdrawal Record", look: "crumb", note: "停在記錄頁籤時" },
         { now: "Location > Withdraw", after: "Home > Withdrawal Record > Withdraw", look: "crumb", note: "停在提現頁籤時" },
         { now: "Location > Verification Identity", after: "Home > KYC", look: "crumb" },
         { now: "Location > Sub-Account Management", after: "Home > Sub-Account Management > Team Accounts\nHome > Sub-Account Management > Role Permissions", look: "crumb", note: "兩個頁籤各一條" },
@@ -58,13 +58,13 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
   no: "3",
   title: "登入頁",
   change: "R3 · Login",
-  summary: "這一欄要填的是驗證器 App 上的六位數動態碼，不是圖形驗證碼，所以改掉 CAPTCHA 這個字。",
+  summary: "這一欄要填的是驗證器 App 上的六位數驗證碼，不是圖形驗證碼，所以改掉 CAPTCHA 這個字。",
   crumbNow: "",
   crumb: "",
   blocks: [
     {
       no: "3.1",
-      title: "動態碼欄位",
+      title: "Google 驗證碼欄位",
       lead: "只改這一欄的字，填什麼、怎麼驗證都不變。",
       words: [
         { now: "", after: "Authenticator Code", note: "**不只換字**：登入頁現在每一欄都只有提示文字、沒有標籤，這一欄要多出一行標籤" },
@@ -74,11 +74,11 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
   ],
 }
 
-/** 要改的字：代理管理 */
+/** 要改的字：直屬代理管理 */
 // prettier-ignore
 export const PORTAL_WORDS_AGENT: PortalWordPage = {
   no: "4",
-  title: "代理管理",
+  title: "直屬代理管理",
   change: "R8 · Main Agent Management",
   summary: "代理列表、充值與改狀態的彈窗，以及從列表點進去看的代理會員頁。",
   crumbNow: "Agent Management",
@@ -126,25 +126,25 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
     },
     {
       no: "4.4",
-      title: "改代理狀態的彈窗",
+      title: "代理的帳號狀態變更彈窗",
       lead: "在代理列表按 Status 開的彈窗，三個選項選一個。運營要求每個選項底下多一行說明，說明的字取自參考圖。",
       words: [
         { now: "Change Status", after: "Change Account Status", look: "title" },
         { now: "Normal", after: "Normal\nAccount is active and fully operational.", look: "value", note: "**不只換字**：多一行說明" },
-        { now: "Frozen", after: "Freeze\nTemporarily suspend account activity.", look: "value", note: "**不只換字**：多一行說明。代理列表與會員管理的狀態也會一起變" },
-        { now: "Disabled", after: "Deactivated\nPermanently disable account access.", look: "value", note: "**不只換字**：多一行說明。代理列表、會員管理、子帳號的狀態也會一起變" },
+        { now: "Frozen", after: "Freeze\nTemporarily suspend account activity.", look: "value", note: "**不只換字**：多一行說明。代理列表與會員列表的狀態也會一起變" },
+        { now: "Disabled", after: "Deactivated\nPermanently disable account access.", look: "value", note: "**不只換字**：多一行說明。代理列表、會員列表、子帳號的狀態也會一起變" },
       ],
     },
   ],
 }
 
-/** 要改的字：會員管理 */
+/** 要改的字：直屬會員管理 */
 // prettier-ignore
 export const PORTAL_WORDS_PLAYER: PortalWordPage = {
   no: "5",
-  title: "會員管理",
+  title: "直屬會員管理",
   change: "R9、R8 · Player Management",
-  summary: "會員列表與會員的充值彈窗。運營在代理管理（R8）與會員管理（R9）各寫了一次會員的充值彈窗，程式裡是同一個，合併寫在這裡。",
+  summary: "會員列表與會員的充值彈窗。運營在直屬代理管理（R8）與直屬會員管理（R9）各寫了一次會員的充值彈窗，程式裡是同一個，合併寫在這裡。",
   crumbNow: "Player Management",
   crumb: "Home > Player Management",
   blocks: [
@@ -154,8 +154,8 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
       words: [
         { now: "Please enter account/name", after: "Enter username, name, email or phone", look: "hint", note: "搜尋欄合併是功能調整，這裡只定提示文字" },
         { now: "Online（欄名）", after: "Active Status", note: "欄名和它的值現在是同一個字，要先拆開，不然欄名一改，值也跟著變成 Active Status。值要不要換，運營在這一頁沒寫" },
-        { now: "Current Balance", after: "Balance", note: "首頁與代理的會員頁也會一起變" },
-        { now: "Invitation Code", after: "Invite Code", note: "邀請碼頁的欄名也會一起變" },
+        { now: "Current Balance", after: "Balance", note: "個人中心與代理的會員頁也會一起變" },
+        { now: "Invitation Code", after: "Invite Code", note: "邀請碼管理的欄名也會一起變" },
         { now: "Registration Time", after: "Date Registered", note: "運營看到的舊字：Add Time" },
         { now: "Since Last Login", after: "Last Active", note: "運營看到的舊字：Last Login" },
         { now: "Count of Deposit/Withdrawal", after: "Deposits / Withdrawals" },
@@ -164,7 +164,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
         { now: "Last Login IP", after: "Last IP", note: "手機明細是另一筆「Last login IP」，兩處都要改" },
         { now: "Register IP", after: "IP Address" },
         { now: "verified", after: "Verified", look: "value" },
-        { now: "Not vertified", after: "Not Verified", look: "value", note: "充值、提現、KYC 三頁一起變" },
+        { now: "Not vertified", after: "Not Verified", look: "value", note: "充值、提現、實名驗證三頁一起變" },
         { now: "Action", after: "Manage" },
       ],
     },
@@ -185,7 +185,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
       no: "5.3",
       title: "會員充值的確認彈窗",
       words: [
-        { now: "Hint", after: "Confirmation", look: "title", note: "KYC 與改密碼的彈窗現在用同一個字，要分開，不跟著變。運營看到的舊字：Tips" },
+        { now: "Hint", after: "Confirmation", look: "title", note: "實名驗證與密碼管理的彈窗現在用同一個字，要分開，不跟著變。運營看到的舊字：Tips" },
         { now: "Confirm if you are deposite to membership 【player001】？", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", note: "**不只換字**：現在是「一句話 + 帳號 + 問號」拼起來的，要改成整句帶金額與帳號" },
         { now: "", after: "You are about to withdraw ₱1,000.00 …", look: "line", note: "提款用的句子。現在的程式裡沒有會員的提款彈窗" },
       ],
@@ -193,11 +193,11 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
   ],
 }
 
-/** 要改的字：邀請碼 */
+/** 要改的字：邀請碼管理 */
 // prettier-ignore
 export const PORTAL_WORDS_INVITE: PortalWordPage = {
   no: "6",
-  title: "邀請碼",
+  title: "邀請碼管理",
   change: "R10 · Invitation Codes",
   summary: "頁名與選單從 Invitation Code Generator 改成 Invitation Codes[[2.2#Invitation Code Generator|選單改名]]。",
   crumbNow: "Invitation Code Generator",
@@ -217,19 +217,19 @@ export const PORTAL_WORDS_INVITE: PortalWordPage = {
   ],
 }
 
-/** 要改的字：子帳號 */
+/** 要改的字：子帳號管理 */
 // prettier-ignore
 export const PORTAL_WORDS_SUB: PortalWordPage = {
   no: "12",
   title: "子帳號管理",
   change: "R20 · Sub-Account Management",
-  summary: "兩個頁籤：團隊帳號與角色權限。",
+  summary: "兩個頁籤：子帳號管理、子帳號角色權限管理。運營的麵包屑分別叫它們 Team Accounts、Role Permissions。",
   crumbNow: "Sub-Account Management",
   crumb: "Home > Sub-Account Management > Team Accounts",
   blocks: [
     {
       no: "12.1",
-      title: "團隊帳號",
+      title: "子帳號管理（Team Accounts）",
       words: [
         { now: "Role account", after: "Role" },
         { now: "Add Time", after: "Date Created" },
@@ -238,7 +238,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
     },
     {
       no: "12.2",
-      title: "角色權限",
+      title: "子帳號角色權限管理（Role Permissions）",
       lead: "設定權限時勾選的那棵選單樹，名稱是後端給的。前端改了選單名，這裡不會跟著變，要後端一起改。",
       crumb: "Home > Sub-Account Management > Role Permissions",
       words: [

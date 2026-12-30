@@ -141,7 +141,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
               { cells: ["球種、玩法、聯賽、隊名", "看後端", "後端給什麼就顯示什麼"] },
               { cells: ["角色權限裡的選單名稱", "看後端", "後端給什麼就顯示什麼"] },
               { cells: ["帳號、姓名、備註", "不會", "使用者自己填的"] },
-              { cells: ["寫死在程式裡的英文", "不會", "注單的 Jackpot 與 Jackpot Bonus、佣金報表的 GGR 欄、首頁的圖表標題、圖片編輯器"] },
+              { cells: ["寫死在程式裡的英文", "不會", "投注記錄的 Jackpot 與 Jackpot Bonus、佣金報表的 GGR 欄、個人中心的圖表標題、圖片編輯器"] },
             ],
           },
         ],

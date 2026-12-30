@@ -1,10 +1,10 @@
 import type { PortalWordPage } from "./types"
 
-/** 要改的字：門店報表 */
+/** 要改的字：投注站報表 */
 // prettier-ignore
 export const PORTAL_WORDS_STATION: PortalWordPage = {
   no: "7",
-  title: "門店報表",
+  title: "投注站報表",
   change: "R11 · Station Report",
   summary: "日報表的頁籤、篩選與欄名。",
   crumbNow: "Station Report",
@@ -29,19 +29,19 @@ export const PORTAL_WORDS_STATION: PortalWordPage = {
   ],
 }
 
-/** 要改的字：代理業績報表 */
+/** 要改的字：代理報表 */
 // prettier-ignore
 export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
   no: "8",
-  title: "代理業績報表",
+  title: "代理報表",
   change: "R12 · Agent Performance Report",
-  summary: "三個頁籤：體育、三方遊戲、資金。手機版的明細與總計用的是另一批字，要一起換[[2.5]]。",
+  summary: "三個頁籤：體育報表、第三方遊戲報表、資金報表。手機版的明細與總計用的是另一批字，要一起換[[2.5]]。",
   crumbNow: "Agent Report",
   crumb: "Home > Agent Performance Report",
   blocks: [
     {
       no: "8.1",
-      title: "體育（Sports）",
+      title: "體育報表（Sports）",
       words: [
         { now: "Number of bets", after: "Bets Placed" },
         { now: "Stake", after: "Stake Amount", note: "同一張表的已結算區本來就有一欄叫 Stake Amount，改完會有兩欄同名" },
@@ -54,19 +54,19 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
     },
     {
       no: "8.2",
-      title: "三方遊戲（3rd Party Games）",
+      title: "第三方遊戲報表（3rd Party Games）",
       words: [
         { now: "Membership Number", after: "Member ID", note: "格子裡是會員人數，不是會員 ID" },
         { now: "Bet Count", after: "Transactions/Count", note: "運營看到的舊字：Number of Pens" },
         { now: "Third-party Jackpot Contribution", after: "Jackpot Withdrawal Amount", note: "這一欄是從投注預抽進獎池的金額，不是提款。運營看到的舊字：Third-party Jackpot Withdrawing Amounts" },
         { now: "Third-party Jackpot Payouts", after: "Jackpot Payout Amount" },
-        { now: "Winning and Losing Amount", after: "Win/Loss Amount", note: "會員報表的手機明細、注單的總計也會一起變" },
+        { now: "Winning and Losing Amount", after: "Win/Loss Amount", note: "會員報表的手機明細、投注記錄的總計也會一起變" },
         { now: "Third-party Game Rebates", after: "Game Rebates" },
       ],
     },
     {
       no: "8.3",
-      title: "資金（Fund Reports）",
+      title: "資金報表（Fund Reports）",
       words: [
         { now: "Recharge Amount", after: "Deposit Amount" },
         { now: "Admin top-up", after: "Manual Credit", note: "運營看到的舊字：Add money in the background" },
@@ -85,25 +85,25 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
   no: "9",
   title: "會員報表",
   change: "R13 · Player Report",
-  summary: "兩個頁籤：體育與三方遊戲。體育再分「依投注時間」與「依結算時間」兩區。手機版的明細與總計用的是另一批字，要一起換[[2.5]]。",
+  summary: "兩個頁籤：體育報表、第三方遊戲報表。體育報表再分投注區（按投注時間）與已結算區（按結算時間）。手機版的明細與總計用的是另一批字，要一起換[[2.5]]。",
   crumbNow: "Player Report",
   crumb: "Home > Player Report",
   blocks: [
     {
       no: "9.1",
-      title: "體育：依投注時間",
+      title: "體育報表：投注區（按投注時間）",
       words: [
         { now: "Recharge amount/Withdrawal amount", after: "Deposit Amount\nWithdrawal Amount", note: "**不只換字**：一欄拆成兩欄" },
         { now: "Bet(Calculate By Bet Time)", after: "Betting Activity (by Bet Time)", look: "title", note: "這一區的分組標題" },
         { now: "Number of Bets", after: "Bets Placed/Count" },
         { now: "Stake", after: "Stake Amount" },
         { now: "Event amount/packet amount", after: "Bonus Amount", note: "**不只換字**：現在是兩個字拼起來的。格子裡仍是兩個金額，要不要加總運營沒寫" },
-        { now: "Recharge discount/fee", after: "Deposit Adjustment", note: "代理業績報表的同一欄叫 Deposit Bonus/Commission" },
+        { now: "Recharge discount/fee", after: "Deposit Adjustment", note: "代理報表的同一欄叫 Deposit Bonus/Commission" },
       ],
     },
     {
       no: "9.2",
-      title: "體育：依結算時間",
+      title: "體育報表：已結算區（按結算時間）",
       words: [
         { now: "Number of Valid Bets", after: "Valid Bets" },
         { now: "Valid bet amount", after: "Valid Bet Amount" },
@@ -112,11 +112,11 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
     },
     {
       no: "9.3",
-      title: "三方遊戲（3rd Party Games）",
+      title: "第三方遊戲報表（3rd Party Games）",
       words: [
-        { now: "Number of Bets", after: "Bets Placed", note: "體育頁籤同一個字要改成 Bets Placed/Count，要分開" },
+        { now: "Number of Bets", after: "Bets Placed", note: "體育報表頁籤同一個字要改成 Bets Placed/Count，要分開" },
         { now: "Valid bet amount", after: "Valid Bet Amount" },
-        { now: "Actual Win/Loss", after: "Win/Loss Amount", note: "代理業績報表三方遊戲頁籤的手機卡片也會一起變" },
+        { now: "Actual Win/Loss", after: "Win/Loss Amount", note: "代理報表的第三方遊戲報表頁籤，手機卡片也會一起變" },
       ],
     },
   ],
@@ -147,7 +147,7 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
       no: "13.2",
       title: "兩張報表",
       words: [
-        { now: "Time", after: "Settlement Time", note: "改的是表格的欄名，運營的參考圖框的是表頭。這一頁上方的篩選也有一個 Time，跟會員管理、會員報表、資金明細、佣金提現的時間篩選是同一個字，要分開，不跟著變" },
+        { now: "Time", after: "Settlement Time", note: "改的是表格的欄名，運營的參考圖框的是表頭。這一頁上方的篩選也有一個 Time，跟直屬會員管理、會員報表、資金明細、佣金提現的時間篩選是同一個字，要分開，不跟著變" },
         { now: "Total Valid Bet", after: "Valid Bet Amount", note: "只有流水報表有這一欄" },
         { now: "Final settlement", after: "Final Settlement" },
         { now: "Action", after: "Manage" },
@@ -165,19 +165,19 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
   ],
 }
 
-/** 要改的字：注單 */
+/** 要改的字：投注記錄 */
 // prettier-ignore
 export const PORTAL_WORDS_BET: PortalWordPage = {
   no: "14",
-  title: "注單",
+  title: "投注記錄",
   change: "R22 · Bet Record",
-  summary: "兩個頁籤：體育與三方遊戲。投注站注單頁（Betting Station bet record）用的是同一批字，會全部一起變。",
+  summary: "兩個頁籤：近期注單（Sports）、三方投注記錄（3rd Party Games）。投注站投注記錄頁（Betting Station bet record）用的是同一批字，會全部一起變。",
   crumbNow: "Bet Record",
   crumb: "Home > Bet Record > Sports",
   blocks: [
     {
       no: "14.1",
-      title: "體育：篩選",
+      title: "近期注單：篩選",
       words: [
         { now: "Type", after: "Bet Type" },
         { now: "All", after: "All Types", look: "hint", note: "很多地方的「全部」共用這個字，要分開" },
@@ -189,10 +189,10 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
     },
     {
       no: "14.2",
-      title: "體育：列表",
+      title: "近期注單：列表",
       words: [
         { now: "Member", after: "Username" },
-        { now: "Order Time", after: "Bet Time", note: "三方遊戲的列表與手機明細也會一起變" },
+        { now: "Order Time", after: "Bet Time", note: "三方投注記錄的列表與手機明細也會一起變" },
         { now: "Detail", after: "Bet Detail", note: "串關明細彈窗也會一起變" },
         { now: "Stake/Bet Amount", after: "Bet Amount", note: "**不只換字**：現在是兩個字拼起來的。格子裡也是兩個金額：會員輸入的、實際下注的總額" },
         { now: "Profit/Loss", after: "Win/Loss" },
@@ -202,7 +202,7 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
     },
     {
       no: "14.3",
-      title: "三方遊戲：篩選",
+      title: "三方投注記錄：篩選",
       crumb: "Home > Bet Record > 3rd Party Games",
       words: [
         { now: "Type", after: "Bet Type" },
@@ -214,10 +214,10 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
     },
     {
       no: "14.4",
-      title: "三方遊戲：列表",
+      title: "三方投注記錄：列表",
       crumb: "Home > Bet Record > 3rd Party Games",
       words: [
-        { now: "Order Number", after: "Order No.", note: "門店轉帳的訂單號篩選也會一起變。佣金提現用同一個字，要分開，不跟著變" },
+        { now: "Order Number", after: "Order No.", note: "投注站兌換記錄的訂單號篩選也會一起變。佣金提現用同一個字，要分開，不跟著變" },
         { now: "Stake", after: "Bet Amount", note: "兩張報表的手機明細用同一類的字，那邊要改成 Stake Amount，要分開" },
         { now: "Valid bet amount", after: "Valid Bet Amount" },
         { now: "Jackpot", after: "Jackpot Amount", note: "**不只換字**：這個字現在直接寫死在程式裡，切語言也不會變" },

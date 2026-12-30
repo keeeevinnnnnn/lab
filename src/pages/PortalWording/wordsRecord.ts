@@ -1,12 +1,12 @@
 import type { PortalWordPage } from "./types"
 
-/** 要改的字：資金明細、門店轉帳、餘額帳 */
+/** 要改的字：資金明細、投注站兌換記錄、現金額度報表 */
 // prettier-ignore
 export const PORTAL_WORDS_RECORD: PortalWordPage = {
   no: "10",
-  title: "三張交易紀錄",
+  title: "三張交易記錄",
   change: "R14 到 R16",
-  summary: "資金明細、門店轉帳、餘額帳，各一張表。三頁的選單與頁名都改了[[2.2]]。",
+  summary: "資金明細、投注站兌換記錄、現金額度報表，各一張表。三頁的選單與頁名都改了[[2.2]]。",
   crumbNow: "Funds Details",
   crumb: "Home > Transaction History",
   blocks: [
@@ -16,17 +16,17 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       lead: "運營文件 R14。",
       words: [
         { now: "Account Info", after: "Account" },
-        { now: "Amount after transaction", after: "Balance", note: "餘額帳的同一個字要改成 Balance After，要分開。運營看到的舊字：Trading amount" },
+        { now: "Amount after transaction", after: "Balance", note: "現金額度報表的同一個字要改成 Balance After，要分開。運營看到的舊字：Trading amount" },
       ],
     },
     {
       no: "10.2",
-      title: "門店轉帳（Station Transfer History）",
+      title: "投注站兌換記錄（Station Transfer History）",
       lead: "運營文件 R15。",
       crumbNow: "Betting Station Redemption Records",
       crumb: "Home > Station Transfer History",
       words: [
-        { now: "Time", after: "Transfer Time", note: "提現紀錄的同一個字要改成 Withdrawal Time，要分開" },
+        { now: "Time", after: "Transfer Time", note: "提現記錄的同一個字要改成 Withdrawal Time，要分開" },
         { now: "Transfer Out Platform", after: "Source Station" },
         { now: "Transfer In Platform", after: "Destination Station" },
         { now: "Note", after: "Remarks" },
@@ -34,7 +34,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
     },
     {
       no: "10.3",
-      title: "餘額帳（Balance Ledger）",
+      title: "現金額度報表（Balance Ledger）",
       lead: "運營文件 R16。",
       crumbNow: "Cash Balance Report",
       crumb: "Home > Balance Ledger",
@@ -48,19 +48,19 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
   ],
 }
 
-/** 要改的字：充值、提現、KYC */
+/** 要改的字：充值、提現、實名驗證 */
 // prettier-ignore
 export const PORTAL_WORDS_CASHIER: PortalWordPage = {
   no: "11",
-  title: "充值、提現與 KYC",
+  title: "充值、提現與實名驗證",
   change: "R17 到 R19",
-  summary: "充值與提現各有兩個頁籤：紀錄與表單。身分驗證那幾欄三頁共用，只寫一次。",
+  summary: "充值頁有兩個頁籤：充值記錄、充值；提現頁也是：提現記錄、提現。後面把第二個頁籤叫充值表單、提現表單。實名認證那幾欄三頁共用，只寫一次。",
   crumbNow: "Recharge Record",
   crumb: "Home > Deposit Record",
   blocks: [
     {
       no: "11.1",
-      title: "充值紀錄",
+      title: "充值記錄",
       lead: "運營文件 R17 · Deposit Records。",
       words: [
         { now: "Recharge Record", after: "Deposit Records", look: "tab", note: "頁籤用複數，選單與頁名用單數 Deposit Record，要分開成兩個字" },
@@ -85,8 +85,8 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     },
     {
       no: "11.3",
-      title: "身分驗證（三頁共用）",
-      lead: "充值表單、提現表單、KYC 頁用的是同一組欄位，改一次三頁一起變。運營在 R17、R18、R19 各寫了一次，內容一致。",
+      title: "實名認證的欄位（三頁共用）",
+      lead: "充值表單、提現表單、實名驗證頁用的是同一組欄位，改一次三頁一起變。運營在 R17、R18、R19 各寫了一次，內容一致。",
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
       words: [
@@ -101,14 +101,14 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     },
     {
       no: "11.4",
-      title: "提現紀錄",
+      title: "提現記錄",
       lead: "運營文件 R18 · Withdrawal Records。",
       crumbNow: "Withdrawal Record",
       crumb: "Home > Withdrawal Record",
       words: [
         { now: "Withdrawal record", after: "Withdrawal Records", look: "tab", note: "頁籤用複數，選單與頁名用單數 Withdrawal Record，要分開成兩個字" },
         { now: "Withdraw State", after: "Withdrawal Status", note: "篩選" },
-        { now: "Time", after: "Withdrawal Time", note: "門店轉帳的同一個字要改成 Transfer Time，要分開。運營看到的舊字：Recharge Time" },
+        { now: "Time", after: "Withdrawal Time", note: "投注站兌換記錄的同一個字要改成 Transfer Time，要分開。運營看到的舊字：Recharge Time" },
         { now: "Order Number", after: "Order No." },
         { now: "User Info", after: "Player ID", note: "格子裡是「Member full name：帳號」，不是 ID" },
         { now: "Actual Withdrawal Amount", after: "Requested Amount", note: "**名字跟內容對不上**：這一欄是實際出款的金額，新名字的意思是申請的金額。提現確認彈窗與出款彈窗也會一起變。運營看到的舊字：Transaction Amount" },
@@ -126,14 +126,14 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       crumb: "Home > Withdrawal Record > Withdraw",
       words: [
         { now: "", after: "Withdrawal Details", look: "title", note: "**不只換字**：表單現在沒有標題，要多一行" },
-        { now: "Withdraw amount", after: "Withdrawal Amount", note: "運營的表格沒有列到這一欄，新字取自參考圖。現在跟提現紀錄的欄位是同一個字，不拆開會一起變成 Amount Withdrawn。按下送出後的確認彈窗也用這個字" },
+        { now: "Withdraw amount", after: "Withdrawal Amount", note: "運營的表格沒有列到這一欄，新字取自參考圖。現在跟提現記錄的欄位是同一個字，不拆開會一起變成 Amount Withdrawn。按下送出後的確認彈窗也用這個字" },
         { now: "User balance", after: "Available Balance" },
         { now: "Turnover check", after: "Turnover Requirement" },
       ],
     },
     {
       no: "11.6",
-      title: "KYC",
+      title: "實名驗證（KYC）",
       lead: "運營文件 R19。",
       crumbNow: "Verification Identity",
       crumb: "Home > KYC",

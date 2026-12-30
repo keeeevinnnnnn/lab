@@ -6,7 +6,7 @@ type FormRow = PortalFormShot["rows"][number]
 /** 表格與表單最後一欄的欄名，每一頁共用同一個字 */
 const ACTION = { now: "Action", after: "Manage" }
 
-/** 三頁共用的身分驗證欄位，字在 11.3 那一塊 */
+/** 三頁共用的實名認證欄位，字在 11.3 那一塊 */
 // prettier-ignore
 const VERIFY_ROWS: FormRow[] = [
   { name: "Username", parts: [{ type: "text", text: "player001" }] },
@@ -18,7 +18,7 @@ const VERIFY_ROWS: FormRow[] = [
   { name: { now: "Verification code check", after: "Verify Code" }, parts: [{ type: "button", name: "Check" }] },
 ]
 
-/** 每一塊怎麼畫：三張交易紀錄、充值、提現與 KYC */
+/** 每一塊怎麼畫：三張交易記錄、充值、提現與實名驗證 */
 // prettier-ignore
 export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
   "10.1": {

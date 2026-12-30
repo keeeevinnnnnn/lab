@@ -6,9 +6,9 @@ import type { ReactNode } from "react"
 import { memo } from "react"
 
 type LoginShotProps = {
-  /** 動態碼欄位上面的標籤 */
+  /** Google 驗證碼欄位上面的標籤 */
   label: PortalCell
-  /** 動態碼欄位的提示文字 */
+  /** Google 驗證碼欄位的提示文字 */
   hint: PortalCell
   /** 右上角的語言下拉 */
   lang?: ReactNode
@@ -33,7 +33,7 @@ const LoginShot = memo(({ label, hint, lang }: LoginShotProps) => (
         Password
       </div>
 
-      {/* 動態碼：標籤 → 輸入框 */}
+      {/* Google 驗證碼：標籤 → 輸入框 */}
       {label && (
         <div className="loginShot-label">
           <Word cell={label} />

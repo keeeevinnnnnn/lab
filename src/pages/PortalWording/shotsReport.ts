@@ -1,8 +1,8 @@
 import type { PortalCell, PortalColumn, PortalShotPlan } from "./shotTypes"
 
-/** 代理業績報表的三個頁籤 */
+/** 代理報表的三個頁籤 */
 const AGENT_TABS = ["Sports", "3rd Party Games", "Funds Report"]
-/** 會員報表與注單的兩個頁籤 */
+/** 會員報表與投注記錄的兩個頁籤 */
 const GAME_TABS = ["Sports", "3rd Party Games"]
 /** 佣金報表的四個頁籤，字在 13.1 那一塊 */
 const COMMISSION_TABS = [
@@ -13,7 +13,7 @@ const COMMISSION_TABS = [
 ]
 /** 已結算那一區的分組標題 */
 const SETTLED_AREA = "Settled Area (by Time)"
-/** 代理業績報表依投注時間那一區的分組標題 */
+/** 代理報表投注區的分組標題 */
 const BETTING_AREA = "Betting Area (by time of bet)"
 
 /** 9.1 要改的字，9.2 的畫面也有這幾欄 */
@@ -38,7 +38,7 @@ const PLAYER_SETTLED_CELLS: PortalCell[] = [
   { now: "Number of Bets", after: "Settled Bets/Count" },
 ]
 
-/** 會員報表體育頁籤的欄位，9.1 與 9.2 講的是同一張表的兩段 */
+/** 會員報表體育報表頁籤的欄位，9.1 與 9.2 講的是同一張表的兩段 */
 const getPlayerSportColumns = (
   [
     money = "",
@@ -67,7 +67,7 @@ const getPlayerSportColumns = (
     { name: "Rebate", group: SETTLED_AREA, values: ["16.00", "4.00"] },
   ]
 
-/** 每一塊怎麼畫：門店報表、代理業績報表、會員報表、佣金報表、注單 */
+/** 每一塊怎麼畫：投注站報表、代理報表、會員報表、佣金報表、投注記錄 */
 // prettier-ignore
 export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
   "7.1": {

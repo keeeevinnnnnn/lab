@@ -315,7 +315,7 @@ export const PORTAL_LANG_MENU: PortalMenuItem[] = [
   { icon: "lock", name: "Password Management" },
 ]
 
-/** 切到菲律賓語的門店轉帳：有譯文的寫成一對，沒有譯文的只有英文 */
+/** 切到菲律賓語的投注站兌換記錄：有譯文的寫成一對，沒有譯文的只有英文 */
 // prettier-ignore
 export const PORTAL_MIXED_SHOT: PortalPageShot = {
   kind: "page",

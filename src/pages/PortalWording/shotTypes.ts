@@ -131,9 +131,9 @@ export type PortalCrumbShot = { kind: "crumb" }
 /** 登入頁的卡片 */
 export type PortalLoginShot = {
   kind: "login"
-  /** 動態碼欄位上面的標籤 */
+  /** Google 驗證碼欄位上面的標籤 */
   label: PortalCell
-  /** 動態碼欄位的提示文字 */
+  /** Google 驗證碼欄位的提示文字 */
   hint: PortalCell
 }
 

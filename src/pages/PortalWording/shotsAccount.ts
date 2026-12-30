@@ -5,7 +5,7 @@ const ACTION = { now: "Action", after: "Manage" }
 /** 邀請碼的欄名，跟會員列表共用同一個字 */
 const INVITE_CODE = { now: "Invitation Code", after: "Invite Code" }
 
-/** 每一塊怎麼畫：選單與麵包屑、登入頁、代理管理、會員管理、邀請碼、子帳號 */
+/** 每一塊怎麼畫：選單與麵包屑、登入頁、直屬代理管理、直屬會員管理、邀請碼管理、子帳號管理 */
 // prettier-ignore
 export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "2.2": {

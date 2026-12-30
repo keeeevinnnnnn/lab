@@ -398,9 +398,12 @@ export const findSpecRow = (
 ) => {
   const item = findSpecItem(main, no)
   if (!item || !row) return item
-  const rows = Array.from(item.querySelectorAll<HTMLElement>("tr[data-row]"))
+  const rows = Array.from(item.querySelectorAll<HTMLElement>("[data-row]"))
   return rows.find((el) => el.dataset.row === row) ?? item
 }
+
+/** 開頭總覽在內容裡的編號，不是章號，不顯示出來 */
+export const SPEC_OVERVIEW_NO = "overview"
 
 /** 瀏覽紀錄裡記「從哪裡跳過來」的欄位名 */
 export const SPEC_BACK_STATE = "specBack"
@@ -418,10 +421,12 @@ export const getSpecBackLabel = (el: Element | null | undefined) => {
   const no = item?.dataset.item ?? ""
   const row = el?.closest<HTMLElement>("tr[data-row]")?.dataset.row ?? ""
   const title = item?.querySelector(".specSection-itemTitle")?.textContent ?? ""
-  // 點的是章導言裡的參照 → 寫章的編號與名稱
+  // 點的是章導言裡的參照 → 寫章的編號與名稱；開頭總覽沒有章號，只寫名稱
   const chapter = el?.closest<HTMLElement>("section[data-no]")
-  const chapterTitle = chapter?.querySelector(".specSection-title")?.textContent
-  if (!item) return `${chapter?.dataset.no ?? ""} ${chapterTitle ?? ""}`.trim()
+  const chapterNo = chapter?.dataset.no ?? ""
+  const chapterTitle = chapter?.querySelector("h2")?.textContent ?? ""
+  if (chapterNo === SPEC_OVERVIEW_NO) return chapterTitle
+  if (!item) return `${chapterNo} ${chapterTitle}`.trim()
   if (!row) return `${no} ${title}`.trim()
   const name =
     row.length > SPEC_BACK_ROW_MAX ? `${row.slice(0, SPEC_BACK_ROW_MAX)}…` : row
@@ -629,12 +634,14 @@ const formatSpecBlock = (
  * 整份規格寫成純文字：每一步、每一條路、每一種條件組合都展開。
  * 用在導覽的「複製全文」，給要把規格交給 AI 讀的人。
  * 我們整理的小節，標題後面標明不是原文。
- * 還沒定案的小節與列，標明問題寫在哪裡
+ * 還沒定案的小節與列，標明問題寫在哪裡。
+ * intro → 開頭總覽的純文字，接在標題後面
  */
 export const formatSpecText = (
   title: string,
   sections: SpecSection[],
   index: SpecIndex,
+  intro?: string,
 ) =>
   [
     `${title}（規格書全文，步驟與條件組合全部展開）`,
@@ -644,6 +651,7 @@ export const formatSpecText = (
           "結尾帶〔〕並寫著「見 某節」的列或小節還沒有定案，要先看它指到的地方，不要直接拿來寫測試或開工。",
         ]
       : []),
+    ...(intro ? ["", intro] : []),
     ...sections.flatMap((section) => [
       "",
       `# ${section.no} ${section.title}${section.tone === "ask" ? "〔整章待產品確認〕" : ""}`,

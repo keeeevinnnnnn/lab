@@ -9,14 +9,16 @@ import { useEffect, useRef, useState, type RefObject } from "react"
  * mainRef → 規格內容的捲動容器
  * sections → 規格內容
  * onEnter → 讀到另一章時要做的事
+ * startNo → 一打開停在哪，沒寫就是第一章
  */
 const useSpecActive = (
   mainRef: RefObject<HTMLElement | null>,
   sections: SpecSection[],
   onEnter?: (no: string | undefined) => void,
+  startNo = sections[0]?.no,
 ) => {
   /** 讀到哪一章 */
-  const [activeNo, setActiveNo] = useState<string | undefined>(sections[0]?.no)
+  const [activeNo, setActiveNo] = useState<string | undefined>(startNo)
   /** 點了章節之後，讀者還沒自己捲動 */
   const jumpingRef = useRef(false)
 

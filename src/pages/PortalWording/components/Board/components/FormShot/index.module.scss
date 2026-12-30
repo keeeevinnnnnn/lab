@@ -1,0 +1,120 @@
+// 框線表單，固定白底
+.formShot {
+  --ui-text: #0a1222;
+  --ui-text-3: #8b95a8;
+  --ui-link: #2a4bb8;
+
+  height: 100%;
+  padding: 14px;
+  color: #0d2245;
+  background: #fff;
+
+  :global {
+    // 表單標題
+    .formShot-title {
+      padding: 2px 3px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0d2245;
+    }
+
+    // 餘額：名稱連冒號 → 數字
+    .formShot-sum {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .formShot-table {
+      overflow: hidden;
+      border: 1px solid #d3dbea;
+      border-radius: 8px;
+    }
+
+    .formShot-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      min-height: 42px;
+
+      + .formShot-row {
+        border-top: 1px solid #d3dbea;
+      }
+    }
+
+    // 別的小節畫過的幾列
+    .formShot-see {
+      display: block;
+      padding: 11px 14px;
+      color: #6d7693;
+      background: #f3f5fa;
+    }
+
+    // 欄名
+    .formShot-name {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      background: #f8faff;
+      border-right: 1px solid #d3dbea;
+    }
+
+    // 值
+    .formShot-value {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      align-items: center;
+      padding: 8px 12px;
+      color: #0d2245;
+    }
+
+    .formShot-text--ok {
+      color: #1bc870;
+    }
+
+    .formShot-text--red {
+      font-style: normal;
+      color: #ff4343;
+    }
+
+    .formShot-text--link {
+      color: #0050c8;
+    }
+
+    .formShot-radio {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+
+      i:first-child {
+        flex: none;
+        width: 13px;
+        height: 13px;
+        border: 1px solid #bec7dc;
+        border-radius: 50%;
+      }
+
+      .is-checked:first-child {
+        border: 4px solid #0050c8;
+      }
+    }
+
+    // 輸入框的提示
+    .formShot-hint {
+      flex: 1 0 70px;
+      color: #8e9cbb;
+    }
+
+    .formShot-button {
+      padding: 5px 10px;
+      font-weight: 500;
+      color: #fff;
+      background: #0050c8;
+      border-radius: 6px;
+    }
+  }
+}

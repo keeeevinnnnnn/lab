@@ -1,3 +1,5 @@
+import Board from "./components/Board"
+import Overview from "./components/Overview"
 import Screen from "./components/Screen"
 import {
   getPortalWordingState,
@@ -5,6 +7,7 @@ import {
   PORTAL_WORDING_SCENES,
 } from "./constants"
 import { PORTAL_WORDING_SECTIONS } from "./content"
+import { PORTAL_OVERVIEW, PORTAL_OVERVIEW_COPY } from "./overview"
 import SpecBook from "@/components/SpecBook"
 import { useMemoizedFn } from "ahooks"
 
@@ -16,6 +19,9 @@ const PortalWording = () => {
     return state && <Screen state={state} />
   })
 
+  /** 畫出某一節的大圖 */
+  const renderBoard = useMemoizedFn((no: string) => <Board no={no} />)
+
   return (
     <SpecBook
       kicker="規格書"
@@ -23,8 +29,14 @@ const PortalWording = () => {
       lead="只談翻譯，功能調整不在這份"
       sections={PORTAL_WORDING_SECTIONS}
       scenes={PORTAL_WORDING_SCENES}
+      overview={{
+        title: PORTAL_OVERVIEW.title,
+        copy: PORTAL_OVERVIEW_COPY,
+        content: <Overview />,
+      }}
       groups={PORTAL_WORDING_GROUPS}
       renderScreen={renderScreen}
+      renderBoard={renderBoard}
     />
   )
 }

@@ -262,6 +262,10 @@ export type SpecItem<Scene extends string = string> = {
   isDigest?: boolean
   /** 複製全文時寫在這一節標題下的一句，例「索引，規則以各節為準」 */
   copyNote?: string
+  /** 讀本外殼：整節由頁面自己畫，blocks 只給複製全文、參照與指回來的句子用 */
+  isBoard?: boolean
+  /** 小節名稱最右邊的一顆小籤，例「改 7 欄，共 10 欄」 */
+  badge?: string
   blocks: SpecBlock<Scene>[]
 }
 
@@ -273,6 +277,8 @@ export type SpecSection<Scene extends string = string> = {
   /** 章節名稱下的小字 */
   change: string
   summary: string
+  /** 卡頭最右邊的操作提示，只在畫面上看得到，不進複製全文 */
+  hint?: string
   /** 這一章整章要對方回覆 → 外框換成琥珀 */
   tone?: "ask"
   /**
@@ -369,6 +375,8 @@ export type SpecContextValue = {
   localRefs: Set<string>
   /** 每一列的原文與指回來的句子，讀本外殼才有 */
   index?: SpecIndex
+  /** 畫出 isBoard 的小節 */
+  renderBoard?: (no: string) => ReactNode
   /** 現在畫的是哪個小節 */
   itemNo?: string
   /** 狀態圖例的樣本 */

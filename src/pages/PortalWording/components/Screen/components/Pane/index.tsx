@@ -12,10 +12,6 @@ type PaneProps = {
   label?: string
   /** 正在講的字，這個版本怎麼寫 */
   word?: string
-  /** 這個字不只換字時的短標 */
-  marks?: string[]
-  /** 還沒定案的，寫出處 */
-  asks?: string[]
   /** 整張是還沒定的做法 */
   isOpen?: boolean
   /** 標頭放在畫面左邊，矮的畫面用 */
@@ -25,16 +21,7 @@ type PaneProps = {
 
 /** 一張示意畫面：是哪個版本、正在講的字 → 畫面 */
 const Pane = memo(
-  ({
-    isAfter,
-    label,
-    word,
-    marks,
-    asks,
-    isOpen,
-    isRow,
-    children,
-  }: PaneProps) => (
+  ({ isAfter, label, word, isOpen, isRow, children }: PaneProps) => (
     <section
       className={clsx(
         styles.pane,
@@ -66,17 +53,6 @@ const Pane = memo(
             {word}
           </motion.span>
         )}
-
-        {marks?.map((mark) => (
-          <span key={mark} className="pane-mark">
-            {mark}
-          </span>
-        ))}
-        {asks?.map((ask) => (
-          <span key={ask} className="pane-mark pane-mark--ask" title={ask}>
-            {ask}
-          </span>
-        ))}
       </div>
 
       <div className="pane-body">{children}</div>

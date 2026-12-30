@@ -145,7 +145,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       crumb: "Home > KYC",
       words: [
         { now: "Real-name authentication", after: "Start KYC Verification", look: "button", note: "充值頁查看 KYC 的彈窗標題現在用同一個字，要分開，不跟著變" },
-        { now: "Action", after: "", note: "**不只換字**：只拿掉左邊的 Action，右邊的按鈕留著，按鈕本身已經說明用途。充值表單與提現表單也有一樣的 Action，用的是同一個字，運營沒有寫那兩個要不要拿掉" },
+        { now: "Action", after: "", note: "**不只換字**：只拿掉左邊的 Action，右邊的按鈕留著，按鈕本身已經說明用途。充值表單與提現表單也有一樣的 Action，那兩個留著，跟其他頁一起變成 Manage" },
       ],
     },
   ],

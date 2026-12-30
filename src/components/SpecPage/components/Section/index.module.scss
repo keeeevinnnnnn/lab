@@ -65,6 +65,14 @@
       letter-spacing: 0.08em;
     }
 
+    // 卡頭的操作提示
+    .specSection-hint {
+      align-self: flex-end;
+      margin-left: auto;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text-2);
+    }
+
     // 章節摘要
     .specSection-summary {
       max-width: 68ch;
@@ -176,6 +184,19 @@
       margin: 0;
       font-size: var(--ui-subtitle-size);
       font-weight: var(--ui-subtitle-weight);
+    }
+
+    // 名稱最右邊的小籤
+    .specSection-badge {
+      flex: none;
+      padding: 1px 10px;
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--ui-diff-ink);
+      background: var(--ui-diff-cell);
+      border-radius: 6px;
     }
 
     // 既有規則的說明

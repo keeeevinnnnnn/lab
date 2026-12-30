@@ -6,7 +6,7 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
   no: "2",
   title: "選單、麵包屑與共同規則",
   change: "每一頁都適用",
-  summary: "先講每一頁都適用的事，後面各章只列那一頁要改的字。",
+  summary: "每一頁都適用的事，後面各章只講那一頁要改的字。",
   crumbNow: "",
   crumb: "",
   blocks: [
@@ -27,7 +27,7 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
     {
       no: "2.3",
       title: "麵包屑",
-      lead: "現在只有電腦版有「Location > 頁名」，手機版只有頁名。改版後一律從 Home 開頭，有寫頁籤的跟著目前的頁籤換。\n**不只換字**：要多出一層結構。",
+      lead: "現在只有電腦版有「Location > 頁名」，手機版只有頁名。改版後電腦版從 Home 開頭，有寫頁籤的跟著目前的頁籤換；手機版維持只有頁名。\n運營沒有列到的頁也一起改成 Home（投注站投注記錄、密碼管理、下級代理頁），佣金提現除外。\n**不只換字**：要多出一層結構。",
       words: [
         { now: "Location > Agent Management", after: "Home > Main Agent Management", look: "crumb", note: "選單依角色叫 Main Agent Management 或 Agent Management，頁名現在一律是 Agent Management" },
         { now: "Location > Username", after: "Home > Main Agent Management > No. of Players", look: "crumb", note: "代理的會員頁，現在的頁名就是 Username。同一層還有下級代理頁，運營沒寫它的麵包屑" },
@@ -94,7 +94,7 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { now: "nation", after: "Country", note: "新增代理的表單也會一起變" },
         { now: "Add Time", after: "Date Created" },
         { now: "Since Last Login", after: "Last Active", note: "運營看到的舊字：Last Login。「393days ago」少一個空格的問題，線上已經修好" },
-        { now: "Not logged", after: "–", look: "value", note: "從來沒登入過的代理。運營看到的舊字：Not logged in" },
+        { now: "Not logged", after: "–", look: "value", note: "從來沒登入過的代理。代理的會員頁、會員列表也會一起變。運營看到的舊字：Not logged in" },
         { now: "Note", after: "Remarks" },
         { now: "Action", after: "Manage" },
         { now: "Recharge", after: "Deposit", look: "button", note: "電腦版列表上這顆鈕已經是 Deposit，剩手機明細裡還是 Recharge" },
@@ -167,6 +167,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
         { now: "Not vertified", after: "Not Verified", look: "value", note: "充值、提現、實名驗證三頁一起變" },
         { now: "Action", after: "Manage" },
       ],
+      phoneWords: [{ now: "Last login IP", after: "Last IP", fileNo: "15.3" }],
     },
     {
       no: "5.2",
@@ -178,7 +179,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
         { now: "Please enter the deposit amount", after: "Enter amount", look: "hint", note: "代理的充值彈窗用同一筆提示文字，會一起變" },
         { now: "Credit Balance: 0", after: "Current Balance: PHP 0.00", look: "line", note: "位置已經在輸入框下方，不用搬；數字現在是藍色，改成灰色。**不只換字**：多了幣別與兩位小數" },
         { now: "Login password", after: "Account Password" },
-        { now: "Upline", after: "Username", note: "R8 寫的，但會員的充值彈窗裡沒有 Upline 這一欄" },
+        { now: "Upline", after: "Username", note: "**這次不做**：R8 寫的，但會員的充值彈窗裡沒有 Upline 這一欄" },
       ],
     },
     {
@@ -187,7 +188,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
       words: [
         { now: "Hint", after: "Confirmation", look: "title", note: "實名驗證與密碼管理的彈窗現在用同一個字，要分開，不跟著變。運營看到的舊字：Tips" },
         { now: "Confirm if you are deposite to membership 【player001】？", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", note: "**不只換字**：現在是「一句話 + 帳號 + 問號」拼起來的，要改成整句帶金額與帳號" },
-        { now: "", after: "You are about to withdraw ₱1,000.00 …", look: "line", note: "提款用的句子。現在的程式裡沒有會員的提款彈窗" },
+        { now: "", after: "You are about to withdraw ₱1,000.00 …", look: "line", note: "**這次不做**：提款用的句子，現在的程式裡沒有會員的提款彈窗，等有這個彈窗再加" },
       ],
     },
   ],
@@ -223,7 +224,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
   no: "12",
   title: "子帳號管理",
   change: "R20 · Sub-Account Management",
-  summary: "兩個頁籤：子帳號管理、子帳號角色權限管理。運營的麵包屑分別叫它們 Team Accounts、Role Permissions。",
+  summary: "兩個頁籤：子帳號管理、子帳號角色權限管理。運營的麵包屑分別叫它們 Team Accounts、Role Permissions，頁籤的字不改。",
   crumbNow: "Sub-Account Management",
   crumb: "Home > Sub-Account Management > Team Accounts",
   blocks: [

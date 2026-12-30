@@ -1,92 +1,23 @@
-// 標出有動的地方：現在只畫底線，改版後鋪淡底（顏色由 Pane 給），正在講的是實心
+// 圈住這次有動的一整塊，裡面不上色
 .mark {
   position: relative;
   z-index: 0;
-  display: inline-grid;
-  padding: 1px 5px;
-  margin: -1px -2px -1px var(--mark-shift, -2px);
-  color: var(--mark-text, inherit);
-  background: var(--mark-tint, transparent);
-  border-radius: 4px;
-
-  // 現在那張的底線
-  &::after {
-    position: absolute;
-    right: 5px;
-    bottom: 0;
-    left: 5px;
-    height: 1.5px;
-    content: "";
-    background: var(--mark-under, var(--mark-now-line, #8b95a8));
-  }
-
-  // 正在講的實心底
-  &::before {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    content: "";
-    background: var(--mark-solid, #3d4657);
-    border-radius: inherit;
-    box-shadow: var(--mark-ring, 0 0 0 2px #fff);
-    opacity: 0;
-    scale: 0.94;
-    transition:
-      opacity 0.16s ease-out,
-      scale 0.16s cubic-bezier(0.2, 0.8, 0.3, 1);
-  }
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1.5px var(--mark-line, var(--mark-now-line, #8b95a8));
 
   &[data-focus] {
-    color: #fff;
-
-    &::before {
-      opacity: 1;
-      scale: 1;
-    }
-
-    &::after {
-      opacity: 0;
-    }
-  }
-
-  // 圈住一整塊，裡面不上色
-  &--block {
-    display: block;
-    padding: 0;
-    margin: 0;
-    color: inherit;
-    background: none;
-    border-radius: 8px;
-    box-shadow: 0 0 0 1.5px var(--mark-line, var(--mark-now-line, #8b95a8));
-
-    &::before,
-    &::after {
-      display: none;
-    }
-
-    &[data-focus] {
-      color: inherit;
-      box-shadow:
-        0 0 0 2.5px var(--mark-solid, #3d4657),
-        0 0 0 5px rgb(255 255 255 / 85%);
-    }
+    box-shadow:
+      0 0 0 2.5px var(--mark-solid, #3d4657),
+      0 0 0 5px rgb(255 255 255 / 85%);
   }
 
   // 這個版本沒有，虛線框留位置
-  &--empty {
-    outline: 1.5px dashed var(--mark-dash, #5b6473);
+  &--empty,
+  &--empty[data-focus] {
+    outline: 2px dashed var(--mark-dash, #5b6473);
     background: var(--mark-empty-bg, #f1f3f6);
-    box-shadow: none;
-
-    &::before,
-    &::after {
-      display: none;
-    }
-
-    &[data-focus] {
-      outline-width: 2px;
-      box-shadow: 0 0 0 4px var(--mark-empty-halo, rgb(255 255 255 / 80%));
-    }
+    box-shadow: 0 0 0 4px var(--mark-empty-halo, rgb(255 255 255 / 80%));
   }
 }
 

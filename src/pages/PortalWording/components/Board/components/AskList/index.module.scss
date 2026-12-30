@@ -1,0 +1,53 @@
+// 等回覆的題目
+.askList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  :global {
+    // 一題
+    .askList-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 4px 8px;
+      margin-left: -8px;
+      font: inherit;
+      font-size: var(--ui-label-size);
+      line-height: 20px;
+      color: var(--ui-text);
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      transition: background-color 0.15s ease-out;
+
+      &:hover {
+        background-color: var(--ui-ask-soft);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+
+      .board-askNo {
+        flex: none;
+        margin-top: 1px;
+        margin-left: 0;
+      }
+    }
+
+    // 出處
+    .askList-go {
+      margin-left: 8px;
+      font-weight: 600;
+      color: var(--ui-link);
+      white-space: nowrap;
+    }
+  }
+}

@@ -9,14 +9,7 @@
   --diff-cell: #f2c2f8;
   --diff-line: #c23ad1;
   --diff-solid: #a818b8;
-  --diff-glow: rgb(168 24 184 / 55%);
   --diff-wash: #fdf4fe;
-  --diff-wash-focus: #f8e2fb;
-
-  // 上方說明用的，深淺各一個
-  --diff-same: rgb(10 18 34 / 13%);
-  --diff-gap: #fff;
-  --diff-solid-ring: var(--diff-solid);
 
   :global {
     // 後台畫面裡的字
@@ -24,10 +17,4 @@
       font-family: Roboto, "Inter Variable", sans-serif;
     }
   }
-}
-
-:root[data-spec-theme="dark"] .portalScreen {
-  --diff-same: rgb(255 255 255 / 20%);
-  --diff-gap: #1a1f3a;
-  --diff-solid-ring: #fff;
 }

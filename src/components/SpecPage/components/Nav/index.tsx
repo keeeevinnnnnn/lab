@@ -1,14 +1,16 @@
-import { SPEC_NAV_GROUP_FOLD } from "../../animations"
+import { SPEC_NAV_GROUP_FOLD, SPEC_NAV_MOVE } from "../../animations"
 import {
   getSpecNavParts,
   getSpecNavRange,
   SPEC_NAV_FOLD_MS,
+  SPEC_OVERVIEW_NO,
 } from "../../constants"
 import type { SpecLang, SpecSection, SpecTheme } from "../../types"
 import CopyText from "../CopyText"
 import NavChapter from "../NavChapter"
 import LangToggle from "@/components/LangToggle"
 import MotionButton from "@/components/MotionButton"
+import Spotlight from "@/components/Spotlight"
 import ThemeToggle from "@/components/ThemeToggle"
 import { SHELL_ENTER_LEFT } from "@/constant/shellMotion"
 import { useMemoizedFn } from "ahooks"
@@ -24,6 +26,8 @@ type NavProps = {
   lead: string
   /** 規格內容 */
   sections: SpecSection[]
+  /** 開頭總覽：名稱與複製全文用的純文字，沒有就不列 */
+  overview?: { title: string; copy: string }
   /** 讀到哪一章 */
   activeNo: string | undefined
   theme: SpecTheme
@@ -42,6 +46,7 @@ const Nav = ({
   title,
   lead,
   sections,
+  overview,
   activeNo,
   theme,
   lang,
@@ -62,6 +67,8 @@ const Nav = ({
   const layoutId = useId()
   /** 導覽照分類切成的幾段 */
   const navParts = useMemo(() => getSpecNavParts(sections), [sections])
+  /** 正在看開頭總覽 */
+  const isOverview = activeNo === SPEC_OVERVIEW_NO
 
   // 讀到另一章 → 它的分類收著就打開
   if (seenNo !== activeNo) {
@@ -104,10 +111,33 @@ const Nav = ({
       </div>
       <h1 className="specPage-title">{title}</h1>
       <p className="specPage-lead">{lead}</p>
-      <CopyText title={title} sections={sections} />
+      <CopyText title={title} sections={sections} intro={overview?.copy} />
 
-      {/* 章節：不進分類的直接列，進分類的收在分類底下 */}
+      {/* 開頭總覽 → 章節：不進分類的直接列，進分類的收在分類底下 */}
       <div className="specPage-chapters">
+        {overview && (
+          <MotionButton
+            className={clsx(
+              "specPage-chapter",
+              isOverview && "specPage-chapter--active",
+            )}
+            onClick={() => onSelect(SPEC_OVERVIEW_NO)}
+          >
+            {isOverview && (
+              <motion.span
+                className="specPage-chapterBg"
+                layoutId={layoutId}
+                layoutDependency={SPEC_OVERVIEW_NO}
+                transition={SPEC_NAV_MOVE}
+              />
+            )}
+            <Spotlight />
+            <span className="specPage-chapterText">
+              <span className="specPage-chapterName">{overview.title}</span>
+            </span>
+          </MotionButton>
+        )}
+
         {navParts.map((part) => {
           const { group } = part
           const chapters = part.sections.map((section) => (

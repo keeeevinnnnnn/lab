@@ -269,6 +269,16 @@
   --ui-ver-after-bg: #e9f1ff;
   --ui-ver-local-bg: #f5f8ff;
 
+  // 規格書：新舊疊在同一張表，改過的格子是紫色
+  --ui-diff-ink: #6b0f76;
+  --ui-diff-cell: #f3c9f8;
+  --ui-diff-hover: #ebabf2;
+  --ui-diff-line: #b01fc0;
+  --ui-diff-solid: #a313b3;
+  --ui-diff-wash: #fdf4fe;
+  --ui-diff-head: #e3ebfb;
+  --ui-diff-old: #f1f4fb;
+
   // 樣品頁：深色版（預設），淺色版在檔尾
   --ui-lab-bg: #0f1218;
   --ui-lab-text: #fff;
@@ -585,4 +595,14 @@
   --ui-ver-now: #98a2b8;
   --ui-ver-after-bg: rgb(92 140 255 / 17%);
   --ui-ver-local-bg: rgb(92 140 255 / 7%);
+
+  // 新舊疊在同一張表
+  --ui-diff-ink: #f6c6fc;
+  --ui-diff-cell: rgb(206 84 224 / 30%);
+  --ui-diff-hover: rgb(206 84 224 / 44%);
+  --ui-diff-line: #cf5fe0;
+  --ui-diff-solid: #b02ac1;
+  --ui-diff-wash: rgb(206 84 224 / 9%);
+  --ui-diff-head: rgb(120 150 255 / 16%);
+  --ui-diff-old: rgb(150 170 255 / 7%);
 }

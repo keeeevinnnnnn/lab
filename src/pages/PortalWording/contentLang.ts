@@ -8,7 +8,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
     change: "R1、R2",
     group: "語言切換",
     summary:
-      "介面語言從英文、中文兩種，改成英文、Filipino、Cebuano、Taglish 四種。切換的地方搬到 Account 選單，國旗全部拿掉。\n運營寫代理後台的電腦版與手機版、管理後台（BO）都要改。這份只對照過代理後台的程式，管理後台怎麼排還沒定[[15.1#8|第 8 題]]。",
+      "介面語言從英文、中文兩種，改成英文、Filipino、Cebuano、Taglish 四種。切換的地方搬到 Account 選單，國旗全部拿掉。\n運營寫代理後台的電腦版與手機版、管理後台（BO）都要改。這份只對照過代理後台的程式，管理後台怎麼排還沒定[[18.2#15|第 15 題]]。",
     scene: "lang.where",
     isSceneLocal: true,
     items: [
@@ -52,9 +52,9 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             isHeadHidden: true,
             // prettier-ignore
             rows: [
-              { cells: ["1　搬位置","**登入後切換語言的地方，從側邊欄最後一項搬到 Account 選單，選項叫 Language Preference。側邊欄那一項拿掉。**\nAccount 選單是點頭像出來的那一個：電腦版在側邊欄上方，手機版在頂欄右上角。現在有三項：Personal Center、Change password、Log Out。"] },
+              { cells: ["1　搬位置","**登入後切換語言的地方，從側邊欄最後一項搬到 Account 選單，選項叫 Language Preference。側邊欄那一項拿掉。**\nAccount 選單是點頭像出來的那一個：電腦版在側邊欄上方，手機版在頂欄右上角。現在有三項：Personal Center、Change password、Log Out。新的這一項排在 Change password 下面。"] },
               { cells: ["2　換清單","**點開從 English、简体中文兩種，換成 English、Filipino、Cebuano、Taglish 四種。**"] },
-              { cells: ["3　拿掉國旗","**登入後的語言清單、登入頁右上角的下拉，都不再有國旗。**\n用到國旗的只有這兩個地方，拿掉之後整個後台就沒有國旗了。手機版登入頁那顆鈕裡只有一面國旗，拿掉後顯示什麼還沒定[[15.1#4|第 4 題]]。"] },
+              { cells: ["3　拿掉國旗","**登入後的語言清單、登入頁右上角的下拉，都不再有國旗。**\n用到國旗的只有這兩個地方，拿掉之後整個後台就沒有國旗了。手機版登入頁那顆鈕裡只有一面國旗，拿掉後顯示什麼還沒定[[18.2#14|第 14 題]]。"] },
             ],
           },
           {
@@ -127,7 +127,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
               { cells: ["球種、玩法、聯賽、隊名", "看後端", "後端給什麼就顯示什麼"] },
               { cells: ["角色權限裡的選單名稱", "看後端", "後端給什麼就顯示什麼"] },
               { cells: ["帳號、姓名、備註", "不會", "使用者自己填的"] },
-              { cells: ["寫死在程式裡的英文", "不會", "投注記錄的 Jackpot 與 Jackpot Bonus、佣金報表的 GGR 欄、個人中心的圖表標題、圖片編輯器"] },
+              { cells: ["寫死在程式裡的英文", "不會", "投注記錄的 Jackpot 與 Jackpot Bonus、佣金報表的 GGR 欄、個人中心的圖表標題、圖片編輯器。這次只處理投注記錄那兩個[[14.2#Jackpot]]"] },
             ],
           },
         ],
@@ -154,7 +154,7 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             type: "notes",
             items: [
               "已有的 Filipino 譯文讀起來比較像 Taglish，而且有一部分跟英文一模一樣，要算哪一種還沒定。",
-              "已有的 Cebuano 譯文有幾筆翻錯意思，開放之前要先改好[[17.5]]。",
+              "已有的 Cebuano 譯文有幾筆翻錯意思，開放之前要先改好[[16.5]]。",
               "英文改了意思的字，舊譯文也要跟著改，不能直接沿用。",
             ],
           },

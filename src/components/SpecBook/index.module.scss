@@ -3,6 +3,29 @@
   grid-template-columns: 252px minmax(0, 1fr);
 
   :global {
+    // 總覽
+    .specBook-overview {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px;
+      background: var(--ui-bezel-bg);
+      border: 1px solid transparent;
+      border-radius: 32px;
+      box-shadow: var(--ui-card-shadow);
+    }
+
+    .specBook-overviewTitle {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: transparent;
+      letter-spacing: 0.02em;
+      background: var(--ui-title-ink);
+      background-clip: text;
+    }
+
     // 分類標題
     .specBook-group {
       position: relative;

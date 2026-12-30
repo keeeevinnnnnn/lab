@@ -85,7 +85,7 @@ const useSpecJump = (mainRef: RefObject<HTMLElement | null>) => {
     if (!target) return
     const folded = target.closest("details")
     if (folded) folded.open = true
-    const isRow = target instanceof HTMLTableRowElement
+    const isRow = target.hasAttribute("data-row")
     // 這一章的第一個小節 → 從章標題開始露出來，不把標題切一半
     const chapter = target.closest<HTMLElement>("[data-no]")
     const isChapterStart = chapter?.querySelector("[data-item]") === target

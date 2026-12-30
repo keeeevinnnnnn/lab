@@ -2,18 +2,15 @@ import {
   PORTAL_LANG_MENU,
   PORTAL_LANGS_AFTER,
   PORTAL_LANGS_NOW,
-  PORTAL_MIXED_CRUMB,
-  PORTAL_MIXED_SHOT,
 } from "../../../../constants"
 import type { PortalLangView } from "../../../../types"
-import { ShotContext } from "../../shotContext"
+import Icon from "../../../Icon"
+import Sidebar from "../../../Sidebar"
 import useSyncScroll from "../../useSyncScroll"
-import Icon from "../Icon"
 import LoginCorner from "../LoginCorner"
 import Mark from "../Mark"
-import PageShot from "../PageShot"
+import MixedShot from "../MixedShot"
 import Pane from "../Pane"
-import Sidebar from "../Sidebar"
 import styles from "./index.module.scss"
 import clsx from "clsx"
 import { memo } from "react"
@@ -70,19 +67,13 @@ const LangScreen = memo(({ view }: LangScreenProps) => {
     return (
       <div className={styles.langScreen} {...events}>
         {[false, true].map((isFilipino) => (
-          <ShotContext.Provider
+          <Pane
             key={String(isFilipino)}
-            value={{ words: [], focus: null, isAfter: isFilipino }}
+            isAfter={isFilipino}
+            label={isFilipino ? "切到 Filipino" : "English"}
           >
-            <Pane
-              isAfter={isFilipino}
-              label={isFilipino ? "切到 Filipino" : "English"}
-            >
-              <div className={clsx(isFilipino && "langScreen-mixed")}>
-                <PageShot shot={PORTAL_MIXED_SHOT} crumb={PORTAL_MIXED_CRUMB} />
-              </div>
-            </Pane>
-          </ShotContext.Provider>
+            <MixedShot isFilipino={isFilipino} />
+          </Pane>
         ))}
       </div>
     )
@@ -96,7 +87,7 @@ const LangScreen = memo(({ view }: LangScreenProps) => {
           <Sidebar
             items={PORTAL_LANG_MENU}
             footer={
-              <Mark isFocused={false} isBlock>
+              <Mark>
                 <div className="langScreen-drop">
                   <Icon name="globe" />
                   English
@@ -109,14 +100,14 @@ const LangScreen = memo(({ view }: LangScreenProps) => {
         </Pane>
 
         {/* 改版後：Account 選單裡的 Language Preference */}
-        <Pane isAfter word="頭像選單" asks={["順序未定"]}>
+        <Pane isAfter word="頭像選單">
           <Sidebar
             items={PORTAL_LANG_MENU}
             account={
               <div className="langScreen-account">
                 <div className="langScreen-item">Personal Center</div>
                 <div className="langScreen-item">Change password</div>
-                <Mark isFocused isBlock>
+                <Mark isFocused>
                   <div className="langScreen-item">
                     Language Preference
                     <Icon name="down" className="langScreen-arrow" />
@@ -134,7 +125,7 @@ const LangScreen = memo(({ view }: LangScreenProps) => {
       {/* 現在 */}
       <Pane isAfter={false} word="有下拉、有國旗" isRow>
         <LoginCorner>
-          <Mark isFocused={false} isBlock>
+          <Mark>
             <div className="langScreen-drop">
               English
               <Flag lang="English" />
@@ -147,7 +138,7 @@ const LangScreen = memo(({ view }: LangScreenProps) => {
       {/* 做法一：下拉留著，沒有國旗 */}
       <Pane isAfter label="做法一" word="留著下拉" isOpen isRow>
         <LoginCorner>
-          <Mark isFocused isBlock>
+          <Mark isFocused>
             <div className="langScreen-drop">
               English
               <Icon name="down" />
@@ -159,7 +150,7 @@ const LangScreen = memo(({ view }: LangScreenProps) => {
       {/* 做法二：下拉的位置空出來 */}
       <Pane isAfter label="做法二" word="下拉拿掉" isOpen isRow>
         <LoginCorner>
-          <Mark isFocused emptyText="拿掉" isBlock>
+          <Mark isFocused emptyText="拿掉">
             <div className="langScreen-drop langScreen-drop--gone">
               English
               <Icon name="down" />

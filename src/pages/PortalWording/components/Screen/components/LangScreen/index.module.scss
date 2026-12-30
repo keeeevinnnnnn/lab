@@ -119,11 +119,5 @@
       min-height: 30px;
       padding-inline: 10px;
     }
-
-    // 沒有譯文的欄名
-    .langScreen-mixed th:not(:has([class*="mark"])) {
-      text-decoration: underline dashed var(--ui-mark-line);
-      text-underline-offset: 4px;
-    }
   }
 }

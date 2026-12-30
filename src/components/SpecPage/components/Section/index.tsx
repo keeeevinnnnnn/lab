@@ -403,6 +403,12 @@ const ItemScope = ({ no, children }: ItemScopeProps) => {
   return <SpecContext.Provider value={value}>{children}</SpecContext.Provider>
 }
 
+/** 整節由頁面自己畫的內容 */
+const BoardSlot = () => {
+  const { itemNo, renderBoard } = useSpec()
+  return itemNo && renderBoard?.(itemNo)
+}
+
 type SectionProps = {
   /** 這一章的內容 */
   section: SpecSection
@@ -443,15 +449,24 @@ const Section = memo(({ section, index, aside }: SectionProps) => {
               第一期已上線，本期不變動
             </span>
           )}
+          {item.badge && (
+            <span className="specSection-badge">{item.badge}</span>
+          )}
         </Head>
 
         <div className="specSection-body">
           <ItemScope no={item.no}>
-            {item.blocks.map((block, index) => (
-              <Block key={index} block={block} />
-            ))}
-            {/* 別章指回這一節的事：有才顯示 */}
-            <Backlinks />
+            {item.isBoard ? (
+              <BoardSlot />
+            ) : (
+              <>
+                {item.blocks.map((block, index) => (
+                  <Block key={index} block={block} />
+                ))}
+                {/* 別章指回這一節的事：有才顯示 */}
+                <Backlinks />
+              </>
+            )}
           </ItemScope>
         </div>
       </Panel>
@@ -472,6 +487,9 @@ const Section = memo(({ section, index, aside }: SectionProps) => {
           <h2 className="specSection-title">{section.title}</h2>
           <span className="specSection-change">{section.change}</span>
         </div>
+        {section.hint && (
+          <span className="specSection-hint">{section.hint}</span>
+        )}
       </header>
       <p className="specSection-summary">
         <Rich text={section.summary} />

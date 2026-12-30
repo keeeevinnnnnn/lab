@@ -1,16 +1,22 @@
 import Chapter from "./components/Chapter"
 import GroupHead from "./components/GroupHead"
 import styles from "./index.module.scss"
-import type { SpecBookGroup, SpecBookShared } from "./types"
+import type { SpecBookGroup, SpecBookOverview, SpecBookShared } from "./types"
 import Back from "@/components/SpecPage/components/Back"
 import Nav from "@/components/SpecPage/components/Nav"
 import {
   getSpecLocalRefs,
   getSpecNavParts,
+  SPEC_OVERVIEW_NO,
 } from "@/components/SpecPage/constants"
+import { SpecContext } from "@/components/SpecPage/context"
 import shell from "@/components/SpecPage/index.module.scss"
 import { getSpecIndex } from "@/components/SpecPage/specIndex"
-import type { SpecScene, SpecSection } from "@/components/SpecPage/types"
+import type {
+  SpecContextValue,
+  SpecScene,
+  SpecSection,
+} from "@/components/SpecPage/types"
 import useSpecActive from "@/components/SpecPage/useSpecActive"
 import useSpecJump from "@/components/SpecPage/useSpecJump"
 import useSpecPrefs from "@/components/SpecPage/useSpecPrefs"
@@ -29,16 +35,20 @@ type SpecBookProps<Scene extends string> = {
   scenes: SpecScene<Scene>[]
   /** 整頁進來時的情境，有這張畫面的章先顯示它 */
   defaultScene?: Scene
+  /** 放在第一章前面的總覽 */
+  overview?: SpecBookOverview
   /** 每個分類的說明，key 是章的 group */
   groups?: Record<string, SpecBookGroup>
   /** 狀態圖例的樣本，key 對應 statuses 的 sample */
   samples?: Record<string, ReactNode>
   /** 給一個情境，畫出那張示意畫面 */
   renderScreen: (scene: Scene) => ReactNode
+  /** 給小節編號，畫出整節自己畫的小節（isBoard） */
+  renderBoard?: (no: string) => ReactNode
 }
 
 /**
- * 規格書頁外殼「讀本」：章節導覽 → 一章一張大卡，這一章的示意畫面放在卡的右半。
+ * 規格書頁外殼「讀本」：章節導覽 → 開頭總覽 → 一章一張大卡，這一章的示意畫面放在卡的右半。
  * 導覽、內容積木、跳轉、深淺與繁簡都沿用 SpecPage 的；頁面只給內容、情境與畫示意畫面的函數
  */
 const SpecBook = <Scene extends string>({
@@ -48,16 +58,23 @@ const SpecBook = <Scene extends string>({
   sections,
   scenes,
   defaultScene,
+  overview,
   groups,
   samples,
   renderScreen,
+  renderBoard,
 }: SpecBookProps<Scene>) => {
   /** 規格內容的捲動區 */
   const mainRef = useRef<HTMLElement>(null)
   /** 深淺與繁簡 */
   const prefs = useSpecPrefs()
   /** 讀到哪一章 & 點導覽捲過去 */
-  const { activeNo, onSelect } = useSpecActive(mainRef, sections)
+  const { activeNo, onSelect } = useSpecActive(
+    mainRef,
+    sections,
+    undefined,
+    overview && SPEC_OVERVIEW_NO,
+  )
   /** 參照跳轉 */
   const { back, onJump, onBack, onBackClose } = useSpecJump(mainRef)
 
@@ -69,8 +86,23 @@ const SpecBook = <Scene extends string>({
       onJump,
       localRefs: getSpecLocalRefs(sections),
       index: getSpecIndex(sections),
+      renderBoard,
     }),
-    [onJump, sections],
+    [onJump, sections, renderBoard],
+  )
+  /** 總覽裡用得到的操作，沒有示意畫面 */
+  const overviewContext = useMemo<SpecContextValue>(
+    () => ({
+      isBook: true,
+      sceneKey: null,
+      echoKey: null,
+      onPick: () => undefined,
+      ...shared,
+      samples: {},
+      answers: {},
+      onAnswer: () => undefined,
+    }),
+    [shared],
   )
 
   return (
@@ -81,16 +113,27 @@ const SpecBook = <Scene extends string>({
         title={title}
         lead={lead}
         sections={sections}
+        overview={overview}
         activeNo={activeNo}
         {...prefs}
         onSelect={onSelect}
         onJump={onJump}
       />
 
-      {/* 規格內容：每個分類一道標題 → 每一章 */}
+      {/* 規格內容：總覽 → 每個分類一道標題 → 每一章 */}
       <main ref={mainRef} className="specPage-main">
         {/* 返回條 */}
         <Back from={back} onBack={onBack} onClose={onBackClose} />
+
+        {/* 總覽 */}
+        {overview && (
+          <SpecContext.Provider value={overviewContext}>
+            <section className="specBook-overview" data-no={SPEC_OVERVIEW_NO}>
+              <h2 className="specBook-overviewTitle">{overview.title}</h2>
+              {overview.content}
+            </section>
+          </SpecContext.Provider>
+        )}
 
         {parts.map((part) => (
           <Fragment key={part.sections[0]?.no}>

@@ -1,4 +1,14 @@
 import type { SpecIndex } from "@/components/SpecPage/types"
+import type { ReactNode } from "react"
+
+/** 放在第一章前面的總覽，不編章號 */
+export type SpecBookOverview = {
+  /** 名稱，導覽最上面也列這一項 */
+  title: string
+  /** 複製全文時寫在最前面的純文字 */
+  copy: string
+  content: ReactNode
+}
 
 /** 一個分類的說明，畫在分類標題上 */
 export type SpecBookGroup = {
@@ -16,4 +26,6 @@ export type SpecBookShared = {
   localRefs: Set<string>
   /** 每一列的原文與指回來的句子 */
   index: SpecIndex
+  /** 畫出 isBoard 的小節 */
+  renderBoard?: (no: string) => ReactNode
 }

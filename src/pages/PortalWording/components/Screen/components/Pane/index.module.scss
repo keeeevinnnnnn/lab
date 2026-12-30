@@ -5,14 +5,10 @@
   gap: 8px;
   min-width: 0;
 
-  // 改版後：改過的字是淡紫底，正在講的是實心紫
+  // 改版後：有動的那一塊用紫框圈
   &--after {
-    --mark-under: transparent;
-    --mark-text: var(--diff-ink);
-    --mark-tint: var(--diff-soft);
     --mark-line: var(--diff-line);
     --mark-solid: var(--diff-solid);
-    --mark-ring: 0 0 0 2px #fff, 0 6px 14px -2px var(--diff-glow);
     --mark-dash: var(--diff-line);
     --mark-empty-bg: var(--diff-wash);
     --mark-empty-ink: var(--diff-ink);
@@ -86,28 +82,6 @@
       font-weight: 600;
       color: var(--ui-text);
       white-space: nowrap;
-    }
-
-    // 不只換字的短標
-    .pane-mark {
-      flex: none;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ui-text-2);
-      border: 1px solid var(--ui-text-3);
-      border-radius: 6px;
-
-      &--ask {
-        flex: 0 1 auto;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        color: var(--ui-ask-ink);
-        white-space: nowrap;
-        background: var(--ui-ask-soft);
-        border-color: var(--ui-ask-line);
-      }
     }
 
     // 後台的畫面

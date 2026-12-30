@@ -10,10 +10,12 @@ type CopyTextProps = {
   title: string
   /** 規格內容 */
   sections: SpecSection[]
+  /** 開頭總覽的純文字 */
+  intro?: string
 }
 
 /** 複製全文：整份規格的純文字，步驟與條件組合全部展開 */
-const CopyText = memo(({ title, sections }: CopyTextProps) => {
+const CopyText = memo(({ title, sections, intro }: CopyTextProps) => {
   /** 複製結果，空字串是還沒按或已還原 */
   const [result, setResult] = useState("")
 
@@ -23,7 +25,7 @@ const CopyText = memo(({ title, sections }: CopyTextProps) => {
   const handleCopy = useMemoizedFn(async () => {
     try {
       await navigator.clipboard.writeText(
-        formatSpecText(title, sections, getSpecIndex(sections)),
+        formatSpecText(title, sections, getSpecIndex(sections), intro),
       )
       setResult("已複製")
     } catch {

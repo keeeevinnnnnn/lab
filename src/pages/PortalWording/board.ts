@@ -1,7 +1,6 @@
 import {
   getPortalCellKey,
   getPortalCrumb,
-  isPortalAsked,
   PORTAL_NONE,
   PORTAL_PHONE_PLACE,
   PORTAL_SHOTS,
@@ -91,10 +90,9 @@ const findPortalSources = ({ now, after, fileNo, sheet }: PortalPair) => {
   )
 }
 
-/** 一種情況 → 補上譯文與去哪裡改，還沒決定的與沒變的都沒有 */
+/** 一種情況 → 補上譯文與去哪裡改，沒變的都沒有 */
 const toBoardCase = (item: PortalWordCase) => {
-  const { now, after = "" } = item
-  const sources = findPortalSources({ now, after })
+  const sources = findPortalSources(item)
   return { ...item, sources, locals: sources[0]?.locals ?? [] }
 }
 
@@ -122,7 +120,7 @@ const toBoardWord = (
     })),
     more,
     also,
-    pending: hold ? "hold" : undefined,
+    isHold: !!hold,
   }
 }
 
@@ -163,7 +161,7 @@ const toCrumbWord = (
   ...getCrumbSources(now, after),
   cases: cases?.map((item) => ({
     ...item,
-    ...getCrumbSources(item.now, item.after ?? ""),
+    ...getCrumbSources(item.now, item.after),
   })),
   phone: [],
   also,
@@ -180,14 +178,13 @@ const toPartWord = (
   (words[of - 1]?.cases ?? [])
     .filter((item) => item.now === now)
     .map(({ when, after }) => ({
-      ...toBoardWord(`${of}.0`, { now, after: after ?? "" }, when),
+      ...toBoardWord(`${of}.0`, { now, after }, when),
       isPart: true,
-      pending: after === undefined ? "ask" : undefined,
     }))
 
 /** 圖上的一格 → 拆出來的每一個字，沒變的那一個只留字 */
 const toCellLines = (
-  { no, words }: PortalWordBlock,
+  words: PortalWord[],
   cell: Exclude<PortalCell, string>,
 ): PortalBoardLine[] => {
   if (typeof cell === "object" && isPortalCase(cell))
@@ -209,8 +206,7 @@ const toCellLines = (
     // 名稱不變、格子裡的字會變的，照樣點得開
     if (after === now && !word.cases) return after
 
-    const item = toBoardWord(id, { ...word, now, after }, row)
-    return isPortalAsked(no, word, after) ? { ...item, pending: "ask" } : item
+    return toBoardWord(id, { ...word, now, after }, row)
   })
 
   // 多出來的一行跟原本那個字的說明無關
@@ -245,8 +241,8 @@ const toBoardRows = (
   strips: PortalStrip[],
 ): PortalBoardRow[] => {
   const { id, now, after, locals, sources, cases = [], phone, also } = word
-  // 還不能動的字，圖下方的短清單會寫
-  if (word.pending) return []
+  // 先不要改的字，圖下方的短清單會寫
+  if (word.isHold) return []
 
   const isCrumb = id === CRUMB_ID
   /** 圖上看不到的字，在畫面的哪裡 */
@@ -286,7 +282,7 @@ const toBoardRows = (
       isPhone: true,
     })),
     ...cases.flatMap((item) =>
-      isCrumb || !item.after || item.after === item.now
+      isCrumb || item.after === item.now
         ? []
         : [
             {
@@ -331,7 +327,7 @@ const toPortalBoard = (
   const crumb = getCrumb(page, at)
   if (crumb) lines.set(getPortalCellKey(crumb), [toCrumbWord(CRUMB_ID, crumb)])
   collectCells([shots, strips]).forEach((cell) =>
-    lines.set(getPortalCellKey(cell), toCellLines(block, cell)),
+    lines.set(getPortalCellKey(cell), toCellLines(words, cell)),
   )
   /** 圖上每一個點得開的字，格子裡的情況併在那一欄 */
   const boardWords = [...lines.values()]

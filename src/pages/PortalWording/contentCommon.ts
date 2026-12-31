@@ -39,7 +39,7 @@ const DIGEST_ITEMS: SpecItem[] = [
     blocks: [
       {
         type: "text",
-        text: "這些字在別的頁也用同一筆，一改就一起變。參考做法是讓它們一起變，同一個東西在每一頁叫同一個名字。\n佣金提現頁除外：運營寫明不做任何改動，跟它共用的字要拆開[[19.2#20|第 20 條]]。\n有兩處不會自己變，那一頁的程式也要換：投注站投注記錄，與 Note 改成 Remarks 的每一頁[[17.1#Note]]。",
+        text: "這些字在別的頁也用同一筆，一改就一起變。參考做法是讓它們一起變，同一個東西在每一頁叫同一個名字。\n佣金提現頁除外：運營寫明不做任何改動，跟它共用的字要拆開[[19.2#29|第 29 條]]。\n有兩處不會自己變，那一頁的程式也要換：投注站投注記錄，與 Note 改成 Remarks 的每一頁[[17.1#Note]]。",
       },
       {
         type: "table",
@@ -54,9 +54,9 @@ const DIGEST_ITEMS: SpecItem[] = [
           { cells: ["新增邀請碼的彈窗", "Invitation Code → Invite Code"] },
           { cells: ["個人中心", "Current Balance → Balance\nNote → Remarks"] },
           { cells: ["充值表單的確認彈窗", "Recharge Amount → Deposit Amount"] },
-          { cells: ["提現確認彈窗", "Turnover check → Turnover Requirement\nActual Withdrawal Amount → Requested Amount、Withdraw amount → Withdrawal Amount，還沒決定[[18.1#4|第 4 題]]"] },
+          { cells: ["提現確認彈窗", "Turnover check → Turnover Requirement\nActual Withdrawal Amount、Withdraw amount 先不要改[[18.1#4|第 4 題]]"] },
           { cells: ["查看流水的彈窗", "Turnover check → Turnover Requirement"] },
-          { cells: ["出款彈窗，在提現記錄裡", "Account Info → Account\nReal Name → Full Name\nValid bet amount → Valid Bet Amount\nWithdrawal amount → Withdrawal Amount\nNote → Remarks\nActual Withdrawal Amount → Requested Amount，還沒決定[[18.1#4|第 4 題]]"] },
+          { cells: ["出款彈窗，在提現記錄裡", "Account Info → Account\nReal Name → Full Name\nValid bet amount → Valid Bet Amount\nWithdrawal amount → Withdrawal Amount\nNote → Remarks\nActual Withdrawal Amount 先不要改[[18.1#4|第 4 題]]"] },
           { cells: ["實名驗證表單", "Remark → Remarks"] },
           { cells: ["新增佣金方案的彈窗", "Action → Manage\nMain agent who is using this program → Agents Using This Plan"] },
           { cells: ["查看佣金方案的彈窗", "Action → Manage"] },
@@ -75,9 +75,9 @@ const DIGEST_ITEMS: SpecItem[] = [
       {
         type: "notes",
         items: [
-          "英文換字不用等譯文，沒有待確認的字可以先做。",
+          "英文換字不用等譯文，可以先做，標著先不要改的除外。",
           "三種新語言的譯文要照新的英文翻，所以英文定稿之後才能翻完。",
-          "換英文、拿掉中文、加三種新語言是三件事，程式上互不相擋。要不要同一天上線還沒定[[18.2#14|第 14 題]]。",
+          "換英文、拿掉中文、加三種新語言是三件事，程式上互不相擋。要不要同一天上線還沒定[[18.2#5|第 5 題]]。",
           "角色權限裡的選單名稱、成功與失敗的訊息由後端給，要後端一起排。",
         ],
       },

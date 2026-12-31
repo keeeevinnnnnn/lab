@@ -30,7 +30,7 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
     {
       no: "2.3",
       title: "麵包屑",
-      lead: "電腦版現在是「Location > 頁名」，改版後從 Home 開頭，有寫頁籤的跟著目前的頁籤換。\n手機版照舊只有頁名，沒有前面幾層：充值與提現跟著頁籤換成 Deposit、Withdraw，代理的會員頁是 No. of Players，下級代理頁是 Sub-Agents，其他頁是選單上的名字。\n這兩頁都從代理列表點進去：點 No. of Players 到代理的會員頁，點 Sub-Agents 到下級代理頁。\n最後三條運營沒有列到，照同一個規則寫[[19.3#30|第 30 條]]。佣金提現不改。\n**不只換字**：要多出一層結構。",
+      lead: "電腦版現在是「Location > 頁名」，改版後從 Home 開頭，有寫頁籤的跟著目前的頁籤換。\n手機版照舊只有頁名，沒有前面幾層：充值與提現跟著頁籤換成 Deposit、Withdraw，代理的會員頁是 No. of Players，下級代理頁是 Sub-Agents，其他頁是選單上的名字。\n這兩頁都從代理列表點進去：點 No. of Players 到代理的會員頁，點 Sub-Agents 到下級代理頁。\n最後三條運營沒有列到，照同一個規則寫[[19.3#40|第 40 條]]。佣金提現不改。\n**不只換字**：要多出一層結構。",
       words: [
         { now: "Location > Agent Management", after: "Home > Main Agent Management", look: "crumb" },
         { now: "Location > Username", after: "Home > Main Agent Management > No. of Players", look: "crumb" },
@@ -86,7 +86,7 @@ const STATE_CASES: PortalWordCase[] = [
   { when: "正常", now: "Normal", after: "Normal" },
   { when: "凍結", now: "Frozen", after: "Freeze" },
   { when: "停用", now: "Disabled", after: "Deactivated" },
-  { when: "整線停用", now: "DisabledAll", note: "運營沒有寫到" },
+  { when: "整線停用", now: "DisabledAll", after: "DisabledAll" },
   { when: "其他狀態", now: "Unknown", after: "Unknown" },
 ]
 
@@ -132,7 +132,10 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { when: "投注站登入", now: "Location > Agent Management", after: "Home > Main Agent Management" },
         { when: "大代理登入", now: "Location > Agent Management", after: "Home > Agent Management" },
       ],
-      decided: ["大代理登入時，麵包屑寫 Home > Agent Management，跟大代理看到的選單一樣[[19.3#31|第 31 條]]"],
+      decided: [
+        "大代理登入時，麵包屑寫 Home > Agent Management，跟大代理看到的選單一樣[[19.3#41|第 41 條]]",
+        "連底下整條線一起停用的 DisabledAll，運營沒有列到，維持原樣[[19.2#34|第 34 條]]",
+      ],
       words: [
         { now: "Account/Name/Email", after: "Enter username, name, email or phone", look: "hint", hold: "要等搜尋欄合併成一個，而且搜得到電話" },
         { now: "Number of Players", after: "No. of Players", also: "下級代理頁" },
@@ -152,8 +155,8 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
       title: "代理的充值彈窗",
       lead: "在代理列表按 Deposit 開的彈窗，按下確定再跳第二個。",
       decided: [
-        "第二個彈窗的那一句，照運營在會員彈窗寫的新句子。上面那一行金額留著，所以金額會出現兩次[[19.3#29|第 29 條]]",
-        "Credit Balance 是登入的人自己的可用額度，維持原字。會員的充值彈窗也有這個字，那邊還在等回覆[[18.1#12|第 12 題]]",
+        "第二個彈窗的那一句，照運營在會員彈窗寫的新句子。上面那一行金額留著，所以金額會出現兩次[[19.3#39|第 39 條]]",
+        "Credit Balance 是登入的人自己的可用額度，維持原字。只有會員的充值彈窗改叫 Current Balance[[19.1#8|第 8 條]]",
       ],
       words: [
         { now: "Recharge", after: "Deposit", look: "title", also: "手機版明細的按鈕[[4.1#Recharge]]、充值頁的頁籤與頁名" },
@@ -173,14 +176,18 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { when: "投注站登入", now: "Location > Username", after: "Home > Main Agent Management > No. of Players" },
         { when: "大代理登入", now: "Location > Username", after: "Home > Agent Management > No. of Players" },
       ],
-      decided: ["大代理登入時，麵包屑的第二層寫 Agent Management，跟代理列表一樣[[19.3#31|第 31 條]]"],
+      decided: [
+        "大代理登入時，麵包屑的第二層寫 Agent Management，跟代理列表一樣[[19.3#41|第 41 條]]",
+        "Active Status 這一欄的值改叫 Activated、Deactivated，說的是會員現在在不在線上，不是帳號有沒有停用[[19.1#1|第 1 條]]",
+      ],
       words: [
         {
           now: "Online（欄名）", after: "Active Status",
           cases: [
-            { when: "會員現在在線上", now: "Online", note: "運營寫 Activated" },
-            { when: "會員現在不在線上", now: "Offline", note: "運營寫 Deactivated" },
+            { when: "會員現在在線上", now: "Online", after: "Activated" },
+            { when: "會員現在不在線上", now: "Offline", after: "Deactivated" },
           ],
+          also: "會員列表[[5.1#Online（欄名）]]",
         },
         { now: "Current Balance", after: "Balance", also: "會員列表[[5.1#Current Balance]]、個人中心" },
         { now: "Status", after: "Status", cases: MEMBER_STATE_CASES, also: "代理列表[[4.1#Status]]、下級代理頁、會員列表、改狀態的彈窗[[4.4#Normal#Frozen#Disabled|三個選項]]。停用的字，新增與編輯子帳號的表單也用同一筆" },
@@ -216,14 +223,19 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
       no: "5.1",
       title: "會員列表",
       lead: "投注站登入時，電腦版沒有 Action 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
+      decided: [
+        "Active Status 這一欄的值，運營只寫了代理的會員頁。這一頁用的是同一筆字，一起換成 Activated、Deactivated[[19.1#1|第 1 條]]",
+        "兩欄都有 Withdrawals，不另外取名：Deposits / Withdrawals 是充值與提現的次數，後面的 Withdrawals 是提現的總金額[[19.1#2|第 2 條]]",
+      ],
       words: [
         { now: "Please enter account/name", after: "Enter username, name, email or phone", look: "hint", hold: "要等搜尋欄合併成一個，而且搜得到電話" },
         {
           now: "Online（欄名）", after: "Active Status",
           cases: [
-            { when: "會員現在在線上", now: "Online", note: "運營在這一頁只寫了欄名" },
-            { when: "會員現在不在線上", now: "Offline", note: "運營在這一頁只寫了欄名" },
+            { when: "會員現在在線上", now: "Online", after: "Activated" },
+            { when: "會員現在不在線上", now: "Offline", after: "Deactivated" },
           ],
+          also: "代理的會員頁[[4.3#Online（欄名）]]",
         },
         { now: "Current Balance", after: "Balance", also: "代理的會員頁[[4.3#Current Balance]]、個人中心" },
         { now: "Status", after: "Status", cases: PLAYER_STATE_CASES, also: "上面 Status 篩選的選項、代理列表[[4.1#Status]]、下級代理頁、代理的會員頁、改狀態的彈窗" },
@@ -251,23 +263,24 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
       no: "5.2",
       title: "會員的充值彈窗",
       lead: "運營要求標題是 Deposit，線上已經是了，不用改。",
+      decided: ["Credit Balance 在這裡改叫 Current Balance，是正在操作的代理自己還能用的額度，不是這位會員的餘額[[19.1#8|第 8 條]]"],
       words: [
         { now: "Agent Account", after: "Account" },
         { now: "Recharge Amount", after: "Deposit Amount", also: "代理的充值彈窗[[4.2#Recharge Amount]]、充值表單、代理報表" },
         { now: "Please enter the deposit amount", after: "Enter amount", look: "hint", also: "代理的充值彈窗[[4.2#Please enter the deposit amount]]" },
         { now: "Credit Balance: 0", after: "Current Balance: PHP 0.00", look: "line", more: "多了幣別與兩位小數，PHP 照系統的幣別代入。數字從藍色改成灰色，位置不動" },
         { now: "Login password", after: "Account Password" },
-        { now: "Upline", after: "Username", hold: "運營寫在 R8，但會員的充值彈窗沒有 Upline 這一欄[[19.2#13|第 13 條]]" },
+        { now: "Upline", after: "Username", hold: "運營寫在 R8，但會員的充值彈窗沒有 Upline 這一欄[[19.2#22|第 22 條]]" },
       ],
     },
     {
       no: "5.3",
       title: "會員充值的確認彈窗",
-      decided: ["句子下面那一行金額留著，所以金額會出現兩次[[19.3#29|第 29 條]]"],
+      decided: ["句子下面那一行金額留著，所以金額會出現兩次[[19.3#39|第 39 條]]"],
       words: [
         { now: "Hint", after: "Confirmation", look: "title" },
         { now: "Confirm if you are deposite to membership 【player001】？", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入" },
-        { now: "", after: "You are about to withdraw ₱1,000.00 …", look: "line", hold: "提款用的句子。程式裡沒有會員的提款彈窗，等有這個彈窗再加[[19.2#15|第 15 條]]" },
+        { now: "", after: "You are about to withdraw ₱1,000.00 …", look: "line", hold: "提款用的句子。程式裡沒有會員的提款彈窗，等有這個彈窗再加[[19.2#24|第 24 條]]" },
       ],
     },
   ],
@@ -304,14 +317,14 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
   no: "12",
   title: "子帳號管理",
   change: "R20 · Sub-Account Management",
-  summary: "運營的麵包屑把兩個頁籤叫 Team Accounts、Role Permissions，頁籤本身的字不改[[19.2#11|第 11 條]]。",
+  summary: "運營的麵包屑把兩個頁籤叫 Team Accounts、Role Permissions，頁籤本身的字不改[[19.2#20|第 20 條]]。",
   crumbNow: "Sub-Account Management",
   crumb: "Home > Sub-Account Management > Team Accounts",
   blocks: [
     {
       no: "12.1",
       title: "子帳號管理（Team Accounts）",
-      decided: ["停用的子帳號，列表現在寫 Block Up，跟其他頁一起改成 Deactivated[[19.3#32|第 32 條]]"],
+      decided: ["停用的子帳號，列表現在寫 Block Up，跟其他頁一起改成 Deactivated[[19.3#42|第 42 條]]"],
       words: [
         { now: "Role account", after: "Role", also: "新增、編輯、查看子帳號的彈窗" },
         {

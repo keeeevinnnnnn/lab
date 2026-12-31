@@ -119,7 +119,7 @@ export const PORTAL_OVERVIEW = {
       ],
     },
   ],
-  note: `標著等回覆、待確認的字還沒定案。三種新語言的譯文是我們先翻的初稿，還沒有請母語的人看過。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
+  note: `每個字都只有一個答案，可以直接照著改。三種新語言的譯文是我們先翻的初稿，還沒有請母語的人看過。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
 }
 
 /** 複製全文時寫在最前面的總覽 */

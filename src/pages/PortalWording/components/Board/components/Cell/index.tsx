@@ -15,7 +15,7 @@ type CellProps = {
   oldClassName?: string
 }
 
-/** 圖上的一格字：沒變的只有字，要改的寫舊字與新字，還不能動的只寫現在的字 */
+/** 圖上的一格字：沒變的只有字，要改的寫舊字與新字，先不要改的只寫現在的字 */
 const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
   /** 這張大圖的字 & 展開哪一個 */
   const { lines, openId } = useBoard()
@@ -29,7 +29,7 @@ const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
     (item, i) => {
       if (typeof item === "string") return <Fragment key={i}>{item}</Fragment>
 
-      const { id, row, now, after, pending } = item
+      const { id, row, now, after, isHold } = item
       /** 舊字只寫在拆出來的第一個前面 */
       const isFirst = (line ?? i) === 0
       // 名稱不變，只有格子裡的字會變
@@ -50,7 +50,7 @@ const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
             openId === id && "board-pair--open",
           )}
         >
-          {now && !pending && isFirst && (
+          {now && !isHold && isFirst && (
             <s className={clsx("board-old", oldClassName)}>{now}</s>
           )}
           <Word word={item} />

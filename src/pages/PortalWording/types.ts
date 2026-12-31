@@ -28,10 +28,7 @@ export type PortalWordLook =
 export type PortalWordCase = {
   when: string
   now: string
-  /** 沒寫就是還沒決定 */
-  after?: string
-  /** 還沒決定的，運營寫了什麼 */
-  note?: string
+  after: string
 }
 
 /** 一個要改的字：now 是空字串就是現在沒有；after 換行是拆成幾個，空字串是拿掉 */
@@ -43,8 +40,6 @@ export type PortalWord = PortalPair & {
   look?: PortalWordLook
   /** 這個位置會出現的每一種情況 */
   cases?: PortalWordCase[]
-  /** 拆成幾個、只有其中一個還沒決定時，是哪一個新字 */
-  askedOnly?: string
   /** 這次先不要改的原因，一句完整的話 */
   hold?: string
   /** 手機版的同一欄存的是另一筆字，那幾筆現在的字 */
@@ -57,13 +52,6 @@ export type PortalWord = PortalPair & {
 export type PortalWordPhone = Omit<PortalPair, "after"> & {
   place?: string
 }
-
-/**
- * 還不能動的字，為什麼：
- * hold → 這次先不要改
- * ask → 還沒有人決定
- */
-export type PortalPending = "hold" | "ask"
 
 /** 畫面上的一塊，對應規格的一個小節 */
 export type PortalWordBlock = {
@@ -136,8 +124,8 @@ export type PortalBoardWord = Pick<PortalWord, "also" | "more"> & {
   locals: string[]
   sources: PortalWordSource[]
   cases?: PortalBoardCase[]
-  /** 還不能動的原因，圖上標的是現在的字 */
-  pending?: PortalPending
+  /** 這次先不要改，圖上標的是現在的字 */
+  isHold?: boolean
   /** 手機版的另外幾筆字，新字跟這一個一樣 */
   phone: { place: string; now: string; sources: PortalWordSource[] }[]
   /** 格子裡的一種情況，點了開的是整欄的那張字卡 */
@@ -184,12 +172,12 @@ export type PortalCardRow = {
   locals: string[]
   /** 沒有譯文時，三格合起來寫的一句 */
   rest?: string
-  /** 還不能動的原因 */
-  pending?: PortalPending
-  /** 等哪幾題回覆 */
-  asks: SpecBacklink[]
+  /** 這次先不要改 */
+  isHold?: boolean
+  /** 等哪幾題回覆，先不要改的才有 */
+  asks?: SpecBacklink[]
   sources: PortalWordSource[]
-  /** 還沒定的新字，整列淡一階 */
+  /** 之後才換的新字，整列淡一階 */
   isLater?: boolean
 }
 
@@ -198,8 +186,6 @@ export type PortalSplitPlace = {
   place: string
   /** 空字串是拿掉 */
   after: string
-  /** 還沒決定的，等待確認的哪一題，寫成「小節#題號」 */
-  ask?: string
 }
 
 /** 同一個舊字，在不同地方改成的新字 */

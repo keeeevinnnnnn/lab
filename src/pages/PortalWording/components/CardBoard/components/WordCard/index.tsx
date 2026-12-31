@@ -1,6 +1,8 @@
 import { getPortalCardRows } from "../../../../cardRows"
 import {
   getPortalAskName,
+  PORTAL_ASK_LABEL,
+  PORTAL_HOLD_LABEL,
   PORTAL_LOCAL_LANGS,
   PORTAL_NONE,
 } from "../../../../constants"
@@ -20,7 +22,7 @@ import { useSpec } from "@/components/SpecPage/context"
 import clsx from "clsx"
 import { memo } from "react"
 
-/** 這一列的英文：舊字 → 新字；沒變的、還沒決定的只寫一個 */
+/** 這一列的英文：舊字 → 新字；沒變的、先不要改的只寫一個 */
 const English = memo(({ now, after }: Pick<PortalCardRow, "now" | "after">) => {
   if (after === undefined || after === now) return <b>{now || PORTAL_NONE}</b>
   if (now === undefined) return after || "拿掉"
@@ -40,7 +42,7 @@ type WordCardProps = {
   asks: PortalBoardAsk[]
 }
 
-/** 點開的一個字：四種語言與改哪裡，電腦版、手機版、每一種情況各一列 → 還沒決定的整題 */
+/** 點開的一個字：四種語言與改哪裡，電腦版、手機版、每一種情況各一列 → 等回覆的整題 */
 const WordCard = memo(({ word, asks }: WordCardProps) => {
   /** 整份內容的索引 */
   const { index } = useSpec()
@@ -50,7 +52,7 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
   /** 不只一列才要寫每一列是什麼 */
   const hasLabel = rows.some(({ label }) => label)
   /** 這個字在等哪幾題 */
-  const links = [...new Set(rows.flatMap((row) => row.asks))]
+  const links = [...new Set(rows.flatMap((row) => row.asks ?? []))]
 
   return (
     <div className={styles.wordCard}>
@@ -82,11 +84,11 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
                   {row.rest}
                 </td>
               )}
-              {/* 改哪裡：還不能動的寫等什麼 */}
+              {/* 改哪裡：先不要改的寫等哪一題 */}
               <td>
-                {row.pending && (
-                  <AskLink pending={row.pending}>
-                    {row.asks.map((ask) => getPortalAskName(ask)).join("、")}
+                {row.isHold && (
+                  <AskLink label={PORTAL_HOLD_LABEL}>
+                    {row.asks?.map((ask) => getPortalAskName(ask)).join("、")}
                   </AskLink>
                 )}
                 <Sources sources={row.sources} />
@@ -110,7 +112,7 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
       {links.map((ask) => (
         <div key={`${ask.no}-${ask.row}`} className="wordCard-ask">
           <div className="wordCard-askHead">
-            <AskLink pending="ask">
+            <AskLink label={PORTAL_ASK_LABEL}>
               <b>{getPortalAskName(ask)}</b>
             </AskLink>
             <GoLink no={ask.no} row={ask.row}>

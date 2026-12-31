@@ -32,7 +32,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
   const handleToggle = useMemoizedFn((id: string, el: HTMLElement) => {
     const word = board?.words.find((it) => it.id === id)
     if (!word) return
-    const title = (word.pending ? word.now : word.after) || word.now
+    const title = (word.isHold ? word.now : word.after) || word.now
     const content = <WordCard word={word} asks={asks} />
     peek.onToggle(id, { custom: { title, content } }, el)
   })
@@ -75,7 +75,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
         {panel}
       </div>
 
-      {/* 還不能動的原因 & 我們先定的：有才顯示 */}
+      {/* 待確認的 & 先不要改的 & 我們先定的：有才顯示 */}
       <Notes asks={asks} words={words} holds={holds} decided={decided} />
 
       {/* 全部列出來：這次有要改的字才顯示 */}

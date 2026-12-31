@@ -50,6 +50,10 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
   ],
 }
 
+/** 提現記錄的兩個金額為什麼先不要改 */
+const WITHDRAW_HOLD =
+  "照運營的表格改，兩個字的意思會剛好相反：實際出款的變成「申請的」，申請的變成「已經提出去的」。提現確認彈窗、出款彈窗也用同一批字，一起維持現在的字[[18.1#4|第 4 題]]"
+
 /** 要改的字：充值、提現、實名驗證 */
 // prettier-ignore
 export const PORTAL_WORDS_CASHIER: PortalWordPage = {
@@ -63,13 +67,16 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     {
       no: "11.1",
       title: "充值記錄",
-      decided: ["欄名 State 與每一種狀態的字運營沒有列到，維持原樣[[19.2#21|第 21 條]]"],
+      decided: [
+        "欄名 State 與每一種狀態的字運營沒有列到，維持原樣[[19.2#30|第 30 條]]",
+        "Deposit Count 與 Fee Amount 照運營寫的換，數字算的是不是這兩件事，請後端看一眼[[19.1#9|第 9 條]]",
+      ],
       words: [
         { now: "Recharge Record", after: "Deposit Records", look: "tab" },
         { now: "Recharge", after: "Deposit", look: "tab", also: "停在這個頁籤時的頁名、代理列表手機版明細的按鈕、代理充值彈窗的標題[[4.2#Recharge]]" },
         { now: "Recharge Time", after: "Deposit Time" },
         { now: "Order No", after: "Order No.", also: "資金明細、投注站兌換記錄，投注記錄與投注站投注記錄的手機版卡片" },
-        { now: "Transaction Amount/Fee", after: "Deposit Amount\nFee Amount", askedOnly: "Fee Amount", more: "一欄拆成兩欄，匯出檔也要拆" },
+        { now: "Transaction Amount/Fee", after: "Deposit Amount\nFee Amount", more: "一欄拆成兩欄，匯出檔也要拆" },
         { now: "Total number of top-ups", after: "Deposit Count" },
         { now: "Top up Bonus", after: "Deposit Bonus" },
         { now: "Total recharge", after: "Total Deposit Amount" },
@@ -82,7 +89,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
       decided: [
-        "按下 Submit 後的確認彈窗，那一句 Confirm if you are deposite to 維持原樣[[19.2#22|第 22 條]]",
+        "按下 Submit 後的確認彈窗，那一句 Confirm if you are deposite to 維持原樣[[19.2#31|第 31 條]]",
         "Credit Balance 是登入的人自己的可用額度，維持原字",
       ],
       words: [
@@ -96,7 +103,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       lead: "充值表單、提現表單、實名驗證頁共用這些欄位，改一次三個地方一起變。\n充值與提現表單：選手機驗證（預設）出現 Mobile OTP 與 Verify Code，選證件驗證換成 ID Verification Details 與 Verification Result。\n實名驗證頁只有手機驗證，沒有 Verification Method、ID Verification Details、Verification Result 這三列。",
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
-      decided: ["停用的帳號在這三個地方寫 Deactivate，跟列表一起改成 Deactivated[[19.3#32|第 32 條]]"],
+      decided: ["停用的帳號在這三個地方寫 Deactivate，跟列表一起改成 Deactivated[[19.3#42|第 42 條]]"],
       words: [
         { now: "Real Name", after: "Full Name", also: "出款彈窗" },
         {
@@ -136,8 +143,8 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "Time", after: "Withdrawal Time" },
         { now: "Order Number", after: "Order No.", also: "現金額度報表[[10.3#Order Number]]" },
         { now: "User Info", after: "Player ID" },
-        { now: "Actual Withdrawal Amount", after: "Requested Amount", also: "提現確認彈窗、出款彈窗" },
-        { now: "Withdraw amount", after: "Amount Withdrawn" },
+        { now: "Actual Withdrawal Amount", after: "Requested Amount", hold: WITHDRAW_HOLD },
+        { now: "Withdraw amount", after: "Amount Withdrawn", hold: WITHDRAW_HOLD },
         { now: "Payment method", after: "Payment Method" },
         { now: "Risk control Remarks", after: "Risk Control Remarks" },
         { now: "Total Withdrawn", after: "Total Withdrawal Amount" },
@@ -148,10 +155,10 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "提現表單",
       crumbNow: "Withdraw",
       crumb: "Home > Withdrawal Record > Withdraw",
-      decided: ["Turnover check 照運營寫的換成 Turnover Requirement。這一格是流水不夠時要扣掉的錢，不是要求的流水[[19.1#7|第 7 條]]"],
+      decided: ["Turnover check 照運營寫的換成 Turnover Requirement。這一格是流水不夠時要扣掉的錢，不是要求的流水[[19.1#16|第 16 條]]"],
       words: [
         { now: "", after: "Withdrawal Details", look: "title", more: "表單現在沒有標題，要多一行" },
-        { now: "Withdraw amount", after: "Withdrawal Amount", also: "按下 Submit 後的確認彈窗" },
+        { now: "Withdraw amount", after: "Withdrawal Amount", hold: "跟提現記錄的兩個金額一起定，按下 Submit 後的確認彈窗也是。還沒定之前維持現在的字[[18.1#4|第 4 題]]" },
         { now: "User balance", after: "Available Balance" },
         { now: "Turnover check", after: "Turnover Requirement", also: "按下 Submit 後的確認彈窗、查看流水的彈窗" },
       ],
@@ -161,7 +168,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "實名驗證（KYC）",
       crumbNow: "Verification Identity",
       crumb: "Home > KYC",
-      decided: ["充值與提現表單的 Action 留著，跟其他頁一起變成 Manage[[19.3#28|第 28 條]]"],
+      decided: ["充值與提現表單的 Action 留著，跟其他頁一起變成 Manage[[19.3#38|第 38 條]]"],
       words: [
         { now: "Real-name authentication", after: "Start KYC Verification", look: "button" },
         { now: "Action", after: "", more: "只拿掉左邊的 Action，右邊的按鈕留著。這一筆字別頁還在用，不要刪" },

@@ -1,4 +1,9 @@
-import { getPortalAskName, PORTAL_PENDING_LABELS } from "../../../../constants"
+import {
+  getPortalAskName,
+  PORTAL_ASK_LABEL,
+  PORTAL_HOLD_LABEL,
+  PORTAL_NONE,
+} from "../../../../constants"
 import type {
   PortalBoard,
   PortalBoardAsk,
@@ -20,9 +25,18 @@ type NotesProps = {
   decided: string[]
 }
 
-/** 圖下方的短清單：還沒決定的 → 先不要改的 → 我們先定的，一件一句 */
+/** 圖下方的短清單：待確認的 → 先不要改的 → 我們先定的，一件一句 */
 const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
-  if (!asks.length && !holds.length && !decided.length) return null
+  /** 先不要改的字會自己寫等哪一題，整題都在問它們的不再列一次 */
+  const listedAsks = asks.filter(
+    ({ rows }) =>
+      !rows.length ||
+      rows.some(
+        (row) => !holds.some(({ now }) => (now || PORTAL_NONE) === row),
+      ),
+  )
+
+  if (!listedAsks.length && !holds.length && !decided.length) return null
 
   /** 一題問到圖上的哪幾個字 */
   const getAskWords = (rows: PortalBoardAsk["rows"]) =>
@@ -36,13 +50,11 @@ const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
 
   return (
     <ul className={styles.notes}>
-      {/* 還沒決定的：哪幾個字 → 在問什麼 → 是哪一題 */}
-      {asks.map(({ link, rows }) => (
+      {/* 待確認的：哪幾個字 → 在問什麼 → 是哪一題 */}
+      {listedAsks.map(({ link, rows }) => (
         <PeekHost key={`${link.no}-${link.row}`} isItem>
           <li className="notes-row">
-            <i className="notes-tag notes-tag--pending">
-              {PORTAL_PENDING_LABELS.ask}
-            </i>
+            <i className="notes-tag notes-tag--pending">{PORTAL_ASK_LABEL}</i>
             <div>
               {rows.length > 0 && (
                 <b className="notes-word">
@@ -62,9 +74,7 @@ const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
       {/* 先不要改的：哪幾個字 → 為什麼 */}
       {reasons.map((reason) => (
         <li key={reason} className="notes-row">
-          <i className="notes-tag notes-tag--pending">
-            {PORTAL_PENDING_LABELS.hold}
-          </i>
+          <i className="notes-tag notes-tag--pending">{PORTAL_HOLD_LABEL}</i>
           <div>
             <b className="notes-word">
               {holds

@@ -48,7 +48,12 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
     {
       no: "8.1",
       title: "體育報表（Sports）",
-      decided: ["手機版卡片的兩個投注金額，運營沒有寫到，改成 Stake Amount 加原本的括號[[19.3#27|第 27 條]]"],
+      decided: [
+        "手機版卡片的兩個投注金額，運營沒有寫到，改成 Stake Amount 加原本的括號[[19.3#37|第 37 條]]",
+        "匯出檔有兩欄都叫 Stake Amount，不另外取名：前一欄是投注金額，後一欄是已結算的投注金額[[19.1#2|第 2 條]]",
+        "Number of Bets 改叫 Single Bets，裡面是所有已結算的注單筆數，不是單注[[19.1#5|第 5 條]]",
+        "兩欄輸贏的括號拿掉：Member Win/Loss 不含返水，Actual Win/Loss 含返水，同一列兩個數字會不一樣[[19.1#6|第 6 條]]",
+      ],
       words: [
         { now: "Number of bets", after: "Bets Placed", phone: [{ now: "Bet Count", place: PHONE_POPUPS }] },
         { now: "Stake", after: "Stake Amount", phone: [{ now: "Bet Amount", place: `${PHONE_POPUPS}的投注區`, fileNo: "17.1" }], also: "會員報表[[9.1#Stake]]" },
@@ -66,6 +71,10 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
     {
       no: "8.2",
       title: "第三方遊戲報表（3rd Party Games）",
+      decided: [
+        "Membership Number 改叫 Member ID，裡面是下注的會員人數，不是會員編號[[19.1#4|第 4 條]]",
+        "Third-party Jackpot Contribution 改叫 Jackpot Withdrawal Amount，裡面是從每筆投注預抽進獎池的金額，不是有人提款[[19.1#3|第 3 條]]",
+      ],
       words: [
         { now: "Membership Number", after: "Member ID" },
         { now: "Bet Count", after: "Transactions/Count" },
@@ -105,8 +114,8 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
       no: "9.1",
       title: "體育報表（Sports）",
       decided: [
-        "匯出檔的活動金額與紅包金額本來就是兩欄，維持兩欄，寫 Promotion Amount、Bonus Packet Amount[[19.3#33|第 33 條]]",
-        "手機版的輸贏跟著代理報表變成 Member Win/Loss。電腦版的 Profit/Loss 與手機版總計的 Actual Win/Loss (Excl. Rebate) 維持原樣[[19.2#23|第 23 條]]",
+        "匯出檔的活動金額與紅包金額本來就是兩欄，維持兩欄，寫 Promotion Amount、Bonus Packet Amount[[19.3#43|第 43 條]]",
+        "手機版的輸贏跟著代理報表變成 Member Win/Loss。電腦版的 Profit/Loss 與手機版總計的 Actual Win/Loss (Excl. Rebate) 維持原樣[[19.2#32|第 32 條]]",
       ],
       words: [
         { now: "Recharge amount/Withdrawal amount", after: "Deposit Amount\nWithdrawal Amount", more: "一欄拆成兩欄，手機版的卡片、明細、總計也要拆。匯出檔本來就是兩欄，只換字", also: "出款彈窗的 Withdrawal amount" },
@@ -125,7 +134,10 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
     {
       no: "9.2",
       title: "第三方遊戲報表（3rd Party Games）",
-      decided: ["返水金額跟投注記錄一起改成 Player Rebate Amount，同一種返水只有一個名字[[19.3#34|第 34 條]]"],
+      decided: [
+        "返水金額跟投注記錄一起改成 Player Rebate Amount，同一種返水只有一個名字[[19.3#44|第 44 條]]",
+        "運營沒有寫到這一頁的 Jackpot Rebate。它跟代理報表用的是同一筆字，一起改叫 Jackpot Withdrawal Amount[[19.1#3|第 3 條]]",
+      ],
       words: [
         { now: "Number of Bets", after: "Bets Placed" },
         { now: "Valid bet amount", after: "Valid Bet Amount", also: "代理報表、投注記錄與投注站投注記錄、出款彈窗" },
@@ -145,7 +157,7 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
   no: "13",
   title: "佣金報表",
   change: "R21 · Commission Report",
-  summary: "四個頁籤：兩張報表、兩張方案。大代理登入才看得到這一頁。佣金提現頁（R23）運營寫明不做任何改動，跟它共用的字要拆開才不會跟著變[[19.2#20|第 20 條]]。",
+  summary: "四個頁籤：兩張報表、兩張方案。大代理登入才看得到這一頁。佣金提現頁（R23）運營寫明不做任何改動，跟它共用的字要拆開才不會跟著變[[19.2#29|第 29 條]]。",
   crumbNow: "Commission Report",
   crumb: "Home > Commission Report > [tab name]",
   blocks: [
@@ -153,10 +165,10 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
       no: "13.1",
       title: "頁籤名稱",
       words: [
-        { now: "Neg. profit report", after: "GGR Commission Report", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#9|第 9 條]]" },
-        { now: "Turnover report", after: "Turnover Commission Report", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#9|第 9 條]]" },
-        { now: "Neg. profit plan", after: "GGR Commission Plan", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#9|第 9 條]]" },
-        { now: "Turnover plan", after: "Turnover Commission Plan", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#9|第 9 條]]" },
+        { now: "Neg. profit report", after: "GGR Commission Report", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#18|第 18 條]]" },
+        { now: "Turnover report", after: "Turnover Commission Report", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#18|第 18 條]]" },
+        { now: "Neg. profit plan", after: "GGR Commission Plan", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#18|第 18 條]]" },
+        { now: "Turnover plan", after: "Turnover Commission Plan", look: "tab", hold: "運營標的是「可選」，說要換再換[[19.2#18|第 18 條]]" },
       ],
     },
     {
@@ -173,7 +185,7 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
     {
       no: "13.3",
       title: "兩張方案",
-      decided: ["運營在這裡也寫了 Time 改成 Settlement Time，但方案的列表沒有 Time 這一欄，先不改[[19.2#14|第 14 條]]"],
+      decided: ["運營在這裡也寫了 Time 改成 Settlement Time，但方案的列表沒有 Time 這一欄，先不改[[19.2#23|第 23 條]]"],
       words: [
         { now: "Created Time", after: "Date Created" },
         { now: "Main agent who is using this program", after: "Agents Using This Plan", also: "查看方案的彈窗、手機版卡片" },
@@ -196,7 +208,10 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
     {
       no: "14.1",
       title: "近期注單（Sports）",
-      decided: ["手機版明細的主客隊記號，現在寫死成中文 [主]、[客]，換成電腦版已經有的 H、A[[19.2#17|第 17 條]]"],
+      decided: [
+        "手機版明細的主客隊記號，現在寫死成中文 [主]、[客]，換成電腦版已經有的 H、A[[19.2#26|第 26 條]]",
+        "篩選與表格各有一個 Bet Type，不另外取名：篩選選的是球種，表格是單式或串關[[19.1#2|第 2 條]]",
+      ],
       words: [
         { now: "Type", after: "Bet Type" },
         { now: "All", after: "All Types", look: "hint" },
@@ -220,7 +235,10 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
       no: "14.2",
       title: "三方投注記錄（3rd Party Games）",
       crumb: "Home > Bet Record > 3rd Party Games",
-      decided: ["返水金額跟近期注單一起改成 Player Rebate Amount[[19.3#34|第 34 條]]"],
+      decided: [
+        "返水金額跟近期注單一起改成 Player Rebate Amount[[19.3#44|第 44 條]]",
+        "Update time 改叫 Settled Time，裡面是注單最後更新的時間，不一定是結算的時間[[19.1#7|第 7 條]]",
+      ],
       words: [
         { now: "Type", after: "Bet Type" },
         { now: "Please select type", after: "All Types", look: "hint", also: "打開下拉的第一個選項 All[[17.1#All → All Types|All]]" },

@@ -1,18 +1,17 @@
-import { PORTAL_PENDING_LABELS } from "../../constants"
-import type { PortalPending } from "../../types"
 import styles from "./index.module.scss"
 import { memo, type ReactNode } from "react"
 
 type AskLinkProps = {
-  pending: PortalPending
-  /** 等哪幾題回覆，先不要改的沒有 */
+  /** 標籤上的字 */
+  label: string
+  /** 等哪幾題回覆，沒有題目的不寫 */
   children?: ReactNode
 }
 
-/** 還不能動的標籤，後面接等哪一題 */
-const AskLink = memo(({ pending, children }: AskLinkProps) => (
+/** 橘色標籤，後面接等哪一題 */
+const AskLink = memo(({ label, children }: AskLinkProps) => (
   <span className={styles.askLink}>
-    <i className="askLink-tag">{PORTAL_PENDING_LABELS[pending]}</i>
+    <i className="askLink-tag">{label}</i>
     {children}
   </span>
 ))

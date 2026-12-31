@@ -25,7 +25,7 @@ const Head = memo(({ name, line, ...span }: HeadProps) => {
 
   /** 這一格要改的字 */
   const word = getPortalCellWord(name, lines, line)
-  /** 名稱要改，或還不能改 */
+  /** 名稱要改，或先不要改 */
   const isNew = !!word && word.now !== word.after
 
   return (
@@ -33,7 +33,7 @@ const Head = memo(({ name, line, ...span }: HeadProps) => {
       {...span}
       className={clsx(
         isNew && "screenShot-cell--new",
-        isNew && word.pending && "screenShot-cell--pending",
+        isNew && word.isHold && "screenShot-cell--pending",
         isNew && openId === word.id && "screenShot-cell--open",
       )}
     >

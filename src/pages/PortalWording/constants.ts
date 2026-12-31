@@ -1,4 +1,3 @@
-import { PORTAL_WORDING_OPEN } from "./contentOpen"
 import type {
   PortalCell,
   PortalMenuItem,
@@ -10,7 +9,6 @@ import { PORTAL_SHOTS_RECORD } from "./shotsRecord"
 import { PORTAL_SHOTS_REPORT } from "./shotsReport"
 import type {
   PortalBoardRow,
-  PortalPending,
   PortalWord,
   PortalWordBlock,
   PortalWordCase,
@@ -125,38 +123,6 @@ export const PORTAL_WORDING_SCENES = Object.entries(STATES).map(
   }),
 )
 
-/** 待確認的題目問到的每一列，寫成「小節#列名」 */
-const ASKED_ROWS = new Set(
-  PORTAL_WORDING_OPEN.items
-    .flatMap(({ blocks }) => blocks)
-    .flatMap((block) => (block.type === "table" ? block.rows : []))
-    .flatMap(({ cells }) => [
-      ...cells.join("\n").matchAll(/\[\[([^\]|]+#[^\]|]+)/g),
-    ])
-    .map(([, row]) => row),
-)
-
-/** 這個新字還有題目沒回，先不能換；拆成幾個的可以只有其中一個沒定 */
-export const isPortalAsked = (
-  no: string,
-  { now, askedOnly }: PortalWord,
-  after: string,
-) =>
-  ASKED_ROWS.has(`${no}#${now || PORTAL_NONE}`) &&
-  (!askedOnly || askedOnly === after)
-
-/** 一節裡還沒決定的字，或可以直接改的字；只有其中一個沒定的，拆開各放一邊 */
-const pickPortalWords = (no: string, words: PortalWord[], isAsked: boolean) =>
-  words.flatMap((word) => {
-    const afters = word.after
-      .split("\n")
-      .filter((after) => isPortalAsked(no, word, after) === isAsked)
-
-    return word.hold || !afters.length
-      ? []
-      : [{ ...word, after: afters.join("\n") }]
-  })
-
 /** 第幾個小節最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
 export const getPortalCrumb = (
   { crumbNow, crumb, blocks }: PortalWordPage,
@@ -201,11 +167,11 @@ const toPortalCaseBlocks = (
             "改版後",
             ...(hasLocals ? PORTAL_LOCAL_LANGS : []),
           ],
-          rows: cases.map(({ when, now, after = "還沒決定", note }) => ({
+          rows: cases.map(({ when, now, after }) => ({
             cells: [
               when,
               now,
-              [after, note].filter(Boolean).join("。"),
+              after,
               ...(hasLocals
                 ? getPortalLocals(after, now === after ? "英文不變" : after)
                 : []),
@@ -271,9 +237,8 @@ const toPortalRows = (word: PortalWord) => {
   ]
 }
 
-/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 還沒決定的 → 先不要改的 → 我們先定的 */
+/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 我們先定的 */
 const toPortalBlocks = ({
-  no,
   lead,
   words,
   crumbCases,
@@ -281,10 +246,8 @@ const toPortalBlocks = ({
 }: PortalWordBlock): SpecBlock[] => {
   /** 這次先不要改的字 */
   const holds = words.filter(({ hold }) => hold)
-  /** 還有題目沒回的字 */
-  const asked = pickPortalWords(no, words, true)
-  /** 可以直接改的字 */
-  const ready = pickPortalWords(no, words, false)
+  /** 這次要改的字 */
+  const ready = words.filter(({ hold }) => !hold)
 
   return [
     ...(lead ? [{ type: "text" as const, text: lead }] : []),
@@ -301,22 +264,12 @@ const toPortalBlocks = ({
     ...words.flatMap(({ after, cases }) =>
       toPortalCaseBlocks(after, cases, true),
     ),
-    ...(asked.length
-      ? [
-          { type: "text" as const, text: "還沒決定的，等題目回了再改：" },
-          {
-            type: "table" as const,
-            head: ["現在", "要改的話", ...PORTAL_LOCAL_LANGS, "說明"],
-            rows: asked.flatMap(toPortalRows),
-          },
-        ]
-      : []),
     ...(holds.length
       ? [
           { type: "text" as const, text: "這次先不要改的：" },
           {
             type: "table" as const,
-            head: ["現在", "之後改成", ...PORTAL_LOCAL_LANGS, "為什麼先不改"],
+            head: ["現在", "要改的話", ...PORTAL_LOCAL_LANGS, "為什麼先不改"],
             rows: holds.map(({ now, after, hold = "" }) => ({
               cells: [
                 now || PORTAL_NONE,
@@ -330,7 +283,7 @@ const toPortalBlocks = ({
       : []),
     ...(decided.length
       ? [
-          { type: "text" as const, text: "運營沒寫，沒有意見就照做的：" },
+          { type: "text" as const, text: "沒有意見就照做的：" },
           { type: "notes" as const, items: decided },
         ]
       : []),
@@ -352,7 +305,7 @@ export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   change: page.change,
   group: "英文用字",
   summary: page.summary,
-  hint: "紫色是這次要改的字，橘色是還不能改的，點了看說明",
+  hint: "紫色是這次要改的字，橘色是先不要改的，點了看說明",
   items: page.blocks.map(toPortalItem),
 })
 
@@ -367,11 +320,11 @@ export const getPortalCellKey = (cell: Exclude<PortalCell, string>) => {
   return `${cell.now} → ${cell.after}`
 }
 
-/** 圖上還不能動的字，旁邊標的字 */
-export const PORTAL_PENDING_LABELS: Record<PortalPending, string> = {
-  hold: "先不要改",
-  ask: "還沒決定",
-}
+/** 這次不動的字，旁邊標的字 */
+export const PORTAL_HOLD_LABEL = "先不要改"
+
+/** 等回覆的題目，前面標的字 */
+export const PORTAL_ASK_LABEL = "待確認"
 
 /** 全部列出來：接連幾列「還有哪裡會一起變」寫的一樣就切成一段 */
 export const getPortalAlsoRuns = (rows: PortalBoardRow[]) =>

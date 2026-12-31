@@ -27,11 +27,11 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "現金額度報表", after: "Balance After" },
   ] },
   { now: "Bet Amount", places: [
-    { place: "會員報表的體育報表：手機版明細與總計的投注區", after: "Stake Amount", ask: "18.1#6" },
-    { place: "代理報表的體育報表：手機版明細與總計", after: "Stake Amount", ask: "18.1#6" },
+    { place: "會員報表的體育報表：手機版明細與總計的投注區", after: "Stake Amount" },
+    { place: "代理報表的體育報表：手機版明細與總計", after: "Stake Amount" },
   ] },
   { now: "Bet Amount (Settled Area)", places: [
-    { place: "代理報表的手機版卡片", after: "Stake Amount (Settled Area)", ask: "18.1#6" },
+    { place: "代理報表的手機版卡片", after: "Stake Amount (Settled Area)" },
   ] },
   { now: "Bet Count", places: [
     { place: "會員報表的體育報表：手機版明細與總計", after: "Bets Placed/Count" },
@@ -39,14 +39,14 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "代理報表的第三方遊戲報表", after: "Transactions/Count" },
   ] },
   { now: "Credit Balance", places: [
-    { place: "會員的充值彈窗", after: "Current Balance", ask: "18.1#12" },
+    { place: "會員的充值彈窗", after: "Current Balance" },
   ] },
   { now: "Event amount、packet amount", places: [
     { place: "代理報表、會員報表的匯出檔", after: "Promotion Amount、Bonus Packet Amount" },
     { place: "會員報表，兩個合成一個", after: "Bonus Amount" },
   ] },
   { now: "Fee", places: [
-    { place: "充值記錄", after: "Fee Amount", ask: "18.4#19" },
+    { place: "充值記錄", after: "Fee Amount" },
   ] },
   { now: "Google CAPTCHA", places: [
     { place: "登入頁", after: "Enter 6-digit code" },
@@ -66,11 +66,11 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "會員報表的體育報表：已結算區", after: "Settled Bets/Count" },
     { place: "會員報表的第三方遊戲報表", after: "Bets Placed" },
     { place: "代理報表的體育報表：投注區，現在寫 Number of bets", after: "Bets Placed" },
-    { place: "代理報表的體育報表：已結算區", after: "Single Bets", ask: "18.1#9" },
+    { place: "代理報表的體育報表：已結算區", after: "Single Bets" },
   ] },
   { now: "Online", places: [
     { place: "代理的會員頁、會員列表的欄名", after: "Active Status" },
-    { place: "那一欄格子裡的值", after: "Activated", ask: "18.1#5" },
+    { place: "那一欄格子裡的值", after: "Activated" },
   ] },
   { now: "Order Number", places: [
     { place: "投注記錄、投注站投注記錄、投注站兌換記錄的篩選，現金額度報表、提現記錄", after: "Order No." },
@@ -93,7 +93,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "頁籤", after: "Deposit Records" },
   ] },
   { now: "Stake", places: [
-    { place: "代理報表、會員報表的體育報表", after: "Stake Amount", ask: "18.1#6" },
+    { place: "代理報表、會員報表的體育報表", after: "Stake Amount" },
     { place: "代理報表、會員報表的第三方遊戲報表，三方投注記錄", after: "Bet Amount" },
   ] },
   { now: "Time", places: [
@@ -113,10 +113,6 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
   { now: "Win Amount", places: [
     { place: "三方投注記錄的手機版卡片", after: "Win/Loss" },
   ] },
-  { now: "Withdraw amount", places: [
-    { place: "提現記錄", after: "Amount Withdrawn", ask: "18.1#4" },
-    { place: "提現表單、提現確認彈窗", after: "Withdrawal Amount", ask: "18.1#4" },
-  ] },
   { now: "Withdrawal record", places: [
     { place: "選單與頁名", after: "Withdrawal Record" },
     { place: "頁籤", after: "Withdrawal Records" },
@@ -134,17 +130,8 @@ export const PORTAL_SPLIT_BLOCKS: SpecBlock[] = [
     type: "table",
     head: ["現在", "哪裡", "改成"],
     rows: PORTAL_SPLIT_WORDS.flatMap(({ now, places }) =>
-      places.map(({ place, after, ask }) => ({
-        cells: [
-          now,
-          place,
-          [
-            after || "（拿掉）",
-            ask && `還沒決定[[${ask}|第 ${ask.split("#")[1]} 題]]`,
-          ]
-            .filter(Boolean)
-            .join("，"),
-        ],
+      places.map(({ place, after }) => ({
+        cells: [now, place, after || "（拿掉）"],
       })),
     ),
   },

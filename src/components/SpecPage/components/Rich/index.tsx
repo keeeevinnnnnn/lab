@@ -4,7 +4,9 @@ import {
   getSpecRefText,
   parseSpecRef,
   SPEC_BOLD_PATTERN,
+  SPEC_CHIP_PATTERN,
   SPEC_REF_PATTERN,
+  SPEC_SMALL_MARK,
   stopSpecClick,
 } from "../../constants"
 import { useSpec } from "../../context"
@@ -115,14 +117,30 @@ const Line = memo(({ line, isSlashBreak }: LineProps) => {
   /** 外層已經有地方可以打開 */
   const outer = usePeek()
 
+  /** 整行是一顆小籤：種類 & 上面的字 */
+  const [, tone, label] = line.match(SPEC_CHIP_PATTERN) ?? []
+  if (tone)
+    return (
+      <span className="specSection-line">
+        <span className={`specSection-chip specSection-chip--${tone}`}>
+          {label}
+        </span>
+      </span>
+    )
+
   const isBullet = line.startsWith("· ")
-  const parts = (isBullet ? line.slice(2) : line).split(SPEC_REF_PATTERN)
+  const isSmall = line.startsWith(SPEC_SMALL_MARK)
+  const parts = (isBullet || isSmall ? line.slice(2) : line).split(
+    SPEC_REF_PATTERN,
+  )
 
   const text = (
     <span
       className={clsx(
         "specSection-line",
         isBullet && "specSection-line--bullet",
+        isSmall && "specSection-line--small",
+        isSmall && !parts[0] && "specSection-line--link",
       )}
     >
       {parts.map((part, i) => {
@@ -162,6 +180,8 @@ type RichProps = {
    * 規格文字的記號：
    * \n → 換行
    * 行首「· 」 → 條列
+   * 行首「> 」 → 小字，接在別的字後面；放在規則表第一格時不算列名
+   * {{add|新增一筆}} → 小籤，自己佔一行：add 新增、edit 改原本的、reuse 用已有的
    * [[編號]] → 參照整節
    * [[編號#列名]] → 參照那一節規則表的某一列，[[編號#列名|短稱]] 畫面上用短稱
    * [[編號#列名#列名]] → 參照同一節的好幾列

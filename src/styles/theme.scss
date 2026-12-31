@@ -240,6 +240,14 @@
   --ui-shot-hold-ink: #6b3d00;
   --ui-shot-hold-cell: #ffdf9c;
 
+  // 表格裡「怎麼做」的小籤：新增一筆、改原本那筆、用已有的
+  --ui-way-add-text: #1b3fae;
+  --ui-way-add-bg: rgb(63 134 255 / 18%);
+  --ui-way-edit-text: #33405e;
+  --ui-way-edit-bg: rgb(132 146 180 / 22%);
+  --ui-way-reuse-text: #17604a;
+  --ui-way-reuse-bg: #e0f2eb;
+
   // 卡頭的操作提示：放記號的淡底
   --ui-hint-bg: rgb(255 255 255 / 60%);
   --ui-hint-line: rgb(255 255 255 / 85%);
@@ -623,6 +631,14 @@
   --ui-shot-now-glow: #98a6c9;
   --ui-shot-open-ink: #ffe7b8;
   --ui-shot-open-glow: #ffb938;
+
+  // 表格裡「怎麼做」的小籤
+  --ui-way-add-text: #d5e4ff;
+  --ui-way-add-bg: rgb(95 155 255 / 24%);
+  --ui-way-edit-text: #e8edfa;
+  --ui-way-edit-bg: rgb(152 166 201 / 22%);
+  --ui-way-reuse-text: #b5efd8;
+  --ui-way-reuse-bg: rgb(70 190 145 / 20%);
 
   // 卡頭的操作提示
   --ui-hint-bg: rgb(255 255 255 / 6%);

@@ -141,9 +141,23 @@ export const getSpecItemLink = (no: string, row?: string) => {
 export const isSpecNewTab = (event: MouseEvent) =>
   event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
 
-/** 規則表一列的名字：第一格去掉參照與粗體記號後的字，給參照指過來用 */
+/** 規格文字裡，換一行用小字寫的記號「> 」 */
+export const SPEC_SMALL_MARK = "> "
+/** 每一行小字，連前面的換行 */
+const SPEC_SMALL_ALL = /\n> ([^\n]*)/g
+
+/** 自己佔一行的小籤 {{add|新增一筆}} */
+export const SPEC_CHIP_PATTERN = /^\{\{(add|edit|reuse)\|([^}]+)\}\}$/
+/** 每一顆小籤 */
+const SPEC_CHIP_ALL = /\{\{\w+\|([^}]+)\}\}/g
+
+/** 規則表一列的名字：第一格去掉小字、參照與粗體記號後的字，給參照指過來用 */
 export const getSpecRowKey = (cell: string) =>
-  cell.replace(SPEC_REF_ALL, "").replace(/\*\*/g, "").trim()
+  cell
+    .replace(SPEC_SMALL_ALL, "")
+    .replace(SPEC_REF_ALL, "")
+    .replace(/\*\*/g, "")
+    .trim()
 
 /** 同名的幾列要分開時，列名與新字中間的記號 */
 const SPEC_ROW_EXACT = " → "
@@ -151,6 +165,21 @@ const SPEC_ROW_EXACT = " → "
 /** 規則表一列的完整名字：列名加第二格的字，同名的幾列靠它分開 */
 export const getSpecRowFullKey = (cells: string[]) =>
   cells.slice(0, 2).map(getSpecRowKey).join(SPEC_ROW_EXACT)
+
+/** 規則表的列分組：要合併時，接連幾列的列名一樣就放一組，其餘一列一組 */
+export const getSpecRowGroups = <Row extends { cells: string[] }>(
+  rows: Row[],
+  isGrouped = false,
+) => {
+  const getKey = (row?: Row) => getSpecRowKey(row?.cells[0] ?? "")
+
+  return rows.reduce<Row[][]>((groups, row, i) => {
+    const last = groups[groups.length - 1]
+    if (!last || !isGrouped || getKey(rows[i - 1]) !== getKey(row))
+      return [...groups, [row]]
+    return [...groups.slice(0, -1), [...last, row]]
+  }, [])
+}
 
 /** 指回規則表某一列的每一句：用列名指的、用完整名字指的都算 */
 export const getSpecRowLinks = (
@@ -373,7 +402,11 @@ export const getSpecChapterScene = (
       .map((scene) => ({ scene, no: item.no })),
   )
   const first = found[0]
-  if (!first) return null
+  // 沒有任何一列連到畫面 → 章自己有指定就照樣放
+  if (!first)
+    return section.scene
+      ? { scene: section.scene, no: section.items[0]?.no ?? section.no }
+      : null
   const wanted =
     section.scene ??
     (found.some((item) => item.scene === defaultScene)
@@ -521,9 +554,11 @@ export const SPEC_LAND_FLASH_TIMING: KeyframeAnimationOptions = {
 /** 新字還沒決定的一列，標在新字下面的字 */
 export const SPEC_PENDING_LABEL = "還沒決定"
 
-/** 規格文字轉成純文字：參照寫成「（見 3.2）」，粗體記號拿掉 */
+/** 規格文字轉成純文字：小字放進括號，參照寫成「（見 3.2）」，小籤與粗體只留字 */
 export const toSpecPlain = (text: string) =>
   text
+    .replace(SPEC_SMALL_ALL, "（$1）")
+    .replace(SPEC_CHIP_ALL, "$1")
     .replace(SPEC_REF_ALL, (_, token: string) => {
       const target = parseSpecRef(token)
       return target.isBare ? target.no : `（${getSpecRefText(target)}）`

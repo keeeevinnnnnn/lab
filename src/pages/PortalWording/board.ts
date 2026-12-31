@@ -27,6 +27,7 @@ import type {
   PortalWordSource,
 } from "./types"
 import { PORTAL_WORDS_SHELL } from "./wordsAccount"
+import { getSpecRowKey } from "@/components/SpecPage/constants"
 
 /** 這兩節的字在新分頁新增一筆，原本那一筆留著 */
 const NEW_ROW_ITEMS = ["16.2", "16.3"]
@@ -36,8 +37,6 @@ const SHORT_WAYS: Record<string, string> = {
   "16": "試算表",
   "17": "先動程式",
 }
-/** 麵包屑還有哪裡會一起變，每一頁都一樣 */
-const CRUMB_ALSO = "每一頁的第一層都改成 Home，佣金提現除外[[2.3]]"
 /** 圖上麵包屑的代號 */
 const CRUMB_ID = "crumb"
 
@@ -53,20 +52,25 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
       /** 在新分頁新增一筆，不是改原本那一筆 */
       const isNew = NEW_ROW_ITEMS.includes(item.no)
 
-      return block.rows.map(({ cells }) => ({
-        now: cells[0] ?? "",
-        after: cells[1] ?? "",
-        source: {
-          no: item.no,
-          row: cells[0] ?? "",
-          way: isNew ? "在新分頁新增一筆，原本那一筆不動" : section.title,
-          shortWay: isNew
-            ? "新分頁新增，不動"
-            : (SHORT_WAYS[section.no] ?? section.title),
-          sheet: cells[sheetAt],
-          locals: cells.slice(2, 5),
-        } satisfies PortalWordSource,
-      }))
+      return block.rows.map(({ cells }) => {
+        /** 現在的字，不含底下的小字 */
+        const now = getSpecRowKey(cells[0] ?? "")
+
+        return {
+          now,
+          after: cells[1] ?? "",
+          source: {
+            no: item.no,
+            row: now,
+            way: isNew ? "在新分頁新增一筆，原本那一筆不動" : section.title,
+            shortWay: isNew
+              ? "新分頁新增，不動"
+              : (SHORT_WAYS[section.no] ?? section.title),
+            sheet: cells[sheetAt],
+            locals: cells.slice(2, 5),
+          } satisfies PortalWordSource,
+        }
+      })
     }),
   ),
 )
@@ -100,7 +104,7 @@ const toBoardCase = (item: PortalWordCase) => {
 /** 一個字 → 大圖上點得開的字，格子裡會變的字一起列出去哪裡改 */
 const toBoardWord = (
   id: string,
-  { more, hold, also, phone = [], ...word }: PortalWord,
+  { more, hold, phone = [], ...word }: PortalWord,
   row?: string,
 ): PortalBoardWord => {
   const { now, after } = word
@@ -120,7 +124,6 @@ const toBoardWord = (
       sources: findPortalSources({ ...pair, after }),
     })),
     more,
-    also,
     isHold: !!hold,
   }
 }
@@ -144,7 +147,7 @@ const getCrumbSources = (now: string, after: string) => {
 /** 一條麵包屑 → 點得開的字 */
 const toCrumbWord = (
   id: string,
-  { now, after, cases, also }: PortalWord,
+  { now, after, cases }: PortalWord,
   row?: string,
 ): PortalBoardWord => ({
   id,
@@ -157,7 +160,6 @@ const toCrumbWord = (
     ...getCrumbSources(item.now, item.after),
   })),
   phone: [],
-  also,
 })
 
 /** 格子裡的一種情況 → 點了開整欄的那張字卡 */
@@ -208,9 +210,7 @@ const toCellLines = (
 /** 這一節頁面最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
 const getCrumb = (page: PortalWordPage, at: number): PortalWord | undefined => {
   const pair = getPortalCrumb(page, at)
-  return (
-    pair && { ...pair, cases: page.blocks[at]?.crumbCases, also: CRUMB_ALSO }
-  )
+  return pair && { ...pair, cases: page.blocks[at]?.crumbCases }
 }
 
 /** 一個字 → 全部列出來的每一列：名稱一列，手機版的另一筆一列，格子裡會變的一種一列 */
@@ -218,7 +218,7 @@ const toBoardRows = (
   word: PortalBoardWord,
   strips: PortalStrip[],
 ): PortalBoardRow[] => {
-  const { id, now, after, locals, sources, cases = [], phone, also } = word
+  const { id, now, after, locals, sources, cases = [], phone } = word
   // 先不要改的字，圖下方的短清單會寫
   if (word.isHold) return []
 
@@ -242,7 +242,6 @@ const toBoardRows = (
             now,
             after,
             locals,
-            also,
             source: sources[0],
             hint:
               place ??
@@ -254,7 +253,6 @@ const toBoardRows = (
       now: item.now,
       after,
       locals,
-      also,
       source: item.sources[0],
       hint: `${item.place}的同一欄`,
       isPhone: true,
@@ -268,7 +266,6 @@ const toBoardRows = (
               now: item.now,
               after: item.after,
               locals: item.locals,
-              also,
               source: item.sources[0],
               hint: item.when,
             },

@@ -8,8 +8,6 @@ export type PortalPair = {
   fileNo?: string
   /** 同一節的試算表有好幾筆一樣的字時，寫明是哪一筆 */
   sheet?: string
-  /** 還有哪裡會一起變 */
-  also?: string
 }
 
 /** 第幾個字的其中一種情況，now 是那種情況現在顯示的字 */

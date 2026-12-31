@@ -44,8 +44,6 @@ export type PortalWord = PortalPair & {
   hold?: string
   /** 手機版的同一欄存的是另一筆字，那幾筆現在的字 */
   phone?: PortalWordPhone[]
-  /** 還有哪裡會一起變 */
-  also?: string
 }
 
 /** 手機版的另一筆字，place 沒寫就是在明細裡 */
@@ -113,7 +111,7 @@ export type PortalBoardCase = PortalWordCase & {
 }
 
 /** 大圖上可以點開的一個字 */
-export type PortalBoardWord = Pick<PortalWord, "also" | "more"> & {
+export type PortalBoardWord = Pick<PortalWord, "more"> & {
   /** 這張大圖裡唯一的代號 */
   id: string
   /** 規格表的哪一列，別的小節在改的字沒有 */
@@ -137,7 +135,7 @@ export type PortalBoardWord = Pick<PortalWord, "also" | "more"> & {
 /** 全部列出來的一列 */
 export type PortalBoardRow = Pick<
   PortalBoardWord,
-  "now" | "after" | "locals" | "also"
+  "now" | "after" | "locals"
 > & {
   /** 這張大圖裡唯一的代號 */
   key: string

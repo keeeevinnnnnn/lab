@@ -131,6 +131,7 @@ export const PORTAL_LOCAL_WORDS = {
   "Jackpot Payout Amount": ["Halaga ng Bayad sa Jackpot", "Kantidad sa Bayad sa Jackpot", "Halaga ng Jackpot Payout"],
   "Jackpot Withdrawal Amount": ["Halaga ng Pag-withdraw sa Jackpot", "Kantidad sa Pag-withdraw sa Jackpot", "Halaga ng Jackpot Withdrawal"],
   League: ["Liga", "Liga", "League"],
+  Loss: ["Talo", "Pildi", "Loss"],
   "Member Win/Loss": ["Panalo/Talo ng Miyembro", "Daog/Pildi sa Miyembro", "Win/Loss ng Member"],
   "Player Rebate Amount": ["Halaga ng Rebate ng Manlalaro", "Kantidad sa Rebate sa Magdudula", "Halaga ng Player Rebate"],
   "Settled Bets/Count": ["Mga Na-settle na Taya/Bilang", "Mga Na-settle nga Taya / Gidaghanon", "Mga Na-settle na Bet/Bilang"],

@@ -4,17 +4,13 @@
   --all-top: var(--spec-peek-top, 0px);
 
   :global {
-    // 裡面要貼上緣的，貼在欄名下面
-    tbody {
-      --spec-peek-top: calc(var(--all-top) + 36px);
-    }
-
     table {
       width: 100%;
       font-size: var(--ui-label-size);
       line-height: 20px;
       color: var(--ui-text);
       text-align: left;
+      table-layout: fixed;
       border-collapse: collapse;
     }
 
@@ -59,20 +55,9 @@
       }
     }
 
-    // 原地打開的一塊佔一整列
-    .specPeek-tr > td {
-      padding: 0;
-    }
-
     .allWords-after {
       font-weight: 700;
       color: var(--ui-diff-ink);
-    }
-
-    .allWords-also {
-      width: 26%;
-      vertical-align: top;
-      color: var(--ui-text-2);
     }
   }
 }

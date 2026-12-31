@@ -9,7 +9,6 @@ import { PORTAL_SHOTS_ACCOUNT } from "./shotsAccount"
 import { PORTAL_SHOTS_RECORD } from "./shotsRecord"
 import { PORTAL_SHOTS_REPORT } from "./shotsReport"
 import type {
-  PortalBoardRow,
   PortalWord,
   PortalWordBlock,
   PortalWordCase,
@@ -219,7 +218,7 @@ const getPortalPlace = (
 
 /** 一個字 → 連譯文的一列：拆成幾個就幾列，手機版的另一筆與底下多的一行各自一列 */
 const toPortalRows = (word: PortalWord, place: string) => {
-  const { now, after, below, more, phone = [], also, cases } = word
+  const { now, after, below, more, phone = [], cases } = word
 
   return [
     ...after.split("\n").map((name) => ({
@@ -231,7 +230,6 @@ const toPortalRows = (word: PortalWord, place: string) => {
           place,
           now === name && !!cases && "名稱不變，格子裡的字會變",
           more && `不只換字：${more}`,
-          also && `一起變的：${also}`,
         ]),
       ],
     })),
@@ -408,14 +406,6 @@ export const getPortalPaneTone = (
 
 /** 等回覆的題目，前面標的字 */
 export const PORTAL_ASK_LABEL = "待確認"
-
-/** 全部列出來：接連幾列「還有哪裡會一起變」寫的一樣就切成一段 */
-export const getPortalAlsoRuns = (rows: PortalBoardRow[]) =>
-  rows.reduce<PortalBoardRow[][]>((runs, row) => {
-    const last = runs[runs.length - 1]
-    if (last?.[0]?.also !== row.also || !last) return [...runs, [row]]
-    return [...runs.slice(0, -1), [...last, row]]
-  }, [])
 
 /** 等回覆的一題怎麼稱呼 */
 export const getPortalAskName = ({ row }: { row?: string }) => `第 ${row} 題`

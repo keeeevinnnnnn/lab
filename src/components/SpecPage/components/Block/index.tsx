@@ -1,11 +1,13 @@
 import {
   getSpecRowFullKey,
+  getSpecRowGroups,
   getSpecRowKey,
   getSpecRowNo,
   getSpecStackAt,
   getSpecVersionClass,
   isSpecIndexCell,
   isSpecShortCell,
+  SPEC_SMALL_MARK,
   SPEC_VAR_PATTERN,
 } from "../../constants"
 import { useSpec } from "../../context"
@@ -27,8 +29,6 @@ import clsx from "clsx"
 import { useId, type ReactNode } from "react"
 
 type SceneRowProps = {
-  /** 這張表有幾欄，連最右邊看畫面的那一欄 */
-  span: number
   /** 這一列對應的畫面，沒有就不能點 */
   scene?: string
   /** 這一列每一格的字，給參照跳過來用；總覽表不用 */
@@ -36,8 +36,8 @@ type SceneRowProps = {
   children: ReactNode
 }
 
-/** 規則表的一列：帶畫面的可以點，最右邊多一顆看畫面的小鈕；這一列的參照在下面打開 */
-const SceneRow = ({ span, scene, cells, children }: SceneRowProps) => {
+/** 規則表的一列：帶畫面的可以點，最右邊多一顆看畫面的小鈕 */
+const SceneRow = ({ scene, cells, children }: SceneRowProps) => {
   /** 右側畫面目前的情境 & 換畫面 */
   const { isBook, isPeek, sceneKey, echoKey, sourceRow, onPick } = useSpec()
   /** 這一列自己的代號 */
@@ -57,23 +57,21 @@ const SceneRow = ({ span, scene, cells, children }: SceneRowProps) => {
   })
 
   return (
-    <PeekHost span={span}>
-      <tr
-        id={scene && rowId}
-        data-item={mark && getSpecRowNo(mark[0] ?? "")}
-        data-row={mark && getSpecRowKey(mark[0] ?? "")}
-        data-row-full={mark && getSpecRowFullKey(mark)}
-        className={clsx(
-          scene && "specSection-row--link",
-          isActive && "specSection-row--active",
-          isBook && "specSection-row--quiet",
-        )}
-        onClick={scene ? handleClick : undefined}
-      >
-        {children}
-        <td>{scene && <Play active={isActive} echo={isShown} />}</td>
-      </tr>
-    </PeekHost>
+    <tr
+      id={scene && rowId}
+      data-item={mark && getSpecRowNo(mark[0] ?? "")}
+      data-row={mark && getSpecRowKey(mark[0] ?? "")}
+      data-row-full={mark && getSpecRowFullKey(mark)}
+      className={clsx(
+        scene && "specSection-row--link",
+        isActive && "specSection-row--active",
+        isBook && "specSection-row--quiet",
+      )}
+      onClick={scene ? handleClick : undefined}
+    >
+      {children}
+      <td>{scene && <Play active={isActive} echo={isShown} />}</td>
+    </tr>
   )
 }
 
@@ -221,11 +219,7 @@ const Block = ({ block }: BlockProps) => {
           </thead>
           <tbody>
             {block.rows.map((row) => (
-              <SceneRow
-                key={row.label}
-                span={block.head.length + 1}
-                scene={isPeek ? undefined : row.scene}
-              >
+              <SceneRow key={row.label} scene={isPeek ? undefined : row.scene}>
                 <td>{row.label}</td>
                 {row.cells.map(([mark, text, sub], i) => (
                   <td key={i}>
@@ -285,62 +279,82 @@ const Block = ({ block }: BlockProps) => {
           </tr>
         </thead>
         <tbody>
-          {block.rows.map((row) => {
-            /** 新字還沒決定的一列，改版後那幾欄不上色 */
-            const rowVersions = versions &&
-              row.isPending && { ...versions, isHold: true }
+          {/* 這幾列的參照在最後一列下面打開 */}
+          {getSpecRowGroups(block.rows, versions?.isGrouped).map((rows) => (
+            <PeekHost
+              key={rows[0]?.cells.join()}
+              span={block.head.length + (stackAt >= 0 ? 0 : 1)}
+            >
+              {rows.map((row, at) => {
+                /** 新字還沒決定的一列，改版後那幾欄不上色 */
+                const rowVersions = versions &&
+                  row.isPending && { ...versions, isHold: true }
 
-            return (
-              <SceneRow
-                key={row.cells.join()}
-                span={block.head.length + (stackAt >= 0 ? 0 : 1)}
-                scene={isPeek ? undefined : row.scene}
-                cells={row.cells}
-              >
-                {row.cells.map((cell, i) => {
-                  if (i === stackAt + 1 && stackAt >= 0) return null
-                  // 兩行排法：這一欄在上，下一欄在下
-                  if (i === stackAt)
-                    return (
-                      <td key={i} className="specSection-cell--stack">
-                        <span className="specSection-stackMain">
-                          <Rich text={cell} />
-                        </span>
-                        <span className="specSection-stackSub">
-                          <Rich text={row.cells[i + 1] ?? ""} />
-                        </span>
-                      </td>
-                    )
-                  return (
-                    <td
-                      key={i}
-                      className={clsx(
-                        row.isSuggested &&
-                          i === 0 &&
-                          "specSection-cell--suggest",
-                        isSpecShortCell(cell) && "specSection-cell--short",
-                        i === 0 &&
-                          isSpecIndexCell(cell) &&
-                          "specSection-cell--index",
-                        getSpecVersionClass(rowVersions || versions, i),
-                      )}
-                    >
-                      <Rich text={cell} isSlashBreak={!!versions} />
-                      {i === (versions?.after ?? 0) && (
-                        <RowMark cells={row.cells} isPending={row.isPending} />
-                      )}
-                      {row.isSuggested && i === 0 && (
-                        <span className="specSection-suggest">參考做法</span>
-                      )}
-                      {row.note && i === row.cells.length - 1 && (
-                        <History note={row.note} />
-                      )}
-                    </td>
-                  )
-                })}
-              </SceneRow>
-            )
-          })}
+                return (
+                  <SceneRow
+                    key={row.cells.join()}
+                    scene={isPeek ? undefined : row.scene}
+                    cells={row.cells}
+                  >
+                    {row.cells.map((cell, i) => {
+                      if (i === stackAt + 1 && stackAt >= 0) return null
+                      // 第一格已經併進上面那一列
+                      if (i === 0 && at > 0) return null
+                      // 兩行排法：這一欄在上，下一欄在下
+                      if (i === stackAt)
+                        return (
+                          <td key={i} className="specSection-cell--stack">
+                            <span className="specSection-stackMain">
+                              <Rich text={cell} />
+                            </span>
+                            <span className="specSection-stackSub">
+                              <Rich text={row.cells[i + 1] ?? ""} />
+                            </span>
+                          </td>
+                        )
+                      return (
+                        <td
+                          key={i}
+                          rowSpan={i === 0 ? rows.length : undefined}
+                          className={clsx(
+                            row.isSuggested &&
+                              i === 0 &&
+                              "specSection-cell--suggest",
+                            isSpecShortCell(cell) && "specSection-cell--short",
+                            i === 0 &&
+                              isSpecIndexCell(cell) &&
+                              "specSection-cell--index",
+                            getSpecVersionClass(rowVersions || versions, i),
+                          )}
+                        >
+                          <Rich text={cell} isSlashBreak={!!versions} />
+                          {i === 0 && rows.length > 1 && (
+                            <Rich
+                              text={`${SPEC_SMALL_MARK}分成 ${rows.length} 種`}
+                            />
+                          )}
+                          {i === (versions?.after ?? 0) && (
+                            <RowMark
+                              cells={row.cells}
+                              isPending={row.isPending}
+                            />
+                          )}
+                          {row.isSuggested && i === 0 && (
+                            <span className="specSection-suggest">
+                              參考做法
+                            </span>
+                          )}
+                          {row.note && i === row.cells.length - 1 && (
+                            <History note={row.note} />
+                          )}
+                        </td>
+                      )
+                    })}
+                  </SceneRow>
+                )
+              })}
+            </PeekHost>
+          ))}
         </tbody>
       </table>
     </div>

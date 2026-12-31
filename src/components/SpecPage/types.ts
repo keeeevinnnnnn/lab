@@ -160,6 +160,8 @@ export type SpecVersions = {
   isHold?: boolean
   /** 改版後那一格夾著別的字：只有標粗的算新字 */
   isMixed?: boolean
+  /** 接連幾列的舊字一樣時，第一格併成一格，底下寫分成幾種 */
+  isGrouped?: boolean
 }
 
 /** 對照表：幾個對象各有同樣幾版做法，一格一張畫面 */

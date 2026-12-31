@@ -29,9 +29,9 @@ const getSpecSwitchCombos = (items: SpecSwitch[]): number[][] =>
     [[]],
   )
 
-/** 表格的一列寫成一行，格子裡的換行改成斜線 */
+/** 表格的一列寫成一行，小字放進括號，其餘的換行改成斜線 */
 const toSpecLine = (cells: string[]) =>
-  cells.map((cell) => cell.replace(/\n/g, " ／ ")).join("｜")
+  cells.map((cell) => toSpecPlain(cell).replace(/\n/g, " ／ ")).join("｜")
 
 /**
  * 一個小節還沒定案的事寫成純文字：

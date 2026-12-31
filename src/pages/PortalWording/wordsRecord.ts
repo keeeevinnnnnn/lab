@@ -14,9 +14,9 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       no: "10.1",
       title: "資金明細（Transaction History）",
       words: [
-        { now: "Account Info", after: "Account", also: "出款彈窗、充值記錄的匯出檔" },
+        { now: "Account Info", after: "Account" },
         { now: "Amount after transaction", after: "Balance" },
-        { now: "Order No", after: "Order No.", also: "投注站兌換記錄、充值記錄的列表與匯出檔，投注記錄與投注站投注記錄的手機版卡片" },
+        { now: "Order No", after: "Order No." },
       ],
     },
     {
@@ -26,11 +26,11 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       crumb: "Home > Station Transfer History",
       words: [
         { now: "Time", after: "Transfer Time" },
-        { now: "Transfer Out Platform", after: "Source Station", also: "篩選的提示文字" },
-        { now: "Transfer In Platform", after: "Destination Station", also: "篩選的提示文字" },
-        { now: "Note", after: "Remarks", also: "代理列表[[4.1#Note]]、近期注單與投注站近期注單的手機版明細、個人中心、出款彈窗，各頁都要換過去" },
-        { now: "Order No", after: "Order No.", also: "資金明細、充值記錄的列表與匯出檔，投注記錄與投注站投注記錄的手機版卡片" },
-        { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data", also: "代理報表三個頁籤的篩選" },
+        { now: "Transfer Out Platform", after: "Source Station" },
+        { now: "Transfer In Platform", after: "Destination Station" },
+        { now: "Note", after: "Remarks" },
+        { now: "Order No", after: "Order No." },
+        { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data" },
         { now: "Total Transaction Amount", after: "Total Amount" },
         { now: "Total Results", after: "View Total", look: "button" },
       ],
@@ -41,9 +41,9 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       crumbNow: "Cash Balance Report",
       crumb: "Home > Balance Ledger",
       words: [
-        { now: "Order Number", after: "Order No.", also: "提現記錄的列表與匯出檔[[11.4#Order Number]]" },
+        { now: "Order Number", after: "Order No." },
         { now: "Amount before transaction", after: "Balance Before" },
-        { now: "Transaction amount", after: "Transaction Amount", also: "篩選的提示文字" },
+        { now: "Transaction amount", after: "Transaction Amount" },
         { now: "Amount after transaction", after: "Balance After" },
       ],
     },
@@ -70,14 +70,14 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       unseen: ["匯出檔的帳號叫 Account，不是 Username"],
       words: [
         { now: "Recharge Record", after: "Deposit Records", look: "tab" },
-        { now: "Recharge", after: "Deposit", look: "tab", also: "停在這個頁籤時的頁名、代理列表手機版明細的按鈕、代理充值彈窗的標題[[4.2#Recharge]]" },
+        { now: "Recharge", after: "Deposit", look: "tab" },
         { now: "Recharge Time", after: "Deposit Time" },
-        { now: "Order No", after: "Order No.", also: "資金明細、投注站兌換記錄，投注記錄與投注站投注記錄的手機版卡片" },
+        { now: "Order No", after: "Order No." },
         { now: "Transaction Amount/Fee", after: "Deposit Amount\nFee Amount", more: "一欄拆成兩欄，匯出檔也要拆" },
         { now: "Total number of top-ups", after: "Deposit Count" },
         { now: "Top up Bonus", after: "Deposit Bonus" },
         { now: "Total recharge", after: "Total Deposit Amount" },
-        { now: "Remark", after: "Remarks", also: "近期注單的列表[[14.1#Remark]]、實名驗證表單" },
+        { now: "Remark", after: "Remarks" },
       ],
     },
     {
@@ -88,7 +88,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       unseen: ["按下 Submit 後的確認彈窗，Confirm if you are deposite to 那一句不改"],
       words: [
         { now: "", after: "Player Information", look: "title", more: "表單現在沒有標題，要多一行" },
-        { now: "Recharge Amount", after: "Deposit Amount", also: "按下 Submit 後的確認彈窗、代理與會員的充值彈窗、代理報表" },
+        { now: "Recharge Amount", after: "Deposit Amount" },
       ],
     },
     {
@@ -98,7 +98,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
       words: [
-        { now: "Real Name", after: "Full Name", also: "出款彈窗" },
+        { now: "Real Name", after: "Full Name" },
         {
           now: "Account Status", after: "Account Status",
           cases: [
@@ -116,7 +116,6 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
             { when: "驗證通過", now: "Approved", after: "Approved" },
             { when: "其他五種", now: "Review pending、Verification failed、Additional Info、Under Review、Pending Review", after: "Review pending、Verification failed、Additional Info、Under Review、Pending Review" },
           ],
-          also: "會員列表的 Not vertified[[5.1#KYC Status]]",
         },
         { now: "Select verification method", after: "Verification Method" },
         { now: "Mobile phone verification", after: "Mobile OTP", look: "value" },
@@ -135,7 +134,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "Withdrawal record", after: "Withdrawal Records", look: "tab" },
         { now: "Withdraw State", after: "Withdrawal Status" },
         { now: "Time", after: "Withdrawal Time" },
-        { now: "Order Number", after: "Order No.", also: "現金額度報表[[10.3#Order Number]]" },
+        { now: "Order Number", after: "Order No." },
         { now: "User Info", after: "Player ID" },
         { now: "Actual Withdrawal Amount", after: "Requested Amount", hold: WITHDRAW_HOLD },
         { now: "Withdraw amount", after: "Amount Withdrawn", hold: WITHDRAW_HOLD },
@@ -154,7 +153,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "", after: "Withdrawal Details", look: "title", more: "表單現在沒有標題，要多一行" },
         { now: "Withdraw amount", after: "Withdrawal Amount", hold: "跟提現記錄的兩個金額一起定，按下 Submit 後的確認彈窗也是[[18.1#4|第 4 題]]" },
         { now: "User balance", after: "Available Balance" },
-        { now: "Turnover check", after: "Turnover Requirement", also: "按下 Submit 後的確認彈窗、查看流水的彈窗" },
+        { now: "Turnover check", after: "Turnover Requirement" },
       ],
     },
     {

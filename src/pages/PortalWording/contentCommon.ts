@@ -51,7 +51,7 @@ const DIGEST_ITEMS: SpecItem[] = [
         head: ["哪一頁、哪個彈窗", "跟著變的字"],
         // prettier-ignore
         rows: [
-          { cells: ["投注站投注記錄", "跟投注記錄一樣[[14.1]][[14.2]]。這幾個字，那一頁的程式也要換：\n· 類型篩選的 All、Please select type\n· 狀態篩選的 All\n· Order Number、Note、Win Amount"] },
+          { cells: ["投注站投注記錄", "跟投注記錄一樣[[14.1]][[14.2]]\n> 這一頁有自己的一份程式。改字清單第 16、17 章裡，投注記錄要動程式的，這一頁也要動一次"] },
           { cells: ["下級代理頁", "Number of Players → No. of Players\nNumber of Downline Agents → Sub-Agents\nnation → Country\nAdd Time → Date Created\nSince Last Login → Last Active，Not logged → –\n狀態的 Frozen → Freeze，Disabled → Deactivated"] },
           { cells: ["新增代理的表單", "nation → Country"] },
           { cells: ["新增、編輯子帳號的表單", "Role account → Role\n狀態的 Disabled → Deactivated"] },

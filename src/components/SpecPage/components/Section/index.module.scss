@@ -784,7 +784,7 @@
       }
 
       // 譯文右邊寫說明的幾欄
-      td.specSection-ver--end ~ td:not(.specSection-cell--short, :last-child) {
+      td.specSection-ver--note:not(.specSection-cell--short) {
         min-width: 108px;
       }
 

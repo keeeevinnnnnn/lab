@@ -22,9 +22,9 @@ export const PORTAL_WORDING_LANG: SpecSection[] = [
             // prettier-ignore
             rows: [
               { cells: ["English", "保留，預設", "英文"] },
-              { cells: ["Filipino", "**新增**", "語言代碼用 fil，用 ph 不會生效"] },
-              { cells: ["Cebuano", "**新增**", "瀏覽器沒有，指定用英文"] },
-              { cells: ["Taglish", "**新增**", "瀏覽器沒有，指定用英文"] },
+              { cells: ["Filipino", "**新增**", "Filipino\n> 語言代碼用 fil，用 ph 不會生效"] },
+              { cells: ["Cebuano", "**新增**", "英文\n> 瀏覽器沒有這種語言，要指定用英文"] },
+              { cells: ["Taglish", "**新增**", "英文\n> 瀏覽器沒有這種語言，要指定用英文"] },
               { cells: ["简体中文", "**移除**", "—"] },
             ],
           },

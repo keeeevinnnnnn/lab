@@ -102,10 +102,10 @@ export const WEEKLY_PASS_BACK: SpecSection<WeeklyPassSceneKey>[] = [
           },
           {
             type: "table",
-            head: ["畫面", "說明"],
+            head: ["畫面", "其餘欄位"],
             // prettier-ignore
             rows: [
-              { cells: ["會員等級選單", "其餘欄位無調整，規則見 v1 後台規格書 步驟 3。"], scene: "adm3" },
+              { cells: ["會員等級選單", "無調整，規則見 v1 後台規格書 步驟 3。"], scene: "adm3" },
             ],
           },
         ],
@@ -365,7 +365,7 @@ export const WEEKLY_PASS_BACK: SpecSection<WeeklyPassSceneKey>[] = [
         blocks: [
           {
             type: "table",
-            head: ["欄位", "v3", "說明"],
+            head: ["欄位", "v3", "填什麼"],
             // prettier-ignore
             rows: [
               { cells: ["消息類型", "新增選項", "下拉既有只有 Reward Ready。多一個選項 Join Reminder（PM 草擬）。\n選了之後下方的觸發條件說明顯示：「符合參與對象 + 尚未購買周卡」。"], scene: "admMsg" },

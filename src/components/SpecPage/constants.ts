@@ -117,15 +117,18 @@ export const getSpecVersion = (
   return undefined
 }
 
-/** 新舊對照表的一欄要掛的 class，上色的最後一欄多一個收尾的圓角 */
+/** 新舊對照表的一欄要掛的 class：上色的最後一欄多一個收尾的圓角，再往右是寫說明的欄 */
 export const getSpecVersionClass = (
   versions: SpecVersions | undefined,
   i: number,
 ) => {
+  if (!versions) return undefined
+  const end = versions.after + (versions.locals ?? 0)
+  if (i > end) return "specSection-ver--note"
+
   const version = getSpecVersion(versions, i)
-  if (!versions || !version) return undefined
-  const isEnd = i === versions.after + (versions.locals ?? 0)
-  return `specSection-ver--${version}${isEnd ? " specSection-ver--end" : ""}`
+  if (!version) return undefined
+  return `specSection-ver--${version}${i === end ? " specSection-ver--end" : ""}`
 }
 
 /** 某個小節或某一列的網址，貼給別人打開就到那裡 */

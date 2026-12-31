@@ -70,6 +70,7 @@ const toNameRows = (word: PortalBoardWord): PortalCardRow[] => {
       now,
       after,
       locals,
+      rest: after ? undefined : "直接拿掉，不用準備譯文",
       sources,
     },
     ...phone.map((item) => ({

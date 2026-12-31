@@ -332,6 +332,12 @@
       .board-pair .board-word {
         padding-inline: 6px;
       }
+
+      // 拿掉的按鈕：自己一行、沒有高度，只撐欄寬
+      .screenShot-line--gone {
+        flex: 0 0 100%;
+        order: 1;
+      }
     }
 
     .screenShot-line {

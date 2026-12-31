@@ -118,6 +118,17 @@
       gap: 12px;
     }
 
+    // 一欄放一種人或兩種人，最後一張撐滿
+    .overview-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      > :last-child {
+        flex: 1;
+      }
+    }
+
     .overview-starts,
     .overview-role {
       display: flex;

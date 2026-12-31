@@ -22,7 +22,9 @@ const countFileRows = (sections: SpecSection[], isHold = false) =>
     .flatMap(({ items }) => items.flatMap(({ blocks }) => blocks))
     .reduce(
       (sum, block) =>
-        block.type === "table" && !!block.versions?.isHold === isHold
+        block.type === "table" &&
+        block.versions &&
+        !!block.versions.isHold === isHold
           ? sum + block.rows.length
           : sum,
       0,
@@ -96,7 +98,7 @@ export const PORTAL_OVERVIEW = {
     lines: [
       {
         text: "英文換字",
-        when: "現在就能做，標著先不要改的除外",
+        when: "現在就能做，標著先不要改、要後端改、要先等的除外",
         to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
         isReady: true,
       },
@@ -111,50 +113,70 @@ export const PORTAL_OVERVIEW = {
         to: "18.1",
       },
       {
+        text: "兩個列表的搜尋欄",
+        when: "合成一格現在就能做，提示文字等後端的搜尋加上電話再換",
+        to: "4.1",
+      },
+      {
         text: "角色權限裡的選單名稱",
-        when: "等第 9 題，要後端一起改",
-        to: "18.4",
+        when: "等後端改，這裡的字是後端給的，跟選單改名一起上",
+        to: "12.2",
       },
     ],
   },
-  /** 誰要做什麼 */
+  /** 誰要做什麼，一組排成一欄 */
   roles: [
-    {
-      who: "前端",
-      lines: [
-        LANG_LINE,
-        toFileLine("把字搬進試算表的新分頁", LOCAL_FILE),
-        toFileLine("先改程式，再換字", CODE_FILE),
-      ],
-    },
-    {
-      who: "改試算表的人",
-      lines: [toFileLine("改完再同步回來", SHEET_FILE)],
-    },
-    {
-      who: "要回答問題的人",
-      lines: [
-        ...PORTAL_WORDING_OPEN.items.map(toAskLine),
-        {
-          text: "其餘先照做，有意見再說",
-          count: `${countNumberedRows(PORTAL_WORDING_DECIDED.items)} 條`,
-          to: PORTAL_WORDING_DECIDED.items[0]?.no ?? "",
-        },
-      ],
-    },
-    {
-      who: "QA",
-      lines: [
-        LANG_LINE,
-        {
-          text: "一頁一章，逐頁核對",
-          count: WORD_CHAPTERS,
-          to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
-        },
-      ],
-    },
+    [
+      {
+        who: "前端",
+        lines: [
+          LANG_LINE,
+          toFileLine("把字搬進試算表的新分頁", LOCAL_FILE),
+          toFileLine("先改程式，再換字", CODE_FILE),
+        ],
+      },
+    ],
+    [
+      {
+        who: "後端",
+        lines: [
+          { text: "搜尋加上電話", count: "4.1", to: "4.1" },
+          { text: "權限裡的選單名稱", count: "12.2", to: "12.2" },
+        ],
+      },
+      {
+        who: "改試算表的人",
+        lines: [toFileLine("改完再同步回來", SHEET_FILE)],
+      },
+    ],
+    [
+      {
+        who: "要回答問題的人",
+        lines: [
+          ...PORTAL_WORDING_OPEN.items.map(toAskLine),
+          {
+            text: "其餘先照做，有意見再說",
+            count: `${countNumberedRows(PORTAL_WORDING_DECIDED.items)} 條`,
+            to: PORTAL_WORDING_DECIDED.items[0]?.no ?? "",
+          },
+        ],
+      },
+    ],
+    [
+      {
+        who: "QA",
+        lines: [
+          LANG_LINE,
+          {
+            text: "一頁一章，逐頁核對",
+            count: WORD_CHAPTERS,
+            to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
+          },
+        ],
+      },
+    ],
   ],
-  note: `這次改的字都附了三種譯文，是初稿，還沒有請母語的人看過；沒改到的字大多還沒有譯文。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
+  note: `跟運營文件或參考圖不一樣時，照這份。這次改的字都附了三種譯文，是初稿，還沒有請母語的人看過；沒改到的字大多還沒有譯文。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
 }
 
 /** 複製全文時寫在最前面的總覽 */
@@ -167,9 +189,11 @@ export const PORTAL_OVERVIEW_COPY = [
   ...PORTAL_OVERVIEW.starts.lines.map(
     ({ text, when, to }) => `  - ${text}：${when}（見 ${to}）`,
   ),
-  ...PORTAL_OVERVIEW.roles.map(
-    ({ who, lines }) =>
-      `- ${who}：${lines.map(({ text, count, to }) => `${text} ${count}（從 ${to} 開始）`).join("、")}`,
-  ),
+  ...PORTAL_OVERVIEW.roles
+    .flat()
+    .map(
+      ({ who, lines }) =>
+        `- ${who}：${lines.map(({ text, count, to }) => (count === to ? `${text}（見 ${to}）` : `${text} ${count}（從 ${to} 開始）`)).join("、")}`,
+    ),
   PORTAL_OVERVIEW.note,
 ].join("\n")

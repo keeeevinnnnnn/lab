@@ -22,7 +22,7 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
             { cells: ["1", "**三種新語言是整個介面都要翻，對嗎？**", "運營文件開頭寫「界面文案（字段名、按鈕、列名、Before/After 值等）保留英文」。照字面讀，欄名與按鈕都不用翻，譯文大多不用做。我們讀成那份中文文件自己的寫法，不是產品的規則[[1.3]]", "參考做法：對，欄名與按鈕也要翻"] },
             { cells: ["2", "**三種新語言的譯文誰提供、誰審？**", "· 不算這次的新英文，代理後台有 841 筆字要譯文：Filipino 缺 566 筆，Cebuano 缺 578 筆，Taglish 一筆都沒有\n· 已有的 Cebuano 有幾筆翻錯意思[[16.5]]\n· 已有的 Filipino 讀起來像 Taglish，要算哪一種", "參考做法：運營提供並定稿"] },
             { cells: ["3", "原本選中文的人，改版後直接看到英文，要不要先通知？", "中文整個拿掉，他們沒有得選[[1.2#3　原本選中文的人|原本選中文的人]]", "參考做法：直接換成英文，不通知"] },
-            { cells: ["4", "**提現的三個金額各要叫什麼？照表格改，前兩個看起來寫反了**", "· 實際出款的金額，運營寫 Requested Amount，意思是申請的，參考圖畫的是 Transaction Amount[[11.4#Actual Withdrawal Amount]]\n· 會員申請的金額，運營寫 Amount Withdrawn，意思是已經提出去的[[11.4#Withdraw amount]]\n· 提現表單上正要提的金額，運營的表格沒有列到，參考圖畫的是 Withdrawal Amount[[11.5#Withdraw amount]]\n前兩個在提現確認彈窗是上下兩行，寫反了很容易看錯。回覆之前三個都先不要改", "前兩個：\n· 照運營寫的\n· 兩個對調\n· 不改，維持 Actual Withdrawal Amount、Withdraw amount\n第三個：\n· Withdrawal Amount\n· 不改，維持 Withdraw amount"] },
+            { cells: ["4", "**提現的三個金額各要叫什麼？照表格改，前兩個看起來寫反了**", "· 實際出款的金額，運營寫 Requested Amount，意思是申請的，參考圖畫的是 Transaction Amount[[11.3#Actual Withdrawal Amount]]\n· 會員申請的金額，運營寫 Amount Withdrawn，意思是已經提出去的[[11.3#Withdraw amount]]\n· 提現表單上正要提的金額，運營的表格沒有列到，參考圖畫的是 Withdrawal Amount[[11.4#Withdraw amount]]\n前兩個在提現確認彈窗是上下兩行，寫反了很容易看錯。回覆之前三個都先不要改", "前兩個：\n· 照運營寫的\n· 兩個對調\n· 不改，維持 Actual Withdrawal Amount、Withdraw amount\n第三個：\n· Withdrawal Amount\n· 不改，維持 Withdraw amount"] },
           ],
         },
       ],
@@ -66,7 +66,7 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
           head: ["#", "要回答的問題", "為什麼問", "可以選的"],
           // prettier-ignore
           rows: [
-            { cells: ["9", "後端給的字，三種新語言由誰翻？角色權限裡的選單名稱，英文也一起改嗎？", "· 成功失敗的訊息、權限裡的選單名稱都是後端給的，前端改不到[[1.3#成功與失敗的訊息#角色權限裡的選單名稱|這兩種字]]\n· 選單改名後，權限那一頁不跟著改，同一個東西會有兩種叫法[[12.2]]", "參考做法：\n· 後端補譯文，沒有的回英文\n· 選單名稱一起改"] },
+            { cells: ["9", "後端給的字，三種新語言由誰翻？", "成功失敗的訊息、權限裡的選單名稱都是後端給的，前端改不到[[1.3#成功與失敗的訊息#角色權限裡的選單名稱|這兩種字]]", "參考做法：後端補譯文，沒有的回英文"] },
             { cells: ["10", "Cebuano 與 Taglish，後端認得的語言代碼是什麼？", "切換語言之後，前端要告訴後端現在是哪一種，後端才知道訊息要回哪一種。Filipino 已經有代碼，這兩種還沒有[[1.1#Cebuano#Taglish|這兩種]]", "請後端給這兩個代碼"] },
             { cells: ["11", "充值記錄的這兩欄，算的是新名字說的那件事嗎？", "· Deposit Count 讀起來是次數，線上的中文寫的是充值總人數[[11.1#Total number of top-ups]]\n· Fee Amount 讀起來是手續費，接口的說明寫的是返利[[11.1#Transaction Amount/Fee → Fee Amount]]\n回覆之前先照運營寫的換", "· 是：照運營寫的\n· 不是：告訴我們實際算的是什麼，再請運營改名"] },
           ],

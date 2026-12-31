@@ -21,11 +21,11 @@
       text-align: center;
     }
 
-    // 兩張共用同一組列，左右對齊；12 列放得下最長的表單
+    // 兩張共用同一組列，左右對齊；14 列放得下最長的表單
     .pair-shot {
       display: grid;
       grid-template-rows: subgrid;
-      grid-row: span 12;
+      grid-row: span 14;
       min-width: 0;
       margin: 0;
       font-family: Roboto, "Inter Variable", sans-serif;

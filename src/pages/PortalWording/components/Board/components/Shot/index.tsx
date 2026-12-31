@@ -1,5 +1,6 @@
 import type { PortalShot } from "../../../../shotTypes"
 import Sidebar from "../../../Sidebar"
+import CardShot from "../CardShot"
 import Cell from "../Cell"
 import DialogShot from "../DialogShot"
 import FormShot from "../FormShot"
@@ -25,6 +26,8 @@ const Shot = memo(({ shot }: ShotProps) => {
       return <FormShot shot={shot} />
     case "login":
       return <LoginShot shot={shot} />
+    case "cards":
+      return <CardShot shot={shot} />
     case "menu":
       return (
         <Sidebar

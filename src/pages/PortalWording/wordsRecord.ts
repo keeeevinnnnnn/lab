@@ -1,4 +1,4 @@
-import type { PortalWordPage } from "./types"
+import type { PortalWord, PortalWordPage } from "./types"
 
 /** 要改的字：資金明細、投注站兌換記錄、現金額度報表 */
 // prettier-ignore
@@ -24,6 +24,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       title: "投注站兌換記錄（Station Transfer History）",
       crumbNow: "Betting Station Redemption Records",
       crumb: "Home > Station Transfer History",
+      unseen: ["Source Station 與 Destination Station 下拉的第一項，維持 Platform"],
       words: [
         { now: "Time", after: "Transfer Time" },
         { now: "Transfer Out Platform", after: "Source Station" },
@@ -54,6 +55,41 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
 const WITHDRAW_HOLD =
   "照運營的表格改，意思會剛好相反：實際出款的變成「申請的」，申請的變成「已經提出去的」。提現確認彈窗的這兩行、出款彈窗實際出款的那一行，也先不要改[[18.1#4|第 4 題]]"
 
+/** 實名認證的五列，充值表單、提現表單、實名驗證頁是同一份程式 */
+// prettier-ignore
+const VERIFY_WORDS: PortalWord[] = [
+  { now: "Real Name", after: "Full Name" },
+  {
+    now: "Account Status", after: "Account Status",
+    cases: [
+      { when: "正常", now: "Normal", after: "Normal" },
+      { when: "凍結", now: "Freeze", after: "Freeze" },
+      { when: "停用", now: "Deactivate", after: "Deactivated" },
+      { when: "禁止投注", now: "banBet", after: "banBet" },
+      { when: "審核中", now: "Under Review", after: "Under Review" },
+    ],
+  },
+  {
+    now: "Verification Identity Status", after: "KYC Status",
+    cases: [
+      { when: "沒有驗證，或驗證被拒絕", now: "Not vertified", after: "Not Verified" },
+      { when: "驗證通過", now: "Approved", after: "Approved" },
+      { when: "其他五種", now: "Review pending、Verification failed、Additional Info、Under Review、Pending Review", after: "Review pending、Verification failed、Additional Info、Under Review、Pending Review" },
+    ],
+  },
+  { now: "Mobile Verification Code", after: "Mobile OTP" },
+  { now: "Verification code check", after: "Verify Code" },
+]
+/** 選驗證方式的那一列，實名驗證頁沒有 */
+const METHOD_WORDS: PortalWord[] = [
+  { now: "Select verification method", after: "Verification Method" },
+  { now: "Mobile phone verification", after: "Mobile OTP", look: "value" },
+  {
+    now: "Real name authentication information",
+    after: "ID Verification Details",
+  },
+]
+
 /** 要改的字：充值、提現、實名驗證 */
 // prettier-ignore
 export const PORTAL_WORDS_CASHIER: PortalWordPage = {
@@ -67,6 +103,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     {
       no: "11.1",
       title: "充值記錄",
+      lead: "State 那一欄的 Top up successfully、Recharge failed 維持現在的字。",
       unseen: ["匯出檔的帳號叫 Account，不是 Username"],
       words: [
         { now: "Recharge Record", after: "Deposit Records", look: "tab" },
@@ -88,44 +125,13 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       unseen: ["按下 Submit 後的確認彈窗，Confirm if you are deposite to 那一句不改"],
       words: [
         { now: "", after: "Player Information", look: "title", more: "表單現在沒有標題，要多一行" },
+        ...VERIFY_WORDS,
+        ...METHOD_WORDS,
         { now: "Recharge Amount", after: "Deposit Amount" },
       ],
     },
     {
       no: "11.3",
-      title: "實名認證的欄位（三個地方共用）",
-      lead: "充值表單、提現表單、實名驗證頁共用，改一次一起變。實名驗證頁只有手機驗證。",
-      crumbNow: "Recharge",
-      crumb: "Home > Deposit Record > Deposit",
-      words: [
-        { now: "Real Name", after: "Full Name" },
-        {
-          now: "Account Status", after: "Account Status",
-          cases: [
-            { when: "正常", now: "Normal", after: "Normal" },
-            { when: "凍結", now: "Freeze", after: "Freeze" },
-            { when: "停用", now: "Deactivate", after: "Deactivated" },
-            { when: "禁止投注", now: "banBet", after: "banBet" },
-            { when: "審核中", now: "Under Review", after: "Under Review" },
-          ],
-        },
-        {
-          now: "Verification Identity Status", after: "KYC Status",
-          cases: [
-            { when: "沒有驗證，或驗證被拒絕", now: "Not vertified", after: "Not Verified" },
-            { when: "驗證通過", now: "Approved", after: "Approved" },
-            { when: "其他五種", now: "Review pending、Verification failed、Additional Info、Under Review、Pending Review", after: "Review pending、Verification failed、Additional Info、Under Review、Pending Review" },
-          ],
-        },
-        { now: "Select verification method", after: "Verification Method" },
-        { now: "Mobile phone verification", after: "Mobile OTP", look: "value" },
-        { now: "Mobile Verification Code", after: "Mobile OTP" },
-        { now: "Verification code check", after: "Verify Code" },
-        { now: "Real name authentication information", after: "ID Verification Details" },
-      ],
-    },
-    {
-      no: "11.4",
       title: "提現記錄",
       crumbNow: "Withdrawal Record",
       crumb: "Home > Withdrawal Record",
@@ -144,24 +150,28 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       ],
     },
     {
-      no: "11.5",
+      no: "11.4",
       title: "提現表單",
       crumbNow: "Withdraw",
       crumb: "Home > Withdrawal Record > Withdraw",
       contents: ["**Turnover Requirement**：流水不夠時要扣掉的錢，不是要求的流水"],
       words: [
         { now: "", after: "Withdrawal Details", look: "title", more: "表單現在沒有標題，要多一行" },
+        ...VERIFY_WORDS,
+        ...METHOD_WORDS,
         { now: "Withdraw amount", after: "Withdrawal Amount", hold: "跟提現記錄的兩個金額一起定，按下 Submit 後的確認彈窗也是[[18.1#4|第 4 題]]" },
         { now: "User balance", after: "Available Balance" },
         { now: "Turnover check", after: "Turnover Requirement" },
+        { now: "Actual Withdrawal Amount", after: "Requested Amount", hold: WITHDRAW_HOLD },
       ],
     },
     {
-      no: "11.6",
+      no: "11.5",
       title: "實名驗證（KYC）",
       crumbNow: "Verification Identity",
       crumb: "Home > KYC",
       words: [
+        ...VERIFY_WORDS,
         { now: "Real-name authentication", after: "Start KYC Verification", look: "button" },
         { now: "Action", after: "", more: "只拿掉左邊的 Action，右邊的按鈕留著。這一筆字別頁還在用，不要刪" },
       ],

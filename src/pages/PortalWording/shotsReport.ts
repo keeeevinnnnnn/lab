@@ -37,16 +37,9 @@ const AGENT_FILTERS: PortalScreenFilter[] = [
   { button: "Export" },
 ]
 
-/** 佣金報表的頁籤，這次先不改，字列在 13.1 */
-const COMMISSION_TABS = [
-  "Neg. profit report",
-  "Turnover report",
-  "Neg. profit plan",
-  "Turnover plan",
-]
-/** 佣金報表的頁籤，第幾個是選中的 */
-const getCommissionTabs = (on: number, tabs: PortalCell[] = COMMISSION_TABS) =>
-  tabs.map((name, i) => ({ name, isOn: i === on }))
+/** 佣金報表的四個頁籤，字是這一節的前四個，on 是選中第幾個 */
+const getCommissionTabs = (on: number) =>
+  [1, 2, 3, 4].map((name) => ({ name, isOn: name === on }))
 
 /** 每一節怎麼畫：投注站報表、代理報表、會員報表、佣金報表、投注記錄 */
 // prettier-ignore
@@ -214,8 +207,8 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       },
     ],
   },
-  "13.1": { shots: [{ kind: "screen", tabs: getCommissionTabs(0, [1, 2, 3, 4]) }] },
-  "13.2": {
+  "13.1": {
+    strips: [{ place: "按 Settlement 或 View 開的彈窗", cells: [6, 7] }],
     shots: [
       {
         kind: "screen",
@@ -226,32 +219,36 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
           { check: "Filter users with no commission data" },
           { button: "Search" },
         ],
-        tabs: getCommissionTabs(1),
+        tabs: getCommissionTabs(2),
         columns: [
-          { name: 1, values: ["2026-11-01 ~ 2026-11-30", "2026-10-01 ~ 2026-10-31", "2026-09-01 ~ 2026-09-30"] },
+          { name: 5, values: ["2026-11-01 ~ 2026-11-30", "2026-10-01 ~ 2026-10-31", "2026-09-01 ~ 2026-09-30"] },
           { name: "Agent Account", values: ["agent001", "agent001", "agent001"] },
           { name: "Total Bet Amount", values: ["432,000.00", SAME, SAME] },
-          { name: 2, values: ["420,000.00", SAME, SAME] },
+          { name: 6, values: ["420,000.00", SAME, SAME] },
           { name: "Settlement Amount", values: ["8,400.00", SAME, SAME] },
           { name: "Other Fees", values: ["", { text: "-100.00", look: "down" }, ""] },
-          { name: 3, values: ["", "8,300.00", ""] },
-          { name: 4, isWrap: true, values: [SETTLE_ACTIONS, { text: "View", look: "link" }, { text: "Recalculate", look: "link" }] },
+          { name: 7, values: ["", "8,300.00", ""] },
+          { name: 8, isWrap: true, values: [SETTLE_ACTIONS, { text: "View", look: "link" }, { text: "Recalculate", look: "link" }] },
         ],
       },
     ],
   },
-  "13.3": {
+  "13.2": {
+    strips: [
+      { place: "按 Add 開的彈窗", cells: [7] },
+      { place: "按 View 開的彈窗", cells: [7, 6] },
+    ],
     shots: [
       {
         kind: "screen",
         filters: [{ button: "+ Add" }],
-        tabs: getCommissionTabs(2),
+        tabs: getCommissionTabs(3),
         columns: [
           { name: "Number", values: ["1", "2"] },
           { name: "Plan Name", values: ["Plan A", "Plan B"] },
-          { name: 1, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
-          { name: 2, values: ["agent001", "agent002"] },
-          { name: 3, isWrap: true, values: [[{ text: "View", look: "link" }, { text: "Delete", look: "link" }], SAME] },
+          { name: 5, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
+          { name: 6, values: ["agent001", "agent002"] },
+          { name: 7, isWrap: true, values: [[{ text: "View", look: "link" }, { text: "Delete", look: "link" }], SAME] },
         ],
       },
     ],
@@ -260,6 +257,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
     strips: [
       { place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] },
       { place: "手機版明細的主隊、客隊", cells: [{ now: "[主]", after: "H" }, { now: "[客]", after: "A" }] },
+      { place: "串關注單按 Parlay Com Detail 開的彈窗", cells: [11] },
     ],
     shots: [
       {

@@ -2,8 +2,8 @@ import { PORTAL_DONE_LABEL, PORTAL_MARKED_LABEL } from "../../../../constants"
 import type { PortalShot } from "../../../../shotTypes"
 import type { PortalBoard } from "../../../../types"
 import { useBoard } from "../../boardContext"
-import Cell from "../Cell"
 import Shot from "../Shot"
+import Strips from "../Strips"
 import styles from "./index.module.scss"
 import ShotTag from "@/components/SpecPage/components/ShotTag"
 import clsx from "clsx"
@@ -51,19 +51,8 @@ const Frame = memo(({ board, shots }: FrameProps) => {
           ))}
         </div>
 
-        {/* 圖上看不到的字：在畫面哪裡 → 舊字與新字 */}
-        {strips.map(({ place, cells }) => (
-          <div key={place} className="board-shot board-strip">
-            <span className="board-place">{place}</span>
-            {cells.map((cell, i) =>
-              typeof cell === "string" ? (
-                <span key={i}>{cell}</span>
-              ) : (
-                <Cell key={i} cell={cell} />
-              ),
-            )}
-          </div>
-        ))}
+        {/* 圖上看不到的字：有才顯示 */}
+        <Strips strips={strips} />
       </div>
     </div>
   )

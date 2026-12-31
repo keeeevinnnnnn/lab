@@ -21,13 +21,50 @@ const Row = memo(({ row }: RowProps) => {
     case "input":
       return (
         <div className="dialogShot-input">
-          <Icon name="coin" className="dialogShot-icon" />
+          <Icon name={row.icon ?? "coin"} className="dialogShot-icon" />
           <b>
             <Cell cell={row.name} isStacked />
           </b>
-          <span className="dialogShot-hint">
+          <span
+            className={clsx(
+              "dialogShot-hint",
+              row.isFilled && "dialogShot-hint--filled",
+            )}
+          >
             <Cell cell={row.hint} isStacked />
           </span>
+        </div>
+      )
+    case "choice":
+      return (
+        <div className="dialogShot-choice">
+          <Icon name="info" className="dialogShot-icon" />
+          <b>
+            <Cell cell={row.name} />
+          </b>
+          {row.options.map((option, i) => (
+            <span key={i} className={clsx(!i && "is-on")}>
+              <i />
+              <Cell cell={option} />
+            </span>
+          ))}
+        </div>
+      )
+    case "box":
+      return (
+        <div className="dialogShot-box">
+          <h6>
+            <Cell cell={row.name} />
+          </h6>
+          {row.rows.map(({ name, tail, value }, i) => (
+            <div key={i}>
+              <span>
+                <Cell cell={name} />
+                {tail}
+              </span>
+              <span>{value}</span>
+            </div>
+          ))}
         </div>
       )
     case "sum":

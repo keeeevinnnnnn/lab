@@ -23,14 +23,18 @@ type NotesProps = {
   words: PortalBoardWord[]
   /** 先不要改的字 */
   holds: PortalBoard["holds"]
+  /** 要先等誰做完 */
+  waits: PortalBoard["waits"]
   /** 圖上沒畫、不寫會做錯的 */
   unseen: string[]
   /** 新字容易看錯的，格子裡放的是什麼 */
   contents: string[]
 }
 
-/** 圖下方的短清單：待確認 → 先不要改 → 圖上沒畫 → 裝的是什麼，一件一句 */
-const Notes = memo(({ asks, words, holds, unseen, contents }: NotesProps) => {
+/** 圖下方的短清單：待確認 → 先不要改 → 要先等誰 → 圖上沒畫 → 裝的是什麼，一件一句 */
+const Notes = memo((props: NotesProps) => {
+  const { asks, words, holds, waits, unseen, contents } = props
+
   /** 先不要改的字會自己寫等哪一題，整題都在問它們的不再列一次 */
   const listedAsks = asks.filter(
     ({ rows }) =>
@@ -46,7 +50,8 @@ const Notes = memo(({ asks, words, holds, unseen, contents }: NotesProps) => {
     ...contents.map((text) => ({ label: PORTAL_CONTENTS_LABEL, text })),
   ]
 
-  if (!listedAsks.length && !holds.length && !plains.length) return null
+  if (![listedAsks, holds, waits, plains].some((list) => list.length))
+    return null
 
   /** 一題問到圖上的哪幾個字 */
   const getAskWords = (rows: PortalBoardAsk["rows"]) =>
@@ -95,6 +100,19 @@ const Notes = memo(({ asks, words, holds, unseen, contents }: NotesProps) => {
             <Rich text={reason} />
           </div>
         </li>
+      ))}
+
+      {/* 要先等誰做完的：哪個字 → 等什麼 */}
+      {waits.map(({ label, word, text }) => (
+        <PeekHost key={text} isItem>
+          <li className="notes-row">
+            <i className="notes-tag notes-tag--wait">{label}</i>
+            <div>
+              {word && <b className="notes-word">{word}</b>}
+              <Rich text={text} />
+            </div>
+          </li>
+        </PeekHost>
       ))}
 
       {/* 圖上沒畫的 & 裝的是什麼 */}

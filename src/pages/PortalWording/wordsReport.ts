@@ -1,4 +1,4 @@
-import type { PortalWordPage } from "./types"
+import type { PortalWord, PortalWordPage } from "./types"
 
 /** 手機版點開一列的明細，與懸浮鈕的總計，兩個彈窗用同一批字 */
 const PHONE_POPUPS = "手機版明細與總計"
@@ -144,31 +144,36 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
   ],
 }
 
+/** 佣金報表四個頁籤的字，這次先不要改 */
+const COMMISSION_TABS: PortalWord[] = [
+  ["Neg. profit report", "GGR Commission Report"],
+  ["Turnover report", "Turnover Commission Report"],
+  ["Neg. profit plan", "GGR Commission Plan"],
+  ["Turnover plan", "Turnover Commission Plan"],
+].map(([now, after]) => ({
+  now,
+  after,
+  look: "tab",
+  hold: "運營標可選，說要換再換",
+}))
+
 /** 要改的字：佣金報表 */
 // prettier-ignore
 export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
   no: "13",
   title: "佣金報表",
   change: "R21 · Commission Report",
-  summary: "大代理登入才看得到。佣金提現頁整頁不動。",
+  summary: "大代理登入才看得到。\n**佣金提現頁整頁不動**，測的時候看這九個字還是舊的：Agent Account、Amount after transaction、Time、Transaction Amount、Order Number、Note、Payment method、Withdrawal record、Please select type。",
   crumbNow: "Commission Report",
   crumb: "Home > Commission Report > [tab name]",
   blocks: [
     {
       no: "13.1",
-      title: "頁籤名稱",
+      title: "流水佣金報表與負盈利佣金報表",
+      lead: "圖上畫的是 Turnover report。Neg. profit report 的第四欄是 GGR，不是 Total Valid Bet，其他一樣。",
+      crumb: "Home > Commission Report > Turnover report",
       words: [
-        { now: "Neg. profit report", after: "GGR Commission Report", look: "tab", hold: "運營標可選，說要換再換" },
-        { now: "Turnover report", after: "Turnover Commission Report", look: "tab", hold: "運營標可選，說要換再換" },
-        { now: "Neg. profit plan", after: "GGR Commission Plan", look: "tab", hold: "運營標可選，說要換再換" },
-        { now: "Turnover plan", after: "Turnover Commission Plan", look: "tab", hold: "運營標可選，說要換再換" },
-      ],
-    },
-    {
-      no: "13.2",
-      title: "兩張報表",
-      lead: "圖上畫的是流水報表。負盈利報表的第四欄是 GGR，不是 Total Valid Bet，其他一樣。",
-      words: [
+        ...COMMISSION_TABS,
         { now: "Time", after: "Settlement Time" },
         { now: "Total Valid Bet", after: "Valid Bet Amount" },
         { now: "Final settlement", after: "Final Settlement" },
@@ -176,9 +181,12 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
       ],
     },
     {
-      no: "13.3",
-      title: "兩張方案",
+      no: "13.2",
+      title: "負盈利佣金方案與流水佣金方案",
+      lead: "圖上畫的是 Neg. profit plan，Turnover plan 一樣。",
+      crumb: "Home > Commission Report > Neg. profit plan",
       words: [
+        ...COMMISSION_TABS,
         { now: "Created Time", after: "Date Created" },
         { now: "Main agent who is using this program", after: "Agents Using This Plan" },
         { now: "Action", after: "Manage", fileNo: "15.11" },

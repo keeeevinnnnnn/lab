@@ -95,20 +95,24 @@ const Overview = memo(() => {
 
       {/* 誰要做什麼 */}
       <div className="overview-roles">
-        {roles.map(({ who, lines }) => (
-          <div key={who} className="overview-role">
-            <span className="overview-who">{who}</span>
-            {lines.map(({ text, count, to }) => (
-              <button
-                key={text}
-                type="button"
-                className="overview-line"
-                onClick={(event) => handleGo(event, to)}
-              >
-                <span>{text}</span>
-                <b className="overview-count">{count}</b>
-                <span className="overview-go">›</span>
-              </button>
+        {roles.map((column, i) => (
+          <div key={i} className="overview-column">
+            {column.map(({ who, lines }) => (
+              <div key={who} className="overview-role">
+                <span className="overview-who">{who}</span>
+                {lines.map(({ text, count, to }) => (
+                  <button
+                    key={text}
+                    type="button"
+                    className="overview-line"
+                    onClick={(event) => handleGo(event, to)}
+                  >
+                    <span>{text}</span>
+                    <b className="overview-count">{count}</b>
+                    <span className="overview-go">›</span>
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
         ))}

@@ -1,19 +1,44 @@
-import type { PortalWordCase, PortalWordPage } from "./types"
+import type { PortalWord, PortalWordCase, PortalWordPage } from "./types"
+
+/** 要等後端先改的，短清單上的標籤 */
+const BACKEND_LABEL = "要後端改"
+/** 要等別的功能先上線的，短清單上的標籤 */
+const FIRST_LABEL = "要先等"
+
+/** 代理列表與會員列表的搜尋欄，留下來的輸入框換提示文字，now 是現在的提示文字 */
+const toSearchHint = (now: string): PortalWord => ({
+  now,
+  after: "Enter username, name, email or phone",
+  look: "hint",
+  wait: {
+    label: BACKEND_LABEL,
+    text: "**搜尋要加上電話。**接口說明寫的是帳號、名稱、信箱都能查，只缺電話。後端加好之前，提示文字先不換，不然照著打電話會查不到",
+  },
+})
+/** 同上，輸入框的名稱 */
+const SEARCH_NAME: PortalWord = { now: "Manual Input", after: "Username" }
+/** 同上，拿掉的下拉選單 */
+const SEARCH_GONE: PortalWord = {
+  now: "Select Account",
+  after: "",
+  look: "hint",
+  more: "整格下拉選單拿掉，名稱 Username 給旁邊的輸入框用",
+}
 
 /** 要改的字：選單與麵包屑 */
 // prettier-ignore
 export const PORTAL_WORDS_SHELL: PortalWordPage = {
   no: "2",
-  title: "選單、麵包屑與共同規則",
+  title: "選單與麵包屑",
   change: "每一頁都適用",
   summary: "",
   crumbNow: "",
   crumb: "",
   blocks: [
     {
-      no: "2.2",
+      no: "2.1",
       title: "選單改名",
-      lead: "頁名跟選單用同一個字，一起改。第一項 Main 不改。",
+      lead: "頁名跟選單用同一個字，一起改。",
       unseen: ["匯出檔的檔名也會變：Transaction History、Balance Ledger、Deposit Record"],
       words: [
         { now: "Invitation Code Generator", after: "Invitation Codes", look: "menu" },
@@ -26,9 +51,10 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
       ],
     },
     {
-      no: "2.3",
+      no: "2.2",
       title: "麵包屑",
-      lead: "**不只換字，要多出一層結構。**有頁籤的，最後一層跟著目前的頁籤換。佣金提現不改。\n手機版只有頁名：充值與提現跟著頁籤是 Deposit、Withdraw，代理的會員頁是 No. of Players，下級代理頁是 Sub-Agents，其他頁是選單上的名字。",
+      lead: "**不只換字，要多出一層結構。**子帳號管理、佣金報表、投注記錄的最後一層，跟著目前的頁籤換。",
+      unseen: ["手機版只有頁名，沒有前面的 Home：表單頁籤是 Deposit、Withdraw，代理的會員頁是 No. of Players，下級代理頁是 Sub-Agents，其他頁是選單上的名字"],
       words: [
         { now: "Location > Agent Management", after: "Home > Main Agent Management", look: "crumb" },
         { now: "Location > Username", after: "Home > Main Agent Management > No. of Players", look: "crumb" },
@@ -60,8 +86,8 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
 // prettier-ignore
 export const PORTAL_WORDS_LOGIN: PortalWordPage = {
   no: "3",
-  title: "登入頁",
-  change: "R3 · Login",
+  title: "登入頁與個人中心",
+  change: "R3 · Login、Account Center",
   summary: "",
   crumbNow: "",
   crumb: "",
@@ -73,6 +99,15 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
       words: [
         { now: "", after: "Authenticator Code", more: "登入頁現在每一欄都只有提示文字，這一欄要多出一行標籤" },
         { now: "Google CAPTCHA", after: "Enter 6-digit code", look: "hint" },
+      ],
+    },
+    {
+      no: "3.2",
+      title: "個人中心",
+      lead: "登入後第一個看到的頁，選單的第一項 Main 也是到這裡。",
+      words: [
+        { now: "Current Balance", after: "Balance" },
+        { now: "Note", after: "Remarks" },
       ],
     },
   ],
@@ -129,13 +164,14 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
     {
       no: "4.1",
       title: "代理列表",
+      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**現在就能做，只有提示文字要等後端。",
       crumbCases: [
         { when: "投注站登入", now: "Location > Agent Management", after: "Home > Main Agent Management" },
         { when: "大代理登入", now: "Location > Agent Management", after: "Home > Agent Management" },
       ],
       unseen: ["大代理登入時，麵包屑是 Home > Agent Management"],
       words: [
-        { now: "Account/Name/Email", after: "Enter username, name, email or phone", look: "hint", hold: "現在還不能用電話搜，等搜得到再換" },
+        toSearchHint("Account/Name/Email"),
         { now: "Number of Players", after: "No. of Players" },
         { now: "Number of Downline Agents", after: "Sub-Agents" },
         { now: "Status", after: "Status", cases: STATE_CASES },
@@ -145,7 +181,12 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { now: "Note", after: "Remarks" },
         { now: "Action", after: "Manage" },
         { now: "Recharge", after: "Deposit", look: "button" },
-        { now: "Change password", after: "", look: "button", hold: "會隨「忘記密碼」的需求拿掉，手機版明細的 Edit Password 也是" },
+        {
+          now: "Change password", after: "", look: "button",
+          wait: { label: FIRST_LABEL, text: "「忘記密碼」的功能上線，才能拿掉這顆鈕，手機版明細的 Edit Password 也是。先拿掉的話，下級代理忘了密碼沒有人能改" },
+        },
+        SEARCH_NAME,
+        SEARCH_GONE,
       ],
     },
     {
@@ -197,6 +238,21 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { now: "Disabled", after: "Deactivated", below: "Permanently disable account access.", look: "value" },
       ],
     },
+    {
+      no: "4.5",
+      title: "代理的下級代理頁",
+      lead: "在代理列表點 Sub-Agents 進來的這一頁。",
+      crumbNow: "Agent",
+      crumb: "Home > Main Agent Management > Sub-Agents",
+      words: [
+        { now: "Number of Players", after: "No. of Players" },
+        { now: "Number of Downline Agents", after: "Sub-Agents" },
+        { now: "Status", after: "Status", cases: STATE_CASES },
+        { now: "nation", after: "Country" },
+        { now: "Add Time", after: "Date Created" },
+        { now: "Since Last Login", after: "Last Active", cases: LOGIN_CASES },
+      ],
+    },
   ],
 }
 
@@ -213,14 +269,14 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
     {
       no: "5.1",
       title: "會員列表",
-      lead: "投注站登入時，電腦版沒有最右邊的 Manage 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
+      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**現在就能做，只有提示文字要等後端。\n投注站登入時，電腦版沒有最右邊的 Manage 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
       contents: [
         ACTIVE_NOTE,
         "**Deposits / Withdrawals** 是次數，後面的 **Withdrawals** 是提現的總金額",
         "**IP Address**：註冊時的 IP",
       ],
       words: [
-        { now: "Please enter account/name", after: "Enter username, name, email or phone", look: "hint", hold: "還不確定能不能用電話搜，搜得到再換" },
+        toSearchHint("Please enter account/name"),
         {
           now: "Online（欄名）", after: "Active Status",
           cases: [
@@ -247,6 +303,8 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
           ],
         },
         { now: "Action", after: "Manage" },
+        SEARCH_NAME,
+        SEARCH_GONE,
       ],
     },
     {
@@ -310,6 +368,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
     {
       no: "12.1",
       title: "子帳號管理（Team Accounts）",
+      unseen: ["按 2FA QR Code 開的彈窗，Click here to void previous captcha 那一句不改"],
       words: [
         { now: "Role account", after: "Role" },
         {
@@ -327,7 +386,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
     {
       no: "12.2",
       title: "子帳號角色權限管理（Role Permissions）",
-      lead: "設定權限時勾選的選單名稱是後端給的，要後端一起改。",
+      waits: [{ label: BACKEND_LABEL, text: "設定權限時勾選的選單名稱是後端給的。選單改了名，這裡也要改成同樣的字[[2.1]]" }],
       crumb: "Home > Sub-Account Management > Role Permissions",
       words: [
         { now: "Role name", after: "Role" },

@@ -37,9 +37,11 @@ const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
       // 先不要改的在改完的樣子上照樣標出來，不然看起來像漏改
       if (isDone && !isHold)
         return (
-          <span key={i} className={clsx("board-done", lookClassName)}>
-            <Rich text={after} isSlashBreak />
-          </span>
+          after && (
+            <span key={i} className={clsx("board-done", lookClassName)}>
+              <Rich text={after} isSlashBreak />
+            </span>
+          )
         )
       // 名稱不變，只有格子裡的字會變
       if (now === after)

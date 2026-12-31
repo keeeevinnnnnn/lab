@@ -108,6 +108,16 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
         </div>
       )}
 
+      {/* 要先等誰做完：有寫才顯示 */}
+      {word.wait && (
+        <div className="wordCard-more">
+          <b>{word.wait.label}</b>
+          <div>
+            <Rich text={word.wait.text} />
+          </div>
+        </div>
+      )}
+
       {/* 等回覆的整題：問什麼、怎麼選 */}
       {links.map((ask) => (
         <div key={`${ask.no}-${ask.row}`} className="wordCard-ask">

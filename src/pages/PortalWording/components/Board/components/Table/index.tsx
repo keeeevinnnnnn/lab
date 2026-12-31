@@ -85,8 +85,8 @@ type LineProps = {
 
 /** 格子裡的一行字 */
 const Line = memo(({ line }: LineProps) => {
-  /** 畫的是不是改完的樣子 */
-  const { isDone } = useBoard()
+  /** 這張大圖的字 & 畫的是不是改完的樣子 */
+  const { lines, isDone } = useBoard()
 
   const { text, look }: PortalScreenLine =
     typeof line === "string" ? { text: line } : line
@@ -104,8 +104,11 @@ const Line = memo(({ line }: LineProps) => {
   const word = (
     <Cell cell={text} isStacked={look !== "link"} lookClassName={lookClass} />
   )
+  /** 改完就沒有了的，不佔位置 */
+  const isGone = isDone && getPortalCellWord(text, lines)?.after === ""
+
   return (
-    <div className="screenShot-line">
+    <div className={clsx("screenShot-line", isGone && "screenShot-line--gone")}>
       {word}
       {isDone && <Ghost>{word}</Ghost>}
     </div>

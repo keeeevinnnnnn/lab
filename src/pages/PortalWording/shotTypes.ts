@@ -27,7 +27,7 @@ export type PortalStrip = { place: string; cells: PortalCell[] }
 
 /**
  * 篩選列的一格：
- * 有 icon → 輸入框，isSelect 是下拉選單。提示文字跟名稱是同一筆要改的字時不寫 hint
+ * 有 icon → 輸入框，isSelect 是下拉選單。提示文字跟名稱是同一個字時不寫 hint，兩個都會畫
  * quicks → 日期的快捷鈕，第一顆是選中的，isNoneOn 是一顆都沒選
  * dates → 日期區間，起與訖
  * check → 勾選框
@@ -104,6 +104,8 @@ export type PortalScreenShot = {
  * 彈窗裡的一列：
  * account → 帳號，值是藍字
  * input → 輸入框
+ * choice → 同一行的單選，第一個是選中的
+ * box → 一塊有框的資料，tail 是名稱後面不改的字
  * sum → 靠右的一行餘額
  * radios → 單選，每個選項底下有一行說明
  * text → 置中的一句話
@@ -111,7 +113,20 @@ export type PortalScreenShot = {
  */
 export type PortalDialogRow =
   | { type: "account"; name: PortalCell; value: string }
-  | { type: "input"; name: PortalCell; hint: PortalCell }
+  | {
+      type: "input"
+      name: PortalCell
+      hint: PortalCell
+      icon?: PortalIconName
+      /** 已經填好的，hint 是填的值 */
+      isFilled?: boolean
+    }
+  | { type: "choice"; name: PortalCell; options: PortalCell[] }
+  | {
+      type: "box"
+      name: PortalCell
+      rows: { name: PortalCell; tail?: string; value: string }[]
+    }
   | { type: "sum"; text: PortalCell }
   | { type: "radios"; options: PortalCell[] }
   | { type: "text"; text: PortalCell }
@@ -133,10 +148,12 @@ export type PortalFormPart =
   | { type: "button"; name: PortalCell }
   | { type: "sum"; name: PortalCell; value: string }
 
-/** 表單的一列，see 是別的小節已經畫過的那幾列 */
-export type PortalFormRow =
-  | { name: PortalCell; isRequired?: boolean; parts: PortalFormPart[] }
-  | { see: string }
+/** 表單的一列 */
+export type PortalFormRow = {
+  name: PortalCell
+  isRequired?: boolean
+  parts: PortalFormPart[]
+}
 
 /** 左欄名、右值的框線表單 */
 export type PortalFormShot = {
@@ -152,6 +169,12 @@ export type PortalLoginShot = {
   label: PortalCell
   /** Google 驗證碼欄位的提示文字 */
   hint: PortalCell
+}
+
+/** 個人中心的卡片 */
+export type PortalCardShot = {
+  kind: "cards"
+  cards: { name: PortalCell; value: string }[]
 }
 
 /** 側邊欄的一項 */
@@ -174,6 +197,7 @@ export type PortalShot = (
   | PortalDialogShot
   | PortalFormShot
   | PortalLoginShot
+  | PortalCardShot
   | PortalMenuShot
   | PortalRowsShot
 ) & {

@@ -9,6 +9,7 @@ import { PORTAL_SHOTS_ACCOUNT } from "./shotsAccount"
 import { PORTAL_SHOTS_RECORD } from "./shotsRecord"
 import { PORTAL_SHOTS_REPORT } from "./shotsReport"
 import type {
+  PortalWait,
   PortalWord,
   PortalWordBlock,
   PortalWordCase,
@@ -65,6 +66,8 @@ export const PORTAL_SHOTS: Record<string, PortalShotPlan> = {
 
 /** 現在沒有的字，在規格表與改字清單裡的寫法 */
 export const PORTAL_NONE = "（現在沒有）"
+/** 要拿掉的字，在規格表與改字清單裡的寫法 */
+export const PORTAL_GONE = "（拿掉）"
 
 /** 手機版的另一筆字沒寫在哪裡時，就是在這裡 */
 export const PORTAL_PHONE_PLACE = "手機版明細"
@@ -86,7 +89,7 @@ const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
 export const PORTAL_WORDING_GROUPS: Record<string, SpecBookGroup> = {
   語言切換: { lead: "有哪幾種語言、在哪裡切。" },
   英文用字: {
-    lead: "一頁一章，舊字與新字畫在同一張圖上。圖是照後台重畫的，數字是假的。",
+    lead: "一頁一章，沒有標記的字不用改。圖上是電腦版，手機版與匯出檔換同一個字，不一樣的寫在圖底下。圖是照後台重畫的，數字是假的。",
   },
   改字清單: {
     lead: "照著改檔用的，一筆字只列一次。",
@@ -192,7 +195,10 @@ const toPortalCaseBlocks = (
 const joinPortalNotes = (notes: (string | boolean | undefined)[]) =>
   notes.filter((note) => typeof note === "string" && note !== "").join("。")
 
-/** 這個字在畫面的哪裡：圖下方那一排寫的位置 → 篩選列 → 它自己是什麼 */
+/** 要先等誰做完，寫成一句 */
+const toPortalWaitText = ({ label, text }: PortalWait) => `${label}：${text}`
+
+/** 這個字在畫面的每一處：圖上它是什麼 → 有名字的那幾張圖 → 圖下方那幾行寫的位置 */
 const getPortalPlace = (
   no: string,
   cell: number | PortalPair,
@@ -204,32 +210,49 @@ const getPortalPlace = (
   const hasCell = (node: unknown) =>
     collectPortalCells(node).some((item) => getPortalCellKey(item) === key)
 
-  const strip = strips.find(({ cells }) => hasCell(cells))
-  if (strip) return strip.place
+  const label = PORTAL_LOOK_LABELS[look]
+  const mains = shots.filter((shot) => !shot.name && hasCell(shot))
+  const names = shots.flatMap((shot) =>
+    shot.name && hasCell(shot)
+      ? `${shot.name}${typeof cell === "number" ? `的${label}` : ""}`
+      : [],
+  )
+  /** 畫到這個字的那幾格篩選 */
+  const filters = mains
+    .flatMap((shot) => (shot.kind === "screen" ? (shot.filters ?? []) : []))
+    .filter(hasCell)
+  /** 沒另外寫提示文字的，提示文字也是這個字 */
+  const isBoth = filters.some((filter) => "icon" in filter && !filter.hint)
+  const isColumn = mains.some(
+    (shot) =>
+      shot.kind !== "screen" || !filters.length || hasCell(shot.columns),
+  )
 
-  const name = PORTAL_LOOK_LABELS[look]
-  const screens = shots.flatMap((shot) => (shot.kind === "screen" ? shot : []))
-  if (look !== "field" || !screens.some(({ filters }) => hasCell(filters)))
-    return name
-  return screens.some(({ columns }) => hasCell(columns))
-    ? `${name}與篩選的名稱`
-    : "篩選的名稱"
+  return [
+    ...(isColumn || (mains.length && look !== "field") ? [label] : []),
+    ...(filters.length && look === "field"
+      ? [isBoth ? "篩選的名稱與提示文字" : "篩選的名稱"]
+      : []),
+    ...names,
+    ...strips.filter(({ cells }) => hasCell(cells)).map(({ place }) => place),
+  ].join("、")
 }
 
 /** 一個字 → 連譯文的一列：拆成幾個就幾列，手機版的另一筆與底下多的一行各自一列 */
 const toPortalRows = (word: PortalWord, place: string) => {
-  const { now, after, below, more, phone = [], cases } = word
+  const { now, after, below, more, wait, phone = [], cases } = word
 
   return [
     ...after.split("\n").map((name) => ({
       cells: [
         now || PORTAL_NONE,
-        name || "（拿掉）",
+        name || PORTAL_GONE,
         ...getPortalLocals(name, now === name ? "英文不變" : ""),
         joinPortalNotes([
           place,
           now === name && !!cases && "名稱不變，格子裡的字會變",
           more && `不只換字：${more}`,
+          wait && toPortalWaitText(wait),
         ]),
       ],
     })),
@@ -268,12 +291,13 @@ const getPortalOthers = ({ no, words }: PortalWordBlock) =>
         pairs.findIndex((it) => it.now === now && it.after === after) === i,
     )
 
-/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 圖上沒畫的 → 裝的是什麼 */
+/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 要先等誰 → 圖上沒畫的 → 裝的是什麼 */
 const toPortalBlocks = (
   block: PortalWordBlock,
   crumb?: PortalPair,
 ): SpecBlock[] => {
-  const { no, lead, words, crumbCases, unseen = [], contents = [] } = block
+  const { no, lead, words, crumbCases } = block
+  const { waits = [], unseen = [], contents = [] } = block
   /** 這次先不要改的字 */
   const holds = words.filter(({ hold }) => hold)
   /** 這次要改的字：麵包屑 → 這一節的 → 圖上畫到、列在別節的 */
@@ -314,13 +338,16 @@ const toPortalBlocks = (
             rows: holds.map(({ now, after, hold = "" }) => ({
               cells: [
                 now || PORTAL_NONE,
-                after || "（拿掉）",
-                ...getPortalLocals(after, after ? "" : "（拿掉）"),
+                after || PORTAL_GONE,
+                ...getPortalLocals(after, after ? "" : PORTAL_GONE),
                 hold,
               ],
             })),
           },
         ]
+      : []),
+    ...(waits.length
+      ? [{ type: "notes" as const, items: waits.map(toPortalWaitText) }]
       : []),
     ...(unseen.length
       ? [
@@ -390,6 +417,7 @@ export const PORTAL_PAIRED_KINDS: PortalShot["kind"][] = [
   "dialog",
   "form",
   "login",
+  "cards",
 ]
 
 /** 並排的兩張圖，右邊沒有標記那一張的名字 */

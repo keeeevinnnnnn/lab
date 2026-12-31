@@ -90,19 +90,31 @@ const useSpecJump = (mainRef: RefObject<HTMLElement | null>) => {
     const chapter = target.closest<HTMLElement>("[data-no]")
     const isChapterStart = chapter?.querySelector("[data-item]") === target
     const anchor = isChapterStart && chapter ? chapter : target
-    const offset =
-      anchor.getBoundingClientRect().top - main.getBoundingClientRect().top
     // 表格的一列放在上方三分之一，小節放在頂端
     // 有返回條時章標題再往下讓，不被它蓋住
     const chapterGap =
       SPEC_CHAPTER_LAND_GAP + (farLabel ? SPEC_BACK_BAR_GAP : 0)
     const itemGap = isChapterStart ? chapterGap : SPEC_REF_LAND_GAP
     const gap = isRow ? main.clientHeight * SPEC_ROW_LAND_RATIO : itemGap
-    const top = main.scrollTop + offset - gap
+    /** 停下來時該捲到哪 */
+    const getLandTop = () =>
+      main.scrollTop +
+      anchor.getBoundingClientRect().top -
+      main.getBoundingClientRect().top -
+      gap
+    const top = getLandTop()
     const isFar =
       Math.abs(top - main.scrollTop) >
       main.clientHeight * SPEC_REF_DIRECT_SCREENS
     main.scrollTo({ top, behavior: isFar ? "auto" : "smooth" })
+    // 第一次打開時字體還沒到，載好後上面的內容會變矮 → 讀者還沒動就再對準一次
+    if (document.fonts.status === "loading") {
+      const landed = main.scrollTop
+      document.fonts.ready.then(() => {
+        if (Math.abs(main.scrollTop - landed) < 1)
+          main.scrollTo({ top: getLandTop() })
+      })
+    }
     const mark = target.querySelector(".specSection-itemHead") ?? target
     mark.animate(SPEC_LAND_FLASH, SPEC_LAND_FLASH_TIMING)
     if (!isRow) return

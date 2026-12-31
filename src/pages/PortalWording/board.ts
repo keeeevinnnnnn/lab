@@ -1,6 +1,7 @@
 import {
   getPortalCrumb,
   getPortalCrumbLocals,
+  PORTAL_GONE,
   PORTAL_NONE,
   PORTAL_PHONE_PLACE,
   PORTAL_SHOTS,
@@ -12,7 +13,7 @@ import type {
   PortalCaseCell,
   PortalCell,
   PortalPair,
-  PortalStrip,
+  PortalShotPlan,
 } from "./shotTypes"
 import type {
   PortalBoard,
@@ -55,10 +56,12 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
       return block.rows.map(({ cells }) => {
         /** 現在的字，不含底下的小字 */
         const now = getSpecRowKey(cells[0] ?? "")
+        /** 整個拿掉的，沒有新字也沒有譯文 */
+        const isGone = cells[1] === PORTAL_GONE
 
         return {
           now,
-          after: cells[1] ?? "",
+          after: isGone ? "" : (cells[1] ?? ""),
           source: {
             no: item.no,
             row: now,
@@ -67,7 +70,7 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
               ? "新分頁新增，不動"
               : (SHORT_WAYS[section.no] ?? section.title),
             sheet: cells[sheetAt],
-            locals: cells.slice(2, 5),
+            locals: isGone ? [] : cells.slice(2, 5),
           } satisfies PortalWordSource,
         }
       })
@@ -104,7 +107,7 @@ const toBoardCase = (item: PortalWordCase) => {
 /** 一個字 → 大圖上點得開的字，格子裡會變的字一起列出去哪裡改 */
 const toBoardWord = (
   id: string,
-  { more, hold, phone = [], ...word }: PortalWord,
+  { more, wait, hold, phone = [], ...word }: PortalWord,
   row?: string,
 ): PortalBoardWord => {
   const { now, after } = word
@@ -124,6 +127,7 @@ const toBoardWord = (
       sources: findPortalSources({ ...pair, after }),
     })),
     more,
+    wait,
     isHold: !!hold,
   }
 }
@@ -216,20 +220,24 @@ const getCrumb = (page: PortalWordPage, at: number): PortalWord | undefined => {
 /** 一個字 → 全部列出來的每一列：名稱一列，手機版的另一筆一列，格子裡會變的一種一列 */
 const toBoardRows = (
   word: PortalBoardWord,
-  strips: PortalStrip[],
+  { strips = [], shots }: PortalShotPlan,
 ): PortalBoardRow[] => {
   const { id, now, after, locals, sources, cases = [], phone } = word
   // 先不要改的字，圖下方的短清單會寫
   if (word.isHold) return []
 
   const isCrumb = id === CRUMB_ID
-  /** 圖上看不到的字，在畫面的哪裡 */
-  const place = strips.find(({ cells }) =>
-    cells.some(
-      (cell) =>
-        typeof cell !== "string" && id.startsWith(`${getPortalCellKey(cell)}.`),
-    ),
-  )?.place
+  /** 這一塊有沒有畫到這個字 */
+  const hasWord = (node: unknown) =>
+    collectPortalCells(node).some((cell) =>
+      id.startsWith(`${getPortalCellKey(cell)}.`),
+    )
+  /** 圖下方那幾行寫的位置，圖上也有的寫「還有」 */
+  const places = strips
+    .filter(({ cells }) => hasWord(cells))
+    .map(({ place }) => place)
+    .join("、")
+  const place = places && hasWord(shots) ? `還有 ${places}` : places
   /** 跟這一列寫的不一樣的麵包屑 */
   const others = isCrumb ? cases.filter((item) => item.after !== after) : []
 
@@ -244,7 +252,7 @@ const toBoardRows = (
             locals,
             source: sources[0],
             hint:
-              place ??
+              place ||
               others.map((item) => `${item.when}：${item.after}`).join("\n"),
           },
         ]),
@@ -295,7 +303,7 @@ const toPortalBoard = (
   block: PortalWordBlock,
   at: number,
 ): PortalBoard => {
-  const { words, lead, unseen = [], contents = [] } = block
+  const { words, lead, waits = [], unseen = [], contents = [] } = block
   const { strips = [], shots } = PORTAL_SHOTS[block.no] ?? { shots: [] }
 
   const lines = new Map<string, PortalBoardLine[]>()
@@ -315,6 +323,12 @@ const toPortalBoard = (
   return {
     lead,
     holds: words.filter(({ hold }) => hold),
+    waits: [
+      ...words.flatMap(({ now, after, wait }) =>
+        wait ? { ...wait, word: after || now } : [],
+      ),
+      ...waits,
+    ],
     unseen,
     contents,
     crumb,
@@ -325,7 +339,7 @@ const toPortalBoard = (
     lines,
     words: boardWords,
     groups: toBoardGroups(
-      boardWords.flatMap((word) => toBoardRows(word, strips)),
+      boardWords.flatMap((word) => toBoardRows(word, { strips, shots })),
     ),
   }
 }

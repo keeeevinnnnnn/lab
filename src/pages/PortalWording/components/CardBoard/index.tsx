@@ -18,7 +18,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
 
   if (!board) return null
 
-  const { lead, holds, unseen, contents, words, groups } = board
+  const { lead, holds, waits, unseen, contents, words, groups } = board
   /** 這次要改的字 */
   const rows = groups.flatMap((group) => group.rows)
   /** 其中手機版存的另一筆有幾個，圖上看不到 */
@@ -41,6 +41,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
         asks={asks}
         words={words}
         holds={holds}
+        waits={waits}
         unseen={unseen}
         contents={contents}
       />

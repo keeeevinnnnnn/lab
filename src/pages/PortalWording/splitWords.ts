@@ -1,8 +1,9 @@
+import { PORTAL_GONE } from "./constants"
 import type { PortalSplitWord } from "./types"
 import type { SpecBlock } from "@/components/SpecPage/types"
 
 /** 這張對照表是哪一節 */
-export const PORTAL_SPLIT_NO = "2.4"
+export const PORTAL_SPLIT_NO = "17.4"
 
 /** 同一個舊字，在不同地方改成的新字，照英文字母排 */
 // prettier-ignore
@@ -121,7 +122,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
 
 /** 表格上方的一段話 */
 export const PORTAL_SPLIT_LEAD =
-  "沒列到的地方維持原字。三種譯文與要新增哪一筆，寫在改字清單[[17.1]][[16.3]]。"
+  "沒列到的地方維持原字。三種譯文與要新增哪一筆，寫在第 16、17 章的清單[[16.3]][[17.1]]。"
 
 /** 複製全文用的同一份內容，一處一列 */
 export const PORTAL_SPLIT_BLOCKS: SpecBlock[] = [
@@ -131,7 +132,7 @@ export const PORTAL_SPLIT_BLOCKS: SpecBlock[] = [
     head: ["現在", "哪裡", "改成"],
     rows: PORTAL_SPLIT_WORDS.flatMap(({ now, places }) =>
       places.map(({ place, after }) => ({
-        cells: [now, place, after || "（拿掉）"],
+        cells: [now, place, after || PORTAL_GONE],
       })),
     ),
   },

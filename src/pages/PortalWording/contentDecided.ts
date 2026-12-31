@@ -47,7 +47,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
           head: ["#", "什麼", "我們會這樣做", "為什麼請你看一眼", "誰看"],
           // prettier-ignore
           rows: [
-            { cells: ["1", "提現表單的 Turnover check", "改成 Turnover Requirement", "這一格是流水不夠時要扣掉的錢，不是要求的流水。查看流水的彈窗裡，要求的流水叫 Need bet money[[11.5#Turnover check]]", "運營"] },
+            { cells: ["1", "提現表單的 Turnover check", "改成 Turnover Requirement", "這一格是流水不夠時要扣掉的錢，不是要求的流水。查看流水的彈窗裡，要求的流水叫 Need bet money[[11.4#Turnover check]]", "運營"] },
             { cells: ["2", "會員在不在線上：Online、Offline", "代理的會員頁與會員列表，一起改成 Activated、Deactivated", "會被當成帳號有沒有啟用。旁邊的 Status 才是帳號狀態，停用的帳號那裡也寫 Deactivated，兩欄會出現同一個字[[4.3#會員現在在線上|代理的會員頁]]。會員列表運營只寫了欄名，用的是同一筆字，值一起改[[5.1#會員現在在線上|會員列表]]", "運營"] },
             { cells: ["3", "同一頁有兩個一樣的名字，或一個名字底下有兩個數字", "照寫，不另外取名", "兩個一樣的名字：\n· 代理報表的匯出檔有兩欄 Stake Amount，前一欄是投注，後一欄是已結算[[8.1#Stake|前一欄]]\n· 會員列表的 Deposits / Withdrawals 是次數，後面的 Withdrawals 是金額[[5.1#Count of Deposit/Withdrawal#Total Withdrawal|這兩欄]]\n· 近期注單篩選的 Bet Type 是球種，表格的 Bet Type 是單式或串關[[14.1#Type|篩選]]\n一個名字兩個數字：\n· 投注記錄的 Bet Amount，是會員輸入的與實際下注的[[14.1#Stake/Bet Amount|投注記錄]]\n· 會員報表的 Bonus Amount，是活動與紅包[[9.1#Event amount/packet amount|會員報表]]", "運營"] },
             { cells: ["4", "抽進獎池的金額：代理報表的 Third-party Jackpot Contribution，會員報表的 Jackpot Rebate", "都改成 Jackpot Withdrawal Amount", "會被當成有人提款。格子裡是從每筆投注預抽進獎池的金額[[8.2#Third-party Jackpot Contribution|代理報表]]。運營只寫了代理報表，會員報表用的是同一筆字[[9.2#Jackpot Rebate|會員報表]]", "運營"] },
@@ -72,7 +72,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
           head: ["#", "什麼", "我們會這樣做", "為什麼請你看一眼", "誰看"],
           // prettier-ignore
           rows: [
-            { cells: ["12", "三個在畫面上找不到的字", "先不改", "· R8 的 Upline → Username：會員的充值彈窗沒有這一欄，是不是指新增代理的彈窗\n· R21 兩張方案的 Time → Settlement Time：方案的列表只有 Created Time[[13.3#Created Time]]，是不是多寫了\n· 會員的提款確認句 You are about to withdraw …：會員管理裡沒有提款彈窗，是不是指提現表單的確認彈窗", "運營"] },
+            { cells: ["12", "三個在畫面上找不到的字", "先不改", "· R8 的 Upline → Username：會員的充值彈窗沒有這一欄，是不是指新增代理的彈窗\n· R21 兩張方案的 Time → Settlement Time：方案的列表只有 Created Time[[13.2#Created Time]]，是不是多寫了\n· 會員的提款確認句 You are about to withdraw …：會員管理裡沒有提款彈窗，是不是指提現表單的確認彈窗", "運營"] },
             { cells: ["13", "佣金報表四個頁籤的新名字", "先不換", "運營標可選，說要換再換。新的字已經列在清單裡[[16.4#Neg. profit report#Turnover report#Neg. profit plan#Turnover plan|四個新名字]]", "運營"] },
           ],
         },
@@ -88,7 +88,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
           head: ["#", "什麼", "我們會這樣做", "為什麼請你看一眼", "誰看"],
           // prettier-ignore
           rows: [
-            { cells: ["14", "運營沒有列到的狀態、句子與零星的字", "維持原樣。要一起換的話，請給新的字", "· 充值頁都叫 Deposit 了，狀態還寫 Top up successfully、Recharge failed\n· 驗證通過，會員列表叫 Verified[[5.1#驗證通過|會員列表]]，充值、提現、實名驗證叫 Approved[[11.3#驗證通過|這三個地方]]\n· 只停一個帳號的叫 Deactivated，連底下整條線一起停的還叫 DisabledAll[[4.1#整線停用|整線停用]]\n· 充值與提現表單的確認句還是 Confirm if you are deposite to …、Confirm if you are withdrawal to …，英文有錯字\n· 快捷鈕只有 Last Week 變大寫[[7.1#Last weed]]，This week、This month、Last month 沒有\n· Source Station 的下拉，第一個選項還叫 Platform[[10.2#Transfer Out Platform]]\n· 按 2FA QR Code 開的彈窗，裡面還寫 captcha[[12.1#Google CAPTCHA]]", "運營"] },
+            { cells: ["14", "運營沒有列到的狀態、句子與零星的字", "維持原樣。要一起換的話，請給新的字", "· 充值頁都叫 Deposit 了，狀態還寫 Top up successfully、Recharge failed\n· 驗證通過，會員列表叫 Verified[[5.1#驗證通過|會員列表]]，充值、提現、實名驗證叫 Approved[[11.2#驗證通過|充值表單]]\n· 只停一個帳號的叫 Deactivated，連底下整條線一起停的還叫 DisabledAll[[4.1#整線停用|整線停用]]\n· 充值與提現表單的確認句還是 Confirm if you are deposite to …、Confirm if you are withdrawal to …，英文有錯字\n· 快捷鈕只有 Last Week 變大寫[[7.1#Last weed]]，This week、This month、Last month 沒有\n· Source Station 的下拉，第一個選項還叫 Platform[[10.2#Transfer Out Platform]]\n· 按 2FA QR Code 開的彈窗，裡面還寫 captcha[[12.1#Google CAPTCHA]]\n· 代理列表與會員列表的搜尋欄合成一格後，名稱用 Username，參考圖畫的是 Account[[4.1#Manual Input|搜尋欄]]", "運營"] },
             { cells: ["15", "選單第一項 Main，與子帳號管理的兩個頁籤", "維持原樣，只換麵包屑", "· 選單第一項叫 Main，麵包屑第一層叫 Home\n· 頁籤是 Sub-Account Management、Sub- Account Permission Management，麵包屑是 Team Accounts、Role Permissions", "運營"] },
             { cells: ["16", "匯出檔的欄名與檔名", "維持現在的做法，跟著語言變", "切成 Filipino 再匯出，欄名與檔名就是 Filipino，收檔案的人不一定看得懂", "產品"] },
           ],

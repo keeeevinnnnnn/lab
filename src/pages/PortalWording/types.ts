@@ -31,12 +31,17 @@ export type PortalWordCase = {
   after: string
 }
 
+/** 要先等別人做完才能換：label 是短清單上的標籤，text 是等什麼 */
+export type PortalWait = { label: string; text: string }
+
 /** 一個要改的字：now 是空字串就是現在沒有；after 換行是拆成幾個，空字串是拿掉 */
 export type PortalWord = PortalPair & {
   /** 新字底下多出來的一行 */
   below?: string
   /** 不只換字的，還要動什麼，一句話 */
   more?: string
+  /** 這個字要先等誰做完 */
+  wait?: PortalWait
   look?: PortalWordLook
   /** 這個位置會出現的每一種情況 */
   cases?: PortalWordCase[]
@@ -64,6 +69,8 @@ export type PortalWordBlock = {
   crumb?: string
   /** 麵包屑的每一種情況 */
   crumbCases?: PortalWordCase[]
+  /** 不屬於圖上哪一個字的，要先等誰做完 */
+  waits?: PortalWait[]
   /** 圖上沒畫、不寫會做錯的 */
   unseen?: string[]
   /** 新字容易看錯的，格子裡放的是什麼 */
@@ -111,7 +118,7 @@ export type PortalBoardCase = PortalWordCase & {
 }
 
 /** 大圖上可以點開的一個字 */
-export type PortalBoardWord = Pick<PortalWord, "more"> & {
+export type PortalBoardWord = Pick<PortalWord, "more" | "wait"> & {
   /** 這張大圖裡唯一的代號 */
   id: string
   /** 規格表的哪一列，別的小節在改的字沒有 */
@@ -196,6 +203,8 @@ export type PortalBoard = {
   lead?: string
   /** 先不要改的字，圖上沒有這個字的也在裡面 */
   holds: PortalWord[]
+  /** 要先等誰做完，word 是哪一個字，整節的事沒有 */
+  waits: (PortalWait & { word?: string })[]
   /** 圖上沒畫、不寫會做錯的 */
   unseen: string[]
   /** 新字容易看錯的，格子裡放的是什麼 */

@@ -1,3 +1,5 @@
+import { PORTAL_GONE } from "./constants"
+import { PORTAL_SPLIT_BLOCKS, PORTAL_SPLIT_NO } from "./splitWords"
 import { PORTAL_LOCAL_WORDS, type PortalLocalWord } from "./wordsLocal"
 import type { SpecItem, SpecSection } from "@/components/SpecPage/types"
 
@@ -5,7 +7,7 @@ import type { SpecItem, SpecSection } from "@/components/SpecPage/types"
 type PortalFileWord = [
   key: string,
   now: string,
-  after: PortalLocalWord,
+  after: PortalLocalWord | typeof PORTAL_GONE,
   ...more: string[],
 ]
 
@@ -31,6 +33,10 @@ const HOLD_HEADS = ["用在哪裡", "為什麼先不改"]
 const ADD = "{{add|新增一筆}}"
 const EDIT = "{{edit|改原本那筆}}"
 const REUSE = "{{reuse|用已有的}}"
+/** 不是換字，整個拿掉 */
+const GONE = "{{edit|拿掉}}"
+/** 整個拿掉的，三種譯文都不用填 */
+const GONE_LOCALS = ["–", "–", "–"]
 
 /** 清單的一節：現在、改版後、三種譯文、試算表編號（試算表的才放），再接這一節自己多的幾欄 */
 const toFileItem = (
@@ -62,7 +68,9 @@ const toFileItem = (
           cells: [
             now,
             after,
-            ...PORTAL_LOCAL_WORDS[after],
+            ...(after === PORTAL_GONE
+              ? GONE_LOCALS
+              : PORTAL_LOCAL_WORDS[after]),
             ...(isSheet ? [key] : []),
             ...heads.map((_, i) => more[i] ?? ""),
           ],
@@ -208,7 +216,6 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["updateTime", "Update time", "Settled Time"],
   ], { lead: "第 16、17 章裡要新增一筆的那幾個，投注記錄與投注站投注記錄兩頁的程式都要換。" }),
   toFileItem("15.13", "先不要改的", [
-    ["accountNameEmail", "Account/Name/Email", "Enter username, name, email or phone", "代理列表的搜尋欄", "要等兩個搜尋欄合成一個，而且搜得到電話"],
     ["global.actualPaymentAmount", "Actual Withdrawal Amount", "Requested Amount", "提現記錄、提現確認彈窗、出款彈窗", "照運營的表格改，意思會跟實際的金額相反[[18.1#4|第 4 題]]"],
     ["withdrawAmount", "Withdraw amount", "Amount Withdrawn", "提現記錄的列表與匯出檔", "照運營的表格改，意思會跟實際的金額相反[[18.1#4|第 4 題]]"],
     ["withdrawAmount", "Withdraw amount", "Withdrawal Amount", "提現表單與提現確認彈窗", "跟提現記錄的兩個金額一起定[[18.1#4|第 4 題]]\n> 要改的話，要先跟提現記錄拆成兩筆"],
@@ -256,7 +263,6 @@ const SHEET_ITEMS: SpecItem[] = [
     ["P299", "Order Number", "Order No.", "投注記錄、投注站投注記錄、投注站兌換記錄的篩選", "佣金提現，玩家網站"],
   ], { isSheet: true, heads: ["換哪裡", "不要動"], lead: "這些字現在好幾個地方共用同一筆，有的地方要改、有的地方不改。在新分頁新增一筆放新的字，要改的地方換成用新的那一筆，原本那一筆不動。「試算表編號」是原本那一筆的。" }),
   toFileItem("16.4", "先不要改的", [
-    ["B757", "Please enter account/name", "Enter username, name, email or phone", "會員列表的搜尋欄", "要等搜尋欄合成一個，而且搜得到電話"],
     ["B768", "Neg. profit report", "GGR Commission Report", "佣金報表的頁籤", "運營標可選，這次先不換"],
     ["B769", "Turnover report", "Turnover Commission Report", "佣金報表的頁籤", "運營標可選，這次先不換"],
     ["B770", "Neg. profit plan", "GGR Commission Plan", "佣金報表的頁籤", "運營標可選，這次先不換"],
@@ -349,11 +355,18 @@ const CODE_ITEMS: SpecItem[] = [
     ["activityMoney", "Event amount", "Promotion Amount", ADD, "代理報表，與代理報表、會員報表的匯出檔\n> **另外**　會員報表的畫面跟紅包金額合成一個字[[17.2#Event amount/packet amount|Bonus Amount]]"],
     ["packetMoney", "packet amount", "Bonus Packet Amount", ADD, "代理報表，與代理報表、會員報表的匯出檔\n> **另外**　會員報表的畫面跟活動金額合成一個字[[17.2#Event amount/packet amount|Bonus Amount]]"],
     ["betsTime", "Time", "Transfer Time", `${EDIT}\n> 名稱是 betsTime`, "投注站兌換記錄"],
-    ["betsTime", "Time", "Withdrawal Time", ADD, "提現記錄的列表與匯出檔"],
+    ["betsTime", "Time", "Withdrawal Time", ADD, "提現記錄的列表與匯出檔\n> **不動**　佣金提現"],
     ["global.withdrawType", "Payment method", "Payment Method", ADD, "提現記錄的列表與匯出檔\n> **不動**　佣金提現"],
     ["verify", "Real-name authentication", "Start KYC Verification", ADD, "實名驗證頁的按鈕\n> **不動**　充值與提現兩個表單查看 KYC 的彈窗標題"],
   ], { isGrouped: true, heads: ["怎麼做", "換哪裡"], lead: "這些字現在好幾個地方共用同一筆，要變成不同的新字。在新分頁新增一筆，程式換成用新的那一筆。標「用已有的」不用新增，換成那一筆就好。\n順序是先新增、程式換好，最後才改原本那一筆。反過來做，還沒換的地方會先變成錯的字。" }),
-  toFileItem("17.2", "要動版面或整句重寫", [
+  toFileItem("17.2", "要動版面、拿掉或整句重寫", [
+    ["B723", "Manual Input", "Username", `${REUSE}\n兩格合成一格，下拉選單拿掉\n> 下拉選單現在用的那一筆 Username`, "代理列表的搜尋欄[[4.1#Manual Input|這一格]]\n會員列表的搜尋欄[[5.1#Manual Input|這一格]]"],
+    ["accountNameEmail", "Account/Name/Email", "Enter username, name, email or phone", `${EDIT}\n> 後端的搜尋加上電話之後才換`, "代理列表搜尋欄的提示文字[[4.1#Account/Name/Email|這一格]]"],
+    ["B757", "Please enter account/name", "Enter username, name, email or phone", `${REUSE}\n> [[17.2#Account/Name/Email]]\n> 後端的搜尋加上電話之後才換`, "會員列表搜尋欄的提示文字[[5.1#Please enter account/name|這一格]]"],
+    ["B315", "Select Account", PORTAL_GONE, `${GONE}\n整格下拉選單，跟上面的 Manual Input 一起動`, "代理列表的搜尋欄[[4.1#Select Account|這一格]]\n會員列表的搜尋欄[[5.1#Select Account|這一格]]"],
+    ["", "Change password", PORTAL_GONE, `${GONE}\n> 「忘記密碼」的功能上線之後才拿掉`, "代理列表的按鈕[[4.1#Change password|這一顆]]"],
+    ["", "Edit Password", PORTAL_GONE, `${GONE}\n> 「忘記密碼」的功能上線之後才拿掉`, "代理列表的手機版明細[[4.1#Edit Password|這一顆]]"],
+    ["operate", "Action", PORTAL_GONE, `${GONE}\n> 只拿掉左邊的字，右邊的按鈕留著。這一筆字別頁還在用，不要刪`, "實名驗證頁[[11.5#Action|這一格]]"],
     ["", "Transaction Amount/Fee", "Deposit Amount", `${ADD}\n拆成兩欄的第一欄`, "充值記錄的列表與匯出檔[[11.1#Transaction Amount/Fee → Deposit Amount|第一欄]]\n> **不動**　資金明細、投注站兌換記錄、佣金提現的 Transaction Amount"],
     ["", "Transaction Amount/Fee", "Fee Amount", `${ADD}\n拆成兩欄的第二欄`, "充值記錄的列表與匯出檔[[11.1#Transaction Amount/Fee → Fee Amount|第二欄]]\n> **不動**　出款彈窗的 Fee"],
     ["rechMoney1", "Recharge amount/Withdrawal amount", "Deposit Amount", `${EDIT}\n> 名稱是 rechMoney1\n拆成兩欄的第一欄`, "會員報表的列表，手機版的卡片、明細、總計[[9.1#Recharge amount/Withdrawal amount → Deposit Amount|第一欄]]\n> 匯出檔本來就是兩欄，不用拆，字會跟著換"],
@@ -364,20 +377,20 @@ const CODE_ITEMS: SpecItem[] = [
     ["", "Credit Balance: 0", "Current Balance: PHP 0.00", `${ADD}\n多了幣別與兩位小數，數字從藍色改成灰色，位置不動\n> PHP 是示意，照系統的幣別代入`, "會員的充值彈窗[[5.2#Credit Balance: 0|這一行]]\n> **不動**　代理的充值彈窗、充值表單、個人中心"],
     ["", "（現在沒有）", "Authenticator Code", `${ADD}\n多一行標籤`, "登入頁[[3.1#（現在沒有）|標籤]]"],
     ["", "（現在沒有）", "Player Information", `${ADD}\n多一行標題`, "充值表單[[11.2#（現在沒有）|標題]]"],
-    ["", "（現在沒有）", "Withdrawal Details", `${ADD}\n多一行標題`, "提現表單[[11.5#（現在沒有）|標題]]"],
+    ["", "（現在沒有）", "Withdrawal Details", `${ADD}\n多一行標題`, "提現表單[[11.4#（現在沒有）|標題]]"],
     ["", "（現在沒有）", "Account is active and fully operational.", `${ADD}\n多一行說明`, "改代理狀態的彈窗，Normal 底下[[4.4#（現在沒有） → Account is active and fully operational.|這一行]]"],
     ["", "（現在沒有）", "Temporarily suspend account activity.", `${ADD}\n多一行說明`, "改代理狀態的彈窗，Freeze 底下[[4.4#（現在沒有） → Temporarily suspend account activity.|這一行]]"],
     ["", "（現在沒有）", "Permanently disable account access.", `${ADD}\n多一行說明`, "改代理狀態的彈窗，Deactivated 底下[[4.4#（現在沒有） → Permanently disable account access.|這一行]]"],
     ["confirmRechargeForAgent", "Confirm if you are deposite to Affiliate agent001?", "You are about to deposit ₱1,000.00 to affiliate agent001. Please confirm to proceed.", `${EDIT}\n整句重寫，金額與帳號代進去，三種譯文也要留位置\n現在會自動把每個字變大寫，要拿掉\n> ₱ 是示意，照系統的幣別代入`, "代理的充值彈窗[[4.2#Confirm if you are deposite to Affiliate agent001?|確認句]]"],
     ["confirmRechargeForVip", "Confirm if you are deposite to membership 【player001】？", "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", `${EDIT}\n整句重寫，金額與帳號代進去，三種譯文也要留位置\n> ₱ 是示意，照系統的幣別代入`, "會員充值的確認彈窗[[5.3#Confirm if you are deposite to membership 【player001】？|確認句]]"],
-  ], { heads: HOW_HEADS, lead: "這些是一欄拆成兩欄、幾個字合成一個、多出一行字，或整句重寫的，光換語系檔沒有用。長相以「換哪裡」指到的那一節為準。" }),
+  ], { heads: HOW_HEADS, lead: "這些是兩格合成一格、整個拿掉、一欄拆成兩欄、幾個字合成一個、多出一行字，或整句重寫的，光換語系檔沒有用。長相以「換哪裡」指到的那一節為準。" }),
   toFileItem("17.3", "語系檔裡還沒有", [
     ["", "（現在沒有）", "Language Preference", `${ADD}\n選單多一項`, "Account 選單[[1.2#1　搬位置|搬位置]]"],
     ["", "Jackpot", "Jackpot Amount", `${ADD}\n現在寫死在程式裡，改成從語系檔拿`, "三方投注記錄與投注站投注記錄的欄名、手機版明細，共四處"],
     ["", "Jackpot Bonus", "Jackpot Bonus Amount", `${ADD}\n現在寫死在程式裡，改成從語系檔拿`, "三方投注記錄與投注站投注記錄的欄名、手機版明細，共四處"],
     ["", "[主]", "H", `${REUSE}\n> 電腦版主隊前面的 H\n現在寫死成中文`, "近期注單與投注站近期注單的手機版明細"],
     ["", "[客]", "A", `${REUSE}\n> 電腦版客隊前面的 A\n現在寫死成中文`, "近期注單與投注站近期注單的手機版明細"],
-    ["", "Location", "Home", `${ADD}\n> 不要用原有分頁的 B10：英文也是 Home，但 Filipino 是 Bahay、Cebuano 是 Balay，意思是房子`, "麵包屑的第一層[[2.3]]\n> **不動**　佣金提現，原有分頁的 P864"],
+    ["", "Location", "Home", `${ADD}\n> 不要用原有分頁的 B10：英文也是 Home，但 Filipino 是 Bahay、Cebuano 是 Balay，意思是房子`, "麵包屑的第一層[[2.2]]\n> **不動**　佣金提現，原有分頁的 P864"],
     ["", "（現在沒有）", "Team Accounts", `${ADD}\n麵包屑多一層`, "子帳號管理，麵包屑的最後一層\n> **不動**　頁籤的字"],
     ["", "（現在沒有）", "Role Permissions", `${ADD}\n麵包屑多一層`, "子帳號管理，麵包屑的最後一層\n> **不動**　頁籤的字"],
   ], { heads: HOW_HEADS, lead: "這些字現在直接寫在程式裡，或整個介面都還沒有，都要接到語系檔。\n麵包屑的其他幾層用的是選單、頁籤與欄名現有的字，不用另外新增。" }),
@@ -391,7 +404,7 @@ export const PORTAL_WORDING_FILES: SpecSection[] = [
     change: "前端先搬，再換字",
     group: "改字清單",
     summary:
-      "這些字現在只放在前端的檔案 src/i18n/en/old.json，三種譯文沒有地方填。改成在同一份試算表開一個代理後台專用的新分頁，開不開得成等管理者回覆[[18.3#8|第 8 題]]。\n· 先搬：程式在用的 578 筆搬進新分頁，名稱照舊，程式不用改。另外 755 筆查不到有地方在用，不搬\n· 再換：照這一章換成新的字，填上三種譯文\n· 最後同步：同步工具多讀這個分頁，寫回同一份檔，三種新語言各新增一份。重新打包部署才看得到\n**逐筆改，不要整份取代**：同一個英文在檔案裡可能有好幾筆，只有一部分要改；也有改完的新字剛好是另一筆的舊字，例如 Total recharge 改成 Total Deposit Amount，而原本的 Total Deposit Amount 要改成 Deposit Amount，整份取代會連改兩次。",
+      "這些字現在只放在前端的檔案 src/i18n/en/old.json，三種譯文沒有地方填。改成在同一份試算表開一個代理後台專用的新分頁，開不開得成等管理者回覆[[18.3#8|第 8 題]]。\n· 先搬：程式在用的 578 筆搬進新分頁，名稱照舊，程式不用改。另外 755 筆查不到有地方在用，不搬\n· 再換：照這一章換成新的字，填上三種譯文。有些位置會自動變成大寫開頭，畫面看到 Valid Bet，檔案裡存的是 Valid bet\n· 最後同步：同步工具多讀這個分頁，寫回同一份檔，三種新語言各新增一份。重新打包部署才看得到\n**逐筆改，不要整份取代**：同一個英文在檔案裡可能有好幾筆，只有一部分要改；也有改完的新字剛好是另一筆的舊字，例如 Total recharge 改成 Total Deposit Amount，而原本的 Total Deposit Amount 要改成 Deposit Amount，整份取代會連改兩次。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
     items: LOCAL_ITEMS,
   },
@@ -410,9 +423,18 @@ export const PORTAL_WORDING_FILES: SpecSection[] = [
     title: "要先動程式的字",
     change: "工程先改，字才換得上去",
     group: "改字清單",
-    summary:
-      "只換字不會對，要跟程式一起改。要新增的都放在試算表的新分頁。\n實名驗證頁拿掉 Action 不用準備字，沒有列進來[[11.6#Action]]。",
+    summary: "只換字不會對，要跟程式一起改。要新增的都放在試算表的新分頁。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
-    items: CODE_ITEMS,
+    items: [
+      ...CODE_ITEMS,
+      {
+        no: PORTAL_SPLIT_NO,
+        title: "同一個字，不同地方改成不同的新字",
+        isDigest: true,
+        copyNote: "索引，新的字以各頁的那一節為準",
+        isBoard: true,
+        blocks: PORTAL_SPLIT_BLOCKS,
+      },
+    ],
   },
 ]

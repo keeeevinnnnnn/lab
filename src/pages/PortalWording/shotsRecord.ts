@@ -3,14 +3,24 @@ import type {
   PortalFormRow,
   PortalScreenFilter,
   PortalShotPlan,
+  PortalStrip,
 } from "./shotTypes"
 
 /** 表格與表單最後一欄的欄名，每一頁共用同一個字 */
 const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
-/** 充值與提現的表單前面都是同樣七列，畫在 11.3 */
-const VERIFY_ROW: PortalFormRow = {
-  see: "會員資料與實名認證的七列[[11.3]]",
-}
+/** 充值與提現的表單前面同樣七列，字都從第 2 個排到第 9 個 */
+// prettier-ignore
+const VERIFY_ROWS: PortalFormRow[] = [
+  { name: "Username", parts: [{ type: "text", text: "player001" }] },
+  { name: 2, parts: [{ type: "text", text: "Juan D." }] },
+  { name: 3, parts: [{ type: "text", text: { of: 3, now: "Deactivate" }, tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
+  { name: 4, isRequired: true, parts: [{ type: "text", text: { of: 4, now: "Not vertified" }, tone: "red" }, { type: "text", text: "Go to verification", tone: "link" }] },
+  { name: 7, parts: [{ type: "radio", name: 8, isOn: true }, { type: "radio", name: "ID Verification" }] },
+  { name: 5, parts: [{ type: "hint", text: "Please enter" }, { type: "button", name: "Send Code" }] },
+  { name: 6, parts: [{ type: "button", name: "Check" }] },
+]
+/** 驗證方式選另一種時才出現的那一列 */
+const ID_STRIP: PortalStrip = { place: "選 ID Verification 時", cells: [9] }
 /** 日期區間，預設是今天 */
 const TODAY: PortalScreenFilter = { dates: ["2026-12-1", "2026-12-1"] }
 /** 充值記錄與提現記錄的帳號篩選 */
@@ -122,13 +132,14 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
     ],
   },
   "11.2": {
+    strips: [ID_STRIP, { place: "按 Submit 開的確認彈窗", cells: [10] }],
     shots: [
       {
         kind: "form",
         title: 1,
         rows: [
-          VERIFY_ROW,
-          { name: 2, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: "Credit Balance", value: "10,000.00" }] },
+          ...VERIFY_ROWS,
+          { name: 10, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: "Credit Balance", value: "10,000.00" }] },
           { name: "Remarks", parts: [{ type: "hint", text: "Please enter…" }] },
           { name: ACTION, parts: [{ type: "button", name: "Submit" }] },
         ],
@@ -136,32 +147,6 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
     ],
   },
   "11.3": {
-    shots: [
-      {
-        kind: "form",
-        name: "充值與提現表單，選手機驗證",
-        rows: [
-          { name: "Username", parts: [{ type: "text", text: "player001" }] },
-          { name: 1, parts: [{ type: "text", text: "Juan D." }] },
-          { name: 2, parts: [{ type: "text", text: { of: 2, now: "Deactivate" }, tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
-          { name: 3, isRequired: true, parts: [{ type: "text", text: { of: 3, now: "Not vertified" }, tone: "red" }, { type: "text", text: "Go to verification", tone: "link" }] },
-          { name: 4, parts: [{ type: "radio", name: 5, isOn: true }, { type: "radio", name: "ID Verification" }] },
-          { name: 6, parts: [{ type: "hint", text: "Please enter" }, { type: "button", name: "Send Code" }] },
-          { name: 7, parts: [{ type: "button", name: "Check" }] },
-        ],
-      },
-      {
-        kind: "form",
-        name: "選證件驗證，前四列一樣",
-        rows: [
-          { name: 4, parts: [{ type: "radio", name: 5 }, { type: "radio", name: "ID Verification", isOn: true }] },
-          { name: 8, parts: [{ type: "button", name: "View" }] },
-          { name: "Verification Result", parts: [{ type: "button", name: "Verification passed" }] },
-        ],
-      },
-    ],
-  },
-  "11.4": {
     shots: [
       {
         kind: "screen",
@@ -181,30 +166,59 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
           { name: ACTION, values: [[{ text: "Withdrawal", look: "button" }, { text: "Reject", look: "buttonRed" }], { text: "Unlock", look: "buttonLine" }, "", ""] },
         ],
       },
+      {
+        kind: "dialog",
+        name: "按 Withdrawal 開的出款彈窗",
+        title: "3rd Party Payment",
+        rows: [
+          { type: "box", name: { now: "Account Info", after: "Account" }, rows: [{ name: "Member full name", value: "player001" }, { name: { now: "Real Name", after: "Full Name" }, value: "Ana R." }, { name: { now: "Valid bet amount", after: "Valid Bet Amount" }, tail: "(Last 7 days)", value: "3,200.00" }, { name: "Currency", value: "PHP" }, { name: "Balance", value: "2,450.00" }] },
+          { type: "box", name: { now: "Withdrawal amount", after: "Withdrawal Amount" }, rows: [{ name: { now: "Withdrawal amount", after: "Withdrawal Amount" }, value: "1,000.00" }, { name: "Fee", value: "50.00" }, { name: 6, value: "950.00" }] },
+          { type: "box", name: "Payment channel", rows: [{ name: "Appointment", value: "2026-12-01 10:00" }, { name: "Outlet appointment", value: "Station A" }] },
+          { type: "input", icon: "pen", name: { now: "Note", after: "Remarks" }, hint: "Please enter…" },
+        ],
+      },
     ],
   },
-  "11.5": {
+  "11.4": {
+    strips: [ID_STRIP, { place: "Turnover Requirement 按 View details 開的彈窗", cells: [12] }],
     shots: [
       {
         kind: "form",
         title: 1,
         rows: [
-          VERIFY_ROW,
-          { name: 2, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: 3, value: "2,450.00" }] },
-          { name: 4, parts: [{ type: "text", text: "-50.00", tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
+          ...VERIFY_ROWS,
+          { name: 10, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: 11, value: "2,450.00" }] },
+          { name: 12, parts: [{ type: "text", text: "-50.00", tone: "red" }, { type: "text", text: "(View details)", tone: "link" }] },
           { name: "Remarks", parts: [{ type: "hint", text: "Please enter…" }] },
           { name: ACTION, parts: [{ type: "button", name: "Submit" }] },
         ],
       },
+      {
+        kind: "dialog",
+        name: "按 Submit 開的確認彈窗",
+        title: "Alert",
+        rows: [
+          { type: "text", text: "Confirm if you are withdrawal to【player001】？" },
+          { type: "amount", name: 10, value: "1,000.00" },
+          { type: "amount", name: 12, value: "50.00" },
+          { type: "amount", name: 13, value: "950.00" },
+        ],
+      },
     ],
   },
-  "11.6": {
+  "11.5": {
+    strips: [{ place: "手機驗證過後的表單", cells: [{ now: "Remark", after: "Remarks" }] }],
     shots: [
       {
         kind: "form",
         rows: [
-          { see: "會員資料與實名認證的六列[[11.3]]，這一頁沒有驗證方式" },
-          { name: 2, parts: [{ type: "button", name: 1 }] },
+          { name: "Username", parts: [{ type: "text", text: "player001" }] },
+          { name: 1, parts: [{ type: "text", text: "Juan D." }] },
+          { name: 2, parts: [{ type: "text", text: { of: 2, now: "Deactivate" }, tone: "red" }] },
+          { name: 3, parts: [{ type: "text", text: { of: 3, now: "Not vertified" }, tone: "red" }] },
+          { name: 4, parts: [{ type: "hint", text: "Please enter" }, { type: "button", name: "Send Code" }] },
+          { name: 5, parts: [{ type: "button", name: "Check" }] },
+          { name: 7, parts: [{ type: "button", name: 6 }] },
         ],
       },
     ],

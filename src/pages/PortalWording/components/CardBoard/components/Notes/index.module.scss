@@ -39,6 +39,12 @@
         color: #6b3d00;
         background: #ffdf9c;
       }
+
+      // 要先等別人做完
+      &--wait {
+        color: var(--ui-way-add-text);
+        background: var(--ui-way-add-bg);
+      }
     }
   }
 }

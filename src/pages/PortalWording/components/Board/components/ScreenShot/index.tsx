@@ -1,3 +1,4 @@
+import { getPortalCellWord } from "../../../../board"
 import type {
   PortalScreenFilter,
   PortalScreenShot,
@@ -6,6 +7,7 @@ import Icon from "../../../Icon"
 import { useBoard } from "../../boardContext"
 import Cell from "../Cell"
 import Table from "../Table"
+import Word from "../Word"
 import styles from "./index.module.scss"
 import clsx from "clsx"
 import { memo } from "react"
@@ -16,6 +18,9 @@ type FilterProps = {
 
 /** 篩選列的一格：快捷鈕、日期、勾選框、按鈕、輸入框 */
 const Filter = memo(({ filter }: FilterProps) => {
+  /** 這張大圖的字 & 展開哪一個 */
+  const { lines, openId, isDone } = useBoard()
+
   if ("quicks" in filter)
     return filter.quicks.map((name, i) => (
       <span
@@ -46,14 +51,42 @@ const Filter = memo(({ filter }: FilterProps) => {
       </span>
     )
 
-  const { icon, name, hint, isSelect } = filter
+  const { icon, name, isSelect } = filter
+  /** 提示文字，沒寫就是跟名稱同一個字 */
+  const hint = filter.hint ?? name
+  /** 名稱或提示文字拿掉的，整格一起拿掉 */
+  const word = [name, hint]
+    .map((cell) => getPortalCellWord(cell, lines))
+    .find((item) => item?.after === "")
+
+  if (word) {
+    if (isDone) return null
+    return (
+      <span
+        data-row={word.row}
+        className={clsx(
+          "screenShot-filter board-pair",
+          openId === word.id && "board-pair--open",
+        )}
+      >
+        <Icon name={icon} className="screenShot-filterIcon" />
+        {[name, hint].map((cell, i) => (
+          <s key={i} className="board-old">
+            {typeof cell === "string" ? cell : word.now}
+          </s>
+        ))}
+        <Word word={word} />
+      </span>
+    )
+  }
+
   return (
     <span className="screenShot-filter">
       <Icon name={icon} className="screenShot-filterIcon" />
       <b>
         <Cell cell={name} />
       </b>
-      {hint && <Cell cell={hint} />}
+      <Cell cell={hint} />
       {isSelect && <Icon name="down" className="screenShot-filterDown" />}
     </span>
   )

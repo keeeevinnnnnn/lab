@@ -1,0 +1,40 @@
+// 個人中心的卡片
+.cardShot {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 460px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+
+  :global {
+    // 一張卡
+    .cardShot-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding: 16px;
+      font-size: 14px;
+      color: #fff;
+      background: linear-gradient(120deg, #0050c8, #4a8bf0);
+      border-radius: 12px;
+
+      b {
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 28px;
+      }
+
+      .board-pair .board-old {
+        color: rgb(255 255 255 / 85%);
+      }
+
+      .board-done {
+        color: #fff;
+      }
+    }
+  }
+}

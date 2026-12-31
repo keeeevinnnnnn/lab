@@ -1,18 +1,20 @@
-// 框線表單，固定白底
+// 框線表單，固定白底，每一列跟並排的另一張對齊
 .formShot {
   --ui-text: #0a1222;
   --ui-text-3: #8b95a8;
   --ui-link: #2a4bb8;
 
-  height: 100%;
-  padding: 14px;
+  display: grid;
+  grid-template-rows: subgrid;
+  overflow: hidden;
   color: #0d2245;
   background: #fff;
+  border-radius: 16px;
 
   :global {
     // 表單標題
     .formShot-title {
-      padding: 2px 3px 12px;
+      padding: 14px 16px;
       font-size: 14px;
       font-weight: 500;
       color: #0d2245;
@@ -26,19 +28,13 @@
       align-items: center;
     }
 
-    .formShot-table {
-      overflow: hidden;
-      border: 1px solid #d3dbea;
-      border-radius: 8px;
-    }
-
     .formShot-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      min-height: 42px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      min-height: 46px;
 
       + .formShot-row {
-        border-top: 1px solid #d3dbea;
+        border-top: 1px solid #e3e8f2;
       }
     }
 
@@ -59,7 +55,7 @@
       padding: 8px;
       text-align: center;
       background: #f8faff;
-      border-right: 1px solid #d3dbea;
+      border-right: 1px solid #e3e8f2;
     }
 
     // 值
@@ -70,6 +66,11 @@
       align-items: center;
       padding: 8px 12px;
       color: #0d2245;
+
+      // 兩個選項排在同一行
+      &:has(.formShot-radio) {
+        flex-wrap: nowrap;
+      }
     }
 
     .formShot-text--ok {
@@ -89,6 +90,10 @@
       display: inline-flex;
       gap: 6px;
       align-items: center;
+
+      + .formShot-radio {
+        flex: none;
+      }
 
       i:first-child {
         flex: none;

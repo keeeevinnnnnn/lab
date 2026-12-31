@@ -105,6 +105,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
             { cells: ["43", "會員報表的匯出檔，活動金額與紅包金額", "維持兩欄，寫 Promotion Amount、Bonus Packet Amount，跟代理報表一樣", "畫面上合成一欄 Bonus Amount，匯出檔本來就是兩欄。合成一格放兩個數字，在試算表裡沒辦法加總[[9.1#Event amount/packet amount]]", "產品"] },
             { cells: ["44", "會員報表與三方投注記錄的 Rebate Amount", "跟近期注單一起改成 Player Rebate Amount", "運營只寫了近期注單。它們同樣是給會員的返水[[9.2#Rebate Amount]][[14.2#Rebate Amount]]", "運營"] },
             { cells: ["45", "近期注單與充值記錄的 Remark", "一起改成 Remarks", "這次 Note 都改成 Remarks，只剩這一筆是單數[[14.1#Remark]][[11.1#Remark]]", "運營"] },
+            { cells: ["46", "代理的帳號狀態變更彈窗，三個選項怎麼排", "從一橫列改成一行一個，說明寫在選項底下", "運營的文字只寫了各配一行說明，排法是照參考圖的。電腦版的彈窗寬 582，一橫列放不下三句說明。參考圖把充值、改密碼、佣金、狀態做成同一個彈窗的四個頁籤，還多了 Enable Agent 與 Status Summary，那些是功能調整，不在這份[[4.4#Change Status|這個彈窗]]", "運營"] },
           ],
         },
       ],
@@ -123,6 +124,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
           head: ["哪一頁", "表格寫的（照這個）", "參考圖畫的"],
           // prettier-ignore
           rows: [
+            { cells: ["登入頁", "只有驗證碼這一欄多一行標籤", "帳號、密碼、驗證碼三欄都有標籤"] },
             { cells: ["直屬代理管理", "Enter username, name, email or phone", "Enter agent, username, email or phone"] },
             { cells: ["代理的充值彈窗", "Agent", "Agent Account"] },
             { cells: ["代理的帳號狀態變更彈窗", "Change Account Status", "Manage Account"] },

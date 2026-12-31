@@ -1,16 +1,12 @@
 import Board from "../Board"
-import { BoardContext } from "../Board/boardContext"
 import useBoardState from "../Board/useBoardState"
 import AllWords from "./components/AllWords"
 import Notes from "./components/Notes"
-import WordCard from "./components/WordCard"
 import styles from "./index.module.scss"
 import { SPEC_SCREEN_FOLD } from "@/components/SpecPage/animations"
 import Rich from "@/components/SpecPage/components/Rich"
-import usePeekHost from "@/components/SpecPage/usePeekHost"
-import { useMemoizedFn } from "ahooks"
 import { AnimatePresence, motion } from "framer-motion"
-import { useId, useMemo, useState } from "react"
+import { useId, useState } from "react"
 
 type CardBoardProps = {
   /** 小節編號 */
@@ -25,34 +21,10 @@ const CardBoard = ({ no }: CardBoardProps) => {
   const allId = useId()
   /** 這一節的圖與字 & 等回覆的題目 */
   const { board, asks } = useBoardState(no)
-  /** 圖下方的面板 */
-  const { context: peek, panel, openKey } = usePeekHost()
-
-  /** 點圖上的字 → 在圖下方打開它，再點一次收起 */
-  const handleToggle = useMemoizedFn((id: string, el: HTMLElement) => {
-    const word = board?.words.find((it) => it.id === id)
-    if (!word) return
-    const title = (word.isHold ? word.now : word.after) || word.now
-    const content = <WordCard word={word} asks={asks} />
-    peek.onToggle(id, { custom: { title, content } }, el)
-  })
-
-  const { panelId } = peek
-  /** 圖上的字用的：麵包屑、每一格、點開哪一個 */
-  const context = useMemo(
-    () => ({
-      crumb: board?.crumb,
-      lines: board?.lines ?? new Map(),
-      openId: openKey,
-      panelId,
-      onToggle: handleToggle,
-    }),
-    [board, handleToggle, openKey, panelId],
-  )
 
   if (!board) return null
 
-  const { lead, holds, decided, strips, shots, words, groups } = board
+  const { lead, holds, decided, words, groups } = board
   /** 這次要改的字 */
   const rows = groups.flatMap((group) => group.rows)
   /** 其中手機版存的另一筆有幾個，圖上看不到 */
@@ -68,12 +40,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
       )}
 
       {/* 圖 & 點開的字 */}
-      <div>
-        <BoardContext.Provider value={context}>
-          <Board shots={shots} strips={strips} />
-        </BoardContext.Provider>
-        {panel}
-      </div>
+      <Board board={board} asks={asks} />
 
       {/* 待確認的 & 先不要改的 & 我們先定的：有才顯示 */}
       <Notes asks={asks} words={words} holds={holds} decided={decided} />

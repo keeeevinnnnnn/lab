@@ -1,0 +1,78 @@
+// 示意圖上方的標籤
+.shotTag {
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  padding: 3px 14px 3px 12px;
+  font-family: var(--ui-font);
+  font-size: var(--ui-tag-size);
+  font-weight: var(--ui-tag-weight);
+  line-height: 20px;
+  letter-spacing: var(--ui-tag-spacing);
+  white-space: nowrap;
+  background:
+    linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--shot-glow) 3%, var(--ui-shot-base)),
+        color-mix(in srgb, var(--shot-glow) 15%, var(--ui-shot-base))
+      )
+      padding-box,
+    linear-gradient(
+        120deg,
+        var(--shot-ink),
+        color-mix(in srgb, var(--shot-glow) 28%, var(--ui-shot-base)) 46%,
+        var(--shot-glow)
+      )
+      border-box;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-pill);
+  box-shadow:
+    inset 0 1px 0 var(--ui-shot-edge),
+    0 8px 18px -8px color-mix(in srgb, var(--shot-glow) 65%, transparent);
+
+  // 小圓點
+  &::before {
+    width: 6px;
+    height: 6px;
+    content: "";
+    background: linear-gradient(135deg, var(--shot-glow), var(--shot-ink));
+    border-radius: 50%;
+  }
+
+  :global {
+    .shotTag-text {
+      color: transparent;
+      background: linear-gradient(
+        100deg,
+        var(--shot-ink),
+        color-mix(in srgb, var(--shot-glow) 55%, var(--shot-ink))
+      );
+      background-clip: text;
+    }
+  }
+}
+
+// 標出要改的字
+.mark {
+  --shot-ink: var(--ui-shot-mark-ink);
+  --shot-glow: var(--ui-shot-mark-glow);
+}
+
+// 改完的樣子
+.done {
+  --shot-ink: var(--ui-shot-done-ink);
+  --shot-glow: var(--ui-shot-done-glow);
+}
+
+// 現在的樣子
+.now {
+  --shot-ink: var(--ui-shot-now-ink);
+  --shot-glow: var(--ui-shot-now-glow);
+}
+
+// 還沒定的做法
+.open {
+  --shot-ink: var(--ui-shot-open-ink);
+  --shot-glow: var(--ui-shot-open-glow);
+}

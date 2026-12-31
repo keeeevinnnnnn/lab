@@ -40,36 +40,8 @@
       &--row {
         flex: 0 0 104px;
         flex-direction: column;
-        gap: 4px;
+        gap: 8px;
         align-items: flex-start;
-      }
-    }
-
-    // 現在、改版後
-    .pane-tag {
-      flex: none;
-      padding: var(--ui-tag-padding);
-      font-size: var(--ui-tag-size);
-      font-weight: var(--ui-tag-weight);
-      letter-spacing: var(--ui-tag-spacing);
-      border-radius: var(--ui-radius-pill);
-
-      &--now {
-        color: #fff;
-        background: #6b7480;
-      }
-
-      &--after {
-        color: var(--ui-tag-bright-text);
-        background: var(--ui-tag-bright-bg);
-        box-shadow: var(--ui-tag-bright-shadow);
-      }
-
-      // 還沒定的做法
-      &--open {
-        color: var(--ui-tag-ask-text);
-        background: var(--ui-tag-ask-bg);
-        box-shadow: var(--ui-tag-ask-shadow);
       }
     }
 

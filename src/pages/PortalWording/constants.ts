@@ -2,6 +2,7 @@ import type {
   PortalCell,
   PortalMenuItem,
   PortalPair,
+  PortalShot,
   PortalShotPlan,
 } from "./shotTypes"
 import { PORTAL_SHOTS_ACCOUNT } from "./shotsAccount"
@@ -37,6 +38,7 @@ import type {
   SpecBlock,
   SpecItem,
   SpecSection,
+  SpecShotTone,
 } from "@/components/SpecPage/types"
 
 /** 每一頁要改的字，照章號排 */
@@ -318,6 +320,28 @@ export const getPortalCellKey = (cell: Exclude<PortalCell, string>) => {
   if (typeof cell === "number") return `${cell}`
   if ("of" in cell) return `${cell.of} ${cell.now}`
   return `${cell.now} → ${cell.after}`
+}
+
+/** 要在上面填寫或按確定的，旁邊多畫一張改完的樣子 */
+export const PORTAL_PAIRED_KINDS: PortalShot["kind"][] = [
+  "dialog",
+  "form",
+  "login",
+]
+
+/** 並排的兩張圖，左邊標出要改的字那一張的名字 */
+export const PORTAL_MARKED_LABEL = "要改的字"
+
+/** 並排的兩張圖，右邊沒有標記那一張的名字 */
+export const PORTAL_DONE_LABEL = "改完的樣子"
+
+/** 語言切換的示意圖上方掛哪一種標籤 */
+export const getPortalPaneTone = (
+  isAfter: boolean,
+  isOpen?: boolean,
+): SpecShotTone => {
+  if (isOpen) return "open"
+  return isAfter ? "done" : "now"
 }
 
 /** 這次不動的字，旁邊標的字 */

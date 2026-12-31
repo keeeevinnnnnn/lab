@@ -222,6 +222,18 @@
     inset 0 0 0 1px rgb(51 72 127 / 14%), inset 0 1px 0 #fff,
     0 4px 10px -4px rgb(13 27 58 / 28%);
 
+  // 示意圖上方的標籤：玻璃底，字與光邊從深走到亮，一種意思一組顏色
+  --ui-shot-base: #fff;
+  --ui-shot-edge: #fff;
+  --ui-shot-mark-ink: #6b0f76;
+  --ui-shot-mark-glow: #c935dc;
+  --ui-shot-done-ink: #1b3fae;
+  --ui-shot-done-glow: #3f86ff;
+  --ui-shot-now-ink: #33405e;
+  --ui-shot-now-glow: #8492b4;
+  --ui-shot-open-ink: #6b3d00;
+  --ui-shot-open-glow: #e8960c;
+
   // 資料色：圖表裡分辨「是哪一條線、哪一類」的顏色，順序固定不輪替
   --ui-data-blue: #2f6bff;
   --ui-data-orange: #e8853a;
@@ -583,6 +595,18 @@
   );
   --ui-tag-glass-shadow:
     inset 0 0 0 1px rgb(190 205 255 / 26%), inset 0 1px 0 rgb(255 255 255 / 10%);
+
+  // 示意圖上方的標籤
+  --ui-shot-base: #1c2130;
+  --ui-shot-edge: rgb(255 255 255 / 14%);
+  --ui-shot-mark-ink: #ffd3ff;
+  --ui-shot-mark-glow: #dd6bee;
+  --ui-shot-done-ink: #d5e4ff;
+  --ui-shot-done-glow: #5f9bff;
+  --ui-shot-now-ink: #e8edfa;
+  --ui-shot-now-glow: #98a6c9;
+  --ui-shot-open-ink: #ffe7b8;
+  --ui-shot-open-glow: #ffb938;
 
   // 琥珀標籤
   --ui-tag-ask-text: #5c3400;

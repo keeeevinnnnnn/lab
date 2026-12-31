@@ -1,10 +1,26 @@
 // 一節的示意圖
 .board {
-  overflow: hidden;
-  border: 1px solid var(--ui-line);
-  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 
   :global {
+    // 後台固定白底，標記不跟著深淺換
+    .board-shot,
+    .pair-shot {
+      --ui-diff-ink: #6b0f76;
+      --ui-diff-cell: #f3c9f8;
+      --ui-diff-hover: #ebabf2;
+      --ui-diff-solid: #a313b3;
+    }
+
+    // 列表與選單的外框
+    .board-frame {
+      overflow: hidden;
+      border: 1px solid var(--ui-line);
+      border-radius: 14px;
+    }
+
     // 好幾張並排
     .board-shots--side {
       display: grid;
@@ -15,13 +31,8 @@
       }
     }
 
-    // 後台固定白底，標記不跟著深淺換
+    // 一張示意圖
     .board-shot {
-      --ui-diff-ink: #6b0f76;
-      --ui-diff-cell: #f3c9f8;
-      --ui-diff-hover: #ebabf2;
-      --ui-diff-solid: #a313b3;
-
       display: flex;
       flex-direction: column;
       min-width: 0;
@@ -178,6 +189,12 @@
       }
     }
 
+    // 改完的新字
+    .board-done {
+      display: inline-block;
+      padding-block: 1px;
+    }
+
     .board-pair .board-word:focus-visible {
       outline: 2px solid var(--ui-mark-line);
       outline-offset: -2px;
@@ -194,8 +211,9 @@
       border-left: 1px solid currentcolor;
     }
 
-    // 藍底選單上的舊字
-    .board-shot--menu .board-old:not(.screenShot-look) {
+    // 藍底上的舊字
+    .board-shot--menu .board-old:not(.screenShot-look),
+    .formShot-button .board-old:not(.screenShot-look) {
       color: rgb(255 255 255 / 72%);
     }
 

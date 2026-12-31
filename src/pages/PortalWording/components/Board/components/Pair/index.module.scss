@@ -1,0 +1,66 @@
+// 並排兩張圖的台面
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 540px));
+  column-gap: 28px;
+  justify-content: center;
+  padding: 20px 28px 34px;
+  background: var(--ui-bezel-bg);
+  border: 1px solid transparent;
+  border-radius: 20px;
+
+  :global {
+    // 這一組的名字
+    .pair-name {
+      grid-column: 1 / -1;
+      padding-bottom: 12px;
+      font-size: var(--ui-body-size);
+      font-weight: 600;
+      line-height: 22px;
+      color: var(--ui-text);
+      text-align: center;
+    }
+
+    // 兩張共用同一組列，左右對齊；12 列放得下最長的表單
+    .pair-shot {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 12;
+      min-width: 0;
+      margin: 0;
+      font-family: Roboto, "Inter Variable", sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 18px;
+
+      > :last-child {
+        grid-row: 2 / -1;
+        box-shadow: var(--ui-demo-shadow);
+      }
+
+      figcaption {
+        padding-bottom: 14px;
+        text-align: center;
+      }
+
+      // 新字
+      .board-word {
+        font-weight: 600;
+      }
+
+      // 舊字在上，新字在下
+      .board-pair--stacked {
+        gap: 2px;
+
+        .board-old {
+          font-size: 12px;
+          line-height: 16px;
+        }
+
+        .board-word {
+          padding: 2px 8px;
+        }
+      }
+    }
+  }
+}

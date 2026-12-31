@@ -71,7 +71,7 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
     {
       no: "3.1",
       title: "Google 驗證碼欄位",
-      lead: "只改這一欄的字，怎麼驗證都不變。這一欄只在 Account Login 頁籤，是選填的，沒有開通驗證器的人也看得到。",
+      lead: "只改這一欄，怎麼驗證都不變。只有它上面多一行標籤，帳號與密碼維持沒有標籤。這一欄只在 Account Login 頁籤，是選填的，沒有開通驗證器的人也看得到。",
       words: [
         { now: "", after: "Authenticator Code", more: "登入頁現在每一欄都只有提示文字，這一欄要多出一行標籤" },
         { now: "Google CAPTCHA", after: "Enter 6-digit code", look: "hint" },
@@ -198,7 +198,10 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
     {
       no: "4.4",
       title: "代理的帳號狀態變更彈窗",
-      lead: "在代理列表按 Status 開的彈窗。每個選項底下多一行說明，版面要跟著改，說明的字取自參考圖。",
+      lead: "在代理列表按 Status 開的彈窗。每個選項底下多一行說明，說明的字取自參考圖。三個選項現在排成一橫列，要改成一行一個。",
+      decided: [
+        "一行一個是照參考圖排的，運營的文字沒有寫到排法。參考圖上的四個頁籤、Enable Agent、Status Summary 不在這份[[19.3#46|第 46 條]]",
+      ],
       words: [
         { now: "Change Status", after: "Change Account Status", look: "title" },
         { now: "Normal", after: "Normal", below: "Account is active and fully operational.", look: "value" },

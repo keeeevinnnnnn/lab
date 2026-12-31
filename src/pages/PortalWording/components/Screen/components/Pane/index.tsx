@@ -1,5 +1,7 @@
+import { getPortalPaneTone } from "../../../../constants"
 import styles from "./index.module.scss"
 import { SPEC_SCREEN_CAPTION_SWAP } from "@/components/SpecPage/animations"
+import ShotTag from "@/components/SpecPage/components/ShotTag"
 import clsx from "clsx"
 import { motion } from "framer-motion"
 import type { ReactNode } from "react"
@@ -32,15 +34,10 @@ const Pane = memo(
     >
       <div className={clsx("pane-head", isRow && "pane-head--row")}>
         {/* 現在或改版後 */}
-        <span
-          className={clsx(
-            "pane-tag",
-            isAfter ? "pane-tag--after" : "pane-tag--now",
-            isOpen && "pane-tag--open",
-          )}
-        >
-          {label ?? (isAfter ? "改版後" : "現在")}
-        </span>
+        <ShotTag
+          tone={getPortalPaneTone(isAfter, isOpen)}
+          label={label ?? (isAfter ? "改版後" : "現在")}
+        />
 
         {/* 正在講的字 */}
         {word && (

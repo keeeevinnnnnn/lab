@@ -23,10 +23,10 @@ const Row = memo(({ row }: RowProps) => {
         <div className="dialogShot-input">
           <Icon name="coin" className="dialogShot-icon" />
           <b>
-            <Cell cell={row.name} />
+            <Cell cell={row.name} isStacked />
           </b>
           <span className="dialogShot-hint">
-            <Cell cell={row.hint} />
+            <Cell cell={row.hint} isStacked />
           </span>
         </div>
       )
@@ -40,8 +40,11 @@ const Row = memo(({ row }: RowProps) => {
       return (
         <div className="dialogShot-radios">
           {row.options.map((option, i) => (
-            <div key={i} className="dialogShot-radio">
-              <i className={clsx(!i && "is-checked")} />
+            <div
+              key={i}
+              className={clsx("dialogShot-radio", !i && "dialogShot-radio--on")}
+            >
+              <i />
               <div>
                 {/* 選項 & 底下多一行的說明 */}
                 <Cell cell={option} line={0} />
@@ -77,31 +80,22 @@ type DialogShotProps = {
 /** 彈窗：標題 → 每一列 → 兩顆鈕 */
 const DialogShot = memo(({ shot }: DialogShotProps) => (
   <div className={styles.dialogShot}>
-    <div
-      className={clsx(
-        "dialogShot-card",
-        !shot.title && "dialogShot-card--center",
-        shot.rows.some(({ type }) => type === "radios") &&
-          "dialogShot-card--wide",
-      )}
-    >
-      {shot.title ? (
-        <div className="dialogShot-title">
-          <Cell cell={shot.title} />
-          <Icon name="close" className="dialogShot-close" />
-        </div>
-      ) : (
-        <div className="dialogShot-info">i</div>
-      )}
-
-      {shot.rows.map((row, i) => (
-        <Row key={i} row={row} />
-      ))}
-
-      <div className="dialogShot-buttons">
-        <span>Cancel</span>
-        <span className="dialogShot-confirm">Confirm</span>
+    {shot.title ? (
+      <div className="dialogShot-title">
+        <Cell cell={shot.title} />
+        <Icon name="close" className="dialogShot-close" />
       </div>
+    ) : (
+      <div className="dialogShot-info">i</div>
+    )}
+
+    {shot.rows.map((row, i) => (
+      <Row key={i} row={row} />
+    ))}
+
+    <div className="dialogShot-buttons">
+      <span>Cancel</span>
+      <span className="dialogShot-confirm">Confirm</span>
     </div>
   </div>
 ))

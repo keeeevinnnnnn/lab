@@ -8,6 +8,15 @@ import type { ReactNode } from "react"
  */
 export type SpecMark = "on" | "off" | "unknown"
 
+/**
+ * 示意圖上方的標籤是哪一種：
+ * mark → 標出要改的字
+ * done → 改完的樣子、改版後
+ * now → 現在的樣子
+ * open → 還沒定的做法
+ */
+export type SpecShotTone = "mark" | "done" | "now" | "open"
+
 /** 右側畫面可以切過去的一個情境 */
 export type SpecScene<Scene extends string = string> = {
   value: Scene

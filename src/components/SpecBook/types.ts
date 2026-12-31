@@ -1,4 +1,4 @@
-import type { SpecIndex } from "@/components/SpecPage/types"
+import type { SpecIndex, SpecRefTarget } from "@/components/SpecPage/types"
 import type { ReactNode } from "react"
 
 /** 放在第一章前面的總覽，不編章號 */
@@ -28,4 +28,6 @@ export type SpecBookShared = {
   index: SpecIndex
   /** 畫出 isBoard 的小節 */
   renderBoard?: (no: string) => ReactNode
+  /** 畫出參照指到的原文，在原地打開 */
+  renderPeek: (target: SpecRefTarget) => ReactNode
 }

@@ -4,6 +4,7 @@ import styles from "./index.module.scss"
 import type { SpecBookGroup, SpecBookOverview, SpecBookShared } from "./types"
 import Back from "@/components/SpecPage/components/Back"
 import Nav from "@/components/SpecPage/components/Nav"
+import PeekContent from "@/components/SpecPage/components/PeekContent"
 import {
   getSpecLocalRefs,
   getSpecNavParts,
@@ -87,6 +88,9 @@ const SpecBook = <Scene extends string>({
       localRefs: getSpecLocalRefs(sections),
       index: getSpecIndex(sections),
       renderBoard,
+      renderPeek: (target) => (
+        <PeekContent target={target} sections={sections} />
+      ),
     }),
     [onJump, sections, renderBoard],
   )

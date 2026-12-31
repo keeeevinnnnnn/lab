@@ -2,6 +2,7 @@ import { SPEC_NAV_MOVE, SPEC_SCREEN_CAPTION_SWAP } from "../../animations"
 import { findSpecSwitchCase } from "../../constants"
 import { useSpec } from "../../context"
 import type { SpecSwitch, SpecSwitchCase } from "../../types"
+import PeekHost from "../PeekHost"
 import Play from "../Play"
 import Rich from "../Rich"
 import styles from "./index.module.scss"
@@ -10,7 +11,6 @@ import { useMemoizedFn } from "ahooks"
 import clsx from "clsx"
 import { motion } from "framer-motion"
 import {
-  Fragment,
   memo,
   useId,
   useState,
@@ -113,7 +113,7 @@ const Switches = memo(({ items, cases }: SwitchesProps) => {
             </span>
           ))}
           {rowSwitch.options.map((rowOption, r) => (
-            <Fragment key={rowOption}>
+            <PeekHost key={rowOption}>
               <span className="specSwitches-gridHead">{rowOption}</span>
               {colSwitch.options.map((colOption, c) => {
                 const item = findSpecSwitchCase(cases, [r, c])
@@ -143,7 +143,7 @@ const Switches = memo(({ items, cases }: SwitchesProps) => {
                   </div>
                 )
               })}
-            </Fragment>
+            </PeekHost>
           ))}
         </div>
       )}

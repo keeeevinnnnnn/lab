@@ -73,6 +73,12 @@
       grid-template-columns: 104px repeat(var(--switch-cols), minmax(0, 1fr));
       gap: 6px;
       margin-top: 6px;
+
+      // 原地打開的一塊佔一整排
+      > [role="region"] {
+        grid-column: 1 / -1;
+        margin-bottom: 0;
+      }
     }
 
     .specSwitches-gridHead {

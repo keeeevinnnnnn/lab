@@ -18,27 +18,5 @@
       background: #ffdf9c;
       border-radius: 5px;
     }
-
-    button {
-      padding: 0;
-      font: inherit;
-      font-weight: 600;
-      color: var(--ui-link);
-      white-space: nowrap;
-      cursor: pointer;
-      outline: none;
-      background: transparent;
-      border: none;
-      border-radius: 4px;
-
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
-      }
-    }
   }
 }

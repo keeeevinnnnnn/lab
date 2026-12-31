@@ -1,11 +1,22 @@
 import { getPortalCardRows } from "../../../../cardRows"
-import { PORTAL_LOCAL_LANGS, PORTAL_NONE } from "../../../../constants"
-import type { PortalBoardWord, PortalCardRow } from "../../../../types"
+import {
+  getPortalAskName,
+  PORTAL_LOCAL_LANGS,
+  PORTAL_NONE,
+} from "../../../../constants"
+import type {
+  PortalBoardAsk,
+  PortalBoardWord,
+  PortalCardRow,
+} from "../../../../types"
 import AskLink from "../../../AskLink"
-import { useBoard } from "../../../Board/boardContext"
 import Sources from "../Sources"
 import styles from "./index.module.scss"
+import GoLink from "@/components/SpecPage/components/GoLink"
+import { PeekRows } from "@/components/SpecPage/components/PeekContent"
 import Rich from "@/components/SpecPage/components/Rich"
+import { getSpecIndexKey } from "@/components/SpecPage/constants"
+import { useSpec } from "@/components/SpecPage/context"
 import clsx from "clsx"
 import { memo } from "react"
 
@@ -25,17 +36,21 @@ English.displayName = "English"
 
 type WordCardProps = {
   word: PortalBoardWord
+  /** 這一節等回覆的題目 */
+  asks: PortalBoardAsk[]
 }
 
-/** 點開的一個字：四種語言與改哪裡，電腦版、手機版、每一種情況各一列 */
-const WordCard = memo(({ word }: WordCardProps) => {
-  /** 這一節等回覆的題目 */
-  const { asks } = useBoard()
+/** 點開的一個字：四種語言與改哪裡，電腦版、手機版、每一種情況各一列 → 還沒決定的整題 */
+const WordCard = memo(({ word, asks }: WordCardProps) => {
+  /** 整份內容的索引 */
+  const { index } = useSpec()
 
   /** 面板裡的每一列 */
   const rows = getPortalCardRows(word, asks)
   /** 不只一列才要寫每一列是什麼 */
   const hasLabel = rows.some(({ label }) => label)
+  /** 這個字在等哪幾題 */
+  const links = [...new Set(rows.flatMap((row) => row.asks))]
 
   return (
     <div className={styles.wordCard}>
@@ -70,7 +85,9 @@ const WordCard = memo(({ word }: WordCardProps) => {
               {/* 改哪裡：還不能動的寫等什麼 */}
               <td>
                 {row.pending && (
-                  <AskLink pending={row.pending} asks={row.asks} />
+                  <AskLink pending={row.pending}>
+                    {row.asks.map((ask) => getPortalAskName(ask)).join("、")}
+                  </AskLink>
                 )}
                 <Sources sources={row.sources} />
               </td>
@@ -83,9 +100,28 @@ const WordCard = memo(({ word }: WordCardProps) => {
       {word.more && (
         <div className="wordCard-more">
           <b>不只換字</b>
-          <Rich text={word.more} />
+          <div>
+            <Rich text={word.more} />
+          </div>
         </div>
       )}
+
+      {/* 等回覆的整題：問什麼、怎麼選 */}
+      {links.map((ask) => (
+        <div key={`${ask.no}-${ask.row}`} className="wordCard-ask">
+          <div className="wordCard-askHead">
+            <AskLink pending="ask">
+              <b>{getPortalAskName(ask)}</b>
+            </AskLink>
+            <GoLink no={ask.no} row={ask.row}>
+              到 {ask.no}
+            </GoLink>
+          </div>
+          <PeekRows
+            quotes={index?.quotes.get(getSpecIndexKey(ask.no, ask.row)) ?? []}
+          />
+        </div>
+      ))}
     </div>
   )
 })

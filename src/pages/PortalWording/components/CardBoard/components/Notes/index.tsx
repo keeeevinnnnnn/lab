@@ -1,12 +1,14 @@
-import { PORTAL_PENDING_LABELS } from "../../../../constants"
+import { getPortalAskName, PORTAL_PENDING_LABELS } from "../../../../constants"
 import type {
   PortalBoard,
   PortalBoardAsk,
   PortalBoardWord,
 } from "../../../../types"
 import styles from "./index.module.scss"
+import PeekHost from "@/components/SpecPage/components/PeekHost"
+import PeekLink from "@/components/SpecPage/components/PeekLink"
 import Rich from "@/components/SpecPage/components/Rich"
-import { useSpec } from "@/components/SpecPage/context"
+import { toSpecTarget } from "@/components/SpecPage/constants"
 import { memo } from "react"
 
 type NotesProps = {
@@ -20,9 +22,6 @@ type NotesProps = {
 
 /** 圖下方的短清單：還沒決定的 → 先不要改的 → 我們先定的，一件一句 */
 const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
-  /** 跳到別的小節 */
-  const { onJump } = useSpec()
-
   if (!asks.length && !holds.length && !decided.length) return null
 
   /** 一題問到圖上的哪幾個字 */
@@ -37,35 +36,32 @@ const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
 
   return (
     <ul className={styles.notes}>
-      {/* 還沒決定的：哪幾個字 → 在問什麼 → 去哪一題 */}
+      {/* 還沒決定的：哪幾個字 → 在問什麼 → 是哪一題 */}
       {asks.map(({ link, rows }) => (
-        <li key={`${link.no}-${link.row}`}>
-          <i className="notes-tag notes-tag--pending">
-            {PORTAL_PENDING_LABELS.ask}
-          </i>
-          <div>
-            {rows.length > 0 && (
-              <b className="notes-word">
-                {[...new Set(getAskWords(rows))].join("、")}
-              </b>
-            )}
-            {link.text}
-            <button
-              type="button"
-              className="notes-go"
-              onClick={(event) =>
-                onJump(link.no, { el: event.currentTarget }, link.row)
-              }
-            >
-              {link.no} 第 {link.row} 題 ›
-            </button>
-          </div>
-        </li>
+        <PeekHost key={`${link.no}-${link.row}`} isItem>
+          <li className="notes-row">
+            <i className="notes-tag notes-tag--pending">
+              {PORTAL_PENDING_LABELS.ask}
+            </i>
+            <div>
+              {rows.length > 0 && (
+                <b className="notes-word">
+                  {[...new Set(getAskWords(rows))].join("、")}
+                </b>
+              )}
+              {link.text}
+              <PeekLink target={toSpecTarget(link.no, link.row)}>
+                <b>{link.no}</b>
+                {getPortalAskName(link)}
+              </PeekLink>
+            </div>
+          </li>
+        </PeekHost>
       ))}
 
       {/* 先不要改的：哪幾個字 → 為什麼 */}
       {reasons.map((reason) => (
-        <li key={reason}>
+        <li key={reason} className="notes-row">
           <i className="notes-tag notes-tag--pending">
             {PORTAL_PENDING_LABELS.hold}
           </i>
@@ -83,7 +79,7 @@ const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
 
       {/* 運營沒寫、我們先定的 */}
       {decided.map((text) => (
-        <li key={text}>
+        <li key={text} className="notes-row">
           <i className="notes-tag">沒意見就照做</i>
           <div>
             <Rich text={text} />

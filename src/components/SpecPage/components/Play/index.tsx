@@ -12,11 +12,13 @@ type PlayProps = {
 /**
  * 看畫面的小鈕。
  * 一般外殼：「▸ 畫面」與「顯示中」兩種樣子，同一張但不是從這裡點的只標一個點。
- * 讀本外殼：只有一個手機圖示，正在顯示時變深色
+ * 讀本外殼：只有一個手機圖示，正在顯示時變深色；原地打開的那一塊旁邊沒有畫面，不顯示
  */
 const Play = memo(({ active, echo }: PlayProps) => {
-  /** 用的是讀本外殼 */
-  const { isBook } = useSpec()
+  /** 用的是讀本外殼 & 畫的是原地打開的那一塊 */
+  const { isBook, isPeek } = useSpec()
+
+  if (isPeek) return null
 
   if (isBook)
     return (

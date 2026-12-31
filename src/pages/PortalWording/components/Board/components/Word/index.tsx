@@ -13,17 +13,17 @@ type WordProps = {
 const Word = memo(({ word }: WordProps) => {
   const { id, now, after, pending } = word
 
-  /** 展開哪一個字 */
-  const { openId, detailsId, onToggle } = useBoard()
+  /** 點開的是哪一個字 */
+  const { openId, panelId, onToggle } = useBoard()
+  const isOpen = openId === id
 
   return (
     <button
       type="button"
-      data-word={id}
       className={clsx("board-word", pending && "board-word--pending")}
-      aria-expanded={openId === id}
-      aria-controls={detailsId}
-      onClick={() => onToggle(id)}
+      aria-expanded={isOpen}
+      aria-controls={isOpen ? panelId : undefined}
+      onClick={(event) => onToggle(id, event.currentTarget)}
     >
       <Rich text={pending ? now : after || "拿掉"} isSlashBreak />
       {pending && (

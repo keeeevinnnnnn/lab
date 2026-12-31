@@ -9,6 +9,7 @@ import { PORTAL_SHOTS_ACCOUNT } from "./shotsAccount"
 import { PORTAL_SHOTS_RECORD } from "./shotsRecord"
 import { PORTAL_SHOTS_REPORT } from "./shotsReport"
 import type {
+  PortalBoardRow,
   PortalPending,
   PortalWord,
   PortalWordBlock,
@@ -372,8 +373,16 @@ export const PORTAL_PENDING_LABELS: Record<PortalPending, string> = {
   ask: "還沒決定",
 }
 
-/** 點開的面板底下留的空，與點的那個字上面留的空 */
-export const PORTAL_CARD_GAP = { bottom: 16, top: 56 }
+/** 全部列出來：接連幾列「還有哪裡會一起變」寫的一樣就切成一段 */
+export const getPortalAlsoRuns = (rows: PortalBoardRow[]) =>
+  rows.reduce<PortalBoardRow[][]>((runs, row) => {
+    const last = runs[runs.length - 1]
+    if (last?.[0]?.also !== row.also || !last) return [...runs, [row]]
+    return [...runs.slice(0, -1), [...last, row]]
+  }, [])
+
+/** 等回覆的一題怎麼稱呼 */
+export const getPortalAskName = ({ row }: { row?: string }) => `第 ${row} 題`
 
 /** 整句的新字，跟舊字上下排才放得下 */
 export const isPortalLongWord = (after: string) => after.length > 60

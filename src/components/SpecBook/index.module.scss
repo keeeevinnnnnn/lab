@@ -3,6 +3,33 @@
   grid-template-columns: 252px minmax(0, 1fr);
 
   :global {
+    // 內容捲動區
+    .specPage-main {
+      // 原地打開的那一塊，欄頭貼著內容區頂端
+      --spec-peek-top: -28px;
+
+      overflow-anchor: none;
+
+      // 有返回條時往下讓
+      &:has(.specBack-bar) {
+        --spec-peek-top: 48px;
+      }
+    }
+
+    // 表格不自己捲，欄頭才貼得住
+    .specSection-panel .specSection-tableWrap {
+      overflow: visible;
+    }
+
+    // 條件的編號對第一行
+    .specSection-step {
+      align-items: flex-start;
+    }
+
+    .specSection-stepText {
+      line-height: 22px;
+    }
+
     // 總覽
     .specBook-overview {
       display: flex;

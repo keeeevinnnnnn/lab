@@ -10,7 +10,7 @@
   list-style: none;
 
   :global {
-    li {
+    .notes-row {
       display: grid;
       grid-template-columns: 88px minmax(0, 1fr);
       gap: 12px;
@@ -38,30 +38,6 @@
       &--pending {
         color: #6b3d00;
         background: #ffdf9c;
-      }
-    }
-
-    // 去哪一題
-    .notes-go {
-      padding: 0;
-      margin-left: 8px;
-      font: inherit;
-      font-weight: 600;
-      color: var(--ui-link);
-      white-space: nowrap;
-      cursor: pointer;
-      outline: none;
-      background: transparent;
-      border: none;
-      border-radius: 4px;
-
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
       }
     }
   }

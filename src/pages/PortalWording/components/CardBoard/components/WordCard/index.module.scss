@@ -1,11 +1,8 @@
 // 點開的一個字
 .wordCard {
-  padding: 12px 20px;
   font-size: var(--ui-label-size);
   line-height: 22px;
   color: var(--ui-text);
-  background: var(--ui-well);
-  border-radius: 14px;
 
   :global {
     table {
@@ -75,6 +72,19 @@
       > b {
         flex-shrink: 0;
       }
+    }
+
+    // 等回覆的整題
+    .wordCard-ask {
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--ui-line);
+    }
+
+    .wordCard-askHead {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
   }
 }

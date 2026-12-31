@@ -1,0 +1,154 @@
+// 規則表的幾列原文
+.peekRows {
+  display: flex;
+  flex-direction: column;
+
+  & + & {
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid var(--ui-line);
+  }
+
+  :global {
+    // 一列
+    .peekRows-row {
+      display: grid;
+      grid-template-columns: var(--peek-cols);
+      gap: 4px 28px;
+      margin: 0;
+
+      // 第二列起不重複欄名
+      & + .peekRows-row {
+        padding-top: 10px;
+        margin-top: 10px;
+        border-top: 1px solid var(--ui-line);
+
+        dt {
+          display: none;
+        }
+      }
+
+      dt {
+        grid-row: 1;
+        grid-column: var(--peek-at);
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--ui-ver-now);
+      }
+
+      dd {
+        grid-row: 2;
+        grid-column: var(--peek-at);
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    // 現在的字
+    .peekRows-cell--now {
+      color: var(--ui-ver-now);
+    }
+
+    // 新字
+    .peekRows-cell--after {
+      font-weight: 700;
+    }
+
+    // 窄的時候欄名在左、內容在右
+    @container (width <= 640px) {
+      .peekRows-row {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 6px 12px;
+
+        & + .peekRows-row dt {
+          display: block;
+        }
+
+        dt {
+          grid-row: auto;
+          grid-column: 1;
+        }
+
+        dd {
+          grid-row: auto;
+          grid-column: 2;
+        }
+      }
+    }
+  }
+}
+
+// 一整節的內容
+.peekItem {
+  :global {
+    // 先露一段
+    .peekItem-cut {
+      position: relative;
+
+      &[data-cut] {
+        max-height: 360px;
+        overflow: clip;
+
+        // 下緣淡出
+        &::after {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          height: 96px;
+          pointer-events: none;
+          content: "";
+          background: linear-gradient(
+            transparent,
+            var(--spec-peek-bg, var(--ui-peek-bg))
+          );
+        }
+
+        & + .peekItem-more {
+          display: block;
+        }
+      }
+    }
+
+    .peekItem-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    // 這一章的其他小節
+    .peekItem-others {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    // 全部打開
+    .peekItem-more {
+      display: none;
+      padding: 5px 16px;
+      margin: 8px auto 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ui-text);
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-peek-button);
+      border: none;
+      border-radius: var(--ui-radius-pill);
+      box-shadow: 0 0 0 1px var(--ui-line);
+
+      &:hover {
+        background: var(--ui-chip);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+  }
+}

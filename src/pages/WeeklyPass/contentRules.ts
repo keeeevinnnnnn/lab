@@ -214,7 +214,7 @@ export const WEEKLY_PASS_RULES: SpecSection<WeeklyPassSceneKey>[] = [
             head: ["獎勵", "怎麼拿", "沒做到"],
             // prettier-ignore
             rows: [
-              { cells: ["3.4 簽到獎勵\n每天一份", "當天有登錄就算有簽到，簽到獎勵入賬並彈每日獎勵彈窗。[[4.5.1]]\nDay 1 買卡成功就算。", "當天那一份作廢，不補發。\n不影響之後幾天。"], scene: "popDaily" },
+              { cells: ["3.4 簽到獎勵\n每天一份", "當天有登錄就算有簽到，簽到獎勵入賬並彈每日獎勵彈窗。[[4.5.1#什麼時候彈]]\nDay 1 買卡成功就算。", "當天那一份作廢，不補發。\n不影響之後幾天。"], scene: "popDaily" },
               { cells: ["3.5 任務獎勵\n每天一份", "當天 23:59:59 前完成當天任務。", "當天那一份作廢，不補發。\n不影響之後幾天。"], scene: "toastTask" },
               { cells: ["3.6 簽到大獎\nDay 7", "7 天每天都登錄。\nDay 7 登錄時發。", "漏一天就拿不到。\n兩個大獎分開算，可以只拿一個。"], scene: "pop7Checkin" },
               { cells: ["3.6 任務大獎\nDay 7", "7 天每天都完成任務。\nDay 7 完成任務時發。", "漏一天就拿不到。\n兩個大獎分開算，可以只拿一個。"], scene: "toastGrand" },

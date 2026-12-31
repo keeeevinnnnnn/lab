@@ -1,4 +1,4 @@
-import type { PortalBoard, PortalBoardAsk } from "../../types"
+import type { PortalBoard } from "../../types"
 import { createContext, useContext } from "react"
 
 type BoardContextValue = {
@@ -6,21 +6,17 @@ type BoardContextValue = {
   crumb?: PortalBoard["crumb"]
   /** 圖上每一格要改的字，key 是那一格的代號 */
   lines: PortalBoard["lines"]
-  /** 等回覆的題目，照圖上出現的順序 */
-  asks: PortalBoardAsk[]
-  /** 展開哪一個字，沒有就是收著 */
+  /** 點開的是哪一個字，沒有就是收著 */
   openId?: string
-  /** 展開列的 id，給點得開的字指過去 */
-  detailsId: string
-  /** 點一個字 → 展開或收起 */
-  onToggle: (id: string) => void
+  /** 圖下方面板的 id，給點得開的字指過去 */
+  panelId?: string
+  /** 點一個字 → 打開或收起 */
+  onToggle: (id: string, el: HTMLElement) => void
 }
 
-/** 目前畫的是哪一節的大圖、展開哪一個字 */
+/** 目前畫的是哪一節的大圖、點開哪一個字 */
 export const BoardContext = createContext<BoardContextValue>({
   lines: new Map(),
-  asks: [],
-  detailsId: "",
   onToggle: () => {},
 })
 

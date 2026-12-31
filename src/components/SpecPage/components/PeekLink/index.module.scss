@@ -1,0 +1,58 @@
+// 在下面打開的連結
+.peekLink {
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+
+  // 往下打開的箭頭
+  &::after {
+    display: inline-block;
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-left: 3px;
+    content: "";
+    background: currentcolor;
+    mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M2 3.6 5 6.6 8 3.6'/></svg>")
+      center / 100% 100% no-repeat;
+    transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-spot-edge);
+    outline-offset: 1px;
+  }
+}
+
+// 夾在文字裡的
+.inline {
+  padding: 1px 4px;
+  margin-inline: 3px 1px;
+  font-size: var(--ui-label-size);
+  font-weight: 500;
+  color: var(--ui-link);
+  white-space: nowrap;
+  border-radius: 6px;
+  transition: background-color 0.15s ease-out;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    background-color: var(--ui-peek-on);
+  }
+
+  // 編號
+  b {
+    margin-right: 4px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+  }
+}

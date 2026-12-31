@@ -75,7 +75,8 @@
 
     // 章節摘要
     .specSection-summary {
-      max-width: 68ch;
+      --spec-peek-bg: var(--ui-peek-tint);
+
       padding-inline: 16px;
       margin-block: 4px 8px;
       font-size: var(--ui-body-size);
@@ -202,11 +203,17 @@
 
     // 一段話
     .specSection-text {
-      max-width: 68ch;
       margin: 0;
       font-size: var(--ui-body-size);
       line-height: 1.7;
       color: var(--ui-text-2);
+    }
+
+    // 一行最多幾個字
+    p.specSection-text,
+    .specSection-text > .specSection-line,
+    .specSection-summary > .specSection-line {
+      max-width: 68ch;
     }
 
     // 帶標籤的段落
@@ -215,6 +222,10 @@
       flex-direction: column;
       gap: 8px;
       align-items: flex-start;
+
+      .specSection-text {
+        width: 100%;
+      }
     }
 
     // 段落標籤
@@ -323,17 +334,6 @@
         white-space: normal;
       }
 
-      // 短籤
-      &--chip {
-        font-size: var(--ui-label-size);
-        font-weight: 500;
-
-        &::after {
-          margin-left: 3px;
-          content: "›";
-        }
-      }
-
       // 只有編號
       &--bare {
         margin-inline: 0 6px;
@@ -361,6 +361,13 @@
           content: none;
         }
       }
+    }
+
+    // 指回自己這一節
+    .specSection-refHere {
+      margin-left: 4px;
+      font-size: var(--ui-label-size);
+      font-variant-numeric: tabular-nums;
     }
 
     // 調整紀錄
@@ -428,6 +435,11 @@
       font-size: var(--ui-body-size);
       background: var(--ui-well);
       border-radius: var(--ui-radius-stage);
+    }
+
+    .specSection-stepText {
+      flex: 1;
+      min-width: 0;
     }
 
     .specSection-stepNo {
@@ -564,6 +576,21 @@
       }
 
       tr:last-child td {
+        border-bottom: none;
+      }
+
+      // 原地打開的一塊佔一整列
+      tr.specPeek-tr > td {
+        width: auto;
+        padding: 0;
+        background: transparent;
+      }
+
+      tr:has(+ .specPeek-tr) > td {
+        border-bottom-color: transparent;
+      }
+
+      tr:has(+ .specPeek-tr:last-child) > td {
         border-bottom: none;
       }
 
@@ -819,102 +846,6 @@
       white-space: nowrap;
     }
 
-    // 可攤開的參照
-    .specSection-ref--quote {
-      &::after {
-        display: inline-block;
-        content: "▾";
-        transition: transform 0.2s ease-out;
-      }
-    }
-
-    .specSection-ref--open {
-      text-decoration-color: currentcolor;
-
-      &::after {
-        transform: rotate(180deg);
-      }
-    }
-
-    // 帶入的原文
-    .specSection-quote {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 10px 12px;
-      margin-block: 6px 4px;
-      font-size: var(--ui-label-size);
-      font-weight: 500;
-      line-height: 20px;
-      color: var(--ui-text-2);
-      white-space: normal;
-      cursor: auto;
-      background: var(--ui-quote-bg);
-      border-left: 3px solid var(--ui-quote-line);
-      border-radius: 4px 10px 10px 4px;
-    }
-
-    // 原文出處
-    .specSection-quoteHead {
-      display: flex;
-      gap: 6px;
-      align-items: baseline;
-      font-weight: 700;
-      color: var(--ui-text);
-    }
-
-    .specSection-quoteNo {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .specSection-quoteNote {
-      margin-left: auto;
-      font-size: 11px;
-      font-weight: 500;
-      color: var(--ui-text-3);
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-    }
-
-    // 原文的一欄
-    .specSection-quoteCell {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    .specSection-quoteLabel {
-      font-size: 12px;
-      color: var(--ui-text-3);
-    }
-
-    .specSection-quoteText {
-      min-width: 0;
-    }
-
-    // 去那一節
-    .specSection-quoteGo {
-      align-self: flex-start;
-      padding: 0;
-      font: inherit;
-      font-size: 12px;
-      color: var(--ui-link);
-      cursor: pointer;
-      outline: none;
-      background: transparent;
-      border: none;
-
-      &:hover {
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
-        outline-offset: 2px;
-      }
-    }
-
     // 這一列有事沒定
     .specSection-rowMark {
       display: block;
@@ -929,13 +860,6 @@
       cursor: help;
       background: var(--ui-tag-ask-bg);
       border-radius: var(--ui-radius-pill);
-    }
-
-    // 短籤的編號
-    .specSection-refNo {
-      margin-right: 4px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
     }
 
     // 複製連結

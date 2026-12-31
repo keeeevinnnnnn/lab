@@ -1,0 +1,27 @@
+// 帶你過去的連結
+.goLink {
+  padding: 1px 4px;
+  margin-inline: -4px;
+  font-weight: 600;
+  color: var(--ui-link);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  border-radius: 6px;
+  transition: background-color 0.15s ease-out;
+
+  &::after {
+    margin-left: 3px;
+    content: "›";
+  }
+
+  &:hover {
+    text-decoration: none;
+    background-color: var(--ui-peek-on);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ui-spot-edge);
+  }
+}

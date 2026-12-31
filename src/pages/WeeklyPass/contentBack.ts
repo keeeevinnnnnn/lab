@@ -149,7 +149,7 @@ export const WEEKLY_PASS_BACK: SpecSection<WeeklyPassSceneKey>[] = [
               { cells: ["VIP 等級頁籤", "VIP0～VIP10，一個等級存一份配置，互不影響。\n每個等級都可以配；誰能參加看步驟 3「會員等級」。[[2.3]]"], scene: "adm4Tabs" },
               { cells: ["套用至其他等級", "勾選框，預設不勾。文案：「套用至其他等級（勾選後其餘 VIP 等級套用 VIP0 配置、不可再編輯）」。\n· 勾 → VIP1～VIP10 **整套照 VIP0**（充值要求、成功後扣除金額、7 天獎勵、七日大獎），灰掉不能改。\n· 取消 → VIP1～VIP10 可以改，內容留著剛才的 VIP0 配置。"], scene: "adm4Apply" },
               { cells: ["充值要求（PHP）", "會員要充多少錢才拿到周卡。必填、正整數。"], scene: "adm4Deposit" },
-              { cells: ["成功後扣除金額（PHP）", "這筆錢裡多少是卡費（會被扣掉），其餘進會員錢包。\n**必填、整數，0 ≤ 扣除金額 ≤ 充值要求**。三種配法的例子在「拿到周卡」。[[3.1]]"], scene: "adm4Deduct" },
+              { cells: ["成功後扣除金額（PHP）", "這筆錢裡多少是卡費（會被扣掉），其餘進會員錢包。\n**必填、整數，0 ≤ 扣除金額 ≤ 充值要求**。三種配法的例子在「拿到周卡」。[[3.1#0#500#400|三種配法]]"], scene: "adm4Deduct" },
               { cells: ["獎勵配置（第 1～7 天）", "既有表格，改兩點：\n· **額外獎勵、額外獎勵條件 7 天都必填**（既有可以留空）。\n· **獎勵類型拿掉「道具卡」**，剩 5 種：彩金、積分、免費旋轉、優惠券、免費投注。\n「額外獎勵」＝前台的 Daily Task Rewards。"], scene: "adm4Rewards" },
               { cells: ["卡型名稱", "拿掉。前台卡名固定顯示 VIP {等級} Pass。\n「充值要求」「成功後扣除金額」放在原本「卡型名稱」「周卡費用」那一排。"], scene: "adm4Pair" },
             ],
@@ -178,7 +178,7 @@ export const WEEKLY_PASS_BACK: SpecSection<WeeklyPassSceneKey>[] = [
         blocks: [
           {
             type: "text",
-            text: "位置：每個 VIP 頁籤裡，7 天獎勵表的下方。什麼時候發，照四種獎勵的規則。[[3.3]]",
+            text: "位置：每個 VIP 頁籤裡，7 天獎勵表的下方。什麼時候發，照四種獎勵的規則。[[3.6]]",
           },
           {
             type: "table",
@@ -320,7 +320,7 @@ export const WEEKLY_PASS_BACK: SpecSection<WeeklyPassSceneKey>[] = [
         blocks: [
           {
             type: "text",
-            text: "都照既有的每日獎勵，只有「備註」照備註格式的兩種大獎記錄。[[2.7#簽到大獎（新增）|簽到大獎、任務大獎]]",
+            text: "都照既有的每日獎勵，只有「備註」照備註格式的兩種大獎記錄。[[2.7#簽到大獎（新增）#任務大獎（新增）|兩種大獎記錄]]",
           },
           {
             type: "table",

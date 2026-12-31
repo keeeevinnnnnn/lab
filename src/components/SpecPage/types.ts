@@ -203,6 +203,8 @@ export type SpecBlock<Scene extends string = string> =
         note?: string
         /** 提供給產品參考的做法 */
         isSuggested?: boolean
+        /** 新舊對照的表：新字還沒決定，等題目回覆 */
+        isPending?: boolean
       }[]
     }
   | SpecCompareBlock<Scene>
@@ -298,15 +300,30 @@ export type SpecSection<Scene extends string = string> = {
   items: SpecItem<Scene>[]
 }
 
-/** 規則表某一列的原文，參照原地展開時照樣帶出來 */
-export type SpecQuote = {
-  /** 那一節的編號與名稱 */
+/** 一顆參照指到哪 */
+export type SpecRefTarget = {
+  /** 小節編號 */
   no: string
-  title: string
+  /** 那一節規則表的哪一列：那一列第一格的字；寫了好幾列時是第一列 */
+  row?: string
+  /** 寫到的每一列，指到整節的是空的 */
+  rows: string[]
+  /** 畫面上怎麼稱呼那一列，沒寫就用列名 */
+  label?: string
+  /** 只顯示編號本身，不帶「見」：總覽表的列名用 */
+  isBare: boolean
+}
+
+/** 規則表某一列的原文，參照原地打開時照樣帶出來 */
+export type SpecQuote = {
   /** 那張表的欄名 */
   head: string[]
   /** 那一列每一格的字 */
   cells: string[]
+  /** 那張表是新舊對照時，哪一欄是現在、哪一欄是改版後 */
+  versions?: SpecVersions
+  /** 新字還沒決定 */
+  isPending?: boolean
 }
 
 /** 別章指回來的一句：這一節或這一列還有事沒定 */
@@ -317,7 +334,7 @@ export type SpecBacklink = {
   no: string
   /** 是那一節規則表的哪一列，不是表格就沒有 */
   row?: string
-  /** 畫面上怎麼稱呼出處，例「5.2 第 4 條」 */
+  /** 畫面上怎麼稱呼出處，例「5.2 第 4 題」 */
   name: string
   /** 那一列或那一節在問什麼，照出處的原文 */
   text: string
@@ -325,11 +342,15 @@ export type SpecBacklink = {
 
 /**
  * 整份內容算出來的索引：
- * quotes → 每一列的原文，key 是「小節編號#列名」
+ * quotes → 每一列的原文，key 是「小節編號#列名」，同名的幾列放在一起
+ * names → 畫面上怎麼稱呼，key 是「小節編號」或「小節編號#序號」
+ * rowOwners → 規則表某幾列開頭的編號，它在哪一節、是哪幾列
  * backlinks → 指回來的句子，key 是「小節編號」或「小節編號#列名」
  */
 export type SpecIndex = {
-  quotes: Map<string, SpecQuote>
+  quotes: Map<string, SpecQuote[]>
+  names: Map<string, string>
+  rowOwners: Map<string, { no: string; rows: string[] }>
   backlinks: Map<string, SpecBacklink[]>
 }
 
@@ -376,8 +397,14 @@ export type SpecContextValue = {
   index?: SpecIndex
   /** 畫出 isBoard 的小節 */
   renderBoard?: (no: string) => ReactNode
+  /** 畫出參照指到的原文，有這個參照才會原地打開 */
+  renderPeek?: (target: SpecRefTarget) => ReactNode
+  /** 現在畫的是原地打開的那一塊，不是本文 */
+  isPeek?: boolean
   /** 現在畫的是哪個小節 */
   itemNo?: string
+  /** 原地打開的那一塊放在哪個小節裡 */
+  hostNo?: string
   /** 狀態圖例的樣本 */
   samples: Record<string, ReactNode>
   /** 每一題選了哪個選項 */

@@ -223,7 +223,7 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
       decided: ["返水金額跟近期注單一起改成 Player Rebate Amount[[19.3#34|第 34 條]]"],
       words: [
         { now: "Type", after: "Bet Type" },
-        { now: "Please select type", after: "All Types", look: "hint", also: "打開下拉的第一個選項 All[[17.1#All]]" },
+        { now: "Please select type", after: "All Types", look: "hint", also: "打開下拉的第一個選項 All[[17.1#All → All Types|All]]" },
         { now: "Game selection", after: "Game" },
         { now: "Please select a game", after: "All Games", look: "hint" },
         { now: "All", after: "All Status", look: "hint", fileNo: "17.1" },

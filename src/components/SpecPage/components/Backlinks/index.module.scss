@@ -31,27 +31,21 @@
       display: flex;
       gap: 8px;
       align-items: baseline;
-      width: 100%;
       padding: 4px 6px;
       margin-inline: -6px;
-      font: inherit;
       font-size: var(--ui-label-size);
       line-height: 20px;
       color: var(--ui-text-2);
-      text-align: left;
-      cursor: pointer;
-      outline: none;
-      background: transparent;
-      border: none;
       border-radius: 6px;
       transition: background-color 0.15s ease-out;
 
-      &:hover {
+      &:hover,
+      &[aria-expanded="true"] {
         background-color: var(--ui-ask-soft);
       }
 
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
+      &::after {
+        color: var(--ui-text-3);
       }
     }
 
@@ -85,11 +79,6 @@
       overflow: hidden;
       -webkit-box-orient: vertical;
       -webkit-line-clamp: 2;
-    }
-
-    .specBacklinks-go {
-      flex: none;
-      color: var(--ui-text-3);
     }
   }
 }

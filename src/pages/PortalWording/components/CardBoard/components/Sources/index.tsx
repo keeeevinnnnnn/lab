@@ -1,6 +1,6 @@
 import type { PortalWordSource } from "../../../../types"
 import styles from "./index.module.scss"
-import { useSpec } from "@/components/SpecPage/context"
+import GoLink from "@/components/SpecPage/components/GoLink"
 import { memo } from "react"
 
 type SourcesProps = {
@@ -9,9 +9,6 @@ type SourcesProps = {
 
 /** 改哪裡：怎麼改 → 在改字清單的哪一節，點了跳過去 */
 const Sources = memo(({ sources }: SourcesProps) => {
-  /** 跳到別的小節 */
-  const { onJump } = useSpec()
-
   /** 同一節、同一種改法的合成一行 */
   const groups = new Map<string, PortalWordSource[]>()
   sources.forEach((source) => {
@@ -31,21 +28,13 @@ const Sources = memo(({ sources }: SourcesProps) => {
         const name = hasRow ? items.map((it) => it.row).join("、") : place
 
         return (
-          <button
-            key={key}
-            type="button"
-            onClick={(event) =>
-              onJump(
-                no,
-                { el: event.currentTarget },
-                items.length > 1 ? undefined : row,
-              )
-            }
-          >
+          <div key={key}>
             {name && `${name}：`}
-            {[shortWay, sheet].filter(Boolean).join(" ")}
-            <span className="sources-no">{no} ›</span>
-          </button>
+            {[shortWay, sheet].filter(Boolean).join(" ")}{" "}
+            <GoLink no={no} row={items.length > 1 ? undefined : row}>
+              {no}
+            </GoLink>
+          </div>
         )
       })}
     </div>

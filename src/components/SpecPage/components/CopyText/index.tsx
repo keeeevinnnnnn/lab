@@ -1,5 +1,5 @@
-import { formatSpecText } from "../../constants"
 import { getSpecIndex } from "../../specIndex"
+import { formatSpecText } from "../../specText"
 import type { SpecSection } from "../../types"
 import MotionButton from "@/components/MotionButton"
 import { useMemoizedFn, useTimeout } from "ahooks"

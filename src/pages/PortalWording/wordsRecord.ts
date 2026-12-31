@@ -30,7 +30,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
         { now: "Transfer In Platform", after: "Destination Station", also: "篩選的名稱與提示文字" },
         { now: "Note", after: "Remarks", also: "代理列表[[4.1#Note]]、近期注單與投注站近期注單的手機版明細、個人中心、出款彈窗，各頁都要換過去" },
         { now: "Order No", after: "Order No.", also: "資金明細、充值記錄的列表與匯出檔，投注記錄與投注站投注記錄的手機版卡片" },
-        { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data", also: "代理報表三個頁籤的篩選[[8.1]]" },
+        { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data", also: "代理報表三個頁籤的篩選" },
         { now: "Total Transaction Amount", after: "Total Amount" },
         { now: "Total Results", after: "View Total", look: "button" },
       ],

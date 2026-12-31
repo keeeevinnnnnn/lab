@@ -71,7 +71,7 @@ export const WEEKLY_PASS_POPUPS: SpecSection<WeeklyPassSceneKey>[] = [
             rows: [
               { cells: ["什麼時候彈", "簽到獎勵入賬的時候：\n· Day 1：買卡成功。這時會員在持卡頁，所以要等他進到首頁才彈。\n· Day 2～6：當天第一次登錄。"], scene: "popDaily" },
               { cells: ["不彈的情況", "當天沒登錄：沒有簽到獎勵，不彈。"] },
-              { cells: ["獎勵怎麼寫", "寫法、圖示照購買頁的顯示規則[[4.2.2#獎勵怎麼寫|獎勵怎麼寫、獎勵圖示]]。\n名稱換行時，右邊的 ✓ Credited、按鈕大小不變。"], scene: "popLongName" },
+              { cells: ["獎勵怎麼寫", "寫法、圖示照購買頁的顯示規則[[4.2.2#獎勵怎麼寫#獎勵圖示|寫法與圖示]]。\n名稱換行時，右邊的 ✓ Credited、按鈕大小不變。"], scene: "popLongName" },
               { cells: ["特殊情況", "Day 1 買卡那筆充值，同時完成了當天任務（Day 1 是充值任務，而且門檻不高於充值要求時會發生）：\n· 「今天的任務」右邊不放按鈕，改放綠色 ✓ Credited。\n· 任務獎勵頂部彈窗一起出現。[[4.5.0#兩個同時要彈]]"], scene: "popDay1" },
             ],
           },
@@ -126,10 +126,10 @@ export const WEEKLY_PASS_POPUPS: SpecSection<WeeklyPassSceneKey>[] = [
             head: ["情況", "彈窗怎麼變"],
             // prettier-ignore
             rows: [
-              { cells: ["拿到簽到大獎", "彈窗上方整塊換成：\n· 金橘色底＋獎盃圖示。\n· 標題：You earned the Check-in Grand Prize!（PM 草擬）\n· 一張金色的卡：簽到大獎的獎勵圖示＋Check-in Grand Prize＋獎勵內容。卡上不放 ✓ Credited、不放按鈕。\n不顯示 Day 1～6 彈窗的那句「說明」。[[4.5.1]]"], scene: "pop7Checkin" },
-              { cells: ["沒拿到簽到大獎", "彈窗上方照 Day 1～6 的彈窗：標題、說明都不變。[[4.5.1]]"], scene: "pop7None" },
-              { cells: ["任務大獎還有機會\n前 6 天任務都完成", "「今天的任務」換成一個金色框，裡面兩行：\n· 上行：今天的任務，內容照 Day 1～6 的彈窗[[4.5.1]]（含右邊的任務按鈕）。\n· 下行：任務大獎的獎勵圖示＋Task Grand Prize＋任務大獎的獎勵內容。\n兩行各放自己的獎勵圖示（任務獎勵、任務大獎可以是不同的獎勵類型）。"], scene: "pop7Task" },
-              { cells: ["任務大獎沒機會了\n前 6 天有一天沒完成", "「今天的任務」照 Day 1～6 的彈窗[[4.5.1]]，不顯示任務大獎。"], scene: "pop7None" },
+              { cells: ["拿到簽到大獎", "彈窗上方整塊換成：\n· 金橘色底＋獎盃圖示。\n· 標題：You earned the Check-in Grand Prize!（PM 草擬）\n· 一張金色的卡：簽到大獎的獎勵圖示＋Check-in Grand Prize＋獎勵內容。卡上不放 ✓ Credited、不放按鈕。\n不顯示 Day 1～6 彈窗的那句「說明」。"], scene: "pop7Checkin" },
+              { cells: ["沒拿到簽到大獎", "彈窗上方照 Day 1～6 的彈窗：標題、說明都不變。"], scene: "pop7None" },
+              { cells: ["任務大獎還有機會\n前 6 天任務都完成", "「今天的任務」換成一個金色框，裡面兩行：\n· 上行：今天的任務，內容照 Day 1～6 的彈窗（含右邊的任務按鈕）。\n· 下行：任務大獎的獎勵圖示＋Task Grand Prize＋任務大獎的獎勵內容。\n兩行各放自己的獎勵圖示（任務獎勵、任務大獎可以是不同的獎勵類型）。"], scene: "pop7Task" },
+              { cells: ["任務大獎沒機會了\n前 6 天有一天沒完成", "「今天的任務」照 Day 1～6 的彈窗，不顯示任務大獎。"], scene: "pop7None" },
             ],
           },
           {
@@ -148,7 +148,7 @@ export const WEEKLY_PASS_POPUPS: SpecSection<WeeklyPassSceneKey>[] = [
               { when: [0, 0], text: "金橘色上方＋金色框。", scene: "pop7Both" },
               { when: [0, 1], text: "金橘色上方。", scene: "pop7Checkin" },
               { when: [1, 0], text: "金色框。", scene: "pop7Task" },
-              { when: [1, 1], text: "兩塊都照 Day 1～6 的彈窗。[[4.5.1]]", scene: "pop7None" },
+              { when: [1, 1], text: "兩塊都照 Day 1～6 的彈窗。", scene: "pop7None" },
             ],
           },
         ],
@@ -191,7 +191,7 @@ export const WEEKLY_PASS_POPUPS: SpecSection<WeeklyPassSceneKey>[] = [
             head: ["項目", "規則"],
             // prettier-ignore
             rows: [
-              { cells: ["什麼時候彈", "從周卡購買頁進充值頁[[4.3]]之後，點左上角返回，或按手機的返回鍵。\n每次離開都彈，沒有「Don't Show Again Today」。"], scene: "payLeave" },
+              { cells: ["什麼時候彈", "從周卡購買頁進充值頁之後，點左上角返回，或按手機的返回鍵。\n每次離開都彈，沒有「Don't Show Again Today」。"], scene: "payLeave" },
               { cells: ["不彈的情況", "· 充值頁不是從周卡購買頁進來的。\n· 已經按了 Submit、進入付款流程。"] },
               { cells: ["畫面內容，由上到下", "· 標題：Wait! Don't miss your rewards!\n· 說明：Get your VIP {等級} Pass now for 7 days of daily rewards, plus grand prizes on Day 7.\n· 兩個七日大獎：Check-in Grand Prize、Task Grand Prize，各帶會員自己 VIP 等級配的大獎內容（跟購買頁同一份）。\n· 主按鈕：Continue Deposit\n· 右上角 ✕。\n不顯示活動期間、7 天獎勵總量。"], scene: "payLeave" },
               { cells: ["點 Continue Deposit", "關閉彈窗，留在充值頁，選的渠道不變。"], scene: "pay" },

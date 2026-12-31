@@ -1,6 +1,7 @@
 import { SPEC_NAV_MOVE } from "../../animations"
 import { useSpec } from "../../context"
 import type { SpecJourney } from "../../types"
+import PeekHost from "../PeekHost"
 import Play from "../Play"
 import Rich from "../Rich"
 import styles from "./index.module.scss"
@@ -18,7 +19,7 @@ type JourneyProps = {
 /** 從頭走到尾的路：選一條 → 照順序的每一張畫面 → 結尾 */
 const Journey = memo(({ items }: JourneyProps) => {
   /** 右側畫面目前的情境 & 換畫面 */
-  const { sceneKey, onPick } = useSpec()
+  const { isPeek, sceneKey, onPick } = useSpec()
   /** 正在看第幾條路 */
   const [index, setIndex] = useState(0)
   /** 選中底 */
@@ -76,59 +77,64 @@ const Journey = memo(({ items }: JourneyProps) => {
       {/* 照順序的每一張畫面 → 結尾 */}
       <ol className="specJourney-trail">
         {journey.stops.map((stop, i) => (
-          <li
-            key={stop.scene}
-            className={clsx(
-              "specJourney-stop",
-              stopIndex >= 0 && i < stopIndex && "specJourney-stop--passed",
-              i === stopIndex && "specJourney-stop--here",
-            )}
-            onClick={() => handleStop(i)}
-          >
-            <span className="specJourney-dot">{i + 1}</span>
-            <span className="specJourney-stopText">
-              {stop.via && (
-                <span className="specJourney-via">按「{stop.via}」</span>
+          <PeekHost key={stop.scene} isItem>
+            <li
+              className={clsx(
+                "specJourney-stop",
+                stopIndex >= 0 && i < stopIndex && "specJourney-stop--passed",
+                i === stopIndex && "specJourney-stop--here",
               )}
-              <span className="specJourney-stopLabel">{stop.label}</span>
-              {stop.from && <Rich text={`[[${stop.from}]]`} />}
-            </span>
-            <Play active={i === stopIndex} />
-          </li>
+              onClick={() => handleStop(i)}
+            >
+              <span className="specJourney-dot">{i + 1}</span>
+              <span className="specJourney-stopText">
+                {stop.via && (
+                  <span className="specJourney-via">按「{stop.via}」</span>
+                )}
+                <span className="specJourney-stopLabel">{stop.label}</span>
+                {stop.from && <Rich text={`[[${stop.from}]]`} />}
+              </span>
+              <Play active={i === stopIndex} />
+            </li>
+          </PeekHost>
         ))}
-        <li
-          className={clsx(
-            "specJourney-end",
-            !journey.end.isDone && "specJourney-end--open",
-          )}
-        >
-          <span className="specJourney-dot" />
-          <span className="specJourney-stopText">
-            <strong className="specJourney-endLead">
-              {journey.end.isDone ? "走完" : "原文寫到這裡"}
-            </strong>
-            <Rich text={journey.end.text} />
-          </span>
-        </li>
+        <PeekHost isItem>
+          <li
+            className={clsx(
+              "specJourney-end",
+              !journey.end.isDone && "specJourney-end--open",
+            )}
+          >
+            <span className="specJourney-dot" />
+            <span className="specJourney-stopText">
+              <strong className="specJourney-endLead">
+                {journey.end.isDone ? "走完" : "原文寫到這裡"}
+              </strong>
+              <Rich text={journey.end.text} />
+            </span>
+          </li>
+        </PeekHost>
       </ol>
 
-      {/* 上一張 & 下一張 */}
-      <div className="specJourney-pager">
-        <MotionButton
-          className="specPage-btn"
-          disabled={stopIndex <= 0}
-          onClick={() => handleStop(stopIndex - 1)}
-        >
-          上一張
-        </MotionButton>
-        <MotionButton
-          className="specPage-btn"
-          disabled={isLast}
-          onClick={() => handleStop(stopIndex + 1)}
-        >
-          {stopIndex < 0 ? "從第一張開始" : "下一張"}
-        </MotionButton>
-      </div>
+      {/* 上一張 & 下一張：旁邊有畫面可以換才顯示 */}
+      {!isPeek && (
+        <div className="specJourney-pager">
+          <MotionButton
+            className="specPage-btn"
+            disabled={stopIndex <= 0}
+            onClick={() => handleStop(stopIndex - 1)}
+          >
+            上一張
+          </MotionButton>
+          <MotionButton
+            className="specPage-btn"
+            disabled={isLast}
+            onClick={() => handleStop(stopIndex + 1)}
+          >
+            {stopIndex < 0 ? "從第一張開始" : "下一張"}
+          </MotionButton>
+        </div>
+      )}
     </div>
   )
 })

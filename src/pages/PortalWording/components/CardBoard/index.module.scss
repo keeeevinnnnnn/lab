@@ -12,29 +12,8 @@
       color: var(--ui-text-2);
     }
 
-    // 圖下方的面板
-    .cardBoard-details {
-      position: relative;
-    }
-
-    .cardBoard-panel {
-      padding-top: 12px;
-    }
-
-    // 對準點開的那個字
-    .cardBoard-tip {
-      position: absolute;
-      top: 5px;
-      left: -8px;
-      width: 16px;
-      height: 7px;
-      pointer-events: none;
-      background: var(--ui-well);
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    }
-
     .cardBoard-fold {
-      overflow: hidden;
+      overflow: clip;
     }
 
     // 全部列出來

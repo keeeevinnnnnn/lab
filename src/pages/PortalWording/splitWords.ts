@@ -114,6 +114,14 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
   { now: "Win Amount", places: [
     { place: "三方投注記錄的手機版卡片", after: "Win/Loss" },
   ] },
+  { now: "Withdraw amount", places: [
+    { place: "提現記錄、提現確認彈窗", after: "Requested Amount" },
+    { place: "提現表單", after: "Withdrawal Amount" },
+  ] },
+  { now: "Withdrawal amount", places: [
+    { place: "出款彈窗的小標題，會員報表", after: "Withdrawal Amount" },
+    { place: "出款彈窗小標題下的第一行", after: "Requested Amount" },
+  ] },
   { now: "Withdrawal record", places: [
     { place: "選單與頁名", after: "Withdrawal Record" },
     { place: "頁籤", after: "Withdrawal Records" },

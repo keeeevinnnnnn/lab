@@ -51,10 +51,6 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
   ],
 }
 
-/** 提現記錄的兩個金額為什麼先不要改 */
-const WITHDRAW_HOLD =
-  "照運營的表格改，意思會剛好相反：實際出款的變成「申請的」，申請的變成「已經提出去的」。提現確認彈窗的這兩行、出款彈窗實際出款的那一行，也先不要改[[18.1#4|第 4 題]]"
-
 /** 實名認證的五列，充值表單、提現表單、實名驗證頁是同一份程式 */
 // prettier-ignore
 const VERIFY_WORDS: PortalWord[] = [
@@ -135,15 +131,18 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "提現記錄",
       crumbNow: "Withdrawal Record",
       crumb: "Home > Withdrawal Record",
-      contents: ["**Player ID**：會員帳號，格子裡前面有「Member full name：」"],
+      contents: [
+        "**Player ID**：會員帳號，格子裡前面有「Member full name：」",
+        "**Amount Withdrawn、Requested Amount**：前一欄是實際出款，後一欄是會員申請。跟運營的表格對調過，不是寫反",
+      ],
       words: [
         { now: "Withdrawal record", after: "Withdrawal Records", look: "tab" },
         { now: "Withdraw State", after: "Withdrawal Status" },
         { now: "Time", after: "Withdrawal Time" },
         { now: "Order Number", after: "Order No." },
         { now: "User Info", after: "Player ID" },
-        { now: "Actual Withdrawal Amount", after: "Requested Amount", hold: WITHDRAW_HOLD },
-        { now: "Withdraw amount", after: "Amount Withdrawn", hold: WITHDRAW_HOLD },
+        { now: "Actual Withdrawal Amount", after: "Amount Withdrawn" },
+        { now: "Withdraw amount", after: "Requested Amount" },
         { now: "Payment method", after: "Payment Method" },
         { now: "Risk control Remarks", after: "Risk Control Remarks" },
         { now: "Total Withdrawn", after: "Total Withdrawal Amount" },
@@ -159,10 +158,10 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "", after: "Withdrawal Details", look: "title", more: "表單現在沒有標題，要多一行" },
         ...VERIFY_WORDS,
         ...METHOD_WORDS,
-        { now: "Withdraw amount", after: "Withdrawal Amount", hold: "跟提現記錄的兩個金額一起定，按下 Submit 後的確認彈窗也是[[18.1#4|第 4 題]]" },
+        { now: "Withdraw amount", after: "Withdrawal Amount" },
         { now: "User balance", after: "Available Balance" },
         { now: "Turnover check", after: "Turnover Requirement" },
-        { now: "Actual Withdrawal Amount", after: "Requested Amount", hold: WITHDRAW_HOLD },
+        { now: "Actual Withdrawal Amount", after: "Amount Withdrawn" },
       ],
     },
     {

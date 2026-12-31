@@ -8,7 +8,7 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
   tone: "ask",
   group: "要回答的題目",
   summary:
-    "照誰回答分五節，找錯人請直接說。\n先回這五題：第 1、2、5 題決定三種新語言要翻多少、什麼時候能上；第 4 題，提現的金額照表格改會寫反；第 8 題決定字要放在哪裡改。",
+    "照誰回答分五節，找錯人請直接說。\n先回這五題：第 1、2、5 題決定三種新語言要翻多少、什麼時候能上；第 4 題，提現的兩個金額我們對調了新名字，上線前要點頭；第 8 題決定字要放在哪裡改。",
   items: [
     {
       no: "18.1",
@@ -22,7 +22,7 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
             { cells: ["1", "**三種新語言是整個介面都要翻，對嗎？**", "運營文件開頭寫「界面文案（字段名、按鈕、列名、Before/After 值等）保留英文」。照字面讀，欄名與按鈕都不用翻，譯文大多不用做。我們讀成那份中文文件自己的寫法，不是產品的規則[[1.3]]", "參考做法：對，欄名與按鈕也要翻"] },
             { cells: ["2", "**三種新語言的譯文誰提供、誰審？**", "· 不算這次的新英文，代理後台有 841 筆字要譯文：Filipino 缺 566 筆，Cebuano 缺 578 筆，Taglish 一筆都沒有\n· 已有的 Cebuano 有幾筆翻錯意思[[16.5]]\n· 已有的 Filipino 讀起來像 Taglish，要算哪一種", "參考做法：運營提供並定稿"] },
             { cells: ["3", "原本選中文的人，改版後直接看到英文，要不要先通知？", "中文整個拿掉，他們沒有得選[[1.2#3　原本選中文的人|原本選中文的人]]", "參考做法：直接換成英文，不通知"] },
-            { cells: ["4", "**提現的三個金額各要叫什麼？照表格改，前兩個看起來寫反了**", "· 實際出款的金額，運營寫 Requested Amount，意思是申請的，參考圖畫的是 Transaction Amount[[11.3#Actual Withdrawal Amount]]\n· 會員申請的金額，運營寫 Amount Withdrawn，意思是已經提出去的[[11.3#Withdraw amount]]\n· 提現表單上正要提的金額，運營的表格沒有列到，參考圖畫的是 Withdrawal Amount[[11.4#Withdraw amount]]\n前兩個在提現確認彈窗是上下兩行，寫反了很容易看錯。回覆之前三個都先不要改", "前兩個：\n· 照運營寫的\n· 兩個對調\n· 不改，維持 Actual Withdrawal Amount、Withdraw amount\n第三個：\n· Withdrawal Amount\n· 不改，維持 Withdraw amount"] },
+            { cells: ["4", "**提現的兩個金額，新名字我們對調了，對嗎？**", "例子：會員申請提 1,000，流水不足扣 50，實際出款 950。\n· 照表格改，950 會叫 Requested Amount（申請的），1,000 會叫 Amount Withdrawn（已經提出去的），剛好相反\n· 表格左邊寫的 Transaction Amount，是實際出款那一欄以前的英文，現在叫 Actual Withdrawal Amount\n· 所以 950 改叫 Amount Withdrawn，1,000 改叫 Requested Amount，出款彈窗也一樣[[11.3#Actual Withdrawal Amount#Withdraw amount|這兩欄]]，提現確認彈窗也是[[11.4#Actual Withdrawal Amount|這一行]]\n· 提現表單上要輸入的金額，表格沒有列到，照參考圖叫 Withdrawal Amount[[11.4#Withdraw amount|這一格]]", "· 對：照現在寫的\n· 不對：告訴我們 950 與 1,000 各要叫什麼"] },
           ],
         },
       ],

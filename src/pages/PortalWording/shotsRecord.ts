@@ -172,7 +172,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
         title: "3rd Party Payment",
         rows: [
           { type: "box", name: { now: "Account Info", after: "Account" }, rows: [{ name: "Member full name", value: "player001" }, { name: { now: "Real Name", after: "Full Name" }, value: "Ana R." }, { name: { now: "Valid bet amount", after: "Valid Bet Amount" }, tail: "(Last 7 days)", value: "3,200.00" }, { name: "Currency", value: "PHP" }, { name: "Balance", value: "2,450.00" }] },
-          { type: "box", name: { now: "Withdrawal amount", after: "Withdrawal Amount" }, rows: [{ name: { now: "Withdrawal amount", after: "Withdrawal Amount" }, value: "1,000.00" }, { name: "Fee", value: "50.00" }, { name: 6, value: "950.00" }] },
+          { type: "box", name: { now: "Withdrawal amount", after: "Withdrawal Amount" }, rows: [{ name: { now: "Withdrawal amount", after: "Requested Amount" }, value: "1,000.00" }, { name: "Fee", value: "50.00" }, { name: 6, value: "950.00" }] },
           { type: "box", name: "Payment channel", rows: [{ name: "Appointment", value: "2026-12-01 10:00" }, { name: "Outlet appointment", value: "Station A" }] },
           { type: "input", icon: "pen", name: { now: "Note", after: "Remarks" }, hint: "Please enter…" },
         ],
@@ -199,7 +199,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
         title: "Alert",
         rows: [
           { type: "text", text: "Confirm if you are withdrawal to【player001】？" },
-          { type: "amount", name: 10, value: "1,000.00" },
+          { type: "amount", name: { now: "Withdraw amount", after: "Requested Amount" }, value: "1,000.00" },
           { type: "amount", name: 12, value: "50.00" },
           { type: "amount", name: 13, value: "950.00" },
         ],

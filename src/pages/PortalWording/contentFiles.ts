@@ -187,6 +187,7 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["global.totalMoney", "Total Withdrawn", "Total Withdrawal Amount"],
     ["userBalance", "User balance", "Available Balance"],
     ["withdrawalAmount", "Withdrawal amount\n> 名稱是 withdrawalAmount，出款彈窗中間的小標題", "Withdrawal Amount"],
+    ["global.actualPaymentAmount", "Actual Withdrawal Amount", "Amount Withdrawn"],
     ["global.deductionMoney", "Turnover check", "Turnover Requirement"],
   ]),
   toFileItem("15.10", "子帳號管理", [
@@ -215,11 +216,6 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["firmCodeOption", "Game selection", "Game"],
     ["updateTime", "Update time", "Settled Time"],
   ], { lead: "第 16、17 章裡要新增一筆的那幾個，投注記錄與投注站投注記錄兩頁的程式都要換。" }),
-  toFileItem("15.13", "先不要改的", [
-    ["global.actualPaymentAmount", "Actual Withdrawal Amount", "Requested Amount", "提現記錄、提現確認彈窗、出款彈窗", "照運營的表格改，意思會跟實際的金額相反[[18.1#4|第 4 題]]"],
-    ["withdrawAmount", "Withdraw amount", "Amount Withdrawn", "提現記錄的列表與匯出檔", "照運營的表格改，意思會跟實際的金額相反[[18.1#4|第 4 題]]"],
-    ["withdrawAmount", "Withdraw amount", "Withdrawal Amount", "提現表單與提現確認彈窗", "跟提現記錄的兩個金額一起定[[18.1#4|第 4 題]]\n> 要改的話，要先跟提現記錄拆成兩筆"],
-  ], { isHold: true, heads: HOLD_HEADS }),
 ]
 
 /** 試算表原本就有的字：直接改 → 新增一筆全部換過去 → 新增一筆只換一部分 → 先不要改 → Cebuano 翻錯的 */
@@ -357,6 +353,9 @@ const CODE_ITEMS: SpecItem[] = [
     ["betsTime", "Time", "Transfer Time", `${EDIT}\n> 名稱是 betsTime`, "投注站兌換記錄"],
     ["betsTime", "Time", "Withdrawal Time", ADD, "提現記錄的列表與匯出檔\n> **不動**　佣金提現"],
     ["global.withdrawType", "Payment method", "Payment Method", ADD, "提現記錄的列表與匯出檔\n> **不動**　佣金提現"],
+    ["withdrawAmount", "Withdraw amount", "Requested Amount", `${EDIT}\n> 名稱是 withdrawAmount`, "提現記錄的列表與匯出檔、提現確認彈窗"],
+    ["withdrawAmount", "Withdraw amount", "Withdrawal Amount", `${REUSE}\n> [[15.9#Withdrawal amount]]`, "提現表單的欄名"],
+    ["withDrawMoney", "Withdrawal amount", "Requested Amount", `${REUSE}\n> 提現記錄那一筆，名稱是 withdrawAmount`, "出款彈窗裡，Withdrawal Amount 小標題下的第一行\n> **另外**　會員報表用的是同一筆，改成別的字[[17.2#Recharge amount/Withdrawal amount → Withdrawal Amount|Withdrawal Amount]]"],
     ["verify", "Real-name authentication", "Start KYC Verification", ADD, "實名驗證頁的按鈕\n> **不動**　充值與提現兩個表單查看 KYC 的彈窗標題"],
   ], { isGrouped: true, heads: ["怎麼做", "換哪裡"], lead: "這些字現在好幾個地方共用同一筆，要變成不同的新字。在新分頁新增一筆，程式換成用新的那一筆。標「用已有的」不用新增，換成那一筆就好。\n順序是先新增、程式換好，最後才改原本那一筆。反過來做，還沒換的地方會先變成錯的字。" }),
   toFileItem("17.2", "要動版面、拿掉或整句重寫", [
@@ -370,7 +369,7 @@ const CODE_ITEMS: SpecItem[] = [
     ["", "Transaction Amount/Fee", "Deposit Amount", `${ADD}\n拆成兩欄的第一欄`, "充值記錄的列表與匯出檔[[11.1#Transaction Amount/Fee → Deposit Amount|第一欄]]\n> **不動**　資金明細、投注站兌換記錄、佣金提現的 Transaction Amount"],
     ["", "Transaction Amount/Fee", "Fee Amount", `${ADD}\n拆成兩欄的第二欄`, "充值記錄的列表與匯出檔[[11.1#Transaction Amount/Fee → Fee Amount|第二欄]]\n> **不動**　出款彈窗的 Fee"],
     ["rechMoney1", "Recharge amount/Withdrawal amount", "Deposit Amount", `${EDIT}\n> 名稱是 rechMoney1\n拆成兩欄的第一欄`, "會員報表的列表，手機版的卡片、明細、總計[[9.1#Recharge amount/Withdrawal amount → Deposit Amount|第一欄]]\n> 匯出檔本來就是兩欄，不用拆，字會跟著換"],
-    ["withDrawMoney", "Recharge amount/Withdrawal amount", "Withdrawal Amount", `${EDIT}\n> 名稱是 withDrawMoney\n拆成兩欄的第二欄`, "會員報表的列表，手機版的卡片、明細、總計[[9.1#Recharge amount/Withdrawal amount → Withdrawal Amount|第二欄]]\n> 匯出檔本來就是兩欄，不用拆，字會跟著換\n> 出款彈窗用的是同一筆，也會跟著換"],
+    ["withDrawMoney", "Recharge amount/Withdrawal amount", "Withdrawal Amount", `${EDIT}\n> 名稱是 withDrawMoney\n拆成兩欄的第二欄`, "會員報表的列表，手機版的卡片、明細、總計[[9.1#Recharge amount/Withdrawal amount → Withdrawal Amount|第二欄]]\n> 匯出檔本來就是兩欄，不用拆，字會跟著換\n> **另外**　出款彈窗用的是同一筆，要先換成別的字[[17.1#Withdrawal amount|Requested Amount]]"],
     ["", "Event amount/packet amount", "Bonus Amount", `${ADD}\n兩個字合成一個\n> 格子裡維持兩個金額，不加總`, "會員報表的列表，手機版的卡片、明細、總計[[9.1#Event amount/packet amount|這一欄]]\n> **另外**　匯出檔維持兩欄，各換各的字[[17.1#Event amount#packet amount|這兩個字]]"],
     ["", "SPORT/ThirdBalance/LockingQuota", "Balance Summary", `${ADD}\n五個字合成一個\n> 格子裡維持三個數字`, "投注站報表的列表與匯出檔[[7.1#SPORT/ThirdBalance/LockingQuota|這一欄]]\n> **不動**　三方投注記錄與投注站投注記錄的 SPORT"],
     ["", "Stake/Bet Amount", "Bet Amount", `${REUSE}\n> 斜線後面的 Bet Amount\n拿掉斜線與前面的 Stake\n> 格子裡維持兩行、每行兩個金額：第一行是系統的幣別，第二行是會員的幣別`, "近期注單與投注站近期注單的列表、手機版明細[[14.1#Stake/Bet Amount|這一欄]]"],

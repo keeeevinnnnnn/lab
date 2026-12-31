@@ -11,48 +11,5 @@
       line-height: 24px;
       color: var(--ui-text-2);
     }
-
-    .cardBoard-fold {
-      overflow: clip;
-    }
-
-    // 全部列出來
-    .cardBoard-more {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      padding: 4px 12px;
-      font: inherit;
-      font-size: var(--ui-label-size);
-      line-height: 20px;
-      color: var(--ui-text-2);
-      cursor: pointer;
-      outline: none;
-      background: var(--ui-surface);
-      border: 1px solid var(--ui-line);
-      border-radius: var(--ui-radius-pill);
-      transition: background-color 0.15s ease-out;
-
-      &:hover {
-        background: var(--ui-chip);
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
-      }
-
-      &[aria-expanded="true"] .cardBoard-moreArrow {
-        transform: rotate(225deg) translate(-2px, -2px);
-      }
-    }
-
-    .cardBoard-moreArrow {
-      width: 6px;
-      height: 6px;
-      border-right: 1.5px solid currentcolor;
-      border-bottom: 1.5px solid currentcolor;
-      transform: rotate(45deg) translate(-1px, -1px);
-      transition: transform 0.2s ease-out;
-    }
   }
 }

@@ -1,0 +1,52 @@
+// 卡頭的操作提示
+.hint {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  height: 40px;
+  padding-inline: 8px 14px;
+  margin-left: auto;
+  font-size: var(--ui-label-size);
+  line-height: 24px;
+  color: var(--ui-text);
+  white-space: nowrap;
+  background: var(--ui-hint-bg);
+  border: 1px solid var(--ui-hint-line);
+  border-radius: 12px;
+
+  :global {
+    // 記號
+    .hint-mark {
+      padding-inline: 8px;
+      font-weight: 700;
+      border-radius: 5px;
+
+      &--new {
+        color: var(--ui-shot-new-ink);
+        background: var(--ui-shot-new-cell);
+      }
+
+      &--hold {
+        color: var(--ui-shot-hold-ink);
+        background: var(--ui-shot-hold-cell);
+      }
+    }
+
+    // 怎麼操作
+    .hint-text {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-left: 6px;
+      font-weight: 600;
+
+      svg {
+        fill: currentcolor;
+        stroke: currentcolor;
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+      }
+    }
+  }
+}

@@ -1,8 +1,14 @@
 // 全部列出來
 .allWords {
-  padding-top: 10px;
+  // 欄名貼在哪
+  --all-top: var(--spec-peek-top, 0px);
 
   :global {
+    // 裡面要貼上緣的，貼在欄名下面
+    tbody {
+      --spec-peek-top: calc(var(--all-top) + 36px);
+    }
+
     table {
       width: 100%;
       font-size: var(--ui-label-size);
@@ -18,11 +24,18 @@
       border-bottom: 1px solid var(--ui-line);
     }
 
+    // 欄名
     thead th {
+      position: sticky;
+      top: var(--all-top);
+      z-index: 2;
       font-size: 12px;
       font-weight: 600;
       color: var(--ui-text-2);
       white-space: nowrap;
+      background: var(--ui-more-bg);
+      border-bottom: none;
+      box-shadow: inset 0 -1px var(--ui-line);
     }
 
     small {

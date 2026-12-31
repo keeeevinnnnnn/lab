@@ -124,6 +124,30 @@ export const SPEC_SCREEN_FOLD: MotionProps = {
   },
 }
 
+/** 展開列的框：往下長出來，收起時直接蓋過內容 */
+export const SPEC_MORE_FOLD: MotionProps = {
+  initial: { height: 0 },
+  animate: {
+    height: "auto",
+    transition: { duration: 0.3, ease: EASE.power3Out },
+  },
+  exit: { height: 0, transition: { duration: 0.2, ease: EASE.power3Out } },
+}
+
+/** 展開列的內容：跟框同時開始，才不會先看到一塊空白 */
+export const SPEC_MORE_BODY: MotionProps = {
+  initial: { opacity: 0, y: -6 },
+  animate: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.22,
+      ease: EASE.power3Out,
+      opacity: { duration: 0.14, ease: "linear" },
+    },
+  },
+}
+
 /** 示意畫面裡整層出現或消失的東西（手機、遮罩）：原地淡入淡出 */
 export const SPEC_SCREEN_FADE: MotionProps = {
   initial: { opacity: 0 },

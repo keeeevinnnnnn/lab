@@ -3,10 +3,8 @@ import useBoardState from "../Board/useBoardState"
 import AllWords from "./components/AllWords"
 import Notes from "./components/Notes"
 import styles from "./index.module.scss"
-import { SPEC_SCREEN_FOLD } from "@/components/SpecPage/animations"
+import More from "@/components/SpecPage/components/More"
 import Rich from "@/components/SpecPage/components/Rich"
-import { AnimatePresence, motion } from "framer-motion"
-import { useId, useState } from "react"
 
 type CardBoardProps = {
   /** 小節編號 */
@@ -15,10 +13,6 @@ type CardBoardProps = {
 
 /** 一節的大圖：圖照後台畫，點一個字在圖下方看它的譯文、情況與改哪裡 */
 const CardBoard = ({ no }: CardBoardProps) => {
-  /** 全部列出來展開了 */
-  const [isAllOpen, setIsAllOpen] = useState(false)
-  /** 全部列出來的 id，給按鈕指過去 */
-  const allId = useId()
   /** 這一節的圖與字 & 等回覆的題目 */
   const { board, asks } = useBoardState(no)
 
@@ -47,28 +41,13 @@ const CardBoard = ({ no }: CardBoardProps) => {
 
       {/* 全部列出來：這次有要改的字才顯示 */}
       {rows.length > 0 && (
-        <div>
-          <button
-            type="button"
-            className="cardBoard-more"
-            aria-expanded={isAllOpen}
-            aria-controls={allId}
-            onClick={() => setIsAllOpen((prev) => !prev)}
-          >
-            全部列出來：要改的 {rows.length - phoneCount} 個字
-            {phoneCount > 0 && `，手機版另外 ${phoneCount} 個`}
-            <i className="cardBoard-moreArrow" />
-          </button>
-          <div id={allId}>
-            <AnimatePresence initial={false}>
-              {isAllOpen && (
-                <motion.div className="cardBoard-fold" {...SPEC_SCREEN_FOLD}>
-                  <AllWords groups={groups} />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
+        <More
+          label="全部列出來"
+          count={`要改的 ${rows.length - phoneCount} 個字`}
+          extra={phoneCount > 0 ? `手機版另外 ${phoneCount} 個` : undefined}
+        >
+          <AllWords groups={groups} />
+        </More>
       )}
     </div>
   )

@@ -8,8 +8,8 @@
     // 後台固定白底，標記不跟著深淺換
     .board-shot,
     .pair-shot {
-      --ui-diff-ink: #6b0f76;
-      --ui-diff-cell: #f3c9f8;
+      --ui-diff-ink: var(--ui-shot-new-ink);
+      --ui-diff-cell: var(--ui-shot-new-cell);
       --ui-diff-hover: #ebabf2;
       --ui-diff-solid: #a313b3;
     }
@@ -113,8 +113,8 @@
 
       // 還不能動的字
       .board-word--pending {
-        color: #6b3d00;
-        background: #ffdf9c;
+        color: var(--ui-shot-hold-ink);
+        background: var(--ui-shot-hold-cell);
 
         &:hover {
           background: #ffd073;

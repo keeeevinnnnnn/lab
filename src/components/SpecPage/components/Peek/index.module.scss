@@ -1,5 +1,8 @@
 // 原地打開的一塊
 .specPeek {
+  // 欄頭貼在哪
+  --peek-top: var(--spec-peek-top, 0px);
+
   position: relative;
   padding-top: 8px;
   margin-bottom: 12px;
@@ -56,7 +59,7 @@
     // 欄頭
     .specPeek-head {
       position: sticky;
-      top: var(--spec-peek-top, 0);
+      top: var(--peek-top);
       z-index: 2;
       display: flex;
       gap: 12px;
@@ -123,7 +126,10 @@
       }
     }
 
+    // 裡面要貼上緣的，貼在欄頭下面
     .specPeek-body {
+      --spec-peek-top: calc(var(--peek-top) + 44px);
+
       padding-inline: 18px;
       padding-bottom: 16px;
     }

@@ -17,6 +17,21 @@ export type SpecMark = "on" | "off" | "unknown"
  */
 export type SpecShotTone = "mark" | "done" | "now" | "open"
 
+/**
+ * 示意圖上的記號是哪一種：
+ * new → 要改的
+ * hold → 先不要改的
+ */
+export type SpecHintTone = "new" | "hold"
+
+/** 卡頭的操作提示：圖上的記號各是什麼意思，再接一句怎麼操作 */
+export type SpecHint = {
+  /** 記號，長得跟圖上一樣 */
+  marks: { tone: SpecHintTone; label: string }[]
+  /** 怎麼操作，例「點圖上的字看說明」 */
+  text: string
+}
+
 /** 右側畫面可以切過去的一個情境 */
 export type SpecScene<Scene extends string = string> = {
   value: Scene
@@ -288,7 +303,7 @@ export type SpecSection<Scene extends string = string> = {
   /** 章節摘要，空字串就不顯示 */
   summary: string
   /** 卡頭最右邊的操作提示，只在畫面上看得到，不進複製全文 */
-  hint?: string
+  hint?: SpecHint
   /** 這一章整章要對方回覆 → 外框換成琥珀 */
   tone?: "ask"
   /**

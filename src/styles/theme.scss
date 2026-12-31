@@ -234,6 +234,22 @@
   --ui-shot-open-ink: #6b3d00;
   --ui-shot-open-glow: #e8960c;
 
+  // 示意圖上的記號：圖固定白底，深淺同一組
+  --ui-shot-new-ink: #6b0f76;
+  --ui-shot-new-cell: #f3c9f8;
+  --ui-shot-hold-ink: #6b3d00;
+  --ui-shot-hold-cell: #ffdf9c;
+
+  // 卡頭的操作提示：放記號的淡底
+  --ui-hint-bg: rgb(255 255 255 / 60%);
+  --ui-hint-line: rgb(255 255 255 / 85%);
+
+  // 展開列：光邊與落地影
+  --ui-more-bg: #fff;
+  --ui-more-head: linear-gradient(180deg, #fff, #f5f8ff);
+  --ui-more-edge: linear-gradient(110deg, #c5cde0, #e6eaf3 45%, #b9d1fb);
+  --ui-more-shadow: 0 2px 6px -3px rgb(13 27 58 / 20%);
+
   // 資料色：圖表裡分辨「是哪一條線、哪一類」的顏色，順序固定不輪替
   --ui-data-blue: #2f6bff;
   --ui-data-orange: #e8853a;
@@ -607,6 +623,16 @@
   --ui-shot-now-glow: #98a6c9;
   --ui-shot-open-ink: #ffe7b8;
   --ui-shot-open-glow: #ffb938;
+
+  // 卡頭的操作提示
+  --ui-hint-bg: rgb(255 255 255 / 6%);
+  --ui-hint-line: rgb(255 255 255 / 10%);
+
+  // 展開列
+  --ui-more-bg: #171b27;
+  --ui-more-head: linear-gradient(180deg, #202637, #1a2031);
+  --ui-more-edge: linear-gradient(110deg, #49536f, #2c3347 45%, #405f98);
+  --ui-more-shadow: 0 2px 6px -3px rgb(0 0 0 / 60%);
 
   // 琥珀標籤
   --ui-tag-ask-text: #5c3400;

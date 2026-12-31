@@ -36,6 +36,7 @@ import {
 import type { SpecBookGroup } from "@/components/SpecBook/types"
 import type {
   SpecBlock,
+  SpecHint,
   SpecItem,
   SpecSection,
   SpecShotTone,
@@ -300,6 +301,21 @@ const toPortalItem = (block: PortalWordBlock): SpecItem => ({
   blocks: toPortalBlocks(block),
 })
 
+/** 圖上紫色的字叫什麼，並排時也是左邊那一張的名字 */
+export const PORTAL_MARKED_LABEL = "要改的字"
+
+/** 這次不動的字，旁邊標的字 */
+export const PORTAL_HOLD_LABEL = "先不要改"
+
+/** 有大圖的章，卡頭的操作提示 */
+const PORTAL_BOARD_HINT: SpecHint = {
+  marks: [
+    { tone: "new", label: PORTAL_MARKED_LABEL },
+    { tone: "hold", label: PORTAL_HOLD_LABEL },
+  ],
+  text: "點圖上的字看說明",
+}
+
 /** 一個頁面要改的字 → 規格的一章 */
 export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   no: page.no,
@@ -307,7 +323,7 @@ export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   change: page.change,
   group: "英文用字",
   summary: page.summary,
-  hint: "紫色是這次要改的字，橘色是先不要改的，點了看說明",
+  hint: PORTAL_BOARD_HINT,
   items: page.blocks.map(toPortalItem),
 })
 
@@ -329,9 +345,6 @@ export const PORTAL_PAIRED_KINDS: PortalShot["kind"][] = [
   "login",
 ]
 
-/** 並排的兩張圖，左邊標出要改的字那一張的名字 */
-export const PORTAL_MARKED_LABEL = "要改的字"
-
 /** 並排的兩張圖，右邊沒有標記那一張的名字 */
 export const PORTAL_DONE_LABEL = "改完的樣子"
 
@@ -343,9 +356,6 @@ export const getPortalPaneTone = (
   if (isOpen) return "open"
   return isAfter ? "done" : "now"
 }
-
-/** 這次不動的字，旁邊標的字 */
-export const PORTAL_HOLD_LABEL = "先不要改"
 
 /** 等回覆的題目，前面標的字 */
 export const PORTAL_ASK_LABEL = "待確認"

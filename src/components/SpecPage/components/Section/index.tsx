@@ -4,6 +4,7 @@ import type { SpecJumpFrom, SpecPickFrom, SpecSection } from "../../types"
 import Backlinks from "../Backlinks"
 import Block from "../Block"
 import CopyLink from "../CopyLink"
+import Hint from "../Hint"
 import Rich from "../Rich"
 import styles from "./index.module.scss"
 import { useMemoizedFn } from "ahooks"
@@ -131,9 +132,7 @@ const Section = memo(({ section, index, aside }: SectionProps) => {
           <h2 className="specSection-title">{section.title}</h2>
           <span className="specSection-change">{section.change}</span>
         </div>
-        {section.hint && (
-          <span className="specSection-hint">{section.hint}</span>
-        )}
+        {section.hint && <Hint hint={section.hint} />}
       </header>
       {/* 章節摘要：有寫才顯示 */}
       {section.summary && (

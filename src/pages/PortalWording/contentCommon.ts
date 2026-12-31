@@ -6,22 +6,21 @@ import type { SpecItem, SpecSection } from "@/components/SpecPage/types"
 /** 新字與舊字的來源，與套用到哪裡 */
 const RULE_ITEM: SpecItem = {
   no: "2.1",
-  title: "新字照誰的、套用到哪裡",
+  title: "跟運營文件或參考圖不一樣時，以這裡為準",
   blocks: [
     {
       type: "notes",
       items: [
-        "**新字**照運營的表格，一個字都沒有動。表格沒寫、由我們補的，列在[[19.3]]與改字清單的備註。",
-        "**舊字**是線上現在的英文。12 月 10 日那次更新已經先改過 26 條，所以運營文件寫的舊字，有些跟這裡不一樣。",
-        "同一個欄位在電腦版表格、手機版卡片、手機版明細彈窗、匯出檔都用同一個新字。匯出檔有三處例外：\n· 充值記錄的帳號：畫面是 Username，匯出檔是 Account\n· 近期注單的輸贏：畫面是 Win/Loss，匯出檔是 Win\n· 會員報表的活動與紅包金額：畫面合成 Bonus Amount，匯出檔維持兩欄",
-        "各章沒有列到、也不在會跟著變的頁[[2.5]]裡的字，維持原樣。",
-        "有些位置畫面會自動把每個字的第一個字母變大寫：存的是 Valid bet，看到的是 Valid Bet。對字時看畫面。",
+        "**新字**照運營的表格。**舊字**是線上現在的英文，12 月 10 日改過 26 條，所以有些跟運營文件寫的不一樣。",
+        "電腦版、手機版、匯出檔用同一個新字，例外寫在那一節。",
+        "圖上沒有標記、也沒有寫在會一起變的那張表[[2.5]]的字，維持原樣。",
+        "有些位置會自動變成大寫開頭：存的是 Valid bet，看到的是 Valid Bet。對字時看畫面。",
       ],
     },
   ],
 }
 
-/** 對照程式後整理出來的三節，運營文件沒有 */
+/** 對照程式後整理出來的兩節，運營文件沒有 */
 const DIGEST_ITEMS: SpecItem[] = [
   {
     no: PORTAL_SPLIT_NO,
@@ -33,13 +32,18 @@ const DIGEST_ITEMS: SpecItem[] = [
   },
   {
     no: "2.5",
-    title: "會跟著變、運營沒提到的頁",
+    title: "沒有自己的章，但會一起變的頁",
     isDigest: true,
     copyNote: "索引，運營文件沒有列到這些頁",
     blocks: [
       {
-        type: "text",
-        text: "這些字在別的頁也用同一筆，一改就一起變。參考做法是讓它們一起變，同一個東西在每一頁叫同一個名字。\n佣金提現頁除外：運營寫明不做任何改動，跟它共用的字要拆開[[19.2#29|第 29 條]]。\n有兩處不會自己變，那一頁的程式也要換：投注站投注記錄，與 Note 改成 Remarks 的每一頁[[17.1#Note]]。",
+        type: "notes",
+        // prettier-ignore
+        items: [
+          "這些頁用的是同一批字，會一起變，也要測。",
+          "有兩處不會自己變，那一頁的程式也要換：投注站投注記錄，與 Note 改成 Remarks 的每一頁[[17.1#Note]]。",
+          "**佣金提現頁整頁不動**，它跟別頁共用的九個字要拆開，不然會跟著變：Agent Account、Amount after transaction、Time、Transaction Amount、Order Number、Note、Payment method、Withdrawal record、Please select type。\n怎麼拆寫在改字清單[[16.3#Order Number#Please select type|兩個字]][[17.1#Agent Account#Amount after transaction#Time#Note#Payment method#Withdrawal record|六個字]][[17.2#Transaction Amount/Fee|一個字]]。",
+        ],
       },
       {
         type: "table",
@@ -66,43 +70,12 @@ const DIGEST_ITEMS: SpecItem[] = [
       },
     ],
   },
-  {
-    no: "2.6",
-    title: "先後關係",
-    isDigest: true,
-    copyNote: "只列事實，要不要分批上線由產品決定",
-    blocks: [
-      {
-        type: "notes",
-        items: [
-          "英文換字不用等譯文，可以先做，標著先不要改的除外。",
-          "三種新語言的譯文要照新的英文翻，所以英文定稿之後才能翻完。",
-          "換英文、拿掉中文、加三種新語言是三件事，程式上互不相擋。要不要同一天上線還沒定[[18.2#5|第 5 題]]。",
-          "角色權限裡的選單名稱、成功與失敗的訊息由後端給，要後端一起排。",
-        ],
-      },
-      {
-        type: "text",
-        text: "下面這些字要等別的功能一起上，先換字會跟畫面對不上。那些功能不在這份。",
-      },
-      {
-        type: "table",
-        head: ["字", "在哪", "要等什麼"],
-        // prettier-ignore
-        rows: [
-          { cells: ["Enter username, name, email or phone", "代理列表、會員列表的搜尋欄", "搜尋欄合併成一個，而且搜得到電話"] },
-          { cells: ["Change password（拿掉按鈕，手機版叫 Edit Password）", "代理列表", "運營寫明由「忘記密碼」那項需求取代"] },
-          { cells: ["You are about to withdraw ₱1,000.00 …", "會員的提款彈窗", "這個彈窗還不存在"] },
-        ],
-      },
-    ],
-  },
 ]
 
 /** 選單改名與麵包屑兩節 */
 const SHELL_SECTION = toPortalSection(PORTAL_WORDS_SHELL)
 
-/** 規格內容：每一頁都適用的規則、選單與麵包屑 */
+/** 規格內容：每一頁都適用的規則 → 選單與麵包屑 → 整理出來的兩節 */
 export const PORTAL_WORDING_COMMON: SpecSection = {
   ...SHELL_SECTION,
   items: [RULE_ITEM, ...SHELL_SECTION.items, ...DIGEST_ITEMS],

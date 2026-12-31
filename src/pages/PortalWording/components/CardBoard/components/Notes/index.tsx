@@ -1,8 +1,10 @@
 import {
   getPortalAskName,
   PORTAL_ASK_LABEL,
+  PORTAL_CONTENTS_LABEL,
   PORTAL_HOLD_LABEL,
   PORTAL_NONE,
+  PORTAL_UNSEEN_LABEL,
 } from "../../../../constants"
 import type {
   PortalBoard,
@@ -21,12 +23,14 @@ type NotesProps = {
   words: PortalBoardWord[]
   /** 先不要改的字 */
   holds: PortalBoard["holds"]
-  /** 運營沒寫、我們先定的 */
-  decided: string[]
+  /** 圖上沒畫、不寫會做錯的 */
+  unseen: string[]
+  /** 新字容易看錯的，格子裡放的是什麼 */
+  contents: string[]
 }
 
-/** 圖下方的短清單：待確認的 → 先不要改的 → 我們先定的，一件一句 */
-const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
+/** 圖下方的短清單：待確認 → 先不要改 → 圖上沒畫 → 裝的是什麼，一件一句 */
+const Notes = memo(({ asks, words, holds, unseen, contents }: NotesProps) => {
   /** 先不要改的字會自己寫等哪一題，整題都在問它們的不再列一次 */
   const listedAsks = asks.filter(
     ({ rows }) =>
@@ -36,7 +40,13 @@ const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
       ),
   )
 
-  if (!listedAsks.length && !holds.length && !decided.length) return null
+  /** 看圖看不出來的，各帶自己的標籤 */
+  const plains = [
+    ...unseen.map((text) => ({ label: PORTAL_UNSEEN_LABEL, text })),
+    ...contents.map((text) => ({ label: PORTAL_CONTENTS_LABEL, text })),
+  ]
+
+  if (!listedAsks.length && !holds.length && !plains.length) return null
 
   /** 一題問到圖上的哪幾個字 */
   const getAskWords = (rows: PortalBoardAsk["rows"]) =>
@@ -87,10 +97,10 @@ const Notes = memo(({ asks, words, holds, decided }: NotesProps) => {
         </li>
       ))}
 
-      {/* 運營沒寫、我們先定的 */}
-      {decided.map((text) => (
+      {/* 圖上沒畫的 & 裝的是什麼 */}
+      {plains.map(({ label, text }) => (
         <li key={text} className="notes-row">
-          <i className="notes-tag">沒意見就照做</i>
+          <i className="notes-tag">{label}</i>
           <div>
             <Rich text={text} />
           </div>

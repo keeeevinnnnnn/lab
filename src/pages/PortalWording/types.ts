@@ -66,8 +66,10 @@ export type PortalWordBlock = {
   crumb?: string
   /** 麵包屑的每一種情況 */
   crumbCases?: PortalWordCase[]
-  /** 運營沒寫、我們先定的，沒有意見就照做 */
-  decided?: string[]
+  /** 圖上沒畫、不寫會做錯的 */
+  unseen?: string[]
+  /** 新字容易看錯的，格子裡放的是什麼 */
+  contents?: string[]
   words: PortalWord[]
 }
 
@@ -196,7 +198,10 @@ export type PortalBoard = {
   lead?: string
   /** 先不要改的字，圖上沒有這個字的也在裡面 */
   holds: PortalWord[]
-  decided: string[]
+  /** 圖上沒畫、不寫會做錯的 */
+  unseen: string[]
+  /** 新字容易看錯的，格子裡放的是什麼 */
+  contents: string[]
   /** 畫在圖裡的麵包屑，沒有就是這張圖不畫 */
   crumb?: PortalPair
   /** 圖上畫的是誰登入看到的，每一種登入都一樣就沒有 */
@@ -211,17 +216,4 @@ export type PortalBoard = {
   words: PortalBoardWord[]
   /** 這次要改的每一個字，照改的地方分組 */
   groups: PortalBoardGroup[]
-}
-
-/**
- * 語言切換的示意畫面：
- * where → 在哪裡切換，登入後與登入頁
- * mixed → 切到菲律賓語，沒有譯文的字顯示英文
- */
-export type PortalLangView = "where" | "mixed"
-
-/** 示意畫面的狀態 */
-export type PortalWordingState = {
-  view: PortalLangView
-  caption: string
 }

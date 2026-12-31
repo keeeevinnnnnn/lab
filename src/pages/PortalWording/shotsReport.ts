@@ -258,7 +258,10 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
     ],
   },
   "14.1": {
-    strips: [{ place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] }],
+    strips: [
+      { place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] },
+      { place: "手機版明細的主隊、客隊", cells: [{ now: "[主]", after: "H" }, { now: "[客]", after: "A" }] },
+    ],
     shots: [
       {
         kind: "screen",

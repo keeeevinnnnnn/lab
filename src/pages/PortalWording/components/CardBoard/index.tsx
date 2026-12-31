@@ -18,7 +18,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
 
   if (!board) return null
 
-  const { lead, holds, decided, words, groups } = board
+  const { lead, holds, unseen, contents, words, groups } = board
   /** 這次要改的字 */
   const rows = groups.flatMap((group) => group.rows)
   /** 其中手機版存的另一筆有幾個，圖上看不到 */
@@ -36,8 +36,14 @@ const CardBoard = ({ no }: CardBoardProps) => {
       {/* 圖 & 點開的字 */}
       <Board board={board} asks={asks} />
 
-      {/* 待確認的 & 先不要改的 & 我們先定的：有才顯示 */}
-      <Notes asks={asks} words={words} holds={holds} decided={decided} />
+      {/* 看圖看不出來的事：有才顯示 */}
+      <Notes
+        asks={asks}
+        words={words}
+        holds={holds}
+        unseen={unseen}
+        contents={contents}
+      />
 
       {/* 全部列出來：這次有要改的字才顯示 */}
       {rows.length > 0 && (

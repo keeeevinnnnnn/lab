@@ -3,13 +3,10 @@ import {
   PORTAL_LANGS_AFTER,
   PORTAL_LANGS_NOW,
 } from "../../../../constants"
-import type { PortalLangView } from "../../../../types"
 import Icon from "../../../Icon"
 import Sidebar from "../../../Sidebar"
-import useSyncScroll from "../../useSyncScroll"
 import LoginCorner from "../LoginCorner"
 import Mark from "../Mark"
-import MixedShot from "../MixedShot"
 import Pane from "../Pane"
 import styles from "./index.module.scss"
 import clsx from "clsx"
@@ -54,30 +51,8 @@ const Flag = memo(({ lang }: FlagProps) => (
   />
 ))
 
-type LangScreenProps = {
-  /** 正在講哪一張 */
-  view: PortalLangView
-}
-
-/** 語言切換的示意畫面：在哪裡切換，或混著英文的列表 */
-const LangScreen = memo(({ view }: LangScreenProps) => {
-  const { events } = useSyncScroll()
-
-  if (view === "mixed")
-    return (
-      <div className={styles.langScreen} {...events}>
-        {[false, true].map((isFilipino) => (
-          <Pane
-            key={String(isFilipino)}
-            isAfter={isFilipino}
-            label={isFilipino ? "切到 Filipino" : "English"}
-          >
-            <MixedShot isFilipino={isFilipino} />
-          </Pane>
-        ))}
-      </div>
-    )
-
+/** 語言切換的示意畫面：登入後與登入頁，現在與改版後在哪裡切換 */
+const LangScreen = memo(() => {
   return (
     <div className={styles.langScreen}>
       <h4 className="langScreen-title">登入後</h4>

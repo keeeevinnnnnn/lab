@@ -121,7 +121,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
 
 /** 表格上方的一段話 */
 export const PORTAL_SPLIT_LEAD =
-  "沒列到的地方維持原字。照英文字母排，三種譯文與要新增哪一筆，在改字清單的[[17.1]][[16.3]]。"
+  "沒列到的地方維持原字。三種譯文與要新增哪一筆，寫在改字清單[[17.1]][[16.3]]。"
 
 /** 複製全文用的同一份內容，一處一列 */
 export const PORTAL_SPLIT_BLOCKS: SpecBlock[] = [

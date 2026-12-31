@@ -1,13 +1,11 @@
 import CardBoard from "./components/CardBoard"
 import Overview from "./components/Overview"
+import RefWords from "./components/RefWords"
 import Screen from "./components/Screen"
 import SplitWords from "./components/SplitWords"
-import {
-  getPortalWordingState,
-  PORTAL_WORDING_GROUPS,
-  PORTAL_WORDING_SCENES,
-} from "./constants"
+import { PORTAL_WORDING_GROUPS, PORTAL_WORDING_SCENES } from "./constants"
 import { PORTAL_WORDING_SECTIONS } from "./content"
+import { PORTAL_REFS_NO } from "./contentDecided"
 import { PORTAL_OVERVIEW, PORTAL_OVERVIEW_COPY } from "./overview"
 import { PORTAL_SPLIT_NO } from "./splitWords"
 import SpecBook from "@/components/SpecBook"
@@ -15,16 +13,15 @@ import { useMemoizedFn } from "ahooks"
 
 /** 規格書：代理後台的語言切換與英文用字 */
 const PortalWording = () => {
-  /** 畫出某個情境的示意畫面 */
-  const renderScreen = useMemoizedFn((scene: string) => {
-    const state = getPortalWordingState(scene)
-    return state && <Screen state={state} />
-  })
+  /** 畫出示意畫面，只有語言切換那一張 */
+  const renderScreen = useMemoizedFn(() => <Screen />)
 
-  /** 畫出某一節的大圖，2.4 是整份的對照表 */
-  const renderBoard = useMemoizedFn((no: string) =>
-    no === PORTAL_SPLIT_NO ? <SplitWords /> : <CardBoard no={no} />,
-  )
+  /** 畫出某一節的大圖；2.4 與 19.4 是平常收著的對照表 */
+  const renderBoard = useMemoizedFn((no: string) => {
+    if (no === PORTAL_SPLIT_NO) return <SplitWords />
+    if (no === PORTAL_REFS_NO) return <RefWords />
+    return <CardBoard no={no} />
+  })
 
   return (
     <SpecBook

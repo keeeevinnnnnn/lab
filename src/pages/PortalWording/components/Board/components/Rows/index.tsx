@@ -1,4 +1,4 @@
-import { getPortalCellKey } from "../../../../constants"
+import { getPortalCellKey } from "../../../../shotCells"
 import type { PortalRowsShot } from "../../../../shotTypes"
 import { useBoard } from "../../boardContext"
 import Word from "../Word"

@@ -1,12 +1,13 @@
 import {
-  getPortalCellKey,
   getPortalCrumb,
+  getPortalCrumbLocals,
   PORTAL_NONE,
   PORTAL_PHONE_PLACE,
   PORTAL_SHOTS,
   PORTAL_WORD_PAGES,
 } from "./constants"
 import { PORTAL_WORDING_FILES } from "./contentFiles"
+import { collectPortalCells, getPortalCellKey, isPortalCase } from "./shotCells"
 import type {
   PortalCaseCell,
   PortalCell,
@@ -128,23 +129,15 @@ const toBoardWord = (
 const getCrumbSources = (now: string, after: string) => {
   /** 現在的頁名 */
   const page = now.split(" > ").at(-1)
-  /** 每一層的名稱，與它在改字清單的哪一列 */
-  const levels = after.split(" > ").map((name) => {
-    const words = FILE_WORDS.filter((word) => word.after === name)
-
-    return {
-      // 「[tab name]」是跟著頁籤換的，不是固定的字
-      rest: name.startsWith("[") ? name : "（不變）",
-      // 好幾筆都改成同一個字時，取舊字就是現在頁名的那一筆
-      source: (words.find((word) => word.now === page) ?? words[0])?.source,
-    }
-  })
 
   return {
-    locals: [0, 1, 2].map((i) =>
-      levels.map(({ source, rest }) => source?.locals[i] ?? rest).join(" > "),
-    ),
-    sources: levels.flatMap(({ source }) => source ?? []),
+    locals: getPortalCrumbLocals(after),
+    sources: after.split(" > ").flatMap((name) => {
+      const words = FILE_WORDS.filter((word) => word.after === name)
+      // 好幾筆都改成同一個字時，取舊字就是現在頁名的那一筆
+      const word = words.find((it) => it.now === page) ?? words[0]
+      return word?.source ?? []
+    }),
   }
 }
 
@@ -166,9 +159,6 @@ const toCrumbWord = (
   phone: [],
   also,
 })
-
-/** 這是某個字的其中一種情況 */
-const isPortalCase = (node: object): node is PortalCaseCell => "of" in node
 
 /** 格子裡的一種情況 → 點了開整欄的那張字卡 */
 const toPartWord = (
@@ -213,18 +203,6 @@ const toCellLines = (
   return word.below
     ? [...lines, toBoardWord(`${key}.below`, { now: "", after: word.below })]
     : lines
-}
-
-/** 這是一對字 */
-const isPortalPair = (node: object): node is PortalPair =>
-  "now" in node && "after" in node
-
-/** 示意圖裡每一格要改的字，照出現的順序 */
-const collectCells = (node: unknown): Exclude<PortalCell, string>[] => {
-  if (typeof node === "number") return [node]
-  if (typeof node !== "object" || node === null) return []
-  if (isPortalPair(node) || isPortalCase(node)) return [node]
-  return Object.values(node).flatMap(collectCells)
 }
 
 /** 這一節頁面最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
@@ -320,13 +298,13 @@ const toPortalBoard = (
   block: PortalWordBlock,
   at: number,
 ): PortalBoard => {
-  const { words, lead, decided = [] } = block
+  const { words, lead, unseen = [], contents = [] } = block
   const { strips = [], shots } = PORTAL_SHOTS[block.no] ?? { shots: [] }
 
   const lines = new Map<string, PortalBoardLine[]>()
   const crumb = getCrumb(page, at)
   if (crumb) lines.set(getPortalCellKey(crumb), [toCrumbWord(CRUMB_ID, crumb)])
-  collectCells([shots, strips]).forEach((cell) =>
+  collectPortalCells([shots, strips]).forEach((cell) =>
     lines.set(getPortalCellKey(cell), toCellLines(words, cell)),
   )
   /** 圖上每一個點得開的字，格子裡的情況併在那一欄 */
@@ -340,7 +318,8 @@ const toPortalBoard = (
   return {
     lead,
     holds: words.filter(({ hold }) => hold),
-    decided,
+    unseen,
+    contents,
     crumb,
     viewer: crumb?.cases?.find(({ after }) => after === crumb.after)?.when,
     isStacked: shots.some(({ kind }) => kind === "screen"),

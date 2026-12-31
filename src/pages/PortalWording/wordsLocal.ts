@@ -96,7 +96,6 @@ export const PORTAL_LOCAL_WORDS = {
   Withdrawals: ["Mga Pag-withdraw", "Mga Pag-withdraw", "Mga Withdrawal"],
   "You are about to deposit ₱1,000.00 to affiliate agent001. Please confirm to proceed.": ["Magdedeposito ka ng ₱1,000.00 sa affiliate na si agent001. Pakikumpirma para magpatuloy.", "Modeposito ka og ₱1,000.00 ngadto sa affiliate nga si agent001. Palihug kumpirma aron magpadayon.", "Magde-deposit ka ng ₱1,000.00 sa affiliate na si agent001. Paki-confirm para magpatuloy."],
   "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.": ["Magdedeposito ka ng ₱1,000.00 sa affiliate na si player001. Pakikumpirma para magpatuloy.", "Modeposito ka og ₱1,000.00 ngadto sa affiliate nga si player001. Palihug kumpirma aron magpadayon.", "Magde-deposit ka ng ₱1,000.00 sa affiliate na si player001. Paki-confirm para magpatuloy."],
-  "You are about to withdraw ₱1,000.00 …": ["Magwi-withdraw ka ng ₱1,000.00 …", "Mo-withdraw ka og ₱1,000.00 …", "Magwi-withdraw ka ng ₱1,000.00 …"],
 
   // 登入與實名驗證
   "2FA QR Code": ["2FA QR Code", "2FA QR Code", "2FA QR Code"],

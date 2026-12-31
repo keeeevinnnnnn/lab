@@ -60,6 +60,12 @@ const toAskLine = (item: SpecItem): PortalOverviewLine => ({
 
 /** 英文用字從第幾章到第幾章 */
 const WORD_CHAPTERS = `第 ${PORTAL_WORDING_COMMON.no}–${PORTAL_WORDING_PAGE_SECTIONS.at(-1)?.no} 章`
+/** 語言切換那一章的一行，要改的人與要測的人都有 */
+const LANG_LINE: PortalOverviewLine = {
+  text: "語言切換",
+  count: "第 1 章",
+  to: "1.1",
+}
 
 /** 開頭總覽，數字都從後面各章算出來 */
 export const PORTAL_OVERVIEW = {
@@ -70,8 +76,8 @@ export const PORTAL_OVERVIEW = {
     title: "語言，兩種改成四種",
     now: PORTAL_LANGS_NOW,
     after: PORTAL_LANGS_AFTER,
-    chapter: "第 1 章",
-    to: "1.1",
+    chapter: LANG_LINE.count,
+    to: LANG_LINE.to,
   },
   /** 英文用字 */
   words: {
@@ -84,11 +90,39 @@ export const PORTAL_OVERVIEW = {
     chapter: WORD_CHAPTERS,
     to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
   },
+  /** 什麼時候能開工：做什麼 → 現在能不能做 → 等哪一題 */
+  starts: {
+    title: "什麼時候能開工",
+    lines: [
+      {
+        text: "英文換字",
+        when: "現在就能做，標著先不要改的除外",
+        to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
+        isReady: true,
+      },
+      {
+        text: "試算表的新分頁",
+        when: "等第 8 題。還沒開好就先直接改前端的檔，清單不變",
+        to: "18.3",
+      },
+      {
+        text: "三種新語言",
+        when: "等第 2、5 題：譯文誰給、要不要同一天上線",
+        to: "18.1",
+      },
+      {
+        text: "角色權限裡的選單名稱",
+        when: "等第 9 題，要後端一起改",
+        to: "18.4",
+      },
+    ],
+  },
   /** 誰要做什麼 */
   roles: [
     {
       who: "前端",
       lines: [
+        LANG_LINE,
         toFileLine("把字搬進試算表的新分頁", LOCAL_FILE),
         toFileLine("先改程式，再換字", CODE_FILE),
       ],
@@ -111,6 +145,7 @@ export const PORTAL_OVERVIEW = {
     {
       who: "QA",
       lines: [
+        LANG_LINE,
         {
           text: "一頁一章，逐頁核對",
           count: WORD_CHAPTERS,
@@ -119,7 +154,7 @@ export const PORTAL_OVERVIEW = {
       ],
     },
   ],
-  note: `每個字都只有一個答案，可以直接照著改。三種新語言的譯文是我們先翻的初稿，還沒有請母語的人看過。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
+  note: `這次改的字都附了三種譯文，是初稿，還沒有請母語的人看過；沒改到的字大多還沒有譯文。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
 }
 
 /** 複製全文時寫在最前面的總覽 */
@@ -128,6 +163,10 @@ export const PORTAL_OVERVIEW_COPY = [
   PORTAL_OVERVIEW.lead,
   `- ${PORTAL_OVERVIEW.langs.title}：${PORTAL_LANGS_NOW.join("、")} → ${PORTAL_LANGS_AFTER.join("、")}（${PORTAL_OVERVIEW.langs.chapter}）`,
   `- ${PORTAL_OVERVIEW.words.title}：例如 ${PORTAL_OVERVIEW.words.pairs.map((pair) => pair.join(" → ")).join("、")}（${WORD_CHAPTERS}）`,
+  `- ${PORTAL_OVERVIEW.starts.title}：`,
+  ...PORTAL_OVERVIEW.starts.lines.map(
+    ({ text, when, to }) => `  - ${text}：${when}（見 ${to}）`,
+  ),
   ...PORTAL_OVERVIEW.roles.map(
     ({ who, lines }) =>
       `- ${who}：${lines.map(({ text, count, to }) => `${text} ${count}（從 ${to} 開始）`).join("、")}`,

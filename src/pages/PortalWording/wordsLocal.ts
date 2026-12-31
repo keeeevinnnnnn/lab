@@ -8,6 +8,7 @@
 // prettier-ignore
 export const PORTAL_LOCAL_WORDS = {
   // 頁名與報表名
+  "Agent Management": ["Pamamahala ng Ahente", "Pagdumala sa Ahente", "Agent Management"],
   "Agent Performance Report": ["Ulat ng Pagganap ng Ahente", "Ulat sa Performance sa Ahente", "Agent Performance Report"],
   "Balance Ledger": ["Talaan ng Balanse", "Talaan sa Balanse", "Balance Ledger"],
   "Daily Report": ["Arawang Ulat", "Adlaw-adlaw nga Ulat", "Daily Report"],
@@ -18,6 +19,7 @@ export const PORTAL_LOCAL_WORDS = {
   Home: ["Home", "Home", "Home"],
   "Invitation Codes": ["Mga Code ng Imbitasyon", "Mga Code sa Imbitasyon", "Invitation Codes"],
   KYC: ["KYC", "KYC", "KYC"],
+  "Main Agent Management": ["Pamamahala ng Pangunahing Ahente", "Pagdumala sa Pangunang Ahente", "Main Agent Management"],
   "Role Permissions": ["Mga Permiso ng Tungkulin", "Mga Permiso sa Katungdanan", "Role Permissions"],
   "Station Transfer History": ["Kasaysayan ng Paglipat ng Istasyon", "Kasaysayan sa Pagbalhin sa Istasyon", "Station Transfer History"],
   "Team Accounts": ["Mga Account ng Team", "Mga Account sa Team", "Team Accounts"],

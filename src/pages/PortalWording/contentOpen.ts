@@ -8,7 +8,7 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
   tone: "ask",
   group: "要回答的題目",
   summary:
-    "照誰回答分三節，找錯人請直接說。\n先回這四題：第 1、2、14 題決定三種新語言要翻多少、什麼時候能上；第 4 題，提現的金額照表格改會寫反。\n其他題還沒回，不擋沒有疑問的字先做。定了就寫進各節，從這裡拿掉。",
+    "照誰回答分四節，找錯人請直接說。\n先回這四題：第 1、2、14 題決定三種新語言要翻多少、什麼時候能上；第 4 題，提現的金額照表格改會寫反。\n其他題還沒回，不擋沒有疑問的字先做。定了就寫進各節，從這裡拿掉。",
   items: [
     {
       no: "18.1",
@@ -29,7 +29,7 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
             { cells: ["3", "原本選中文的人，改版後直接看到英文，要不要先通知？", "中文整個拿掉，他們沒有得選[[1.4#原本選中文]]", "參考做法：直接換成英文，不通知"] },
             { cells: ["4", "**提現的三個金額各要叫什麼？照表格改，前兩個看起來寫反了**", "· 實際出款的金額，運營寫 Requested Amount，意思是申請的[[11.4#Actual Withdrawal Amount]]\n· 會員申請的金額，運營寫 Amount Withdrawn，意思是已經提出去的[[11.4#Withdraw amount]]\n· 提現表單上正要提的金額，運營的表格沒有列到，參考圖畫的是 Withdrawal Amount[[11.5#Withdraw amount]]\n前兩個在出款彈窗與提現確認彈窗是上下兩行，寫反了很容易看錯", "前兩個：\n· 照運營寫的\n· 兩個對調\n· 不改，維持 Actual Withdrawal Amount、Withdraw amount\n第三個：\n· Withdrawal Amount\n· 不改，維持 Withdraw amount"] },
             { cells: ["5", "在線與離線要叫 Activated、Deactivated 嗎？會被當成帳號有沒有啟用。要改的話，會員列表的值也一起換嗎？", "這是會員現在在不在線上[[4.3#會員現在在線上|Online]][[4.3#會員現在不在線上|Offline]]。旁邊另有一欄 Status 才是帳號狀態，停用的帳號那裡就寫 Deactivated，兩欄會出現同一個字。\n會員列表運營只寫了欄名，沒有寫值[[5.1#會員現在在線上|會員列表的 Online]][[5.1#會員現在不在線上|會員列表的 Offline]]", "· 兩頁都換成 Activated、Deactivated（運營寫的）\n· 只換代理的會員頁\n· 不改，維持 Online、Offline"] },
-            { cells: ["6", "照表格改完，有三頁會出現兩個一樣的名字，要不要各換掉一個？", "· 代理報表有兩欄 Stake Amount：一欄是投注金額，一欄是已結算的投注金額[[8.1#Stake|電腦版]][[8.1#Bet Amount|手機版明細]][[8.1#Bet Amount (Bet Area)|手機版卡片的投注區]][[8.1#Bet Amount (Settled Area)|手機版卡片的已結算區]]。畫面上有分組標題分得出來，匯出檔沒有，兩欄會一模一樣\n· 會員列表有兩欄帶 Withdrawals：Deposits / Withdrawals 是次數[[5.1#Count of Deposit/Withdrawal|次數]]，後面第二欄的 Withdrawals 是金額[[5.1#Total Withdrawal|金額]]\n· 近期注單有兩個 Bet Type：篩選選的是球種[[14.1#Type|篩選]]，表格那一欄是單式或串關", "· 照運營寫的\n· 換掉其中一個，例如會員列表的金額叫 Withdrawal Amount、近期注單的篩選叫 Game Type"] },
+            { cells: ["6", "照表格改完，有三頁會出現兩個一樣的名字，要不要各換掉一個？", "· 代理報表有兩欄 Stake Amount：一欄是投注金額，一欄是已結算的投注金額[[8.1#Stake|電腦版]][[8.1#Bet Amount|手機版明細]][[8.1#Bet Amount (Bet Area)|手機版卡片的投注區]][[8.1#Bet Amount (Settled Area)|手機版卡片的已結算區]]。畫面上有分組標題分得出來，匯出檔沒有，兩欄會一模一樣。會員報表用的是同一筆字，會跟著一起定[[9.1#Stake|會員報表]][[9.1#Bet Amount (Bet Area)|會員報表的手機版卡片]]\n· 會員列表有兩欄帶 Withdrawals：Deposits / Withdrawals 是次數[[5.1#Count of Deposit/Withdrawal|次數]]，後面第二欄的 Withdrawals 是金額[[5.1#Total Withdrawal|金額]]\n· 近期注單有兩個 Bet Type：篩選選的是球種[[14.1#Type|篩選]]，表格那一欄是單式或串關。三方投注記錄的篩選用同一筆字[[14.2#Type|三方投注記錄]]", "· 照運營寫的\n· 換掉其中一個，例如會員列表的金額叫 Withdrawal Amount、近期注單的篩選叫 Game Type"] },
             { cells: ["7", "抽進獎池的金額要叫 Jackpot Withdrawal Amount 嗎？會被當成有人提款", "格子裡是從每筆投注預抽進獎池的金額[[8.2#Third-party Jackpot Contribution|代理報表]]。會員報表用的是同一筆字，會跟著一起定[[9.2#Jackpot Rebate|會員報表]]", "· Jackpot Withdrawal Amount（運營寫的）\n· Third-party Jackpot Contribution（現在的字）"] },
             { cells: ["8", "會員人數要叫 Member ID 嗎？", "格子裡是下注的會員人數。線上的中文也寫成「會員編號」，跟內容對不上[[8.2#Membership Number]]", "· Member ID（運營寫的）\n· Membership Number（現在的字）\n· Player Count（參考圖在體育報表頁籤畫的）"] },
             { cells: ["9", "已結算的注單數要叫 Single Bets 嗎？會被當成單注", "格子裡是所有已結算的注單筆數[[8.1#Number of Bets]]", "· Single Bets（運營寫的）\n· Number of Bets（現在的字）\n· Settled Bets/Count（會員報表用的）"] },
@@ -78,7 +78,26 @@ export const PORTAL_WORDING_OPEN: SpecSection = {
           // prettier-ignore
           rows: [
             { cells: ["18", "後端給的字，三種新語言由誰翻？角色權限裡的選單名稱，英文也一起改嗎？", "· 成功失敗的訊息、球種玩法、權限裡的選單名稱都是後端給的，前端改不到[[1.5#成功與失敗的訊息]]\n· 選單改名後，權限那一頁不跟著改，同一頁會有兩種叫法[[12.2]]", "參考做法：\n· 後端補譯文，沒有的回英文\n· 選單名稱一起改"] },
-            { cells: ["19", "充值記錄有兩個數字，實際上算的是什麼？", "· Deposit Count 是人數還是次數：線上的中文寫的是充值總人數，新字讀起來是次數[[11.1#Total number of top-ups]]\n· Fee Amount 是手續費還是優惠：欄名寫手續費，接口的說明寫的是返利[[11.1]]", "是次數、是手續費：照運營寫的。\n不是的話，請運營換一個字，或維持現在的字"] },
+            { cells: ["19", "充值記錄有兩個數字，實際上算的是什麼？", "· Deposit Count 是人數還是次數：線上的中文寫的是充值總人數，新字讀起來是次數[[11.1#Total number of top-ups]]\n· Fee Amount 是手續費還是優惠：欄名寫手續費，接口的說明寫的是返利[[11.1#Transaction Amount/Fee]]", "是次數、是手續費：照運營寫的。\n不是的話，請運營換一個字，或維持現在的字"] },
+          ],
+        },
+      ],
+    },
+    {
+      no: "18.4",
+      title: "請前端工程回答",
+      blocks: [
+        {
+          type: "text",
+          tag: { label: "待確認", tone: "ask" },
+          text: "",
+        },
+        {
+          type: "table",
+          head: ["#", "要回答的問題", "為什麼問", "可以選的"],
+          // prettier-ignore
+          rows: [
+            { cells: ["20", "手機版卡片有兩格的數字跟名稱對不上，要改數字嗎？", "現在就是這樣，不是這次換字造成的：\n· 代理報表的體育報表：名稱是 Win/Lose (no rebate)，不含返水，放的是含返水的數字[[8.1]]\n· 三方投注記錄：名稱是 Stake，放的是有效投注，旁邊那一格才叫 Valid bet amount[[14.2]]。投注站投注記錄也一樣", "參考做法：改放對的數字，名稱照清單換，不用等這一題"] },
           ],
         },
       ],

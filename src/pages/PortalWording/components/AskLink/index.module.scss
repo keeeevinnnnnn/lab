@@ -1,0 +1,44 @@
+// 還不能動的標籤
+.askLink {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  align-items: center;
+
+  :global {
+    // 跟圖上還不能動的字同色
+    .askLink-tag {
+      padding-inline: 7px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 20px;
+      color: #6b3d00;
+      white-space: nowrap;
+      background: #ffdf9c;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ui-link);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: transparent;
+      border: none;
+      border-radius: 4px;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--ui-spot-edge);
+      }
+    }
+  }
+}

@@ -15,16 +15,20 @@ const Sources = memo(({ sources }: SourcesProps) => {
   /** 同一節、同一種改法的合成一行 */
   const groups = new Map<string, PortalWordSource[]>()
   sources.forEach((source) => {
-    const key = [source.no, source.way, source.sheet].join(" ")
+    const key = [source.no, source.way, source.sheet, source.place].join(" ")
     groups.set(key, [...(groups.get(key) ?? []), source])
   })
+  /** 好幾筆要分開寫的，沒有標明地方就寫是哪一筆 */
+  const hasRow = groups.size > 1 && !sources.some(({ place }) => place)
 
   return (
     <div className={styles.sources}>
       {[...groups].map(([key, items]) => {
         const [first] = items
         if (!first) return null
-        const { no, row, way, sheet } = first
+        const { no, row, shortWay, sheet, place } = first
+        /** 這幾筆叫什麼 */
+        const name = hasRow ? items.map((it) => it.row).join("、") : place
 
         return (
           <button
@@ -38,9 +42,8 @@ const Sources = memo(({ sources }: SourcesProps) => {
               )
             }
           >
-            {/* 改的地方不只一個時，要寫是哪一筆 */}
-            {groups.size > 1 && `${items.map((it) => it.row).join("、")}：`}
-            {[way, sheet].filter(Boolean).join(" ")}
+            {name && `${name}：`}
+            {[shortWay, sheet].filter(Boolean).join(" ")}
             <span className="sources-no">{no} ›</span>
           </button>
         )

@@ -9,7 +9,7 @@ type DetailsProps = {
   words: PortalBoardWord[]
 }
 
-/** 點開的字：現在 → 改版後 → 三種譯文 → 改哪裡，下面接要留意的 */
+/** 點開的字：現在 → 改版後 → 三種譯文 → 改哪裡，下面接不只換字的 */
 const Details = memo(({ words }: DetailsProps) => {
   /** 跳到別的小節 */
   const { onJump } = useSpec()
@@ -25,7 +25,7 @@ const Details = memo(({ words }: DetailsProps) => {
           </tr>
         </thead>
         <tbody>
-          {words.map(({ id, now, after, locals, sources, note }) => (
+          {words.map(({ id, now, after, locals, sources, more }) => (
             <Fragment key={id}>
               <tr className="details-word">
                 <td className="details-now">{now || PORTAL_NONE}</td>
@@ -52,23 +52,14 @@ const Details = memo(({ words }: DetailsProps) => {
                   ))}
                 </td>
               </tr>
-              {/* 這個字要留意的 & 改檔時要留意的：有寫才顯示 */}
-              {[
-                { label: "要留意", text: note },
-                ...sources.map((source) => ({
-                  label: "改檔時",
-                  text: source.note,
-                })),
-              ].map(
-                ({ label, text }, i) =>
-                  text && (
-                    <tr key={i} className="details-note">
-                      <td>{label}</td>
-                      <td colSpan={5}>
-                        <Rich text={text} />
-                      </td>
-                    </tr>
-                  ),
+              {/* 不只換字：有寫才顯示 */}
+              {more && (
+                <tr className="details-note">
+                  <td>不只換字</td>
+                  <td colSpan={5}>
+                    <Rich text={more} />
+                  </td>
+                </tr>
               )}
             </Fragment>
           ))}

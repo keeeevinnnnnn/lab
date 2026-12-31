@@ -28,10 +28,14 @@ import type {
 } from "./types"
 import { PORTAL_WORDS_SHELL } from "./wordsAccount"
 
-/** 備註裡的「等回覆第幾題」，大圖下方已經列出那一題 */
-const ASK_NOTE = /等回覆\[\[[^\]]*\]\]。?/g
 /** 備註裡寫著這個的，新的字放在新增的一筆，原本那一筆留著 */
 const NEW_NOTE = "用新的一筆"
+/** 改字清單每一章的短說法 */
+const SHORT_WAYS: Record<string, string> = {
+  "15": "前端檔案",
+  "16": "試算表",
+  "17": "先動程式",
+}
 /** 麵包屑還有哪裡會一起變，每一頁都一樣 */
 const CRUMB_ALSO = "每一頁的第一層都改成 Home，佣金提現除外[[2.3]]"
 /** 圖上麵包屑的代號 */
@@ -39,10 +43,6 @@ const CRUMB_ID = "crumb"
 
 /** 選單改名、麵包屑，再接每一頁 */
 const PAGES = [PORTAL_WORDS_SHELL, ...PORTAL_WORD_PAGES]
-/** 整理好的每一條麵包屑 */
-const CRUMB_WORDS = PORTAL_WORDS_SHELL.blocks
-  .flatMap(({ words }) => words)
-  .filter(({ look }) => look === "crumb")
 
 /** 改字清單的每一列：現在、改版後，以及去哪裡改 */
 const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
@@ -54,9 +54,9 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
 
       return block.rows.map(({ cells }) => {
         const sheet = cells[sheetAt]
-        const note = cells[noteAt] ?? ""
+        const shortWay = SHORT_WAYS[section.no] ?? section.title
         /** 在試算表新增一筆，不是改原本那一筆 */
-        const isNew = !!sheet && note.includes(NEW_NOTE)
+        const isNew = !!sheet && !!cells[noteAt]?.includes(NEW_NOTE)
 
         return {
           now: cells[0] ?? "",
@@ -65,9 +65,9 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
             no: item.no,
             row: cells[0] ?? "",
             way: isNew ? `試算表新增一筆，不動 ${sheet}` : section.title,
+            shortWay: isNew ? `${shortWay}新增` : shortWay,
             sheet: isNew ? undefined : sheet,
             locals: cells.slice(2, 5),
-            note: note.replace(ASK_NOTE, "").trim(),
           } satisfies PortalWordSource,
         }
       })
@@ -75,7 +75,10 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
   ),
 )
 
-/** 一個字在改字清單的哪幾列：同一節有好幾筆就都列，不同節的用 fileNo 指定，只要一筆的用 sheet 指定 */
+/**
+ * 一個字在改字清單的哪幾列：同一節有好幾筆就都列，不同節的用 fileNo 指定，只要一筆的用 sheet 指定。
+ * 同一節有兩列舊字一樣時，跳過去是同一個地方，只留一個
+ */
 const findPortalSources = ({ now, after, fileNo, sheet }: PortalPair) => {
   const sources = FILE_WORDS.filter(
     (word) =>
@@ -85,7 +88,11 @@ const findPortalSources = ({ now, after, fileNo, sheet }: PortalPair) => {
   ).map(({ source }) => source)
   const no = fileNo ?? sources[0]?.no
 
-  return sources.filter((source) => source.no === no)
+  return sources.filter(
+    (source, i) =>
+      source.no === no &&
+      sources.findIndex((it) => it.no === no && it.row === source.row) === i,
+  )
 }
 
 /** 一種情況 → 補上譯文與去哪裡改，還沒決定的與沒變的都沒有 */
@@ -98,12 +105,11 @@ const toBoardCase = (item: PortalWordCase) => {
 /** 一個字 → 大圖上點得開的字，格子裡會變的字一起列出去哪裡改 */
 const toBoardWord = (
   id: string,
-  { note = "", hold, also, phone = [], ...word }: PortalWord,
+  { more, hold, also, phone = [], ...word }: PortalWord,
   row?: string,
 ): PortalBoardWord => {
   const { now, after } = word
   const sources = findPortalSources(word)
-  const cases = word.cases?.map(toBoardCase)
 
   return {
     id,
@@ -111,61 +117,61 @@ const toBoardWord = (
     now,
     after,
     locals: sources[0]?.locals ?? [],
-    // 同一節有兩列舊字一樣時，跳過去是同一個地方，只留一個
-    sources: [
-      ...sources,
-      ...(cases ?? []).flatMap((item) => item.sources),
-    ].filter(
-      ({ no, row }, i, all) =>
-        all.findIndex((it) => it.no === no && it.row === row) === i,
-    ),
-    note,
-    cases,
+    sources,
+    cases: word.cases?.map(toBoardCase),
     phone: phone.map(({ place = PORTAL_PHONE_PLACE, ...pair }) => ({
       place,
       now: pair.now,
       sources: findPortalSources({ ...pair, after }),
     })),
-    hold,
+    more,
     also,
     pending: hold ? "hold" : undefined,
   }
 }
 
-/** 一條麵包屑 → 點得開的字：一層一層查譯文，查不到的是這次沒改的那一層 */
-const toCrumbWord = (
-  id: string,
-  { now, after, note = "", cases, also }: PortalWord,
-  row?: string,
-): PortalBoardWord => {
+/** 一條麵包屑的譯文與去哪裡改：一層一層查，查不到的是這次沒改的那一層 */
+const getCrumbSources = (now: string, after: string) => {
+  /** 現在的頁名 */
+  const page = now.split(" > ").at(-1)
   /** 每一層的名稱，與它在改字清單的哪一列 */
-  const levels = after.split(" > ").map((name) => ({
-    // 「[tab name]」是跟著頁籤換的，不是固定的字
-    rest: name.startsWith("[") ? name : "（不變）",
-    source: FILE_WORDS.find((word) => word.after === name)?.source,
-  }))
+  const levels = after.split(" > ").map((name) => {
+    const words = FILE_WORDS.filter((word) => word.after === name)
+
+    return {
+      // 「[tab name]」是跟著頁籤換的，不是固定的字
+      rest: name.startsWith("[") ? name : "（不變）",
+      // 好幾筆都改成同一個字時，取舊字就是現在頁名的那一筆
+      source: (words.find((word) => word.now === page) ?? words[0])?.source,
+    }
+  })
 
   return {
-    id,
-    row,
-    now,
-    after,
     locals: [0, 1, 2].map((i) =>
       levels.map(({ source, rest }) => source?.locals[i] ?? rest).join(" > "),
     ),
     sources: levels.flatMap(({ source }) => source ?? []),
-    note,
-    // 舊的每一種都一樣，字卡上面寫過了
-    cases: cases?.map((item) => ({
-      ...item,
-      now: "",
-      locals: [],
-      sources: [],
-    })),
-    phone: [],
-    also,
   }
 }
+
+/** 一條麵包屑 → 點得開的字 */
+const toCrumbWord = (
+  id: string,
+  { now, after, cases, also }: PortalWord,
+  row?: string,
+): PortalBoardWord => ({
+  id,
+  row,
+  now,
+  after,
+  ...getCrumbSources(now, after),
+  cases: cases?.map((item) => ({
+    ...item,
+    ...getCrumbSources(item.now, item.after ?? ""),
+  })),
+  phone: [],
+  also,
+})
 
 /** 這是某個字的其中一種情況 */
 const isPortalCase = (node: object): node is PortalCaseCell => "of" in node
@@ -208,7 +214,7 @@ const toCellLines = (
     if (after === now && !word.cases) return after
 
     const item = toBoardWord(id, { ...word, now, after }, row)
-    return isPortalAsked(no, word) ? { ...item, pending: "ask" } : item
+    return isPortalAsked(no, word, after) ? { ...item, pending: "ask" } : item
   })
 
   // 多出來的一行跟原本那個字的說明無關
@@ -232,19 +238,9 @@ const collectCells = (node: unknown): Exclude<PortalCell, string>[] => {
 /** 這一節頁面最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
 const getCrumb = (page: PortalWordPage, at: number): PortalWord | undefined => {
   const pair = getPortalCrumb(page, at)
-  if (!pair) return undefined
-  const { now, after } = pair
-  const cases = page.blocks[at]?.crumbCases
-
-  return {
-    now,
-    after,
-    cases,
-    also: CRUMB_ALSO,
-    note: CRUMB_WORDS.find(
-      (word) => word.now === now && word.after.split("\n").includes(after),
-    )?.note,
-  }
+  return (
+    pair && { ...pair, cases: page.blocks[at]?.crumbCases, also: CRUMB_ALSO }
+  )
 }
 
 /** 一個字 → 全部列出來的每一列：名稱一列，手機版的另一筆一列，格子裡會變的一種一列 */

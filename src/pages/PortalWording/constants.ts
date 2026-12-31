@@ -135,9 +135,26 @@ const ASKED_ROWS = new Set(
     .map(([, row]) => row),
 )
 
-/** 這個字還有題目沒回，先不能換 */
-export const isPortalAsked = (no: string, { now }: PortalPair) =>
-  ASKED_ROWS.has(`${no}#${now || PORTAL_NONE}`)
+/** 這個新字還有題目沒回，先不能換；拆成幾個的可以只有其中一個沒定 */
+export const isPortalAsked = (
+  no: string,
+  { now, askedOnly }: PortalWord,
+  after: string,
+) =>
+  ASKED_ROWS.has(`${no}#${now || PORTAL_NONE}`) &&
+  (!askedOnly || askedOnly === after)
+
+/** 一節裡還沒決定的字，或可以直接改的字；只有其中一個沒定的，拆開各放一邊 */
+const pickPortalWords = (no: string, words: PortalWord[], isAsked: boolean) =>
+  words.flatMap((word) => {
+    const afters = word.after
+      .split("\n")
+      .filter((after) => isPortalAsked(no, word, after) === isAsked)
+
+    return word.hold || !afters.length
+      ? []
+      : [{ ...word, after: afters.join("\n") }]
+  })
 
 /** 第幾個小節最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
 export const getPortalCrumb = (
@@ -197,12 +214,9 @@ const toPortalCaseBlocks = (
       ]
     : []
 
-/** 說明的每一句接成一段，本來就有句點的不重複加 */
+/** 說明的每一句接成一段 */
 const joinPortalNotes = (notes: (string | boolean | undefined)[]) =>
-  notes
-    .filter((note) => typeof note === "string" && note !== "")
-    .join("。")
-    .replaceAll("。。", "。")
+  notes.filter((note) => typeof note === "string" && note !== "").join("。")
 
 /** 一個字 → 連譯文的一列：拆成幾個就幾列，手機版的另一筆與底下多的一行各自一列 */
 const toPortalRows = (word: PortalWord) => {
@@ -211,7 +225,7 @@ const toPortalRows = (word: PortalWord) => {
     after,
     below,
     look = "field",
-    note,
+    more,
     phone = [],
     also,
     cases,
@@ -228,7 +242,7 @@ const toPortalRows = (word: PortalWord) => {
         joinPortalNotes([
           PORTAL_LOOK_LABELS[look],
           now === name && !!cases && "名稱不變，格子裡的字會變",
-          note,
+          more && `不只換字：${more}`,
           also && `一起變的：${also}`,
         ]),
       ],
@@ -267,9 +281,9 @@ const toPortalBlocks = ({
   /** 這次先不要改的字 */
   const holds = words.filter(({ hold }) => hold)
   /** 還有題目沒回的字 */
-  const asked = words.filter((word) => !word.hold && isPortalAsked(no, word))
+  const asked = pickPortalWords(no, words, true)
   /** 可以直接改的字 */
-  const ready = words.filter((word) => !word.hold && !isPortalAsked(no, word))
+  const ready = pickPortalWords(no, words, false)
 
   return [
     ...(lead ? [{ type: "text" as const, text: lead }] : []),
@@ -291,7 +305,7 @@ const toPortalBlocks = ({
           { type: "text" as const, text: "還沒決定的，等題目回了再改：" },
           {
             type: "table" as const,
-            head: ["現在", "運營寫的", ...PORTAL_LOCAL_LANGS, "說明"],
+            head: ["現在", "要改的話", ...PORTAL_LOCAL_LANGS, "說明"],
             rows: asked.flatMap(toPortalRows),
           },
         ]
@@ -302,12 +316,12 @@ const toPortalBlocks = ({
           {
             type: "table" as const,
             head: ["現在", "之後改成", ...PORTAL_LOCAL_LANGS, "為什麼先不改"],
-            rows: holds.map(({ now, after, hold, note }) => ({
+            rows: holds.map(({ now, after, hold = "" }) => ({
               cells: [
                 now || PORTAL_NONE,
                 after || "（拿掉）",
                 ...getPortalLocals(after, after ? "" : "（拿掉）"),
-                joinPortalNotes([hold, note]),
+                hold,
               ],
             })),
           },

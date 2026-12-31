@@ -61,7 +61,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
             { cells: ["17", "寫死在程式裡的字", "只處理投注記錄：Jackpot、Jackpot Bonus，與手機版明細的中文 [主]、[客]", "其他的切語言還是英文，例如個人中心的圖表標題[[1.5#寫死在程式裡的字]]", "產品"] },
             { cells: ["18", "匯出檔的欄名與檔名", "維持現在的做法，跟著語言變", "切成 Filipino 再匯出，欄名與檔名就是 Filipino，收檔案的人不一定看得懂[[1.5#匯出檔的欄名與檔名]]", "產品"] },
             { cells: ["19", "搜尋欄的新提示文字", "確定搜得到電話才換", "新的提示寫可以用 phone 搜。代理列表現在沒有用電話搜的選項；會員列表搜不搜得到，要後端確認[[2.6#Enter username, name, email or phone|要等的字]]", "後端"] },
-            { cells: ["20", "佣金提現頁", "完全不動，共用的九個字拆開", "Agent Account、Amount after transaction、Time、Transaction Amount、Order Number、Note、Payment method、Withdrawal record、Please select type 跟別頁是同一筆字，不拆開會跟著變[[2.4]]", "產品"] },
+            { cells: ["20", "佣金提現頁", "完全不動，共用的九個字拆開", "Agent Account、Amount after transaction、Time、Transaction Amount、Order Number、Note、Payment method、Withdrawal record、Please select type 跟別頁是同一筆字，不拆開會跟著變。怎麼拆在改字清單[[16.3]][[17.1]][[17.2#Transaction Amount/Fee]]", "產品"] },
             { cells: ["21", "沒有列到的狀態字", "維持原樣：充值與提現記錄的每一種狀態、充值記錄的欄名 State、代理列表手機版明細的 State、Approved、banBet", "改完之後，充值頁都叫 Deposit，狀態還寫 Top up successfully、Recharge failed。驗證通過在會員列表叫 Verified，在充值、提現、實名驗證叫 Approved[[11.1]][[11.3#驗證通過]][[5.1#驗證通過]]", "運營"] },
             { cells: ["22", "充值表單與提現表單的確認句", "維持原樣：Confirm if you are deposite to …、Confirm if you are withdrawal to …", "運營只寫了會員彈窗的句子。這兩句英文有錯字，說法也跟另外兩個彈窗不一樣[[11.2]][[11.5]]", "運營"] },
             { cells: ["23", "會員報表的 Profit/Loss 與 Actual Win/Loss (Excl. Rebate)", "維持原樣", "同一個輸贏金額，電腦版叫 Profit/Loss，手機版卡片與明細跟著代理報表變成 Member Win/Loss，手機版總計叫 Actual Win/Loss (Excl. Rebate)。現在就是三種叫法，要不要統一成一個[[9.1#Win/Lose (no rebate)]]", "運營"] },

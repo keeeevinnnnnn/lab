@@ -1,6 +1,7 @@
 import CardBoard from "./components/CardBoard"
 import Overview from "./components/Overview"
 import Screen from "./components/Screen"
+import SplitWords from "./components/SplitWords"
 import {
   getPortalWordingState,
   PORTAL_WORDING_GROUPS,
@@ -8,6 +9,7 @@ import {
 } from "./constants"
 import { PORTAL_WORDING_SECTIONS } from "./content"
 import { PORTAL_OVERVIEW, PORTAL_OVERVIEW_COPY } from "./overview"
+import { PORTAL_SPLIT_NO } from "./splitWords"
 import SpecBook from "@/components/SpecBook"
 import { useMemoizedFn } from "ahooks"
 
@@ -19,8 +21,10 @@ const PortalWording = () => {
     return state && <Screen state={state} />
   })
 
-  /** 畫出某一節的大圖 */
-  const renderBoard = useMemoizedFn((no: string) => <CardBoard no={no} />)
+  /** 畫出某一節的大圖，2.4 是整份的對照表 */
+  const renderBoard = useMemoizedFn((no: string) =>
+    no === PORTAL_SPLIT_NO ? <SplitWords /> : <CardBoard no={no} />,
+  )
 
   return (
     <SpecBook

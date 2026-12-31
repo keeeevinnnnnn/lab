@@ -1,0 +1,78 @@
+// 同一個字改成不同的新字
+.splitWords {
+  font-size: var(--ui-body-size);
+  line-height: 22px;
+  color: var(--ui-text);
+
+  :global {
+    .splitWords-lead {
+      max-width: 72ch;
+      margin-bottom: 12px;
+      line-height: 24px;
+      color: var(--ui-text-2);
+    }
+
+    table {
+      width: 100%;
+      text-align: left;
+      table-layout: fixed;
+      border-spacing: 0;
+    }
+
+    th,
+    td {
+      padding: 6px 12px;
+      vertical-align: top;
+    }
+
+    td {
+      color: var(--ui-text-2);
+    }
+
+    thead th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ui-text-2);
+
+      &:first-child {
+        width: 24%;
+      }
+    }
+
+    // 換一個舊字
+    tbody tr:first-child > * {
+      border-top: 1px solid var(--ui-line);
+    }
+
+    tbody th {
+      font-weight: 600;
+    }
+
+    // 新字
+    .splitWords-after {
+      width: 40%;
+      background: var(--ui-ver-after-bg);
+
+      div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 12px;
+        justify-content: space-between;
+      }
+
+      b {
+        color: var(--ui-text);
+      }
+    }
+
+    thead .splitWords-after {
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    tbody:last-child tr:last-child .splitWords-after {
+      border-bottom-right-radius: 8px;
+      border-bottom-left-radius: 8px;
+    }
+  }
+}

@@ -3,9 +3,15 @@ import type {
   PortalScreenFilter,
   PortalShotPlan,
 } from "./shotTypes"
+import { PORTAL_ACTION_ALSO } from "./wordsAccount"
 
 /** 表格與表單最後一欄的欄名，每一頁共用同一個字 */
-const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
+const ACTION = {
+  now: "Action",
+  after: "Manage",
+  fileNo: "15.2",
+  also: PORTAL_ACTION_ALSO,
+}
 /** 充值與提現的表單前面都是同樣七列，畫在 11.3 */
 const VERIFY_ROW: PortalFormRow = {
   see: "會員資料與實名認證的七列[[11.3]]",
@@ -57,7 +63,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
           { icon: "swap", name: 3, isSelect: true },
           { icon: "info", name: "Status", hint: "Status", isSelect: true },
           { icon: "user", name: "Account", hint: "Account" },
-          { icon: "book", name: { now: "Order Number", after: "Order No.", fileNo: "16.3" } },
+          { icon: "book", name: { now: "Order Number", after: "Order No.", fileNo: "16.3", also: "輸入框的提示文字、投注記錄與投注站投注記錄的篩選[[14.1#Order Number]]，各處都要換過去" } },
           { dates: ["2026-11-30", "2026-12-1"] },
           { icon: "users", name: "Upline", hint: "Upline" },
           { check: 6 },

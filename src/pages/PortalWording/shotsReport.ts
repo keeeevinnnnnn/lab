@@ -16,6 +16,7 @@ const TODAY: PortalScreenFilter = { dates: ["2026-12-1", "2026-12-1"] }
 const TOTAL_WIN: PortalPair = {
   now: "Winning and Losing Amount",
   after: "Win/Loss Amount",
+  also: "代理報表[[8.2#Winning and Losing Amount]]、會員報表的手機版明細與總計",
 }
 /** 跟上面幾列一樣，不重複畫 */
 const SAME = "⋯"
@@ -33,7 +34,7 @@ const AGENT_FILTERS: PortalScreenFilter[] = [
   TODAY,
   { icon: "user", name: "Username", hint: "Please Enter Account" },
   { check: "Filter test account" },
-  { check: { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data" } },
+  { check: { now: "Contains sub Affiliate data", after: "Contains Sub-Agent Data", also: "代理報表的另外兩個頁籤、投注站兌換記錄[[10.2#Contains sub Affiliate data]]" } },
   { button: "Search" },
   { button: "Export" },
 ]

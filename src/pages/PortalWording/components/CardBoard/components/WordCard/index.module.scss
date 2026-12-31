@@ -1,9 +1,6 @@
 // 點開的一個字
 .wordCard {
-  display: flex;
-  gap: 32px;
-  align-items: flex-start;
-  padding: 16px 20px;
+  padding: 12px 20px;
   font-size: var(--ui-label-size);
   line-height: 22px;
   color: var(--ui-text);
@@ -11,82 +8,73 @@
   border-radius: 14px;
 
   :global {
+    table {
+      width: 100%;
+      text-align: left;
+      table-layout: fixed;
+      border-spacing: 0;
+    }
+
+    th,
+    td {
+      padding: 3px 14px 3px 0;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    th {
+      font-weight: 500;
+      color: var(--ui-text-2);
+    }
+
+    thead th {
+      padding-top: 0;
+      font-size: 12px;
+    }
+
+    .wordCard-label {
+      width: 14%;
+    }
+
+    .wordCard-english {
+      width: 24%;
+    }
+
+    .wordCard-where {
+      width: 17%;
+    }
+
     // 舊字與新字
     s {
       color: var(--ui-text-2);
     }
 
     mark {
-      display: inline-block;
-      padding-inline: 7px;
+      padding: 1px 7px;
       font-weight: 700;
       color: var(--ui-diff-ink);
       background: var(--ui-diff-cell);
       border-radius: 5px;
+      box-decoration-break: clone;
     }
 
-    dl {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 6px 14px;
-      margin: 0;
-    }
-
-    dt,
-    th {
-      font-weight: 500;
-      color: var(--ui-text-2);
-      white-space: nowrap;
-    }
-
-    dd {
-      margin: 0;
-    }
-
-    .wordCard-langs {
-      flex: 4 1 0;
-    }
-
-    .wordCard-facts {
-      flex: 5 1 0;
-    }
-
-    // 什麼情況顯示什麼
-    .wordCard-cases {
-      flex: 5 1 0;
-      text-align: left;
-      border-spacing: 0;
-
-      &.is-wide {
-        flex-grow: 9;
-      }
-
-      th,
-      td {
-        padding: 0 14px 6px 0;
-        vertical-align: top;
-      }
-    }
-
-    .wordCard-same {
+    // 還沒定的新字
+    .is-later td,
+    .is-rest {
       color: var(--ui-text-2);
     }
 
-    // 跟圖上還不能動的字同色
-    .wordCard-pending {
-      padding: 1px 7px;
-      margin-right: 8px;
-      font-size: 12px;
-      font-style: normal;
-      font-weight: 600;
-      color: #6b3d00;
-      background: #ffdf9c;
-      border-radius: 5px;
-    }
+    // 不只換字
+    .wordCard-more {
+      display: flex;
+      gap: 12px;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px solid var(--ui-line);
 
-    .wordCard-pending--inline,
-    .wordCard-cases:not(.is-wide) .wordCard-pending {
-      margin-left: 8px;
+      > b {
+        flex-shrink: 0;
+      }
     }
   }
 }

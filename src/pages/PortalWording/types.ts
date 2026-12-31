@@ -38,11 +38,13 @@ export type PortalWordCase = {
 export type PortalWord = PortalPair & {
   /** 新字底下多出來的一行 */
   below?: string
-  /** 要留意的 */
-  note?: string
+  /** 不只換字的，還要動什麼，一句話 */
+  more?: string
   look?: PortalWordLook
   /** 這個位置會出現的每一種情況 */
   cases?: PortalWordCase[]
+  /** 拆成幾個、只有其中一個還沒決定時，是哪一個新字 */
+  askedOnly?: string
   /** 這次先不要改的原因，一句完整的話 */
   hold?: string
   /** 手機版的同一欄存的是另一筆字，那幾筆現在的字 */
@@ -104,12 +106,14 @@ export type PortalWordSource = {
   row: string
   /** 怎麼改，例「只改前端檔案」 */
   way: string
+  /** 點開的面板裡用的短說法，例「前端檔案」 */
+  shortWay: string
   /** 直接改試算表的哪一筆，其他改法沒有 */
   sheet?: string
+  /** 跟別筆列在一起時，標明是哪裡用的 */
+  place?: string
   /** Filipino、Cebuano、Taglish */
   locals: string[]
-  /** 改檔時要留意的 */
-  note: string
 }
 
 /** 字卡上的一種情況，帶那個新字的譯文與去哪裡改 */
@@ -119,7 +123,7 @@ export type PortalBoardCase = PortalWordCase & {
 }
 
 /** 大圖上可以點開的一個字 */
-export type PortalBoardWord = Pick<PortalWord, "hold" | "also"> & {
+export type PortalBoardWord = Pick<PortalWord, "also" | "more"> & {
   /** 這張大圖裡唯一的代號 */
   id: string
   /** 規格表的哪一列，別的小節在改的字沒有 */
@@ -131,8 +135,6 @@ export type PortalBoardWord = Pick<PortalWord, "hold" | "also"> & {
   /** Filipino、Cebuano、Taglish，沒有新字就是空的 */
   locals: string[]
   sources: PortalWordSource[]
-  /** 這一節寫的說明 */
-  note: string
   cases?: PortalBoardCase[]
   /** 還不能動的原因，圖上標的是現在的字 */
   pending?: PortalPending
@@ -167,6 +169,41 @@ export type PortalBoardLine = string | PortalBoardWord
 
 /** 大圖下方等回覆的一題，rows 是它問到圖上的哪幾個字，空的就是問整節 */
 export type PortalBoardAsk = { link: SpecBacklink; rows: string[] }
+
+/** 點開的面板的一列 */
+export type PortalCardRow = {
+  /** 這張面板裡唯一的代號 */
+  key: string
+  /** 這一列是什麼：電腦版、什麼情況、現在、要改的話 */
+  label?: string
+  /** 舊字，空字串是現在沒有 */
+  now?: string
+  /** 新字，空字串是拿掉；只看現在的字時沒有 */
+  after?: string
+  /** 三種譯文，空的就是沒有要翻的 */
+  locals: string[]
+  /** 沒有譯文時，三格合起來寫的一句 */
+  rest?: string
+  /** 還不能動的原因 */
+  pending?: PortalPending
+  /** 等哪幾題回覆 */
+  asks: SpecBacklink[]
+  sources: PortalWordSource[]
+  /** 還沒定的新字，整列淡一階 */
+  isLater?: boolean
+}
+
+/** 同一個舊字，在一個地方改成的新字 */
+export type PortalSplitPlace = {
+  place: string
+  /** 空字串是拿掉 */
+  after: string
+  /** 還沒決定的，等待確認的哪一題，寫成「小節#題號」 */
+  ask?: string
+}
+
+/** 同一個舊字，在不同地方改成的新字 */
+export type PortalSplitWord = { now: string; places: PortalSplitPlace[] }
 
 /** 一節的大圖 */
 export type PortalBoard = {

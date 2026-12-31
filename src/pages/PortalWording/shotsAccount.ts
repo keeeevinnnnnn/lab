@@ -1,7 +1,13 @@
 import type { PortalScreenLine, PortalShotPlan } from "./shotTypes"
+import { PORTAL_ACTION_ALSO } from "./wordsAccount"
 
 /** 表格最後一欄的欄名，這兩頁的表格沒有列到它 */
-const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
+const ACTION = {
+  now: "Action",
+  after: "Manage",
+  fileNo: "15.2",
+  also: PORTAL_ACTION_ALSO,
+}
 
 /** 代理列表的操作欄 */
 const AGENT_ACTIONS: PortalScreenLine[] = [
@@ -182,7 +188,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         title: 1,
         rows: [
           { type: "text", text: 2 },
-          { type: "amount", name: { now: "Recharge Amount", after: "Deposit Amount" }, value: "1,000" },
+          { type: "amount", name: { now: "Recharge Amount", after: "Deposit Amount", also: "代理與會員的充值彈窗[[4.2#Recharge Amount]]、充值表單、代理報表" }, value: "1,000" },
         ],
       },
     ],

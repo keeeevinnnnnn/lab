@@ -28,11 +28,11 @@ import type {
 } from "./types"
 import { PORTAL_WORDS_SHELL } from "./wordsAccount"
 
-/** 備註裡寫著這個的，新的字放在新增的一筆，原本那一筆留著 */
-const NEW_NOTE = "用新的一筆"
+/** 這兩節的字在新分頁新增一筆，原本那一筆留著 */
+const NEW_ROW_ITEMS = ["16.2", "16.3"]
 /** 改字清單每一章的短說法 */
 const SHORT_WAYS: Record<string, string> = {
-  "15": "前端檔案",
+  "15": "試算表新分頁",
   "16": "試算表",
   "17": "先動程式",
 }
@@ -50,27 +50,23 @@ const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
     item.blocks.flatMap((block) => {
       if (block.type !== "table") return []
       const sheetAt = block.head.indexOf("試算表編號")
-      const noteAt = block.head.indexOf("備註")
+      /** 在新分頁新增一筆，不是改原本那一筆 */
+      const isNew = NEW_ROW_ITEMS.includes(item.no)
 
-      return block.rows.map(({ cells }) => {
-        const sheet = cells[sheetAt]
-        const shortWay = SHORT_WAYS[section.no] ?? section.title
-        /** 在試算表新增一筆，不是改原本那一筆 */
-        const isNew = !!sheet && !!cells[noteAt]?.includes(NEW_NOTE)
-
-        return {
-          now: cells[0] ?? "",
-          after: cells[1] ?? "",
-          source: {
-            no: item.no,
-            row: cells[0] ?? "",
-            way: isNew ? `試算表新增一筆，不動 ${sheet}` : section.title,
-            shortWay: isNew ? `${shortWay}新增` : shortWay,
-            sheet: isNew ? undefined : sheet,
-            locals: cells.slice(2, 5),
-          } satisfies PortalWordSource,
-        }
-      })
+      return block.rows.map(({ cells }) => ({
+        now: cells[0] ?? "",
+        after: cells[1] ?? "",
+        source: {
+          no: item.no,
+          row: cells[0] ?? "",
+          way: isNew ? "在新分頁新增一筆，原本那一筆不動" : section.title,
+          shortWay: isNew
+            ? "新分頁新增，不動"
+            : (SHORT_WAYS[section.no] ?? section.title),
+          sheet: cells[sheetAt],
+          locals: cells.slice(2, 5),
+        } satisfies PortalWordSource,
+      }))
     }),
   ),
 )

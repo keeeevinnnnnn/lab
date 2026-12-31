@@ -89,7 +89,7 @@ export const PORTAL_OVERVIEW = {
     {
       who: "前端",
       lines: [
-        toFileLine("改語系檔", LOCAL_FILE),
+        toFileLine("把字搬進試算表的新分頁", LOCAL_FILE),
         toFileLine("先改程式，再換字", CODE_FILE),
       ],
     },

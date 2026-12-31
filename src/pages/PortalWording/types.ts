@@ -104,11 +104,11 @@ export type PortalWordSource = {
   no: string
   /** 那一節的哪一列 */
   row: string
-  /** 怎麼改，例「只改前端檔案」 */
+  /** 怎麼改，例「放進試算表的新分頁」 */
   way: string
-  /** 點開的面板裡用的短說法，例「前端檔案」 */
+  /** 點開的面板裡用的短說法，例「試算表新分頁」 */
   shortWay: string
-  /** 直接改試算表的哪一筆，其他改法沒有 */
+  /** 試算表原有的哪一筆：要改的，或新增時不動的 */
   sheet?: string
   /** 跟別筆列在一起時，標明是哪裡用的 */
   place?: string

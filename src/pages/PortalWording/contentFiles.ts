@@ -12,7 +12,7 @@ type PortalFileWord = [
 type FileItemOptions = {
   /** 表格上方的一段話 */
   lead?: string
-  /** 名稱是試算表的編號，要顯示；前端檔案的名稱只留在這份原始檔 */
+  /** 名稱是試算表原有分頁的編號，要顯示；其他的名稱只留在這份原始檔 */
   isSheet?: boolean
   /** 整節都先不要改 */
   isHold?: boolean
@@ -62,7 +62,7 @@ const toFileItem = (
   }
 }
 
-/** 只改前端檔案就好的字，一頁一節 */
+/** 現在只在前端檔案、要放進新分頁的字，一頁一節 */
 // prettier-ignore
 const LOCAL_ITEMS: SpecItem[] = [
   toFileItem("15.1", "選單與頁名", [
@@ -72,7 +72,7 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["cashQuotaReport", "Cash Balance Report", "Balance Ledger"],
     ["agentList", "Agent management", "Agent Management", "大代理登入時的選單。不是改名，只把 management 改成大寫開頭：選單會自動變大寫，從代理列表點進去那兩頁的麵包屑不會"],
     ["bigAgentList", "Main Agent management", "Main Agent Management", "投注站登入時的選單。原因同 Agent management 那一筆"],
-  ], { lead: "七個選單裡，另外三個不在這裡：Station Transfer History 要改試算表[[16.1]]；Deposit Record 與 KYC 要先拆成兩筆[[17.1]]。\n匯出檔的檔名也用這幾筆，會一起變。" }),
+  ], { lead: "七個選單裡，另外三個不在這裡：Station Transfer History 在試算表原有的分頁[[16.1]]；Deposit Record 與 KYC 要先拆成兩筆[[17.1]]。\n匯出檔的檔名也用這幾筆，會一起變。" }),
   toFileItem("15.2", "直屬代理管理", [
     ["lowerVipNum", "Number of Players", "No. of Players", "下級代理頁也用這筆"],
     ["lowerDlNum", "Number of Downline Agents", "Sub-Agents", "下級代理頁也用這筆"],
@@ -131,7 +131,7 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["jackBonus", "Jackpot Payout", "Jackpot Payout Amount", "代理報表的手機版明細與總計，會員報表的電腦版與手機版。運營沒有寫到會員報表"],
     ["tpgr", "Third-party Game Rebates", "Game Rebates"],
     ["thirdGameRebate", "Third-party game rebate", "Game Rebates", "手機版明細與總計"],
-    ["amitb", "Admin top-up", "Manual Credit", "手機版明細與總計是試算表的另一筆[[16.1#Admin top-up]]"],
+    ["amitb", "Admin top-up", "Manual Credit", "手機版明細與總計是試算表原有分頁的另一筆[[16.1#Admin top-up]]"],
     ["domitb", "Admin deduction", "Manual Debit"],
     ["tdc", "Recharge discount/fee", "Deposit Bonus/Commission", "檔案裡有兩筆一樣的英文，這筆是代理報表用的"],
     ["rechargeOfferFee", "Recharge discount/handling fee", "Deposit Bonus/Commission", "手機版明細與總計"],
@@ -152,7 +152,7 @@ const LOCAL_ITEMS: SpecItem[] = [
   ]),
   toFileItem("15.9", "充值、提現與實名驗證", [
     ["global.rechAddTime", "Recharge Time", "Deposit Time"],
-    ["global.rechUserCount", "Total number of top-ups", "Deposit Count", "等回覆[[18.3#19|第 19 題]]"],
+    ["global.rechUserCount", "Total number of top-ups", "Deposit Count", "等回覆[[18.4#19|第 19 題]]"],
     ["global.rechFavourableSum", "Top up Bonus", "Deposit Bonus"],
     ["global.rechMoneySum", "Total recharge", "Total Deposit Amount"],
     ["realName", "Real Name", "Full Name", "出款彈窗也用這筆"],
@@ -196,14 +196,14 @@ const LOCAL_ITEMS: SpecItem[] = [
     ["thirdDebate", "Rebate Amount", "Player Rebate Amount", "會員報表第三方遊戲報表的欄名。運營沒有寫到，跟投注記錄一起改"],
     ["firmCodeOption", "Game selection", "Game"],
     ["updateTime", "Update time", "Settled Time", "等回覆[[18.1#11|第 11 題]]"],
-  ], { lead: "投注站投注記錄用的是同一批字，直接改的會一起變。要新增一筆的那幾個，兩頁的程式都要換[[16.3]][[17.1]]。" }),
-  toFileItem("15.13", "看起來只改檔、先不要改的", [
+  ], { lead: "投注站投注記錄用的是同一批字，直接改的會一起變。要新增一筆的那幾個，兩頁的程式都要換[[16.2]][[16.3]][[17.1]]。" }),
+  toFileItem("15.13", "看起來換字就好、先不要改的", [
     ["accountNameEmail", "Account/Name/Email", "Enter username, name, email or phone", "代理列表的搜尋欄。要等兩個搜尋欄合成一個，而且搜得到電話"],
     ["offline", "Offline", "Deactivated", "會員列表也用這筆，值要不要換還沒回覆[[18.1#5|第 5 題]]。只換代理的會員頁的話，這一筆也要拆成兩筆。另一半的 Online 要先拆成兩筆，兩個要一起改"],
   ], { isHold: true }),
 ]
 
-/** 要改試算表的字：只有代理後台用 → 玩家網站也用 → 要新增一筆 → 先不要改 → Cebuano 翻錯的 */
+/** 試算表原本就有的字：直接改 → 新增一筆全部換過去 → 新增一筆只換一部分 → 先不要改 → Cebuano 翻錯的 */
 // prettier-ignore
 const SHEET_ITEMS: SpecItem[] = [
   toFileItem("16.1", "只有代理後台在用，直接改", [
@@ -223,7 +223,7 @@ const SHEET_ITEMS: SpecItem[] = [
     ["B734", "Actual Win/Loss", "Win/Loss Amount", "會員報表的第三方遊戲報表。代理報表的手機版卡片也用這筆"],
     ["B746", "Created Time", "Date Created", "佣金報表的兩張方案"],
   ], { isSheet: true }),
-  toFileItem("16.2", "玩家網站也在用，改之前先決定", [
+  toFileItem("16.2", "在新分頁新增一筆，代理後台全部換過去", [
     ["P707", "Stake", "Stake Amount", "代理報表、會員報表的體育報表。等回覆[[18.1#6|第 6 題]]"],
     ["B231", "Stake", "Bet Amount", "三方投注記錄的欄名與手機版明細"],
     ["B234", "Stake", "Bet Amount", "三方投注記錄的手機版卡片，兩張報表第三方遊戲報表的手機版明細與總計"],
@@ -233,8 +233,8 @@ const SHEET_ITEMS: SpecItem[] = [
     ["Q091", "Please select a game", "All Games", "三方投注記錄的篩選"],
     ["P887", "League Name", "League", "近期注單的篩選"],
     ["P463", "Total Valid Bet", "Valid Bet Amount", "佣金報表的流水報表，兩張報表的結算與查看彈窗"],
-  ], { isSheet: true, lead: "這一節要走哪一種還沒決定，等回覆[[18.2#17|第 17 題]]。\n· 直接改這一筆：玩家網站下次同步時，同一個字也會一起變\n· 新增一筆只給代理後台用：玩家網站不變，程式要跟著換成新的那一筆" }),
-  toFileItem("16.3", "要新增一筆，程式也要跟著換", [
+  ], { isSheet: true, lead: "這些字玩家網站也在用，直接改會一起變。在新分頁新增一筆放新的字，代理後台用到的每一處都換成新的那一筆，原本那一筆不動。「試算表編號」是原本那一筆的。" }),
+  toFileItem("16.3", "在新分頁新增一筆，只換一部分", [
     ["B84", "Bet Amount", "Stake Amount", "· 用新的一筆：代理報表的體育報表，手機版明細與總計的已結算區\n· 留在原本：會員報表的體育報表，兩張報表的第三方遊戲報表\n等回覆[[18.1#6|第 6 題]]"],
     ["B732", "Bet Amount (Settled Area)", "Stake Amount (Settled Area)", "· 用新的一筆：代理報表的手機版卡片\n· 留在原本：會員報表的手機版卡片\n等回覆[[18.1#6|第 6 題]]"],
     ["B799", "Please select type", "All Types", "· 用新的一筆：三方投注記錄與投注站投注記錄的類型篩選\n· 留在原本：佣金提現的新增銀行卡"],
@@ -242,7 +242,7 @@ const SHEET_ITEMS: SpecItem[] = [
     ["A013", "Hint", "Confirmation", "· 用新的一筆：會員充值的確認彈窗\n· 留在原本：實名驗證、密碼管理的彈窗，玩家網站"],
     ["B378", "Time", "Settlement Time", "· 用新的一筆：佣金報表兩張報表的欄名與手機版卡片\n· 留在原本：各頁的時間篩選，玩家網站"],
     ["P299", "Order Number", "Order No.", "· 用新的一筆：投注記錄、投注站投注記錄、投注站兌換記錄的篩選\n· 留在原本：佣金提現，玩家網站"],
-  ], { isSheet: true, lead: "這些字現在好幾個地方共用同一筆，有的地方要改、有的地方不改。在試算表新增一筆放新的字，要改的地方換成用新的那一筆。「試算表編號」是現在那一筆的。" }),
+  ], { isSheet: true, lead: "這些字現在好幾個地方共用同一筆，有的地方要改、有的地方不改。在新分頁新增一筆放新的字，要改的地方換成用新的那一筆，原本那一筆不動。「試算表編號」是原本那一筆的。" }),
   toFileItem("16.4", "先不要改的", [
     ["B757", "Please enter account/name", "Enter username, name, email or phone", "會員列表的搜尋欄。要等搜尋欄合成一個，而且搜得到電話"],
     ["B768", "Neg. profit report", "GGR Commission Report", "運營標可選，這次先不換"],
@@ -256,7 +256,7 @@ const SHEET_ITEMS: SpecItem[] = [
     blocks: [
       {
         type: "text",
-        text: "這幾筆英文不用改，是試算表的 Cebuano 那一欄翻錯了意思，開放 Cebuano 之前要先改好。\n標「玩家網站也在用」的，改了之後玩家網站下次同步也會一起變對。\n這裡只看過代理後台用到的字，沒有逐筆校對，可能還有別的。",
+        text: "這幾筆英文不用改，是試算表原有分頁的 Cebuano 那一欄翻錯了意思，直接改那一欄，開放 Cebuano 之前要先改好。\n標「玩家網站也在用」的，改了之後玩家網站下次同步也會一起變對。\n這裡只看過代理後台用到的字，沒有逐筆校對，可能還有別的。",
       },
       {
         type: "table",
@@ -286,7 +286,7 @@ const SHEET_ITEMS: SpecItem[] = [
   },
 ]
 
-/** 只改檔不夠、要先動程式的字：拆成兩筆 → 動版面或整句重寫 → 語系檔裡沒有 */
+/** 只換字不夠、要先動程式的字：拆成兩筆 → 動版面或整句重寫 → 語系檔裡沒有 */
 // prettier-ignore
 const CODE_ITEMS: SpecItem[] = [
   toFileItem("17.1", "要先拆成兩筆", [
@@ -323,10 +323,10 @@ const CODE_ITEMS: SpecItem[] = [
     ["withdrawAmount", "Withdraw amount", "Withdrawal Amount", "提現表單與提現確認彈窗，用新的一筆。等回覆[[18.1#4|第 4 題]]"],
     ["global.withdrawType", "Payment method", "Payment Method", "· 用新的一筆：提現記錄的列表與匯出檔\n· 留在原本：佣金提現"],
     ["verify", "Real-name authentication", "Start KYC Verification", "· 用新的一筆：實名驗證頁的按鈕\n· 留在原本：充值與提現兩個表單查看 KYC 的彈窗標題"],
-  ], { lead: "這些字現在好幾個地方共用同一筆，要變成不同的新字。在前端檔案新增一筆，程式換成用新的那一筆。備註寫「不用新增」的，換成用另一筆已經有的就好。\n順序是先新增、程式換好，最後才改原本那一筆。反過來做，還沒換的地方會先變成錯的字。" }),
+  ], { lead: "這些字現在好幾個地方共用同一筆，要變成不同的新字。在新分頁新增一筆，程式換成用新的那一筆。備註寫「不用新增」的，換成用另一筆已經有的就好。\n順序是先新增、程式換好，最後才改原本那一筆。反過來做，還沒換的地方會先變成錯的字。" }),
   toFileItem("17.2", "要動版面或整句重寫", [
     ["", "Transaction Amount/Fee", "Deposit Amount", "充值記錄，一欄拆成兩欄的第一欄，匯出檔也要拆[[11.1#Transaction Amount/Fee]]。新增一筆，不要直接改 Transaction Amount，資金明細、投注站兌換記錄、佣金提現還在用"],
-    ["", "Transaction Amount/Fee", "Fee Amount", "充值記錄，一欄拆成兩欄的第二欄，匯出檔也要拆[[11.1#Transaction Amount/Fee]]。新增一筆，不要直接改 Fee，出款彈窗還在用。等回覆[[18.3#19|第 19 題]]"],
+    ["", "Transaction Amount/Fee", "Fee Amount", "充值記錄，一欄拆成兩欄的第二欄，匯出檔也要拆[[11.1#Transaction Amount/Fee]]。新增一筆，不要直接改 Fee，出款彈窗還在用。等回覆[[18.4#19|第 19 題]]"],
     ["", "Recharge amount/Withdrawal amount", "Deposit Amount", "會員報表，一欄拆成兩欄的第一欄[[9.1#Recharge amount/Withdrawal amount]]。手機版的卡片、明細、總計也要拆；匯出檔本來就是兩欄，只換字"],
     ["", "Recharge amount/Withdrawal amount", "Withdrawal Amount", "會員報表，一欄拆成兩欄的第二欄[[9.1#Recharge amount/Withdrawal amount]]。手機版的卡片、明細、總計也要拆；匯出檔本來就是兩欄，只換字"],
     ["", "Event amount/packet amount", "Bonus Amount", "會員報表，兩個字合成一個，手機版的卡片、明細、總計也是[[9.1#Event amount/packet amount]]。格子裡維持兩個金額，不加總。匯出檔本來就是兩欄，不合"],
@@ -348,32 +348,32 @@ const CODE_ITEMS: SpecItem[] = [
     ["", "Jackpot Bonus", "Jackpot Bonus Amount", "三方投注記錄。現在直接寫死在程式裡，要改成從語系檔拿。投注記錄與投注站投注記錄，各有欄名與手機版明細，共四處"],
     ["", "[主]", "H", "近期注單的手機版明細，主隊的記號寫死成中文。換成用電腦版已經有的那一筆，不用新增。投注站投注記錄也寫死了一份"],
     ["", "[客]", "A", "近期注單的手機版明細，客隊的記號寫死成中文。換成用電腦版已經有的那一筆，不用新增。投注站投注記錄也寫死了一份"],
-    ["", "Location", "Home", "麵包屑的第一層，佣金提現不改[[2.3]]。新增一筆給前端用，不要改試算表的 P864。試算表的 B10 也是 Home，但 Filipino 是 Bahay、Cebuano 是 Balay，意思是房子，不能直接拿來用"],
+    ["", "Location", "Home", "麵包屑的第一層，佣金提現不改[[2.3]]。在新分頁新增一筆，不要改原有分頁的 P864。原有分頁的 B10 也是 Home，但 Filipino 是 Bahay、Cebuano 是 Balay，意思是房子，不能直接拿來用"],
     ["", "（現在沒有）", "Team Accounts", "子帳號管理的麵包屑最後一層，頁籤的字不改"],
     ["", "（現在沒有）", "Role Permissions", "子帳號管理的麵包屑最後一層，頁籤的字不改"],
     ["", "（現在沒有）", "You are about to withdraw ₱1,000.00 …", "會員提款的確認句。程式裡沒有這個彈窗，這次不做。之後要加，再請運營補完整句"],
   ], { lead: "這些字現在直接寫在程式裡，或整個介面都還沒有，要新增一筆再接上去。\n麵包屑的其他幾層用的是選單、頁籤與欄名現有的字，不用另外新增。" }),
 ]
 
-/** 改字清單：只改前端檔案 → 要改試算表 → 要先動程式 */
+/** 改字清單：放進新分頁 → 改原有的分頁 → 要先動程式 */
 export const PORTAL_WORDING_FILES: SpecSection[] = [
   {
     no: "15",
-    title: "只改前端檔案",
-    change: "前端自己改",
+    title: "放進試算表的新分頁",
+    change: "前端先搬，再換字",
     group: "改字清單",
     summary:
-      "英文在 src/i18n/en/old.json，把舊的字換成新的就好，不用動程式，改完重新打包部署才看得到。三種新語言現在都還沒有這份檔，要各新增一份。\n**逐筆改，不要整份取代**：同一個英文在檔案裡可能有好幾筆，只有一部分要改；也有改完的新字剛好是另一筆的舊字，例如 Total recharge 改成 Total Deposit Amount，而原本的 Total Deposit Amount 要改成 Deposit Amount，整份取代會連改兩次。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[18.1#2|第 2 題]]。\n一筆字好幾頁共用時只列一次，寫在第一個用到的那一頁。要先拆成兩筆或要動版面的字，另外列一章[[17.1]]。",
+      "這些字現在只放在前端的檔案 src/i18n/en/old.json，三種譯文沒有地方填。改成在同一份試算表開一個代理後台專用的新分頁，開不開得成等回覆[[18.3#17|第 17 題]]。\n· 先搬：程式在用的 578 筆搬進新分頁，名稱照舊，程式不用改。另外 755 筆查不到有地方在用，不搬\n· 再換：照這一章換成新的字，填上三種譯文\n· 最後同步：同步工具多讀這個分頁，寫回同一份檔，三種新語言各新增一份。重新打包部署才看得到\n**逐筆改，不要整份取代**：同一個英文在檔案裡可能有好幾筆，只有一部分要改；也有改完的新字剛好是另一筆的舊字，例如 Total recharge 改成 Total Deposit Amount，而原本的 Total Deposit Amount 要改成 Deposit Amount，整份取代會連改兩次。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[18.1#2|第 2 題]]。\n一筆字好幾頁共用時只列一次，寫在第一個用到的那一頁。要先拆成兩筆或要動版面的字，另外列一章[[17.1]]。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
     items: LOCAL_ITEMS,
   },
   {
     no: "16",
-    title: "要改試算表",
+    title: "試算表原本就有的字",
     change: "改試算表，再同步",
     group: "改字清單",
     summary:
-      "這些字從試算表同步到 src/i18n/en/common.json，直接改檔會被下一次同步蓋掉。要改試算表，同步之後再重新打包部署。「試算表編號」是試算表的第一欄，用它找到那一列。\n試算表的 Filipino 與 Cebuano 兩欄現在放的是舊英文的譯文，要一起換，空著的補上；Taglish 還沒有欄位，要新增一欄。前端現在只有 Filipino 的檔，Cebuano 與 Taglish 要各新增一份。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[18.1#2|第 2 題]]。",
+      "這些字從試算表原有的分頁同步到 src/i18n/en/common.json，直接改檔會被下一次同步蓋掉。要改試算表，同步之後再重新打包部署。「試算表編號」是試算表的第一欄，用它找到那一列。\n· **只有代理後台在用的**：直接改原本那一筆[[16.1]]\n· **別的地方也在用的**：原本那一筆不動，在新分頁新增一筆[[16.2]][[16.3]]\n直接改的那幾筆，Filipino 與 Cebuano 兩欄現在放的是舊英文的譯文，要一起換，空著的補上；Taglish 還沒有欄位，要新增一欄。前端現在只有 Filipino 的檔，Cebuano 與 Taglish 要各新增一份。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[18.1#2|第 2 題]]。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
     items: SHEET_ITEMS,
   },
@@ -383,7 +383,7 @@ export const PORTAL_WORDING_FILES: SpecSection[] = [
     change: "工程先改，字才換得上去",
     group: "改字清單",
     summary:
-      "這些字只改檔案不會對，要等程式一起改。先把新字與三種譯文列好，排到程式時直接拿來用。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[18.1#2|第 2 題]]。\n有兩件事不用準備字，沒有列進來：實名驗證頁拿掉 Action 這個字[[11.6#Action]]；會員充值彈窗沒有 Upline 這一欄，先不改[[5.2#Upline]]。",
+      "這些字只換字不會對，要等程式一起改。先把新字與三種譯文列好，排到程式時直接拿來用；要新增的都放在試算表的新分頁。\n三種譯文是我們先翻的初稿，還沒有請母語的人看過，誰來定稿還沒決定[[18.1#2|第 2 題]]。\n有兩件事不用準備字，沒有列進來：實名驗證頁拿掉 Action 這個字[[11.6#Action]]；會員充值彈窗沒有 Upline 這一欄，先不改[[5.2#Upline]]。",
     copyNote: "從第 2 到 14 章整理的改字清單，規則以各章為準",
     items: CODE_ITEMS,
   },

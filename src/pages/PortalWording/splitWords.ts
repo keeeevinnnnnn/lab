@@ -46,7 +46,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "會員報表，兩個合成一個", after: "Bonus Amount" },
   ] },
   { now: "Fee", places: [
-    { place: "充值記錄", after: "Fee Amount", ask: "18.3#19" },
+    { place: "充值記錄", after: "Fee Amount", ask: "18.4#19" },
   ] },
   { now: "Google CAPTCHA", places: [
     { place: "登入頁", after: "Enter 6-digit code" },

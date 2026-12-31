@@ -1,3 +1,4 @@
+import { PORTAL_SAME as SAME } from "./shotSame"
 import type {
   PortalCell,
   PortalPair,
@@ -18,8 +19,6 @@ const TOTAL_WIN: PortalPair = {
   after: "Win/Loss Amount",
   also: "代理報表[[8.2#Winning and Losing Amount]]、會員報表的手機版明細與總計",
 }
-/** 跟上面幾列一樣，不重複畫 */
-const SAME = "⋯"
 
 /** 待結算那幾列的操作 */
 const SETTLE_ACTIONS: PortalScreenLine[] = [
@@ -237,7 +236,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
           { name: "Settlement Amount", values: ["8,400.00", SAME, SAME] },
           { name: "Other Fees", values: ["", { text: "-100.00", look: "down" }, ""] },
           { name: 3, values: ["", "8,300.00", ""] },
-          { name: 4, values: [SETTLE_ACTIONS, { text: "View", look: "link" }, { text: "Recalculate", look: "link" }] },
+          { name: 4, isWrap: true, values: [SETTLE_ACTIONS, { text: "View", look: "link" }, { text: "Recalculate", look: "link" }] },
         ],
       },
     ],
@@ -253,7 +252,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
           { name: "Plan Name", values: ["Plan A", "Plan B"] },
           { name: 1, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
           { name: 2, values: ["agent001", "agent002"] },
-          { name: 3, values: [[{ text: "View", look: "link" }, { text: "Delete", look: "link" }], SAME] },
+          { name: 3, isWrap: true, values: [[{ text: "View", look: "link" }, { text: "Delete", look: "link" }], SAME] },
         ],
       },
     ],

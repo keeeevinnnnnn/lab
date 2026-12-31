@@ -2,6 +2,7 @@ import { getPortalCellKey, isPortalLongWord } from "../../../../constants"
 import type { PortalCell } from "../../../../shotTypes"
 import { useBoard } from "../../boardContext"
 import Word from "../Word"
+import Rich from "@/components/SpecPage/components/Rich"
 import clsx from "clsx"
 import { Fragment, memo } from "react"
 
@@ -11,12 +12,12 @@ type CellProps = {
   line?: number
   /** 格子窄，舊字與新字上下排 */
   isStacked?: boolean
-  /** 舊字在畫面上另有樣子時，例狀態的色塊 */
-  oldClassName?: string
+  /** 這個字在後台另有樣子時，例狀態的色塊；舊字與改完的字都照這個樣子 */
+  lookClassName?: string
 }
 
 /** 圖上的一格字：沒變的只有字，要改的寫舊字與新字，先不要改的只寫現在的字；改完的樣子只寫新字 */
-const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
+const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
   /** 這張大圖的字 & 展開哪一個 */
   const { lines, openId, isDone } = useBoard()
 
@@ -35,8 +36,8 @@ const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
       // 先不要改的在改完的樣子上照樣標出來，不然看起來像漏改
       if (isDone && !isHold)
         return (
-          <span key={i} className="board-done">
-            {after}
+          <span key={i} className={clsx("board-done", lookClassName)}>
+            <Rich text={after} isSlashBreak />
           </span>
         )
       // 名稱不變，只有格子裡的字會變
@@ -58,7 +59,7 @@ const Cell = memo(({ cell, line, isStacked, oldClassName }: CellProps) => {
           )}
         >
           {now && !isHold && isFirst && (
-            <s className={clsx("board-old", oldClassName)}>{now}</s>
+            <s className={clsx("board-old", lookClassName)}>{now}</s>
           )}
           <Word word={item} />
         </span>

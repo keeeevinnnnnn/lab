@@ -342,6 +342,8 @@ const toPortalBoard = (
     holds: words.filter(({ hold }) => hold),
     decided,
     crumb,
+    viewer: crumb?.cases?.find(({ after }) => after === crumb.after)?.when,
+    isStacked: shots.some(({ kind }) => kind === "screen"),
     strips,
     shots,
     lines,

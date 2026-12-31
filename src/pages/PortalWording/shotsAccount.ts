@@ -1,3 +1,4 @@
+import { PORTAL_SAME as SAME } from "./shotSame"
 import type { PortalScreenLine, PortalShotPlan } from "./shotTypes"
 import { PORTAL_ACTION_ALSO } from "./wordsAccount"
 
@@ -9,10 +10,17 @@ const ACTION = {
   also: PORTAL_ACTION_ALSO,
 }
 
-/** 代理列表的操作欄 */
+/** 代理列表的操作欄，標出先不要改的那顆 */
 const AGENT_ACTIONS: PortalScreenLine[] = [
   { text: "Deposit", look: "link" },
   { text: 11, look: "link" },
+  { text: "Commission setting", look: "link" },
+  { text: "Status", look: "link" },
+]
+/** 代理列表的操作欄，第二列起不再標記 */
+const AGENT_ACTIONS_PLAIN: PortalScreenLine[] = [
+  { text: "Deposit", look: "link" },
+  { text: "Change password", look: "link" },
   { text: "Commission setting", look: "link" },
   { text: "Status", look: "link" },
 ]
@@ -24,8 +32,6 @@ const EDIT_ACTIONS: PortalScreenLine[] = [
 ]
 /** 人數是 0，一樣點得開 */
 const ZERO: PortalScreenLine = { text: "0", look: "link" }
-/** 跟上面幾列一樣，不重複畫 */
-const SAME = "⋯"
 
 /** 每一節怎麼畫：選單與麵包屑、登入頁、直屬代理管理、直屬會員管理、邀請碼管理、子帳號管理 */
 // prettier-ignore
@@ -58,7 +64,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "2.3": { shots: [{ kind: "rows", cells: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] }] },
   "3.1": { shots: [{ kind: "login", label: 1, hint: 2 }] },
   "4.1": {
-    strips: [{ place: "手機版明細的按鈕", cells: [10] }],
+    strips: [{ place: "手機版明細的按鈕", cells: [10, "Edit Password", "Commission setting", "Status"] }],
     shots: [
       {
         kind: "screen",
@@ -69,16 +75,16 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { button: "Search" },
         ],
         columns: [
-          { name: "Agent", values: ["agent001", "agent002", "agent003", "agent004"] },
-          { name: 2, values: [{ text: "128", look: "link" }, ZERO, ZERO, ZERO] },
-          { name: 3, values: [{ text: "12", look: "link" }, ZERO, ZERO, ZERO] },
-          { name: 4, values: [{ text: "Normal", look: "green" }, { text: { of: 4, now: "Frozen" }, look: "red" }, { text: { of: 4, now: "Disabled" }, look: "gray" }, { text: "DisabledAll", look: "gray" }] },
-          { name: 5, values: ["Philippines", "Philippines", "Philippines", "Philippines"] },
-          { name: "Currency", values: ["PHP", "PHP", "PHP", "PHP"] },
-          { name: 6, values: ["2025-10-02 14:20", "2026-12-01 10:05", "2026-11-18 09:30", "2026-11-02 16:45"] },
-          { name: 7, values: ["393 days ago", { text: { of: 7, now: "Not logged" } }, "Today", "1 day ago"] },
-          { name: 8, values: ["-", "-", "-", "-"] },
-          { name: 9, values: [AGENT_ACTIONS, SAME, SAME, SAME] },
+          { name: "Agent", values: ["agent001", "agent002", "agent003", "agent004", "agent005"] },
+          { name: 2, values: [{ text: "128", look: "link" }, ZERO, ZERO, ZERO, ZERO] },
+          { name: 3, values: [{ text: "12", look: "link" }, ZERO, ZERO, ZERO, ZERO] },
+          { name: 4, values: [{ text: "Normal", look: "green" }, { text: { of: 4, now: "Frozen" }, look: "red" }, { text: { of: 4, now: "Disabled" }, look: "gray" }, { text: "DisabledAll", look: "gray" }, { text: "Unknown", look: "gray" }] },
+          { name: 5, values: ["Philippines", "Philippines", "Philippines", "Philippines", "Philippines"] },
+          { name: "Currency", values: ["PHP", "PHP", "PHP", "PHP", "PHP"] },
+          { name: 6, values: ["2025-10-02 14:20", "2026-12-01 10:05", "2026-11-18 09:30", "2026-11-02 16:45", "2026-10-20 11:15"] },
+          { name: 7, values: ["393 days ago", { text: { of: 7, now: "Not logged" } }, "Today", "1 day ago", "20 days ago"] },
+          { name: 8, values: ["VIP", "", "", "", ""] },
+          { name: 9, isWrap: true, values: [AGENT_ACTIONS, AGENT_ACTIONS_PLAIN, AGENT_ACTIONS_PLAIN, AGENT_ACTIONS_PLAIN, AGENT_ACTIONS_PLAIN] },
         ],
       },
     ],
@@ -111,12 +117,12 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         kind: "screen",
         hasBack: true,
         columns: [
-          { name: 1, values: [{ text: { of: 1, now: "Online" } }, { text: { of: 1, now: "Offline" } }, SAME, SAME] },
-          { name: "Username", values: ["player001", "player002 (Ana R.)", "player003", "player004"] },
-          { name: 2, values: ["2,450.00", "0.00", "120.00", "0.00"] },
-          { name: 3, values: [{ text: "Normal", look: "green" }, { text: { of: 3, now: "Frozen" }, look: "red" }, { text: { of: 3, now: "Disabled" }, look: "gray" }, { text: "DisabledAll", look: "gray" }] },
-          { name: 4, values: ["2026-10-02 14:20", "2026-12-01 10:05", "2026-11-18 09:30", "2026-11-02 16:45"] },
-          { name: 5, values: ["Today", { text: { of: 5, now: "Not logged" } }, "1 day ago", "20 days ago"] },
+          { name: 1, values: [{ text: { of: 1, now: "Online" } }, { text: { of: 1, now: "Offline" } }, SAME, SAME, SAME] },
+          { name: "Username", values: ["player001", "player002 (Ana R.)", "player003", "player004", "player005"] },
+          { name: 2, values: ["2,450.00", "0.00", "120.00", "0.00", "0.00"] },
+          { name: 3, values: [{ text: "Normal", look: "green" }, { text: { of: 3, now: "Frozen" }, look: "red" }, { text: { of: 3, now: "Disabled" }, look: "gray" }, { text: "DisabledAll", look: "gray" }, { text: "Unknown", look: "gray" }] },
+          { name: 4, values: ["2026-10-02 14:20", "2026-12-01 10:05", "2026-11-18 09:30", "2026-11-02 16:45", "2026-10-20 11:15"] },
+          { name: 5, values: ["Today", { text: { of: 5, now: "Not logged" } }, "1 day ago", "20 days ago", "36 days ago"] },
         ],
       },
     ],
@@ -204,7 +210,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { name: "Member Type", values: ["Normal user", "DL user"] },
           { name: 2, values: [{ text: "36", look: "link" }, "0"] },
           { name: "Date Created", values: ["2026-10-02 14:20:30", "2026-11-18 09:30:12"] },
-          { name: 3, values: [[{ text: 4, look: "link" }, { text: 5, look: "link" }], SAME] },
+          { name: 3, isWrap: true, values: [[{ text: 4, look: "link" }, { text: 5, look: "link" }], SAME] },
         ],
       },
       {
@@ -236,8 +242,8 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { name: 1, values: ["Cashier", "Manager"] },
           { name: 2, values: [{ text: "Normal", look: "green" }, { text: { of: 2, now: "Block Up" }, look: "red" }] },
           { name: 3, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
-          { name: "Remarks", values: ["-", "-"] },
-          { name: ACTION, values: [[...EDIT_ACTIONS, { text: 4, look: "link" }], SAME] },
+          { name: "Remarks", values: ["", ""] },
+          { name: ACTION, isWrap: true, values: [[...EDIT_ACTIONS, { text: 4, look: "link" }], SAME] },
         ],
       },
     ],
@@ -251,8 +257,8 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         columns: [
           { name: 1, values: ["Cashier", "Manager"] },
           { name: 2, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },
-          { name: "Remarks", values: ["-", "-"] },
-          { name: ACTION, values: [EDIT_ACTIONS, SAME] },
+          { name: "Remarks", values: ["", ""] },
+          { name: ACTION, isWrap: true, values: [EDIT_ACTIONS, SAME] },
         ],
       },
     ],

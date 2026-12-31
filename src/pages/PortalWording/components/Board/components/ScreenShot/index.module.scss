@@ -302,6 +302,38 @@
       background: #fbeefd;
     }
 
+    // 上面那張點開時的欄名
+    .screenShot-scroll th.screenShot-cell--tint {
+      background: #f6def9;
+    }
+
+    // 改完的字
+    .screenShot-scroll .board-done {
+      padding-block: 0;
+    }
+
+    // 只佔寬度的舊字與新字
+    .screenShot-ghost {
+      visibility: hidden;
+      height: 0;
+      overflow: hidden;
+    }
+
+    // 一格好幾顆按鈕
+    .screenShot-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 6px;
+      align-items: center;
+      justify-content: space-evenly;
+      max-width: 250px;
+      margin-inline: auto;
+
+      .board-pair .board-word {
+        padding-inline: 6px;
+      }
+    }
+
     .screenShot-line {
       position: relative;
       white-space: nowrap;
@@ -379,6 +411,30 @@
 
       &--yellow {
         background: #eab308;
+      }
+
+      &--button,
+      &--buttonRed,
+      &--buttonLine {
+        display: inline-block;
+        padding: 3px 9px;
+        margin-block: 2px;
+        font-size: 12px;
+        color: #fff;
+        border-radius: 7px;
+      }
+
+      &--button {
+        background: #0050c8;
+      }
+
+      &--buttonRed {
+        background: #ff4343;
+      }
+
+      &--buttonLine {
+        color: #6d7693;
+        box-shadow: inset 0 0 0 1px #ebebeb;
       }
     }
   }

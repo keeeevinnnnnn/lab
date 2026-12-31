@@ -1,12 +1,11 @@
 import { PORTAL_PAIRED_KINDS } from "../../constants"
 import type { PortalBoard, PortalBoardAsk } from "../../types"
-import Cell from "./components/Cell"
+import Frame from "./components/Frame"
 import Pair from "./components/Pair"
-import Shot from "./components/Shot"
 import Zone from "./components/Zone"
 import styles from "./index.module.scss"
-import clsx from "clsx"
-import { memo } from "react"
+import { useMemoizedFn } from "ahooks"
+import { memo, type UIEvent } from "react"
 
 type BoardProps = {
   board: PortalBoard
@@ -14,45 +13,49 @@ type BoardProps = {
   asks: PortalBoardAsk[]
 }
 
-/** 一節的示意圖：拿來查的畫一張，要填寫或按確定的左右各一張 */
+/** 一節的示意圖：拿來查的畫一張或上下兩張，要填寫或按確定的左右各一張 */
 const Board = memo(({ board, asks }: BoardProps) => {
-  const { shots, strips } = board
-  /** 只畫一張的 */
+  const { shots, isStacked } = board
+  /** 列表與選單 */
   const singles = shots.filter(
     ({ kind }) => !PORTAL_PAIRED_KINDS.includes(kind),
   )
   /** 左右各畫一張的 */
   const pairs = shots.filter(({ kind }) => PORTAL_PAIRED_KINDS.includes(kind))
 
+  /** 左右捲其中一張寬表 → 另一張捲到同一個位置 */
+  const handleScroll = useMemoizedFn((event: UIEvent<HTMLDivElement>) => {
+    const { target, currentTarget } = event
+    // 打開的說明裡也可能有別節的圖，不跟著捲
+    if (
+      !(target instanceof HTMLElement) ||
+      target.closest("[data-board]") !== currentTarget
+    )
+      return
+    currentTarget.querySelectorAll(".screenShot-scroll").forEach((el) => {
+      if (el.closest("[data-board]") === currentTarget)
+        el.scrollLeft = target.scrollLeft
+    })
+  })
+
   return (
-    <div className={styles.board}>
+    <div className={styles.board} data-board onScrollCapture={handleScroll}>
       {/* 列表與選單：有才顯示 */}
       {singles.length > 0 && (
-        <Zone board={board} asks={asks}>
-          <div className="board-frame">
-            {/* 示意圖，好幾張的左右並排 */}
-            <div className={clsx(singles.length > 1 && "board-shots--side")}>
-              {singles.map((shot, i) => (
-                <figure
-                  key={i}
-                  className={`board-shot board-shot--${shot.kind}`}
-                >
-                  {shot.name && <figcaption>{shot.name}</figcaption>}
-                  <Shot shot={shot} />
-                </figure>
-              ))}
-            </div>
-
-            {/* 圖上看不到的字：在畫面哪裡 → 舊字與新字 */}
-            {strips.map(({ place, cells }) => (
-              <div key={place} className="board-shot board-strip">
-                <span className="board-place">{place}</span>
-                {cells.map((cell, i) => (
-                  <Cell key={i} cell={cell} />
-                ))}
+        <Zone
+          board={board}
+          asks={asks}
+          below={
+            isStacked && (
+              <div className="board-below">
+                <Zone board={board} asks={asks} isDone>
+                  <Frame board={board} shots={singles} />
+                </Zone>
               </div>
-            ))}
-          </div>
+            )
+          }
+        >
+          <Frame board={board} shots={singles} />
         </Zone>
       )}
 

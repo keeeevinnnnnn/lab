@@ -1,0 +1,68 @@
+// 上下兩張的其中一張：標籤是抬頭列，外面一圈同色的框
+.stacked {
+  overflow: clip;
+  background:
+    linear-gradient(var(--ui-shot-base), var(--ui-shot-base)) padding-box,
+    linear-gradient(
+        120deg,
+        var(--frame-line),
+        color-mix(in srgb, var(--frame-line) 40%, var(--ui-shot-base)) 48%,
+        var(--frame-line)
+      )
+      border-box;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  box-shadow: 0 18px 36px -24px
+    color-mix(in srgb, var(--frame-glow) 50%, transparent);
+
+  :global {
+    // 標籤 & 誰看到的，捲動時留在上緣
+    .frame-head {
+      position: sticky;
+      top: var(--spec-peek-top, 0);
+      z-index: 3;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 12px;
+      font-size: var(--ui-label-size);
+      line-height: 20px;
+      color: var(--ui-text-2);
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--frame-glow) 12%, var(--ui-shot-base)),
+        color-mix(in srgb, var(--frame-glow) 2%, var(--ui-shot-base)) 70%
+      );
+      border-bottom: 1px solid
+        color-mix(in srgb, var(--frame-glow) 22%, var(--ui-shot-base));
+    }
+
+    // 外框由外面那一層畫
+    .frame-head + .board-frame {
+      border: none;
+      border-radius: 0;
+    }
+
+    // 不在這張畫面上的字
+    .board-frame .board-strip {
+      padding-block: 9px;
+      background: #f6f8fc;
+      border-top: 1px solid #e6eaf3;
+    }
+  }
+}
+
+// 要改的字：框粗一點，往外長，不吃表格寬度
+.mark {
+  --frame-glow: var(--ui-shot-mark-glow);
+  --frame-line: var(--frame-glow);
+
+  margin-inline: -1px;
+  border-width: 2px;
+}
+
+// 改完的樣子：淡一點，不跟後台的藍搶
+.done {
+  --frame-glow: var(--ui-shot-done-glow);
+  --frame-line: color-mix(in srgb, var(--frame-glow) 62%, var(--ui-shot-base));
+}

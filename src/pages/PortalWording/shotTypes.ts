@@ -52,6 +52,7 @@ export type PortalScreenFilter =
  * link → 藍色連結
  * green、red、blue、gray、orange、yellow → 狀態的色塊
  * up、down、info、warn、violet → 綠、紅、藍、黃、紫的字
+ * button、buttonRed、buttonLine → 藍底、紅底、只有外框的按鈕
  */
 export type PortalScreenLine = {
   text: PortalCell
@@ -68,6 +69,9 @@ export type PortalScreenLine = {
     | "info"
     | "warn"
     | "violet"
+    | "button"
+    | "buttonRed"
+    | "buttonLine"
 }
 
 /** 照後台畫的一欄 */
@@ -77,6 +81,8 @@ export type PortalScreenColumn = {
   isSecond?: boolean
   /** 欄名上面跨欄的分組標題，相鄰同一個的合成一格 */
   group?: PortalCell
+  /** 一格好幾顆按鈕，放得下就排同一行 */
+  isWrap?: boolean
   /** 一筆示意資料一格，一格好幾行寫成陣列 */
   values: (PortalScreenLine | string | (PortalScreenLine | string)[])[]
 }

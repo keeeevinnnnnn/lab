@@ -1,3 +1,4 @@
+import { PORTAL_SAME as SAME } from "./shotSame"
 import type {
   PortalFormRow,
   PortalScreenFilter,
@@ -24,8 +25,6 @@ const ACCOUNT: PortalScreenFilter = {
   name: "Username",
   hint: "Please Enter Account",
 }
-/** 跟上面幾列一樣，不重複畫 */
-const SAME = "⋯"
 
 /** 每一節怎麼畫：三張交易記錄、充值、提現與實名驗證 */
 // prettier-ignore
@@ -78,8 +77,8 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
           { name: 3, values: ["Station B", "Station A", "Station C"] },
           { name: "Transaction Amount", values: [["500.00 (PHP)", "500.00 (PHP)"], SAME, SAME] },
           { name: "Status", values: ["Success", "In progress", "Fail"] },
-          { name: "Date Processed", values: ["2026-12-01 20:15:10", "", SAME] },
-          { name: 4, values: ["-", "-", "-"] },
+          { name: "Date Processed", values: ["2026-12-01 20:15:10", "", ""] },
+          { name: 4, values: ["", "", ""] },
         ],
       },
     ],
@@ -185,7 +184,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
           { name: 8, values: [["Outlets Reserve", "Appointment：2026-12-01", "Outlet appointment：Station A"], SAME, SAME, SAME] },
           { name: 9, values: ["-", "-", "-", "-"] },
           { name: "Withdrawal Remarks", values: ["-", "-", "-", "-"] },
-          { name: ACTION, values: [[{ text: "Withdrawal", look: "link" }, { text: "Reject", look: "down" }], { text: "Unlock", look: "link" }, "", ""] },
+          { name: ACTION, values: [[{ text: "Withdrawal", look: "button" }, { text: "Reject", look: "buttonRed" }], { text: "Unlock", look: "buttonLine" }, "", ""] },
         ],
       },
     ],

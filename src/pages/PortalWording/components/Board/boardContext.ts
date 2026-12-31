@@ -10,6 +10,8 @@ type BoardContextValue = {
   isDone?: boolean
   /** 點開的是哪一個字，沒有就是收著 */
   openId?: string
+  /** 上面那張圖點開的是哪一個字，這張同一欄跟著標出來 */
+  upperId?: string
   /** 圖下方面板的 id，給點得開的字指過去 */
   panelId?: string
   /** 點一個字 → 打開或收起 */

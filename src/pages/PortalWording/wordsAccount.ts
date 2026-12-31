@@ -225,7 +225,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
     {
       no: "5.1",
       title: "會員列表",
-      lead: "投注站登入時，電腦版沒有 Action 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
+      lead: "投注站登入時，電腦版沒有最右邊的 Manage 這一欄（現在叫 Action）；手機版明細的 Deposit 鈕，每一種登入都有。",
       decided: [
         "Active Status 這一欄的值，運營只寫了代理的會員頁。這一頁用的是同一筆字，一起換成 Activated、Deactivated[[19.1#1|第 1 條]]",
         "兩欄都有 Withdrawals，不另外取名：Deposits / Withdrawals 是充值與提現的次數，後面的 Withdrawals 是提現的總金額[[19.1#2|第 2 條]]",

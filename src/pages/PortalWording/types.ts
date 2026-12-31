@@ -199,6 +199,10 @@ export type PortalBoard = {
   decided: string[]
   /** 畫在圖裡的麵包屑，沒有就是這張圖不畫 */
   crumb?: PortalPair
+  /** 圖上畫的是誰登入看到的，每一種登入都一樣就沒有 */
+  viewer?: string
+  /** 列表上下畫兩張：要改的字、改完的樣子 */
+  isStacked?: boolean
   strips: PortalStrip[]
   shots: PortalShot[]
   /** 圖上每一格要改的字，key 是那一格的代號 */

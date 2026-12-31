@@ -1,14 +1,37 @@
 import { getPortalCellWord } from "../../../../board"
+import { fillPortalValues } from "../../../../shotSame"
 import type {
   PortalCell,
   PortalScreenColumn,
   PortalScreenLine,
 } from "../../../../shotTypes"
-import { useBoard } from "../../boardContext"
+import { BoardContext, useBoard } from "../../boardContext"
 import Cell from "../Cell"
 import Rich from "@/components/SpecPage/components/Rich"
 import clsx from "clsx"
-import { memo } from "react"
+import { memo, useMemo, type ReactNode } from "react"
+
+type GhostProps = {
+  className?: string
+  children: ReactNode
+}
+
+/** 改完的樣子裡看不到的舊字與新字：只佔寬度，上下兩張的欄寬才會一樣 */
+const Ghost = memo(({ className, children }: GhostProps) => {
+  /** 這張大圖的字 */
+  const board = useBoard()
+
+  /** 同一格，畫成要改的字 */
+  const marked = useMemo(() => ({ ...board, isDone: false }), [board])
+
+  return (
+    <div className={clsx("screenShot-ghost", className)} aria-hidden>
+      <BoardContext.Provider value={marked}>{children}</BoardContext.Provider>
+    </div>
+  )
+})
+
+Ghost.displayName = "Ghost"
 
 type HeadProps = {
   name: PortalCell
@@ -21,26 +44,34 @@ type HeadProps = {
 /** 一格欄名或分組標題：舊的與新的寫在同一格，沒改的只寫一次 */
 const Head = memo(({ name, line, ...span }: HeadProps) => {
   /** 這張大圖的字 & 展開哪一個 */
-  const { lines, openId } = useBoard()
+  const { lines, openId, upperId, isDone } = useBoard()
 
   /** 這一格要改的字 */
   const word = getPortalCellWord(name, lines, line)
   /** 名稱要改，或先不要改 */
   const isNew = !!word && word.now !== word.after
+  /** 改完的樣子只標先不要改的 */
+  const isMarked = isNew && (!isDone || word.isHold)
 
   return (
     <th
       {...span}
       className={clsx(
-        isNew && "screenShot-cell--new",
-        isNew && word.isHold && "screenShot-cell--pending",
-        isNew && openId === word.id && "screenShot-cell--open",
+        isMarked && "screenShot-cell--new",
+        isMarked && word.isHold && "screenShot-cell--pending",
+        isMarked && openId === word.id && "screenShot-cell--open",
+        !!word && upperId === word.id && "screenShot-cell--tint",
       )}
     >
       {typeof name === "string" ? (
         <Rich text={name} isSlashBreak />
       ) : (
         <Cell cell={name} line={line} isStacked />
+      )}
+      {isNew && !isMarked && (
+        <Ghost className="screenShot-cell--new">
+          <Cell cell={name} line={line} isStacked />
+        </Ghost>
       )}
     </th>
   )
@@ -54,22 +85,29 @@ type LineProps = {
 
 /** 格子裡的一行字 */
 const Line = memo(({ line }: LineProps) => {
+  /** 畫的是不是改完的樣子 */
+  const { isDone } = useBoard()
+
   const { text, look }: PortalScreenLine =
     typeof line === "string" ? { text: line } : line
   /** 這行字在後台的樣子 */
   const lookClass = look && `screenShot-look screenShot-look--${look}`
 
+  if (typeof text === "string")
+    return (
+      <div className="screenShot-line">
+        <span className={lookClass}>{text}</span>
+      </div>
+    )
+
+  /** 要改的字 */
+  const word = (
+    <Cell cell={text} isStacked={look !== "link"} lookClassName={lookClass} />
+  )
   return (
     <div className="screenShot-line">
-      {typeof text === "string" ? (
-        <span className={lookClass}>{text}</span>
-      ) : (
-        <Cell
-          cell={text}
-          isStacked={look !== "link"}
-          oldClassName={lookClass}
-        />
-      )}
+      {word}
+      {isDone && <Ghost>{word}</Ghost>}
     </div>
   )
 })
@@ -85,7 +123,7 @@ type TableProps = {
 /** 後台的表格：分組標題 → 欄名 → 示意資料 → 總計列 */
 const Table = memo(({ columns, hasTotal }: TableProps) => {
   /** 這張大圖的字 & 展開哪一個 */
-  const { lines, openId } = useBoard()
+  const { lines, openId, upperId } = useBoard()
 
   /** 每一欄：是拆開的第幾個、點開的是不是這一欄 */
   const cols = columns.map((column, i) => {
@@ -93,7 +131,12 @@ const Table = memo(({ columns, hasTotal }: TableProps) => {
     const line = isSplit ? Number(!!column.isSecond) : undefined
     const id = getPortalCellWord(column.name, lines, line)?.id
 
-    return { ...column, line, isOpen: !!id && openId === id }
+    return {
+      ...column,
+      values: fillPortalValues(column.values),
+      line,
+      isOpen: !!id && [openId, upperId].includes(id),
+    }
   })
   /** 有沒有分組標題 */
   const hasGroup = cols.some(({ group }) => group !== undefined)
@@ -148,11 +191,13 @@ const Table = memo(({ columns, hasTotal }: TableProps) => {
                 hasTotal && at === count - 1 && "screenShot-total",
               )}
             >
-              {cols.map(({ values, isOpen }, i) => (
+              {cols.map(({ values, isOpen, isWrap }, i) => (
                 <td key={i} className={clsx(isOpen && "screenShot-cell--tint")}>
-                  {[values[at] ?? ""].flat().map((line, k) => (
-                    <Line key={k} line={line} />
-                  ))}
+                  <div className={clsx(isWrap && "screenShot-wrap")}>
+                    {[values[at] ?? ""].flat().map((line, k) => (
+                      <Line key={k} line={line} />
+                    ))}
+                  </div>
                 </td>
               ))}
             </tr>

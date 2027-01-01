@@ -18,7 +18,7 @@ const getNameLabel = ({ cases, phone }: PortalBoardWord) => {
   return undefined
 }
 
-/** 格子裡的一種情況 → 一列，英文沒變的沒有新譯文 */
+/** 格子裡的一種情況 → 一列，英文沒變又沒有譯文的寫一句 */
 const toCaseRow = ({
   when,
   now,
@@ -26,10 +26,10 @@ const toCaseRow = ({
   locals,
   sources,
 }: PortalBoardCase): PortalCardRow => {
-  const row = { key: when, label: when, now, after, sources }
-  if (after === now)
-    return { ...row, locals: [], rest: "英文不變，這次沒有新譯文" }
-  return { ...row, locals }
+  const row = { key: when, label: when, now, after, sources, locals }
+  return after === now && !locals.length
+    ? { ...row, rest: "英文不變，這次沒有新譯文" }
+    : row
 }
 
 /** 先不要改的字：現在的字與等哪一題 → 要改的話換成什麼 */

@@ -1,6 +1,7 @@
 import {
   getSpecIndexKey,
   getSpecRowFullKey,
+  getSpecRowIdKey,
   getSpecRowKey,
   getSpecRowNo,
   isSpecIndexCell,
@@ -56,11 +57,13 @@ export const getSpecIndex = (sections: SpecSection[]): SpecIndex => {
       item.blocks.forEach((block) => {
         if (block.type !== "table") return
         const { head, versions } = block
-        block.rows.forEach(({ cells, isPending }) => {
+        block.rows.forEach(({ cells, isPending, id }) => {
           const first = getSpecRowKey(cells[0] ?? "")
           const quote = { head, cells, versions, isPending }
-          // 用列名找得到，同名的要分開時用列名加新字也找得到
-          new Set([first, getSpecRowFullKey(cells)]).forEach((row) => {
+          // 用列名找得到，同名的要分開時用列名加新字、再加代號也找得到
+          const keys = [first, getSpecRowFullKey(cells)]
+          if (id) keys.push(getSpecRowIdKey(cells, id))
+          new Set(keys).forEach((row) => {
             const key = getSpecIndexKey(item.no, row)
             quotes.set(key, [...(quotes.get(key) ?? []), quote])
           })

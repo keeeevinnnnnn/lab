@@ -169,6 +169,10 @@ const SPEC_ROW_EXACT = " → "
 export const getSpecRowFullKey = (cells: string[]) =>
   cells.slice(0, 2).map(getSpecRowKey).join(SPEC_ROW_EXACT)
 
+/** 規則表一列的完整名字再加它的代號，完整名字也一樣的幾列靠它分開 */
+export const getSpecRowIdKey = (cells: string[], id: string) =>
+  `${getSpecRowFullKey(cells)} ${id}`
+
 /** 規則表的列分組：要合併時，接連幾列的列名一樣就放一組，其餘一列一組 */
 export const getSpecRowGroups = <Row extends { cells: string[] }>(
   rows: Row[],

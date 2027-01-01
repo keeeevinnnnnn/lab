@@ -34,6 +34,14 @@ const GONE = "{{edit|拿掉}}"
 /** 整個拿掉的，三種譯文都不用填 */
 const GONE_LOCALS = ["–", "–", "–"]
 
+/** 是不是直接改原本那一筆，how 是「怎麼做」那一格 */
+export const isPortalEdit = (no: string, how = "") =>
+  no === "16.1" || no.startsWith("15") || how.startsWith(EDIT)
+
+/** 是不是換成新增的或別處已經有的那一筆 */
+export const isPortalMove = (how = "") =>
+  how.startsWith(ADD) || how.startsWith(REUSE)
+
 /** 清單的一節：現在、改版後、三種譯文、試算表編號（試算表的才放），再接這一節自己多的幾欄 */
 const toFileItem = (
   no: string,
@@ -61,6 +69,7 @@ const toFileItem = (
         ],
         versions: { now: 0, after: 1, locals: 3, isGrouped },
         rows: words.map(([key, now, after, ...more]) => ({
+          id: key,
           cells: [
             now,
             after,
@@ -366,7 +375,7 @@ const CODE_ITEMS: SpecItem[] = [
     ["B723", "Manual Input", "Account", `${REUSE}\n兩格合成一格，下拉選單拿掉\n> 投注站兌換記錄的篩選用的那一筆 Account，名稱是 accountName`, "代理列表的搜尋欄[[4.1#Manual Input|這一格]]\n會員列表的搜尋欄[[5.1#Manual Input|這一格]]"],
     ["accountNameEmail", "Account/Name/Email", "Enter username, name, email or phone", `${EDIT}\n> 後端的搜尋加上電話之後才換`, "代理列表搜尋欄的提示文字[[4.1#Account/Name/Email|這一格]]"],
     ["B757", "Please enter account/name", "Enter username, name, email or phone", `${REUSE}\n> 代理列表那一筆[[17.2#Account/Name/Email|這一筆]]\n> 後端的搜尋加上電話之後才換`, "會員列表搜尋欄的提示文字[[5.1#Please enter account/name|這一格]]"],
-    ["B315", "Select Account", PORTAL_GONE, `${GONE}\n整格下拉選單，跟上面的 Manual Input 一起動`, "代理列表的搜尋欄[[4.1#Select Account|這一格]]\n會員列表的搜尋欄[[5.1#Select Account|這一格]]"],
+    ["B315", "Select Account", PORTAL_GONE, `${GONE}\n整格下拉選單，跟 Manual Input 那一格一起動`, "代理列表的搜尋欄[[4.1#Select Account|這一格]]\n會員列表的搜尋欄[[5.1#Select Account|這一格]]"],
     ["", "Change password", PORTAL_GONE, `${GONE}\n> 「忘記密碼」的功能上線之後才拿掉`, "代理列表的按鈕[[4.1#Change password|這一顆]]"],
     ["", "Edit Password", PORTAL_GONE, `${GONE}\n> 「忘記密碼」的功能上線之後才拿掉`, "代理列表的手機版明細[[4.1#Edit Password|這一顆]]"],
     ["operate", "Action", PORTAL_GONE, `${GONE}\n> 只拿掉左邊的字，右邊的按鈕留著。這一筆字別頁還在用，不要刪`, "實名驗證頁[[11.5#Action|這一格]]"],

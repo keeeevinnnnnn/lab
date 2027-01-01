@@ -2,8 +2,10 @@ import { getPortalCardRows } from "../../../../cardRows"
 import {
   getPortalAskName,
   PORTAL_ASK_LABEL,
+  PORTAL_CONTENTS_LABEL,
   PORTAL_HOLD_LABEL,
   PORTAL_LOCAL_LANGS,
+  PORTAL_MORES_LABEL,
   PORTAL_NONE,
 } from "../../../../constants"
 import type {
@@ -11,13 +13,15 @@ import type {
   PortalBoardWord,
   PortalCardRow,
 } from "../../../../types"
+import { findPortalAsk } from "../../../../wordState"
 import AskLink from "../../../AskLink"
 import Sources from "../Sources"
 import styles from "./index.module.scss"
 import GoLink from "@/components/SpecPage/components/GoLink"
 import { PeekRows } from "@/components/SpecPage/components/PeekContent"
+import PeekLink from "@/components/SpecPage/components/PeekLink"
 import Rich from "@/components/SpecPage/components/Rich"
-import { getSpecIndexKey } from "@/components/SpecPage/constants"
+import { getSpecIndexKey, toSpecTarget } from "@/components/SpecPage/constants"
 import { useSpec } from "@/components/SpecPage/context"
 import clsx from "clsx"
 import { memo } from "react"
@@ -53,6 +57,14 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
   const hasLabel = rows.some(({ label }) => label)
   /** 這個字在等哪幾題 */
   const links = [...new Set(rows.flatMap((row) => row.asks ?? []))]
+  /** 表格以外要知道的 */
+  const notes = [
+    { label: PORTAL_MORES_LABEL, text: word.more },
+    { label: word.wait?.label ?? "", text: word.wait?.text },
+    { label: PORTAL_CONTENTS_LABEL, text: word.content },
+  ].flatMap(({ label, text }) => (text ? { label, text } : []))
+  /** 問到這個字的那一題 */
+  const ask = findPortalAsk(asks, word)
 
   return (
     <div className={styles.wordCard}>
@@ -98,22 +110,25 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
         </tbody>
       </table>
 
-      {/* 除了換字還要動什麼：有寫才顯示 */}
-      {word.more && (
-        <div className="wordCard-more">
-          <b>不只換字</b>
+      {/* 不只換字 → 要先等誰 → 裝的是什麼：有寫才顯示 */}
+      {notes.map(({ label, text }) => (
+        <div key={label} className="wordCard-more">
+          <b>{label}</b>
           <div>
-            <Rich text={word.more} />
+            <Rich text={text} />
           </div>
         </div>
-      )}
+      ))}
 
-      {/* 要先等誰做完：有寫才顯示 */}
-      {word.wait && (
+      {/* 先照改、還要問誰：有問到才顯示，先不要改的下面會帶出整題 */}
+      {ask && !word.isHold && (
         <div className="wordCard-more">
-          <b>{word.wait.label}</b>
+          <b>{ask.brief.who}</b>
           <div>
-            <Rich text={word.wait.text} />
+            {ask.brief.text}{" "}
+            <PeekLink target={toSpecTarget(ask.link.no, ask.link.row)}>
+              {getPortalAskName(ask.link)}
+            </PeekLink>
           </div>
         </div>
       )}

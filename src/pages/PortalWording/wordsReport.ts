@@ -127,6 +127,10 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
       no: "9.1",
       title: "體育報表（Sports）",
       unseen: ["匯出檔的 Bonus Amount 維持兩欄：Promotion Amount、Bonus Packet Amount"],
+      unseenWords: [
+        { now: "Event amount", after: "Promotion Amount" },
+        { now: "packet amount", after: "Bonus Packet Amount" },
+      ],
       words: [
         { now: "Recharge amount/Withdrawal amount", after: "Deposit Amount\nWithdrawal Amount", more: "一欄拆成兩欄，手機版的卡片、明細、總計也要拆。匯出檔本來就是兩欄，只換字" },
         { now: "Bet(Calculate By Bet Time)", after: "Betting Activity (by Bet Time)", look: "title", phone: [{ now: "Betting Area (by time of bet)", place: PHONE_POPUPS }] },
@@ -218,10 +222,7 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
     {
       no: "14.1",
       title: "近期注單（Sports）",
-      unseen: [
-        "匯出檔的輸贏欄也寫 Win/Loss，不能只寫 Win，這一欄要動程式[[17.1#Profit]]",
-        "手機版與總計的 Valid bet amount → Valid Bet Amount",
-      ],
+      mores: ["匯出檔的輸贏欄也寫 Win/Loss，不能只寫 Win，這一欄要動程式[[17.1#Profit]]"],
       contents: [
         "**Bet Type**：篩選的是球種，表格的是單式或串關",
         "**Bet Amount** 的兩個數字：會員輸入的、實際下注的",
@@ -249,7 +250,6 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
       no: "14.2",
       title: "三方投注記錄（3rd Party Games）",
       crumb: "Home > Bet Record > 3rd Party Games",
-      unseen: ["手機版明細的 Order Time → Bet Time"],
       contents: ["**Settled Time**：注單最後更新的時間，不一定是結算的時間"],
       words: [
         { now: "Type", after: "Bet Type" },
@@ -260,8 +260,8 @@ export const PORTAL_WORDS_BET: PortalWordPage = {
         { now: "Order Number", after: "Order No.", fileNo: "16.3", phone: [{ now: "Order No", place: PHONE_CARD, fileNo: "15.8" }] },
         { now: "Stake", after: "Bet Amount", sheet: "B231", phone: [{ now: "Stake", place: PHONE_CARD, sheet: "B234" }] },
         { now: "Valid bet amount", after: "Valid Bet Amount" },
-        { now: "Jackpot", after: "Jackpot Amount", more: "現在寫死在程式裡，手機版明細也有一份，要改成從語系檔拿" },
-        { now: "Jackpot Bonus", after: "Jackpot Bonus Amount", more: "現在寫死在程式裡，手機版明細也有一份，要改成從語系檔拿" },
+        { now: "Jackpot", after: "Jackpot Amount", more: "現在寫死在程式裡，手機版明細也有一份，要改成從語系檔拿", phone: [{ now: "Jackpot" }] },
+        { now: "Jackpot Bonus", after: "Jackpot Bonus Amount", more: "現在寫死在程式裡，手機版明細也有一份，要改成從語系檔拿", phone: [{ now: "Jackpot Bonus" }] },
         { now: "Rebate Amount", after: "Player Rebate Amount" },
         { now: "Update time", after: "Settled Time" },
         { now: "Profit/Loss", after: "Win/Loss", phone: [{ now: "Win Amount", place: PHONE_CARD }] },

@@ -108,7 +108,7 @@ const readClosedSpot = (box: HTMLElement, main: HTMLElement): PeekSpot => {
   return { bottom, tops }
 }
 
-/** 尖角對準那顆連結；換一顆連結就滑過去 */
+/** 尖角對準那顆連結，連結裡標出新字的對準新字；換一顆連結就滑過去 */
 export const placePeekTip = (
   box: HTMLElement,
   link: HTMLElement,
@@ -117,7 +117,7 @@ export const placePeekTip = (
   const tip = box.querySelector<HTMLElement>(".specPeek-tip")
   if (!tip) return
   const view = box.getBoundingClientRect()
-  const target = link.getBoundingClientRect()
+  const target = (link.querySelector("mark") ?? link).getBoundingClientRect()
   const middle =
     target.left - view.left + Math.min(target.width / 2, PEEK_TIP_MAX)
   const x = Math.max(

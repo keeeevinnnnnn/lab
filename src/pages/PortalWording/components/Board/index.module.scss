@@ -14,16 +14,31 @@
       --ui-diff-solid: #a313b3;
     }
 
-    // 列表與選單的外框
-    .board-frame {
-      overflow: hidden;
-      border: 1px solid var(--ui-line);
-      border-radius: 14px;
-    }
-
     // 下面那張
     .board-below {
-      margin-top: 32px;
+      margin-top: 20px;
+    }
+
+    // 左右並排的幾組 & 細節的台面
+    .board-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 18px 20px 14px;
+      background:
+        linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel))
+          padding-box,
+        linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--ui-board-edge) 70%, #fff),
+            color-mix(in srgb, var(--ui-board-edge) 16%, var(--ui-board-bezel))
+              34%,
+            color-mix(in srgb, var(--ui-board-edge) 34%, var(--ui-board-bezel))
+          )
+          border-box;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      box-shadow: var(--ui-board-shadow);
     }
 
     // 好幾張並排
@@ -74,31 +89,6 @@
           border-radius: 10px;
         }
       }
-    }
-
-    // 圖上看不到的字
-    .board-strip {
-      flex-flow: row wrap;
-      gap: 8px 14px;
-      align-items: center;
-      padding: 9px 12px;
-      color: #606266;
-      background: #f6f8fc;
-      border-top: 1px solid #e6eaf3;
-
-      // 上面沒有圖
-      &:first-child {
-        border-top: none;
-      }
-
-      > :last-child {
-        flex: none;
-      }
-    }
-
-    // 在畫面的哪裡
-    .board-place {
-      color: #6d7693;
     }
 
     // 一組舊字與新字
@@ -204,6 +194,66 @@
     .board-done {
       display: inline-block;
       padding-block: 1px;
+
+      // 切到別的語言時，這次改的字
+      &--local:not(.screenShot-look) {
+        padding-inline: 5px;
+        margin-inline: -5px;
+        background: rgb(63 134 255 / 15%);
+        border-radius: 4px;
+      }
+
+      &--local.screenShot-look {
+        box-shadow:
+          0 0 0 2px #fff,
+          0 0 0 3.5px rgb(63 134 255 / 55%);
+      }
+    }
+
+    // 動手前要先看的字，點在右上角
+    .board-dot {
+      position: relative;
+      display: inline-block;
+      width: 0;
+      height: 0;
+      vertical-align: top;
+
+      &::after {
+        position: absolute;
+        top: -7px;
+        left: -3px;
+        z-index: 2;
+        box-sizing: border-box;
+        width: 9px;
+        height: 9px;
+        content: "";
+        background: #f0a020;
+        border: 2px solid #f0a020;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #fff;
+      }
+
+      // 先照改、還要問的
+      &--ask::after {
+        background: #fff;
+      }
+    }
+
+    // 欄名的點放在那一格的右上角
+    th .board-dot {
+      position: static;
+
+      &::after {
+        top: 4px;
+        right: 4px;
+        left: auto;
+        box-shadow: none;
+      }
+    }
+
+    // 每一列都有的同一顆鈕，只點第一列
+    tbody tr ~ tr .board-dot {
+      display: none;
     }
 
     .board-pair .board-word:focus-visible {

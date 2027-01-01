@@ -319,6 +319,36 @@
   --ui-diff-head: #e3ebfb;
   --ui-diff-old: #f1f4fb;
 
+  // 規格書：示意圖的外框，與接在圖下面的細節；琥珀是要先等別人的
+  --ui-board-bezel: #eceff6;
+  --ui-board-edge: #7f8fc4;
+  --ui-board-shadow:
+    0 1px 2px rgb(18 32 72 / 4%), 0 28px 56px -36px rgb(18 32 92 / 34%);
+  --ui-board-head-shadow: 0 7px 9px -7px rgb(18 32 72 / 22%);
+  --ui-board-pane: linear-gradient(180deg, #fff, #fafbfe);
+  --ui-board-pane-shadow:
+    0 0 0 1px rgb(18 32 72 / 6%), 0 1px 2px rgb(18 32 72 / 6%),
+    0 14px 28px -20px rgb(18 32 72 / 30%);
+  --ui-board-line: rgb(18 32 72 / 10%);
+  --ui-board-strip: #eef1f9;
+  --ui-board-mute: #5a6580;
+  --ui-board-old: #6b7590;
+  --ui-board-icon: #6a78a8;
+  --ui-board-seg: rgb(18 32 72 / 5%);
+  --ui-board-seg-on: #fff;
+  --ui-board-seg-ink: #1b3fae;
+  --ui-board-seg-shadow:
+    0 1px 2px rgb(18 32 72 / 14%), 0 0 0 0.5px rgb(18 32 72 / 8%);
+  --ui-board-stop: #8a4b00;
+  --ui-board-stop-bg: #ffe9bf;
+  --ui-board-stop-wash: linear-gradient(
+    100deg,
+    rgb(255 186 70 / 20%),
+    rgb(255 186 70 / 5%) 62%
+  );
+  --ui-board-stop-edge: rgb(214 148 40 / 32%);
+  --ui-board-dot: #f0a020;
+
   // 樣品頁：深色版（預設），淺色版在檔尾
   --ui-lab-bg: #0f1218;
   --ui-lab-text: #fff;
@@ -679,4 +709,30 @@
   --ui-diff-wash: rgb(206 84 224 / 9%);
   --ui-diff-head: rgb(120 150 255 / 16%);
   --ui-diff-old: rgb(150 170 255 / 7%);
+
+  // 示意圖的外框，與接在圖下面的細節
+  --ui-board-bezel: #1b2030;
+  --ui-board-shadow: 0 30px 60px -30px rgb(0 0 0 / 80%);
+  --ui-board-head-shadow: 0 7px 9px -7px rgb(0 0 0 / 70%);
+  --ui-board-pane: linear-gradient(180deg, #141824, #0f121b);
+  --ui-board-pane-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 8%), 0 0 0 1px rgb(0 0 0 / 30%),
+    0 16px 30px -18px rgb(0 0 0 / 80%);
+  --ui-board-line: rgb(255 255 255 / 9%);
+  --ui-board-strip: #1a1f2e;
+  --ui-board-mute: #a7b0c4;
+  --ui-board-old: #97a1b8;
+  --ui-board-icon: #9fb0e6;
+  --ui-board-seg: rgb(255 255 255 / 7%);
+  --ui-board-seg-on: rgb(150 180 255 / 24%);
+  --ui-board-seg-ink: #fff;
+  --ui-board-seg-shadow: inset 0 1px 0 rgb(255 255 255 / 14%);
+  --ui-board-stop: #ffcf7d;
+  --ui-board-stop-bg: rgb(255 184 56 / 17%);
+  --ui-board-stop-wash: linear-gradient(
+    100deg,
+    rgb(255 178 60 / 17%),
+    rgb(255 178 60 / 4%) 62%
+  );
+  --ui-board-stop-edge: rgb(255 190 90 / 26%);
 }

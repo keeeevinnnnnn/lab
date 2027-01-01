@@ -1,13 +1,9 @@
-// 並排兩張圖的台面
+// 並排的兩張圖
 .pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 540px));
   column-gap: 28px;
   justify-content: center;
-  padding: 20px 28px 34px;
-  background: var(--ui-bezel-bg);
-  border: 1px solid transparent;
-  border-radius: 20px;
 
   :global {
     // 這一組的名字
@@ -18,7 +14,6 @@
       font-weight: 600;
       line-height: 22px;
       color: var(--ui-text);
-      text-align: center;
     }
 
     // 兩張共用同一組列，左右對齊；14 列放得下最長的表單
@@ -39,8 +34,7 @@
       }
 
       figcaption {
-        padding-bottom: 14px;
-        text-align: center;
+        padding-bottom: 12px;
       }
 
       // 新字
@@ -62,5 +56,11 @@
         }
       }
     }
+  }
+
+  // 這一組沒有要先看的字，抬頭不寫有幾件
+  &:not(:has(:global(.board-dot)))
+    :global(.head-legend:not(.head-legend--clear)) {
+    display: none;
   }
 }

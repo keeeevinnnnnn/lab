@@ -1,47 +1,45 @@
-import { PORTAL_DONE_LABEL, PORTAL_MARKED_LABEL } from "../../../../constants"
 import type { PortalShot } from "../../../../shotTypes"
 import type { PortalBoard } from "../../../../types"
 import { useBoard } from "../../boardContext"
+import Head from "../Head"
 import Shot from "../Shot"
-import Strips from "../Strips"
 import styles from "./index.module.scss"
-import ShotTag from "@/components/SpecPage/components/ShotTag"
 import clsx from "clsx"
-import { memo } from "react"
+import { memo, type ReactNode } from "react"
 
 type FrameProps = {
   board: PortalBoard
   /** 列表與選單 */
   shots: PortalShot[]
+  /** 圖下面的細節，改完的樣子沒有 */
+  children?: ReactNode
 }
 
-/** 拿來查的一塊圖：上下兩張時的標籤 → 列表與選單 → 圖上看不到的字 */
-const Frame = memo(({ board, shots }: FrameProps) => {
-  const { isStacked, viewer, strips } = board
+/** 拿來查的一塊圖：抬頭 → 列表與選單 → 點開的字 → 圖下面的細節 */
+const Frame = memo(({ board, shots, children }: FrameProps) => {
+  const { isStacked, viewer } = board
 
-  /** 畫的是不是改完的樣子 */
-  const { isDone } = useBoard()
+  /** 畫的是不是改完的樣子 & 點開的字 */
+  const { isDone, panel } = useBoard()
 
   return (
     <div
       className={clsx(
+        styles.frame,
         isStacked && styles.stacked,
         isStacked && (isDone ? styles.done : styles.mark),
       )}
+      data-frame
     >
-      {/* 這一張是什麼 & 誰登入看到的：上下兩張才顯示 */}
+      {/* 抬頭：列表上下兩張才顯示 */}
       {isStacked && (
         <div className="frame-head">
-          <ShotTag
-            tone={isDone ? "done" : "mark"}
-            label={isDone ? PORTAL_DONE_LABEL : PORTAL_MARKED_LABEL}
-          />
-          {viewer && !isDone && <span>{viewer}看到的畫面</span>}
+          <Head viewer={viewer} />
         </div>
       )}
 
+      {/* 示意圖，好幾張的左右並排 */}
       <div className="board-frame">
-        {/* 示意圖，好幾張的左右並排 */}
         <div className={clsx(shots.length > 1 && "board-shots--side")}>
           {shots.map((shot, i) => (
             <figure key={i} className={`board-shot board-shot--${shot.kind}`}>
@@ -50,10 +48,12 @@ const Frame = memo(({ board, shots }: FrameProps) => {
             </figure>
           ))}
         </div>
-
-        {/* 圖上看不到的字：有才顯示 */}
-        <Strips strips={strips} />
       </div>
+
+      {/* 點開的字：有點開才顯示 */}
+      {panel && <div className="frame-panel">{panel}</div>}
+
+      {children}
     </div>
   )
 })

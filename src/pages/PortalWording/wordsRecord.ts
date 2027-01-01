@@ -134,7 +134,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       crumb: "Home > Withdrawal Record",
       contents: [
         "**Player ID**：會員帳號，格子裡前面有「Member full name：」",
-        "**Amount Withdrawn、Requested Amount**：前一欄是實際出款，後一欄是會員申請。跟運營的表格對調過，不是寫反",
+        "**Amount Withdrawn** 是實際出款，**Requested Amount** 是會員申請。跟運營的表格對調過，不是寫反",
       ],
       words: [
         { now: "Withdrawal record", after: "Withdrawal Records", look: "tab" },
@@ -164,7 +164,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "Turnover check", after: "Turnover Requirement" },
         { now: "Actual Withdrawal Amount", after: "Amount Withdrawn" },
         { now: "Alert", after: "Confirmation", look: "title" },
-        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額，下面三行照舊" },
+        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額。下面三行的金額不變，名稱照圖改" },
       ],
     },
     {

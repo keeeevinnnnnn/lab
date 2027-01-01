@@ -1,4 +1,9 @@
-import { collectPortalCells, getPortalCellKey, isPortalPair } from "./shotCells"
+import {
+  collectPortalCells,
+  getPortalCellKey,
+  isPortalCase,
+  isPortalPair,
+} from "./shotCells"
 import type {
   PortalMenuItem,
   PortalPair,
@@ -138,6 +143,8 @@ const LOCALS = new Map<string, string[]>(Object.entries(PORTAL_LOCAL_WORDS))
 
 /** 麵包屑每一層之間的記號 */
 const CRUMB_SPLIT = " > "
+/** 麵包屑這次沒改的那一層，譯文寫的字 */
+const CRUMB_SAME = "（不變）"
 
 /**
  * 一條麵包屑的三種譯文，一層一層查：
@@ -150,26 +157,53 @@ export const getPortalCrumbLocals = (after: string) =>
       .split(CRUMB_SPLIT)
       .map(
         (name) =>
-          LOCALS.get(name)?.[i] ?? (name.startsWith("[") ? name : "（不變）"),
+          LOCALS.get(name)?.[i] ?? (name.startsWith("[") ? name : CRUMB_SAME),
       )
       .join(CRUMB_SPLIT),
   )
 
 /** 一個新字的三種譯文，沒有譯文的三格都寫同一句 */
-const getPortalLocals = (after: string, rest: string) =>
+export const getPortalLocals = (after: string, rest: string) =>
   after.includes(CRUMB_SPLIT)
     ? getPortalCrumbLocals(after)
     : (LOCALS.get(after) ?? PORTAL_LOCAL_LANGS.map(() => rest))
 
-/** 一處會出現的每一種情況 → 一張表，名稱寫這是哪一處；格子裡的字才接著列譯文 */
+/** 改完的樣子上的字：lang 是 0 寫英文，1 起是三種譯文；沒有譯文的、麵包屑沒改的那一層照英文寫 */
+export const getPortalDoneText = (after: string, lang: number) => {
+  const local = getPortalLocals(after, after)[lang - 1]
+  if (!local) return after
+
+  const layers = after.split(CRUMB_SPLIT)
+  return local
+    .split(CRUMB_SPLIT)
+    .map((name, i) => (name === CRUMB_SAME ? layers[i] : name))
+    .join(CRUMB_SPLIT)
+}
+
+/** 第幾個字的哪幾種情況，圖上看不到的地方也會出現 */
+const getPortalCasePlaces = (no: string, of: number) =>
+  (PORTAL_SHOTS[no]?.strips ?? []).flatMap(({ place, cells }) => {
+    const nows = cells.flatMap((cell) =>
+      typeof cell === "object" && isPortalCase(cell) && cell.of === of
+        ? cell.now
+        : [],
+    )
+    return nows.length ? `${nows.join("、")} 也在${place}` : []
+  })
+
+/** 一處會出現的每一種情況 → 一張表，名稱寫這是哪一處；格子裡的字才接著列譯文，places 是還會出現在哪裡 */
 const toPortalCaseBlocks = (
   name: string,
   cases: PortalWordCase[] = [],
   hasLocals = false,
+  places: string[] = [],
 ): SpecBlock[] =>
   cases.length
     ? [
-        { type: "text", text: `「${name}」有 ${cases.length} 種情況：` },
+        {
+          type: "text",
+          text: `${[`「${name}」有 ${cases.length} 種情況`, ...places].join("，")}：`,
+        },
         {
           type: "table",
           head: [
@@ -208,7 +242,19 @@ const getPortalFilterPlace = (filters: PortalScreenFilter[]) => {
   return "篩選的名稱"
 }
 
-/** 這個字在畫面的每一處：圖上它是什麼 → 有名字的那幾張圖 → 圖下方那幾行寫的位置 */
+/** 這一欄在哪一個大欄底下，沒有大欄的表就沒有 */
+const getPortalArea = (no: string, cell: number | PortalPair) => {
+  const group = (PORTAL_SHOTS[no]?.shots ?? [])
+    .flatMap((shot) => (shot.kind === "screen" ? (shot.columns ?? []) : []))
+    .find(({ name }) => name === cell)?.group
+  if (typeof group !== "number") return group
+
+  return PORTAL_WORD_PAGES.flatMap(({ blocks }) => blocks).find(
+    (block) => block.no === no,
+  )?.words[group - 1]?.after
+}
+
+/** 這個字在畫面的每一處：圖上它是什麼 → 有名字的那幾張圖 → 圖上看不到的地方 */
 const getPortalPlace = (
   no: string,
   cell: number | PortalPair,
@@ -236,8 +282,12 @@ const getPortalPlace = (
       shot.kind !== "screen" || !filters.length || hasCell(shot.columns),
   )
 
+  const area = getPortalArea(no, cell)
+
   return [
-    ...(isColumn || (mains.length && look !== "field") ? [label] : []),
+    ...(isColumn || (mains.length && look !== "field")
+      ? [area ? `${area} 底下的${label}` : label]
+      : []),
     ...(filters.length && look === "field"
       ? [getPortalFilterPlace(filters)]
       : []),
@@ -259,7 +309,7 @@ const toPortalRows = (word: PortalWord, place: string) => {
         joinPortalNotes([
           place,
           now === name && !!cases && "名稱不變，格子裡的字會變",
-          more && `不只換字：${more}`,
+          more && `${PORTAL_MORES_LABEL}：${more}`,
           wait && toPortalWaitText(wait),
         ]),
       ],
@@ -299,13 +349,13 @@ const getPortalOthers = ({ no, words }: PortalWordBlock) =>
         pairs.findIndex((it) => it.now === now && it.after === after) === i,
     )
 
-/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 要先等誰 → 圖上沒畫的 → 裝的是什麼 */
+/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 要先等誰 → 不只換字的 → 圖上沒畫的 → 裝的是什麼 */
 const toPortalBlocks = (
   block: PortalWordBlock,
   crumb?: PortalPair,
 ): SpecBlock[] => {
   const { no, lead, words, crumbCases } = block
-  const { waits = [], unseen = [], contents = [] } = block
+  const { waits = [], mores = [], unseen = [], contents = [] } = block
   /** 這次先不要改的字 */
   const holds = words.filter(({ hold }) => hold)
   /** 這次要改的字：麵包屑 → 這一節的 → 圖上畫到、列在別節的 */
@@ -334,8 +384,8 @@ const toPortalBlocks = (
           },
         ]
       : []),
-    ...words.flatMap(({ after, cases }) =>
-      toPortalCaseBlocks(after, cases, true),
+    ...words.flatMap(({ after, cases }, i) =>
+      toPortalCaseBlocks(after, cases, true, getPortalCasePlaces(no, i + 1)),
     ),
     ...(holds.length
       ? [
@@ -356,6 +406,12 @@ const toPortalBlocks = (
       : []),
     ...(waits.length
       ? [{ type: "notes" as const, items: waits.map(toPortalWaitText) }]
+      : []),
+    ...(mores.length
+      ? [
+          { type: "text" as const, text: `${PORTAL_MORES_LABEL}：` },
+          { type: "notes" as const, items: mores },
+        ]
       : []),
     ...(unseen.length
       ? [
@@ -390,10 +446,13 @@ export const PORTAL_MARKED_LABEL = "要改的字"
 /** 這次不動的字，旁邊標的字 */
 export const PORTAL_HOLD_LABEL = "先不要改"
 
-/** 短清單上，圖沒有畫出來的事 */
+/** 不只換字，還要動程式或版面的 */
+export const PORTAL_MORES_LABEL = "不只換字"
+
+/** 圖沒有畫出來的事 */
 export const PORTAL_UNSEEN_LABEL = "圖上沒畫"
 
-/** 短清單上，新字容易看錯時講格子裡放的是什麼 */
+/** 新字容易看錯時，講格子裡放的是什麼 */
 export const PORTAL_CONTENTS_LABEL = "裝的是什麼"
 
 /** 有大圖的章，卡頭的操作提示；這一章有先不要改的字才多放那一塊 */

@@ -1,61 +1,108 @@
-// 上下兩張的其中一張：標籤是抬頭列，外面一圈同色的框
-.stacked {
-  overflow: clip;
-  background:
-    linear-gradient(var(--ui-shot-base), var(--ui-shot-base)) padding-box,
-    linear-gradient(
-        120deg,
-        var(--frame-line),
-        color-mix(in srgb, var(--frame-line) 40%, var(--ui-shot-base)) 48%,
-        var(--frame-line)
-      )
-      border-box;
-  border: 1px solid transparent;
-  border-radius: 16px;
-  box-shadow: 0 18px 36px -24px
-    color-mix(in srgb, var(--frame-glow) 50%, transparent);
+// 拿來查的一塊圖
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 
   :global {
-    // 標籤 & 誰看到的，捲動時留在上緣
-    .frame-head {
-      position: sticky;
-      top: var(--spec-peek-top, 0);
-      z-index: 3;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding: 8px 12px;
-      font-size: var(--ui-label-size);
-      line-height: 20px;
-      color: var(--ui-text-2);
-      background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--frame-glow) 12%, var(--ui-shot-base)),
-        color-mix(in srgb, var(--frame-glow) 2%, var(--ui-shot-base)) 70%
-      );
-      border-bottom: 1px solid
-        color-mix(in srgb, var(--frame-glow) 22%, var(--ui-shot-base));
-    }
-
-    // 外框由外面那一層畫
-    .frame-head + .board-frame {
-      border: none;
-      border-radius: 0;
+    // 列表與選單的外框
+    .board-frame {
+      overflow: hidden;
+      border: 1px solid var(--ui-line);
+      border-radius: 14px;
     }
   }
 }
 
-// 要改的字：框粗一點，往外長，不吃表格寬度
-.mark {
-  --frame-glow: var(--ui-shot-mark-glow);
-  --frame-line: var(--frame-glow);
+// 上下兩張的其中一張：淺灰外框裡浮著圖與細節
+.stacked {
+  position: relative;
+  display: block;
+  padding: 0 6px 6px;
+  overflow: clip;
+  background:
+    linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel)) padding-box,
+    linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--frame-glow) 70%, #fff),
+        color-mix(in srgb, var(--frame-glow) 16%, var(--ui-board-bezel)) 34%,
+        color-mix(in srgb, var(--frame-glow) 34%, var(--ui-board-bezel))
+      )
+      border-box;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: var(--ui-board-shadow);
 
-  margin-inline: -1px;
-  border-width: 2px;
+  :global {
+    // 抬頭，捲動時留在上緣
+    .frame-head {
+      position: sticky;
+      top: var(--spec-peek-top, 0);
+      z-index: 3;
+      padding: 10px 16px;
+      margin-inline: -6px;
+      background:
+        radial-gradient(
+          520px 70px at 80px 0,
+          color-mix(in srgb, var(--frame-glow) 16%, transparent),
+          transparent 72%
+        ),
+        linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel));
+      box-shadow: var(--ui-board-head-shadow);
+    }
+
+    // 點開的字
+    .frame-panel {
+      padding-inline: 12px;
+    }
+
+    // 圖下面的細節
+    .board-frame ~ :last-child:not(.frame-panel) {
+      margin-top: 6px;
+    }
+
+    .board-frame {
+      border: none;
+      box-shadow: var(--ui-board-pane-shadow);
+    }
+
+    // 外框佔掉的寬度從圖的內距補回
+    .board-shot--screen > :not(figcaption) {
+      padding-inline: 6px;
+    }
+  }
+
+  // 表格右邊還有欄位：抬頭寫出來，右緣淡出
+  &[data-more] {
+    :global(.head-more) {
+      display: inline;
+    }
+
+    :global(.board-shot--screen) {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        top: var(--fade-top, 0);
+        right: 0;
+        bottom: 21px;
+        width: 44px;
+        pointer-events: none;
+        content: "";
+        background: linear-gradient(90deg, rgb(255 255 255 / 0%), #fff 88%);
+      }
+    }
+  }
 }
 
-// 改完的樣子：淡一點，不跟後台的藍搶
+// 要改的字：點開時框先長高，下面那張圖從它底下滑出來
+.mark {
+  --frame-glow: var(--ui-shot-mark-glow);
+
+  z-index: 1;
+}
+
+// 改完的樣子
 .done {
   --frame-glow: var(--ui-shot-done-glow);
-  --frame-line: color-mix(in srgb, var(--frame-glow) 62%, var(--ui-shot-base));
 }

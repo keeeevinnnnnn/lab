@@ -12,7 +12,8 @@ const Sources = memo(({ sources }: SourcesProps) => {
   /** 同一節、同一種改法的合成一行 */
   const groups = new Map<string, PortalWordSource[]>()
   sources.forEach((source) => {
-    const key = [source.no, source.way, source.sheet, source.place].join(" ")
+    const { no, way, sheet, place } = source
+    const key = [no, way.name, sheet, place].join(" ")
     groups.set(key, [...(groups.get(key) ?? []), source])
   })
   /** 好幾筆要分開寫的，沒有標明地方就寫是哪一筆 */
@@ -23,14 +24,14 @@ const Sources = memo(({ sources }: SourcesProps) => {
       {[...groups].map(([key, items]) => {
         const [first] = items
         if (!first) return null
-        const { no, row, shortWay, sheet, place } = first
+        const { no, row, way, sheet, place } = first
         /** 這幾筆叫什麼 */
         const name = hasRow ? items.map((it) => it.row).join("、") : place
 
         return (
           <div key={key}>
             {name && `${name}：`}
-            {[shortWay, sheet].filter(Boolean).join(" ")}{" "}
+            {[way.short, sheet].filter(Boolean).join(" ")}{" "}
             <GoLink no={no} row={items.length > 1 ? undefined : row}>
               {no}
             </GoLink>

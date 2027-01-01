@@ -1,5 +1,5 @@
-import type { PortalPair, PortalShot, PortalStrip } from "./shotTypes"
-import type { SpecBacklink } from "@/components/SpecPage/types"
+import type { PortalPair, PortalShot } from "./shotTypes"
+import type { SpecBacklink, SpecRefTarget } from "@/components/SpecPage/types"
 
 /**
  * 這個字在畫面上是什麼：
@@ -31,7 +31,7 @@ export type PortalWordCase = {
   after: string
 }
 
-/** 要先等別人做完才能換：label 是短清單上的標籤，text 是等什麼 */
+/** 要先等別人做完才能換：label 是標籤上的字，text 是等什麼 */
 export type PortalWait = { label: string; text: string }
 
 /** 一個要改的字：now 是空字串就是現在沒有；after 換行是拆成幾個，空字串是拿掉 */
@@ -71,8 +71,12 @@ export type PortalWordBlock = {
   crumbCases?: PortalWordCase[]
   /** 不屬於圖上哪一個字的，要先等誰做完 */
   waits?: PortalWait[]
+  /** 不屬於圖上哪一個字的，不只換字還要動什麼 */
+  mores?: string[]
   /** 圖上沒畫、不寫會做錯的 */
   unseen?: string[]
+  /** 圖上沒畫的那幾句裡，也要去改字清單換的字 */
+  unseenWords?: PortalPair[]
   /** 新字容易看錯的，格子裡放的是什麼 */
   contents?: string[]
   words: PortalWord[]
@@ -93,16 +97,21 @@ export type PortalWordPage = {
   blocks: PortalWordBlock[]
 }
 
+/** 一種改法：name 是完整的說法，short 是點開的面板裡用的，order 小的先做 */
+export type PortalWordWay = { order: number; name: string; short: string }
+
 /** 一個字要去哪裡改，從改字清單查出來的 */
 export type PortalWordSource = {
   /** 改字清單的哪一節 */
   no: string
   /** 那一節的哪一列 */
   row: string
-  /** 怎麼改，例「放進試算表的新分頁」 */
-  way: string
-  /** 點開的面板裡用的短說法，例「試算表新分頁」 */
-  shortWay: string
+  /** 同名的幾列要分開時，那一列的完整名字 */
+  rowFull: string
+  /** 完整名字也一樣時，再加代號的名字 */
+  rowExact: string
+  /** 怎麼改 */
+  way: PortalWordWay
   /** 試算表原有的哪一筆：要改的，或新增時不動的 */
   sheet?: string
   /** 跟別筆列在一起時，標明是哪裡用的 */
@@ -137,33 +146,41 @@ export type PortalBoardWord = Pick<PortalWord, "more" | "wait"> & {
   phone: { place: string; now: string; sources: PortalWordSource[] }[]
   /** 格子裡的一種情況，點了開的是整欄的那張字卡 */
   isPart?: boolean
-}
-
-/** 全部列出來的一列 */
-export type PortalBoardRow = Pick<
-  PortalBoardWord,
-  "now" | "after" | "locals"
-> & {
-  /** 這張大圖裡唯一的代號 */
-  key: string
-  /** 新字底下的小字：什麼情況、在畫面的哪裡 */
-  hint?: string
-  /** 手機版存的另一筆，圖上沒有畫 */
-  isPhone?: boolean
-  source?: PortalWordSource
-}
-
-/** 改的地方一樣的幾列 */
-export type PortalBoardGroup = {
-  source?: PortalWordSource
-  rows: PortalBoardRow[]
+  /** 細節裡「不只換字」寫的一句，跟面板裡的 more 不一樣才有 */
+  moreLine?: string
+  /** 新字容易看錯的，格子裡放的是什麼 */
+  content?: string
 }
 
 /** 一格字拆出來的一個：要改的點得開，沒變的只有字 */
 export type PortalBoardLine = string | PortalBoardWord
 
-/** 大圖下方等回覆的一題，rows 是它問到圖上的哪幾個字，空的就是問整節 */
-export type PortalBoardAsk = { link: SpecBacklink; rows: string[] }
+/** 等回覆的一題縮成一句話：問誰、現在先怎麼做 */
+export type PortalAskBrief = {
+  /** 第幾題 */
+  row: string
+  /** 只用在哪一節，每一節都一樣的不寫 */
+  no?: string
+  /** 問誰 */
+  who: string
+  text: string
+  /** 問的是哪一格，跟新字一樣的不寫 */
+  name?: string
+  /** 問到的新字 */
+  words?: string[]
+  /** 只問手機版那一格的，那一格現在的字 */
+  phones?: string[]
+}
+
+/** 這一節等回覆的一題，rows 是它問到圖上的哪幾個字，空的就是問整節 */
+export type PortalBoardAsk = {
+  link: SpecBacklink
+  rows: string[]
+  brief: PortalAskBrief
+}
+
+/** 圖上與細節裡掛的記號：wait 是要先等別人，ask 是先照改、還要問人 */
+export type PortalWordState = "wait" | "ask"
 
 /** 點開的面板的一列 */
 export type PortalCardRow = {
@@ -201,26 +218,63 @@ export type PortalSplitWord = { now: string; places: PortalSplitPlace[] }
 /** 一節的大圖 */
 export type PortalBoard = {
   lead?: string
-  /** 先不要改的字，圖上沒有這個字的也在裡面 */
-  holds: PortalWord[]
-  /** 要先等誰做完，word 是哪一個字，整節的事沒有 */
-  waits: (PortalWait & { word?: string })[]
-  /** 圖上沒畫、不寫會做錯的 */
-  unseen: string[]
-  /** 新字容易看錯的，格子裡放的是什麼 */
-  contents: string[]
   /** 畫在圖裡的麵包屑，沒有就是這張圖不畫 */
   crumb?: PortalPair
   /** 圖上畫的是誰登入看到的，每一種登入都一樣就沒有 */
   viewer?: string
   /** 列表上下畫兩張：要改的字、改完的樣子 */
   isStacked?: boolean
-  strips: PortalStrip[]
   shots: PortalShot[]
   /** 圖上每一格要改的字，key 是那一格的代號 */
   lines: Map<string, PortalBoardLine[]>
   /** 圖上每一個點得開的字，照出現的順序 */
   words: PortalBoardWord[]
-  /** 這次要改的每一個字，照改的地方分組 */
-  groups: PortalBoardGroup[]
+}
+
+/** 細節裡點得開的一個字：這裡寫的舊字與新字，點了開的是哪一個字 */
+export type PortalDetailWord = {
+  now: string
+  after: string
+  word: PortalBoardWord
+  /** 規格表的哪一列，參照跳過來用 */
+  row: string
+  /** 手機版存的另一筆 */
+  isPhone?: boolean
+}
+
+/** 圖上看不到的一個地方，與那裡要改的字 */
+export type PortalDetailPlace = { place: string; words: PortalDetailWord[] }
+
+/** 動手前先看的一件事，words 是哪幾個字，整節的事是空的 */
+export type PortalStop = PortalWait & { words: string[] }
+
+/** 最後才改的一筆，places 是要先換好的地方 */
+export type PortalOrder = { now: string; after: string; places: string[] }
+
+/** 同一種改法的有幾筆、在改字清單的哪幾節 */
+export type PortalFileGroup = {
+  way: PortalWordWay
+  count: number
+  targets: SpecRefTarget[]
+}
+
+/** 一節裡圖上看不到的細節，空的就是沒有 */
+export type PortalDetail = {
+  stops: PortalStop[]
+  /** 不只換字的，整節的事沒有 word */
+  mores: { word?: PortalDetailWord; text: string }[]
+  /** 圖是表單或彈窗，沒有畫到的麵包屑 */
+  crumb?: PortalDetailWord
+  /** 圖上看不到的字：下拉的選項、點了才開的彈窗 */
+  places: PortalDetailPlace[]
+  /** 手機版不一樣的字 */
+  phones: PortalDetailPlace[]
+  /** 圖上沒畫、不寫會做錯的 */
+  unseen: string[]
+  /** 新字容易看錯的，格子裡放的是什麼 */
+  contents: string[]
+  orders: PortalOrder[]
+  files: PortalFileGroup[]
+  /** 圖上看不到的字總共幾個 */
+  hiddenCount: number
 }

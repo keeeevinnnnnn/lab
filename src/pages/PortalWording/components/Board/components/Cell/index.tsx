@@ -1,9 +1,14 @@
-import { isPortalLongWord } from "../../../../constants"
+import {
+  getPortalDoneText,
+  isPortalLongWord,
+  PORTAL_NONE,
+} from "../../../../constants"
 import { getPortalCellKey } from "../../../../shotCells"
 import type { PortalCell } from "../../../../shotTypes"
 import { useBoard } from "../../boardContext"
 import Word from "../Word"
 import Rich from "@/components/SpecPage/components/Rich"
+import { getSpecRowFullKey } from "@/components/SpecPage/constants"
 import clsx from "clsx"
 import { Fragment, memo } from "react"
 
@@ -19,8 +24,8 @@ type CellProps = {
 
 /** 圖上的一格字：沒變的只有字，要改的寫舊字與新字，先不要改的只寫現在的字；改完的樣子只寫新字 */
 const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
-  /** 這張大圖的字 & 展開哪一個 */
-  const { lines, openId, isDone } = useBoard()
+  /** 這張大圖的字 & 展開哪一個 & 看哪一種語言 */
+  const { lines, openId, isDone, lang } = useBoard()
 
   if (typeof cell === "string") return cell
 
@@ -31,15 +36,24 @@ const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
     (item, i) => {
       if (typeof item === "string") return <Fragment key={i}>{item}</Fragment>
 
-      const { id, row, now, after, isHold } = item
+      const { id, now, after, isHold } = item
+      /** 規格表的哪一列，參照跳過來用；這一節沒有列到的字照舊字算 */
+      const row = item.row ?? (now || PORTAL_NONE)
       /** 舊字只寫在拆出來的第一個前面 */
       const isFirst = (line ?? i) === 0
       // 先不要改的在改完的樣子上照樣標出來，不然看起來像漏改
       if (isDone && !isHold)
         return (
           after && (
-            <span key={i} className={clsx("board-done", lookClassName)}>
-              <Rich text={after} isSlashBreak />
+            <span
+              key={i}
+              className={clsx(
+                "board-done",
+                lang > 0 && now !== after && "board-done--local",
+                lookClassName,
+              )}
+            >
+              <Rich text={getPortalDoneText(after, lang)} isSlashBreak />
             </span>
           )
         )
@@ -55,6 +69,7 @@ const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
         <span
           key={i}
           data-row={isDone ? undefined : row}
+          data-row-full={getSpecRowFullKey([row, after])}
           className={clsx(
             "board-pair",
             (isStacked || isPortalLongWord(after)) && "board-pair--stacked",

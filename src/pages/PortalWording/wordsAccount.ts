@@ -1,9 +1,17 @@
-import type { PortalWord, PortalWordCase, PortalWordPage } from "./types"
+import type {
+  PortalWait,
+  PortalWord,
+  PortalWordCase,
+  PortalWordPage,
+} from "./types"
 
-/** 要等後端先改的，短清單上的標籤 */
-const BACKEND_LABEL = "要後端改"
-/** 要等別的功能先上線的，短清單上的標籤 */
-const FIRST_LABEL = "要先等"
+/** 要等後端先改的，標籤上的字 */
+const BACKEND_LABEL = "等後端"
+/** 忘記密碼上線之後才能拿掉的兩顆鈕，要等什麼 */
+const PASSWORD_WAIT: PortalWait = {
+  label: "等忘記密碼上線",
+  text: "「忘記密碼」的功能上線，才能拿掉這兩顆鈕。先拿掉的話，下級代理忘了密碼沒有人能改",
+}
 
 /** 代理列表與會員列表的搜尋欄，留下來的輸入框換提示文字，now 是現在的提示文字 */
 const toSearchHint = (now: string): PortalWord => ({
@@ -165,7 +173,7 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
     {
       no: "4.1",
       title: "代理列表",
-      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**現在就能做，只有提示文字要等後端。",
+      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**",
       crumbCases: [
         { when: "投注站登入", now: "Location > Agent Management", after: "Home > Main Agent Management" },
         { when: "大代理登入", now: "Location > Agent Management", after: "Home > Agent Management" },
@@ -182,12 +190,10 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { now: "Note", after: "Remarks" },
         { now: "Action", after: "Manage" },
         { now: "Recharge", after: "Deposit", look: "button" },
-        {
-          now: "Change password", after: "", look: "button",
-          wait: { label: FIRST_LABEL, text: "「忘記密碼」的功能上線，才能拿掉這顆鈕，手機版明細的 Edit Password 也是。先拿掉的話，下級代理忘了密碼沒有人能改" },
-        },
+        { now: "Change password", after: "", look: "button", wait: PASSWORD_WAIT },
         SEARCH_NAME,
         SEARCH_GONE,
+        { now: "Edit Password", after: "", look: "button", wait: PASSWORD_WAIT },
       ],
     },
     {
@@ -270,7 +276,7 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
     {
       no: "5.1",
       title: "會員列表",
-      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**現在就能做，只有提示文字要等後端。\n投注站登入時，電腦版沒有最右邊的 Manage 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
+      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**\n投注站登入時，電腦版沒有最右邊的 Manage 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
       contents: [
         ACTIVE_NOTE,
         "**Deposits / Withdrawals** 是次數，後面的 **Withdrawals** 是提現的總金額",

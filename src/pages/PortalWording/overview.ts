@@ -96,7 +96,7 @@ export const PORTAL_OVERVIEW = {
     lines: [
       {
         text: "英文換字",
-        when: "現在就能做，標著要後端改、要先等的除外",
+        when: "現在就能做，標著要先等的除外",
         to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
         isReady: true,
       },

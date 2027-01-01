@@ -231,6 +231,8 @@ export type SpecBlock<Scene extends string = string> =
         isSuggested?: boolean
         /** 新舊對照的表：新字還沒決定，等題目回覆 */
         isPending?: boolean
+        /** 這一列自己的代號，畫面上不顯示；列名與新字都一樣的幾列靠它分開 */
+        id?: string
       }[]
     }
   | SpecCompareBlock<Scene>

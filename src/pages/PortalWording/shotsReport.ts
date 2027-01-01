@@ -262,6 +262,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
   "14.1": {
     strips: [
       { place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] },
+      { place: "手機版卡片、明細與總計", cells: [{ now: "Valid bet amount", after: "Valid Bet Amount" }] },
       { place: "手機版明細的主隊、客隊", cells: [{ now: "[主]", after: "H" }, { now: "[客]", after: "A" }] },
       { place: "串關注單按 Parlay Com Detail 開的彈窗", cells: [11] },
     ],
@@ -305,7 +306,10 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
     ],
   },
   "14.2": {
-    strips: [{ place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] }],
+    strips: [
+      { place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] },
+      { place: "手機版明細", cells: [{ now: "Order Time", after: "Bet Time" }] },
+    ],
     shots: [
       {
         kind: "screen",

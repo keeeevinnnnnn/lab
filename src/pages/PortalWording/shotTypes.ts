@@ -22,7 +22,7 @@ export type PortalCaseCell = { of: number; now: string }
  */
 export type PortalCell = number | string | PortalPair | PortalCaseCell
 
-/** 圖下方的一排：圖上看不到的字，place 是它在畫面的哪裡 */
+/** 圖上看不到的幾個字，寫在圖下面的細節裡，place 是它在畫面的哪裡 */
 export type PortalStrip = { place: string; cells: PortalCell[] }
 
 /**

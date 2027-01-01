@@ -1,6 +1,7 @@
 import {
   findSpecRow,
   getSpecBackLabel,
+  keepSpecLanded,
   readSpecBackLabel,
   SPEC_AT_PARAM,
   SPEC_BACK_BAR_GAP,
@@ -107,19 +108,16 @@ const useSpecJump = (mainRef: RefObject<HTMLElement | null>) => {
       Math.abs(top - main.scrollTop) >
       main.clientHeight * SPEC_REF_DIRECT_SCREENS
     main.scrollTo({ top, behavior: isFar ? "auto" : "smooth" })
-    // 第一次打開時字體還沒到，載好後上面的內容會變矮 → 讀者還沒動就再對準一次
-    if (document.fonts.status === "loading") {
-      const landed = main.scrollTop
-      document.fonts.ready.then(() => {
-        if (Math.abs(main.scrollTop - landed) < 1)
-          main.scrollTo({ top: getLandTop() })
-      })
-    }
+    const stopKeeping = isFar
+      ? keepSpecLanded(main, () => main.scrollTo({ top: getLandTop() }))
+      : undefined
     const mark = target.querySelector(".specSection-itemHead") ?? target
     mark.animate(SPEC_LAND_FLASH, SPEC_LAND_FLASH_TIMING)
-    if (!isRow) return
-    target.setAttribute(SPEC_LANDED_ATTR, "")
-    return () => target.removeAttribute(SPEC_LANDED_ATTR)
+    if (isRow) target.setAttribute(SPEC_LANDED_ATTR, "")
+    return () => {
+      stopKeeping?.()
+      target.removeAttribute(SPEC_LANDED_ATTR)
+    }
   }, [location.key])
 
   /** 點參照 → 記下現在的位置 → 跳到那個小節，有指定列就到那一列 */

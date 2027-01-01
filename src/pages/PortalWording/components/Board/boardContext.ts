@@ -7,12 +7,12 @@ export type BoardHead = {
   lang: number
   /** 換一種語言 */
   onLang: (lang: number) => void
-  /** 第一次上線還是舊字的，改完的樣子要寫出來 */
-  lateWords: string[]
-  /** 圖上看不到的字有幾個，圖是表單或彈窗的不寫 */
-  hiddenCount: number
-  /** 動手前要知道的各有幾件：要先等誰的、還要問的、有先後的 */
-  counts: { stops: number; asks: number; orders: number }
+  /** 「要改的字」標籤旁的一句 */
+  note?: string
+  /** 有沒有要先維持舊的字 */
+  hasLate: boolean
+  /** 動手前要知道的各有幾件：要先等誰的、還要問的 */
+  counts: { stops: number; asks: number }
 }
 
 type BoardContextValue = BoardHead & {
@@ -41,9 +41,8 @@ export const BoardContext = createContext<BoardContextValue>({
   lines: new Map(),
   asks: [],
   lang: 0,
-  lateWords: [],
-  hiddenCount: 0,
-  counts: { stops: 0, asks: 0, orders: 0 },
+  hasLate: false,
+  counts: { stops: 0, asks: 0 },
   onLang: () => {},
   onToggle: () => {},
 })

@@ -546,6 +546,36 @@ export const SPEC_LANDED_ATTR = "data-landed"
 /** 跳到一章的第一個小節，章標題離內容區頂端留多少 */
 export const SPEC_CHAPTER_LAND_GAP = 28
 
+/** 落地之後最多再對準多久（毫秒） */
+const SPEC_KEEP_LAND_MS = 4000
+
+/** 讀者動手的幾種方式，任一種發生就不再對準 */
+const SPEC_TOUCH_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"]
+
+/**
+ * 剛打開時字體與圖還沒到齊，上面的內容高度還會變 → 一直對準，直到讀者動手。
+ * 用在參照跳轉（useSpecJump）
+ *
+ * land → 捲到落點
+ * 回傳 → 停止對準
+ */
+export const keepSpecLanded = (main: HTMLElement, land: () => void) => {
+  const observer = new ResizeObserver(land)
+  const controller = new AbortController()
+  const stop = () => {
+    observer.disconnect()
+    controller.abort()
+    window.clearTimeout(timer)
+  }
+  const timer = window.setTimeout(stop, SPEC_KEEP_LAND_MS)
+
+  Array.from(main.children).forEach((el) => observer.observe(el))
+  SPEC_TOUCH_EVENTS.forEach((name) =>
+    window.addEventListener(name, stop, { signal: controller.signal }),
+  )
+  return stop
+}
+
 /** 網址上記小節編號的參數，貼給別人打開就到那一節 */
 export const SPEC_AT_PARAM = "at"
 

@@ -1,7 +1,7 @@
-import { PORTAL_BOARD_PAGES, PORTAL_BOARDS, PORTAL_CRUMB_ID } from "./board"
+import { PORTAL_BOARD_PAGES, PORTAL_BOARDS } from "./board"
 import { PORTAL_HOLD_LABEL, PORTAL_NONE, PORTAL_SHOTS } from "./constants"
-import { findPortalOrders, findPortalSources } from "./fileWords"
-import { getPortalCellKey } from "./shotCells"
+import { findPortalSources } from "./fileWords"
+import { collectPortalCells, getPortalCellKey } from "./shotCells"
 import type { PortalPair, PortalStrip } from "./shotTypes"
 import type {
   PortalBoard,
@@ -15,10 +15,14 @@ import type {
   PortalWordSource,
 } from "./types"
 
-/** 位置以這幾個字開頭的，收在手機版那一列 */
+/** 位置以這幾個字開頭的，頁面上不列，只放進複製全文與改字清單 */
 const PHONE = "手機版"
-/** 手機版每一行的先後：一張卡片 → 點開的明細 → 總計 */
-const PHONE_ORDER = ["卡片", "明細", "總計"]
+
+/** 圖上看不到、頁面上要列出來的地方 */
+const getStrips = (no: string) =>
+  (PORTAL_SHOTS[no]?.strips ?? []).filter(
+    ({ place }) => !place.startsWith(PHONE),
+  )
 
 /** 這個字有沒有要改 */
 const isChanged = ({ now, after }: PortalPair) => now !== after
@@ -31,10 +35,16 @@ const toDetailWord = (word: PortalBoardWord): PortalDetailWord => ({
   row: word.row ?? (word.now || PORTAL_NONE),
 })
 
-/** 動手前先看的事：先不要改的、要先等誰的，原因一樣的併成一件 */
-const toStops = ({ words, waits = [] }: PortalWordBlock): PortalStop[] => {
+/** 動手前先看的事：先不要改的、要先等誰的，原因一樣的併成一件；只在手機版的字不列 */
+const toStops = ({ no, words, waits = [] }: PortalWordBlock): PortalStop[] => {
+  /** 頁面上看得到的是第幾個字 */
+  const seenKeys = collectPortalCells([
+    PORTAL_SHOTS[no]?.shots,
+    getStrips(no),
+  ]).map(getPortalCellKey)
+  const seenWords = words.filter((_, i) => seenKeys.includes(`${i + 1}`))
   const items = [
-    ...words.flatMap(({ now, after, hold, wait }) => [
+    ...seenWords.flatMap(({ now, after, hold, wait }) => [
       ...(hold
         ? [{ label: PORTAL_HOLD_LABEL, text: hold, words: [now || after] }]
         : []),
@@ -70,30 +80,6 @@ const toPlace = (
   ),
 })
 
-/** 手機版不一樣的字：圖上沒畫的那幾行，再接每個字自己在手機版的另一筆，同一個位置的排一起 */
-const toPhones = (places: PortalDetailPlace[], words: PortalBoardWord[]) => {
-  const items = [
-    ...places,
-    ...words.flatMap((word) =>
-      word.phone.map(({ place, now }) => ({
-        place,
-        words: [{ now, after: word.after, word, row: now, isPhone: true }],
-      })),
-    ),
-  ]
-  const lines = new Map<string, PortalDetailWord[]>()
-  items.forEach(({ place, words: list }) => {
-    const name = place.slice(PHONE.length)
-    lines.set(name, [...(lines.get(name) ?? []), ...list])
-  })
-  const getOrder = (place: string) =>
-    PHONE_ORDER.findIndex((name) => place.startsWith(name))
-
-  return [...lines]
-    .map(([place, list]) => ({ place, words: list }))
-    .sort((a, b) => getOrder(a.place) - getOrder(b.place))
-}
-
 /** 這一節的字與圖上沒畫的字，要去改字清單的哪幾列，同一種改法合成一組 */
 const toFiles = (
   words: PortalBoardWord[],
@@ -103,7 +89,7 @@ const toFiles = (
     ...words.flatMap((word) => [
       ...(isChanged(word) ? word.sources : []),
       ...(word.cases ?? []).filter(isChanged).flatMap((it) => it.sources),
-      ...word.phone.flatMap((it) => it.sources),
+      ...word.phoneSources,
     ]),
     ...unseenWords.flatMap(findPortalSources),
   ]
@@ -146,49 +132,19 @@ const toPortalDetail = (
   block: PortalWordBlock,
   board: PortalBoard,
 ): PortalDetail => {
-  const { mores = [], unseen = [], contents = [] } = block
-  const { words, isStacked } = board
-  const places = (PORTAL_SHOTS[block.no]?.strips ?? [])
-    .map((strip) => toPlace(strip, board))
-    .filter((it) => it.words.length)
-  const plains = places.filter(({ place }) => !place.startsWith(PHONE))
-  const phones = toPhones(
-    places.filter(({ place }) => place.startsWith(PHONE)),
-    words,
-  )
-  // 有列表的，麵包屑就畫在圖上
-  const crumb = isStacked
-    ? undefined
-    : words.find((word) => word.id === PORTAL_CRUMB_ID && isChanged(word))
+  const { no, words, unseenWords } = block
+  const { mores = [], unseen = [], sames = [], contents = [] } = block
 
   return {
     stops: toStops(block),
-    mores: [
-      ...words.flatMap((word) => {
-        const text = word.moreLine ?? word.more
-        return text && isChanged(word)
-          ? [{ word: toDetailWord(word), text }]
-          : []
-      }),
-      ...mores.map((text) => ({ text })),
-    ],
-    crumb: crumb && toDetailWord(crumb),
-    places: plains,
-    phones,
+    mores: [...words.flatMap(({ moreLine }) => moreLine ?? []), ...mores],
+    places: getStrips(no)
+      .map((strip) => toPlace(strip, board))
+      .filter((it) => it.words.length),
     unseen,
+    sames,
     contents,
-    orders: findPortalOrders(
-      words.flatMap((word) => [
-        word,
-        ...(word.cases ?? []),
-        ...word.phone.map(({ now }) => ({ now, after: word.after })),
-      ]),
-    ),
-    files: toFiles(words, block.unseenWords),
-    hiddenCount: [...plains, ...phones].reduce(
-      (sum, it) => sum + it.words.length,
-      0,
-    ),
+    files: toFiles(board.words, unseenWords),
   }
 }
 

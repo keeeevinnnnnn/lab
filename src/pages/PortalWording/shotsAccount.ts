@@ -77,7 +77,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
     ],
   },
   "4.1": {
-    strips: [{ place: "Status 下拉的選項", cells: [{ of: 4, now: "Frozen" }, { of: 4, now: "Disabled" }] }, { place: "手機版明細的按鈕", cells: [10, 14, "Commission setting", "Status"] }, { place: "按 Commission setting 開的彈窗", cells: [{ now: "Select Negative Profit Commission Plan", after: "Select GGR Commission Plan" }] }, { place: "按新增代理開的表單，有權限才看得到這顆鈕", cells: [5] }],
+    strips: [{ place: "Status 下拉的選項", cells: [{ of: 4, now: "Frozen" }, { of: 4, now: "Disabled" }] }, { place: "手機版明細的按鈕", cells: [10, 14, "Commission setting", "Status"] }, { place: "按 Commission setting 開的彈窗", cells: [{ now: "Select Negative Profit Commission Plan", after: "Select GGR Commission Plan" }] }, { place: "新增代理的表單（要有權限）", cells: [5] }],
     shots: [
       {
         kind: "screen",
@@ -236,6 +236,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
     ],
   },
   "6.1": {
+    strips: [{ place: "按 QR Code 開的彈窗標題", cells: [5] }],
     shots: [
       {
         kind: "screen",

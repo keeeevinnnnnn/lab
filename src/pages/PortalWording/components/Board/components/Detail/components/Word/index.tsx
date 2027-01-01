@@ -1,7 +1,8 @@
 import type { PortalBoardAsk, PortalDetailWord } from "../../../../../../types"
-import { getPortalDetailState } from "../../../../../../wordState"
+import { getPortalWordState } from "../../../../../../wordState"
 import WordCard from "../../../../../CardBoard/components/WordCard"
 import State from "../State"
+import Rich from "@/components/SpecPage/components/Rich"
 import { usePeek } from "@/components/SpecPage/peekContext"
 import { useMemoizedFn } from "ahooks"
 import { memo, useId, type MouseEvent } from "react"
@@ -21,7 +22,7 @@ const Word = memo(({ item, asks }: WordProps) => {
 
   const { now, after, word, row } = item
   const isOpen = peek?.openKey === id
-  const state = getPortalDetailState(asks, item)
+  const state = getPortalWordState(asks, { after, wait: word.wait })
 
   /** 點 → 在這一列下面打開這個字，再點一次收起 */
   const handleClick = useMemoizedFn((event: MouseEvent<HTMLElement>) => {
@@ -39,7 +40,11 @@ const Word = memo(({ item, asks }: WordProps) => {
       aria-controls={isOpen ? peek?.panelId : undefined}
       onClick={handleClick}
     >
-      {now && <s>{now}</s>}
+      {now && (
+        <s>
+          <Rich text={now} isSlashBreak />
+        </s>
+      )}
       <mark>{after || "拿掉"}</mark>
       {state === "wait" && word.wait && <State label={word.wait.label} />}
       {state === "ask" && <State label="先照改" isAsk />}

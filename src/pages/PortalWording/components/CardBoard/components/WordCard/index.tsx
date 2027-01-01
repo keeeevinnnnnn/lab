@@ -46,7 +46,7 @@ type WordCardProps = {
   asks: PortalBoardAsk[]
 }
 
-/** 點開的一個字：四種語言與改哪裡，電腦版、手機版、每一種情況各一列 → 等回覆的整題 */
+/** 點開的一個字：四種語言與改哪裡，欄名與每一種情況各一列 → 等回覆的整題 */
 const WordCard = memo(({ word, asks }: WordCardProps) => {
   /** 整份內容的索引 */
   const { index } = useSpec()
@@ -57,14 +57,14 @@ const WordCard = memo(({ word, asks }: WordCardProps) => {
   const hasLabel = rows.some(({ label }) => label)
   /** 這個字在等哪幾題 */
   const links = [...new Set(rows.flatMap((row) => row.asks ?? []))]
-  /** 表格以外要知道的 */
+  /** 問到這個字的那一題 */
+  const ask = findPortalAsk(asks, word.after)
+  /** 表格以外要知道的；要問的那一題已經講了裝的是什麼 */
   const notes = [
     { label: PORTAL_MORES_LABEL, text: word.more },
     { label: word.wait?.label ?? "", text: word.wait?.text },
-    { label: PORTAL_CONTENTS_LABEL, text: word.content },
+    { label: PORTAL_CONTENTS_LABEL, text: ask ? undefined : word.content },
   ].flatMap(({ label, text }) => (text ? { label, text } : []))
-  /** 問到這個字的那一題 */
-  const ask = findPortalAsk(asks, word)
 
   return (
     <div className={styles.wordCard}>

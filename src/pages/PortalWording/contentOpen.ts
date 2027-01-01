@@ -6,32 +6,19 @@ export const PORTAL_ASK_BRIEFS: PortalAskBrief[] = [
   {
     row: "4",
     who: "問運營",
-    text: "先照改，上線前要運營點頭：這兩個新名字，我們跟運營的表格對調過",
+    text: "先照改：Amount Withdrawn 是實際出款，Requested Amount 是會員申請。跟運營的表格相反，上線前要運營點頭",
     words: ["Amount Withdrawn", "Requested Amount"],
   },
   {
     row: "11",
     who: "問後端",
-    text: "先照改。再請後端確認，這兩欄算的是不是新名字說的那件事",
+    text: "先照改。還要問後端：算的真的是次數和手續費嗎",
     words: ["Deposit Count", "Fee Amount"],
   },
-  {
-    row: "12",
-    no: "8.1",
-    who: "問前端",
-    name: "手機版卡片的 Member Win/Loss",
-    text: "名稱照改。這一格放的是含返水的數字，跟名稱對不上，要不要一起改",
-    phones: ["Win/Lose (no rebate)"],
-  },
-  {
-    row: "12",
-    no: "14.2",
-    who: "問前端",
-    name: "手機版卡片的 Bet Amount",
-    text: "名稱照改。這一格放的是有效投注，跟名稱對不上，要不要一起改",
-    phones: ["Stake"],
-  },
 ]
+
+/** 只問手機版的是第幾題：圖上沒畫手機版，不掛在圖上 */
+export const PORTAL_PHONE_ASKS = ["12"]
 
 /** 規格內容：要有人回答的題目，一節一個回答的人，題號整章連著編 */
 export const PORTAL_WORDING_OPEN: SpecSection = {

@@ -39,6 +39,11 @@
       border: 1px solid transparent;
       border-radius: 20px;
       box-shadow: var(--ui-board-shadow);
+
+      // 一塊台面只留第一組的切語言
+      > * ~ * .head-langs {
+        display: none;
+      }
     }
 
     // 好幾張並排
@@ -57,7 +62,7 @@
       flex-direction: column;
       min-width: 0;
       margin: 0;
-      font-family: Roboto, "Inter Variable", sans-serif;
+      font-family: Roboto, "Roboto Wait", "Inter Variable", sans-serif;
       font-size: 13px;
       font-weight: 400;
       line-height: 18px;
@@ -170,7 +175,7 @@
       // 狀態色塊留著原本的白字
       &:not(.screenShot-look) {
         font-weight: 400;
-        color: #6d7693;
+        color: #58617c;
       }
     }
 
@@ -192,13 +197,31 @@
 
     // 改完的新字
     .board-done {
+      position: relative;
       display: inline-block;
       padding-block: 1px;
 
+      // 滑過上面或左邊那張的同一個字
+      &::after {
+        position: absolute;
+        inset: -2px -5px;
+        pointer-events: none;
+        content: "";
+        background: rgb(63 134 255 / 20%);
+        border-radius: 5px;
+        opacity: 0;
+        transition: opacity 0.2s ease-out;
+      }
+
+      &[data-hot]::after {
+        opacity: 1;
+        transition-duration: 0.12s;
+      }
+
       // 切到別的語言時，這次改的字
       &--local:not(.screenShot-look) {
-        padding-inline: 5px;
-        margin-inline: -5px;
+        padding-inline: 3px;
+        margin-inline: -3px;
         background: rgb(63 134 255 / 15%);
         border-radius: 4px;
       }
@@ -207,6 +230,19 @@
         box-shadow:
           0 0 0 2px #fff,
           0 0 0 3.5px rgb(63 134 255 / 55%);
+      }
+
+      // 先維持舊的
+      &[data-late]::before {
+        position: absolute;
+        top: calc(50% - 4px);
+        right: -14px;
+        width: 9px;
+        height: 9px;
+        content: "";
+        background: #f0a020;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px #fff;
       }
     }
 
@@ -252,7 +288,8 @@
     }
 
     // 每一列都有的同一顆鈕，只點第一列
-    tbody tr ~ tr .board-dot {
+    tbody tr ~ tr .board-dot,
+    tbody tr ~ tr .board-done[data-late]::before {
       display: none;
     }
 
@@ -280,7 +317,7 @@
 
     // 白底那一項的舊字
     .sidebar-item--active .board-old:not(.screenShot-look) {
-      color: #6d7693;
+      color: #58617c;
     }
 
     // 一列一個字

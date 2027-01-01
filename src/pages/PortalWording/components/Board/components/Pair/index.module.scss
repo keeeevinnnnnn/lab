@@ -20,10 +20,11 @@
     .pair-shot {
       display: grid;
       grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
       grid-row: span 14;
       min-width: 0;
       margin: 0;
-      font-family: Roboto, "Inter Variable", sans-serif;
+      font-family: Roboto, "Roboto Wait", "Inter Variable", sans-serif;
       font-size: 13px;
       font-weight: 400;
       line-height: 18px;
@@ -33,7 +34,9 @@
         box-shadow: var(--ui-demo-shadow);
       }
 
+      // 左右的抬頭一樣高
       figcaption {
+        display: grid;
         padding-bottom: 12px;
       }
 
@@ -59,8 +62,10 @@
   }
 
   // 這一組沒有要先看的字，抬頭不寫有幾件
-  &:not(:has(:global(.board-dot)))
-    :global(.head-legend:not(.head-legend--clear)) {
-    display: none;
+  &:not(:has(:global(.board-dot))) {
+    :global(.head-wait),
+    :global(.head-tail:not(:has(.head-note))) {
+      display: none;
+    }
   }
 }

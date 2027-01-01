@@ -76,7 +76,7 @@ export const PORTAL_NONE = "（現在沒有）"
 export const PORTAL_GONE = "（拿掉）"
 
 /** 手機版的另一筆字沒寫在哪裡時，就是在這裡 */
-export const PORTAL_PHONE_PLACE = "手機版明細"
+const PORTAL_PHONE_PLACE = "手機版明細"
 
 /** 規格表說明欄開頭，標明這個字在畫面上是什麼 */
 const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
@@ -95,7 +95,7 @@ const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
 export const PORTAL_WORDING_GROUPS: Record<string, SpecBookGroup> = {
   語言切換: { lead: "有哪幾種語言、在哪裡切。" },
   英文用字: {
-    lead: "一頁一章，沒有標記的字不用改。圖上是電腦版，手機版與匯出檔換同一個字，不一樣的寫在圖底下。圖是照後台重畫的，數字是假的。",
+    lead: "一頁一章，沒有標記的字不用改。圖上是電腦版；手機版沒有麵包屑，其他字跟匯出檔一樣照改字清單換。圖是照後台重畫的，數字是假的。",
   },
   改字清單: {
     lead: "照著改檔用的，一筆字只列一次。",
@@ -349,13 +349,22 @@ const getPortalOthers = ({ no, words }: PortalWordBlock) =>
         pairs.findIndex((it) => it.now === now && it.after === after) === i,
     )
 
-/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 要先等誰 → 不只換字的 → 圖上沒畫的 → 裝的是什麼 */
+/** 一個標籤底下列幾句，沒有就整塊不寫 */
+const toPortalNotes = (label: string, items: string[] = []): SpecBlock[] =>
+  items.length
+    ? [
+        { type: "text", text: `${label}：` },
+        { type: "notes", items },
+      ]
+    : []
+
+/** 一節的內容：麵包屑 → 要改的字 → 各種情況 → 先不要改的 → 要先等誰 → 不只換字的 → 圖上沒畫的 → 維持原字的 → 裝的是什麼 */
 const toPortalBlocks = (
   block: PortalWordBlock,
   crumb?: PortalPair,
 ): SpecBlock[] => {
   const { no, lead, words, crumbCases } = block
-  const { waits = [], mores = [], unseen = [], contents = [] } = block
+  const { waits = [], contents = [], wordContents = [] } = block
   /** 這次先不要改的字 */
   const holds = words.filter(({ hold }) => hold)
   /** 這次要改的字：麵包屑 → 這一節的 → 圖上畫到、列在別節的 */
@@ -407,24 +416,10 @@ const toPortalBlocks = (
     ...(waits.length
       ? [{ type: "notes" as const, items: waits.map(toPortalWaitText) }]
       : []),
-    ...(mores.length
-      ? [
-          { type: "text" as const, text: `${PORTAL_MORES_LABEL}：` },
-          { type: "notes" as const, items: mores },
-        ]
-      : []),
-    ...(unseen.length
-      ? [
-          { type: "text" as const, text: `${PORTAL_UNSEEN_LABEL}：` },
-          { type: "notes" as const, items: unseen },
-        ]
-      : []),
-    ...(contents.length
-      ? [
-          { type: "text" as const, text: `${PORTAL_CONTENTS_LABEL}：` },
-          { type: "notes" as const, items: contents },
-        ]
-      : []),
+    ...toPortalNotes(PORTAL_MORES_LABEL, block.mores),
+    ...toPortalNotes(PORTAL_UNSEEN_LABEL, block.unseen),
+    ...toPortalNotes(PORTAL_SAMES_LABEL, block.sames),
+    ...toPortalNotes(PORTAL_CONTENTS_LABEL, [...contents, ...wordContents]),
   ]
 }
 
@@ -451,6 +446,9 @@ export const PORTAL_MORES_LABEL = "不只換字"
 
 /** 圖沒有畫出來的事 */
 export const PORTAL_UNSEEN_LABEL = "圖上沒畫"
+
+/** 旁邊都換了、只有它沒換的 */
+export const PORTAL_SAMES_LABEL = "維持原字"
 
 /** 新字容易看錯時，講格子裡放的是什麼 */
 export const PORTAL_CONTENTS_LABEL = "裝的是什麼"

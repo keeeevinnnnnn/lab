@@ -214,7 +214,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
     ],
   },
   "13.1": {
-    strips: [{ place: "按 Settlement 或 View 開的彈窗", cells: [6, 7] }],
+    strips: [{ place: "按 Settlement 或 View 開的彈窗", cells: [6] }],
     shots: [
       {
         kind: "screen",

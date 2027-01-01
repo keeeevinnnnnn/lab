@@ -3,13 +3,13 @@ import {
   getPortalCrumbLocals,
   getPortalLocals,
   PORTAL_NONE,
-  PORTAL_PHONE_PLACE,
+  PORTAL_PAIRED_KINDS,
   PORTAL_SHOTS,
   PORTAL_WORD_PAGES,
 } from "./constants"
 import { findPortalLayerSource, findPortalSources } from "./fileWords"
 import { collectPortalCells, getPortalCellKey, isPortalCase } from "./shotCells"
-import type { PortalCaseCell, PortalCell } from "./shotTypes"
+import type { PortalCaseCell, PortalCell, PortalShot } from "./shotTypes"
 import type {
   PortalBoard,
   PortalBoardLine,
@@ -38,27 +38,25 @@ const toBoardCase = (item: PortalWordCase) => {
 const toBoardWord = (
   id: string,
   { more, wait, hold, phone = [], ...word }: PortalWord,
-  rest: Pick<PortalBoardWord, "row" | "moreLine"> = {},
+  row?: string,
 ): PortalBoardWord => {
   const { now, after } = word
   const sources = findPortalSources(word)
 
   return {
     id,
+    row,
     now,
     after,
     locals: sources[0]?.locals ?? [],
     sources,
     cases: word.cases?.map(toBoardCase),
-    phone: phone.map(({ place = PORTAL_PHONE_PLACE, ...pair }) => ({
-      place,
-      now: pair.now,
-      sources: findPortalSources({ ...pair, after }),
-    })),
+    phoneSources: phone.flatMap((pair) =>
+      findPortalSources({ ...pair, after }),
+    ),
     more,
     wait,
     isHold: !!hold,
-    ...rest,
   }
 }
 
@@ -90,7 +88,7 @@ const toCrumbWord = (
     ...item,
     ...getCrumbSources(item.now, item.after),
   })),
-  phone: [],
+  phoneSources: [],
 })
 
 /** 格子裡的一種情況 → 點了開整欄的那張字卡 */
@@ -101,7 +99,7 @@ const toPartWord = (
   (words[of - 1]?.cases ?? [])
     .filter((item) => item.now === now)
     .map(({ when, after }) => ({
-      ...toBoardWord(`${of}.0`, { now, after }, { row: when }),
+      ...toBoardWord(`${of}.0`, { now, after }, when),
       isPart: true,
     }))
 
@@ -121,33 +119,21 @@ const toCellLines = (
   // 括號裡是規格表用來區分同名的補充，不是畫面上的字
   const now = word.now.replace(/（.*）$/, "")
   const row = typeof cell === "number" ? word.now || PORTAL_NONE : undefined
-  const afters = word.after.split("\n")
-  /** 拆成幾個時，第二個起不再重複整句說明 */
-  const splitLine = word.more && `跟 ${afters[0]} 是同一欄拆出來的`
 
-  const lines = afters.map((after, i): PortalBoardLine => {
+  const lines = word.after.split("\n").map((after, i): PortalBoardLine => {
     const id = `${key}.${i}`
     if (word.look === "crumb")
       return toCrumbWord(id, { ...word, now, after }, row)
     // 名稱不變、格子裡的字會變的，照樣點得開
     if (after === now && !word.cases) return after
 
-    const moreLine = i > 0 ? splitLine : undefined
-    return toBoardWord(id, { ...word, now, after }, { row, moreLine })
+    return toBoardWord(id, { ...word, now, after }, row)
   })
 
   if (!word.below) return lines
 
   // 多出來的一行跟原本那個字的說明無關
-  const belowLine = `${word.after} 底下多一行`
-  return [
-    ...lines,
-    toBoardWord(
-      `${key}.below`,
-      { now: "", after: word.below },
-      { moreLine: belowLine },
-    ),
-  ]
+  return [...lines, toBoardWord(`${key}.below`, { now: "", after: word.below })]
 }
 
 /** 這一節頁面最上面的麵包屑，沒有就是不在頁面裡，或同一章前面放過了 */
@@ -165,17 +151,29 @@ const findContent = (contents: string[], after: string) =>
     ),
   )
 
+/** 第一張彈窗或表單補上它的名字，這一節有另外寫才補 */
+const toNamedShots = (shots: PortalShot[], name?: string) => {
+  const first = shots.findIndex(({ kind }) =>
+    PORTAL_PAIRED_KINDS.includes(kind),
+  )
+  return name
+    ? shots.map((shot, i) => (i === first ? { ...shot, name } : shot))
+    : shots
+}
+
 /** 一節的大圖：圖上的字從這一節的資料與改字清單算 */
 const toPortalBoard = (
   page: PortalWordPage,
   block: PortalWordBlock,
   at: number,
 ): PortalBoard => {
-  const { words, lead, contents = [] } = block
+  const { words, name, contents = [], wordContents = [] } = block
   const { strips = [], shots } = PORTAL_SHOTS[block.no] ?? { shots: [] }
 
   const lines = new Map<string, PortalBoardLine[]>()
   const crumb = getCrumb(page, at)
+  /** 圖上畫的是誰登入看到的，每一種登入都一樣就沒有 */
+  const viewer = crumb?.cases?.find(({ after }) => after === crumb.after)?.when
   if (crumb)
     lines.set(getPortalCellKey(crumb), [toCrumbWord(PORTAL_CRUMB_ID, crumb)])
   collectPortalCells([shots, strips]).forEach((cell) =>
@@ -188,14 +186,16 @@ const toPortalBoard = (
       (line): line is PortalBoardWord =>
         typeof line !== "string" && !line.isPart,
     )
-    .map((word) => ({ ...word, content: findContent(contents, word.after) }))
+    .map((word) => ({
+      ...word,
+      content: findContent([...contents, ...wordContents], word.after),
+    }))
 
   return {
-    lead,
     crumb,
-    viewer: crumb?.cases?.find(({ after }) => after === crumb.after)?.when,
+    note: block.note ?? (viewer && `${viewer}看到的畫面`),
     isStacked: shots.some(({ kind }) => kind === "screen"),
-    shots,
+    shots: toNamedShots(shots, name),
     lines,
     words: boardWords,
   }

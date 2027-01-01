@@ -100,12 +100,14 @@ const Line = memo(({ line }: LineProps) => {
       </div>
     )
 
-  /** 要改的字 */
+  /** 畫出來的舊字與新字 */
   const word = (
     <Cell cell={text} isStacked={look !== "link"} lookClassName={lookClass} />
   )
-  /** 改完就沒有了的，不佔位置 */
-  const isGone = isDone && getPortalCellWord(text, lines)?.after === ""
+  /** 這一行要改的字 */
+  const item = getPortalCellWord(text, lines)
+  /** 改完就沒有了的，不佔位置；要先等別人的還留著 */
+  const isGone = isDone && item?.after === "" && !item.wait
 
   return (
     <div className={clsx("screenShot-line", isGone && "screenShot-line--gone")}>

@@ -19,7 +19,7 @@
   position: relative;
   display: block;
   padding: 0 6px 6px;
-  overflow: clip;
+  margin-top: 17px;
   background:
     linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel)) padding-box,
     linear-gradient(
@@ -30,25 +30,20 @@
       )
       border-box;
   border: 1px solid transparent;
-  border-radius: 20px;
+  border-radius: 24px;
   box-shadow: var(--ui-board-shadow);
 
   :global {
-    // 抬頭，捲動時留在上緣
+    // 抬頭，掛在框線的上緣
     .frame-head {
-      position: sticky;
-      top: var(--spec-peek-top, 0);
-      z-index: 3;
-      padding: 10px 16px;
-      margin-inline: -6px;
-      background:
-        radial-gradient(
-          520px 70px at 80px 0,
-          color-mix(in srgb, var(--frame-glow) 16%, transparent),
-          transparent 72%
-        ),
-        linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel));
-      box-shadow: var(--ui-board-head-shadow);
+      padding-inline: 12px;
+      margin-top: -18px;
+      margin-bottom: 10px;
+    }
+
+    .head-langs {
+      background: var(--ui-board-bezel);
+      box-shadow: 0 0 0 1px var(--ui-line);
     }
 
     // 點開的字
@@ -63,6 +58,7 @@
 
     .board-frame {
       border: none;
+      border-radius: 18px;
       box-shadow: var(--ui-board-pane-shadow);
     }
 
@@ -74,8 +70,19 @@
 
   // 表格右邊還有欄位：抬頭寫出來，右緣淡出
   &[data-more] {
+    :global(.head-tail) {
+      display: flex;
+    }
+
     :global(.head-more) {
       display: inline;
+    }
+
+    // 後面還有別句，中間隔一條細線
+    :global(.head-more:not(:last-child)) {
+      padding-right: 11px;
+      margin-right: 11px;
+      border-right: 1px solid var(--ui-board-tail-line);
     }
 
     :global(.board-shot--screen) {

@@ -233,6 +233,7 @@
   --ui-shot-now-glow: #8492b4;
   --ui-shot-open-ink: #6b3d00;
   --ui-shot-open-glow: #e8960c;
+  --ui-shot-drop: 35%;
 
   // 示意圖上的記號：圖固定白底，深淺同一組
   --ui-shot-new-ink: #6b0f76;
@@ -324,7 +325,9 @@
   --ui-board-edge: #7f8fc4;
   --ui-board-shadow:
     0 1px 2px rgb(18 32 72 / 4%), 0 28px 56px -36px rgb(18 32 92 / 34%);
-  --ui-board-head-shadow: 0 7px 9px -7px rgb(18 32 72 / 22%);
+  --ui-board-tail: #fff;
+  --ui-board-tail-line: #cfd6e6;
+  --ui-board-tail-shadow: 0 4px 10px -6px rgb(40 52 90 / 45%);
   --ui-board-pane: linear-gradient(180deg, #fff, #fafbfe);
   --ui-board-pane-shadow:
     0 0 0 1px rgb(18 32 72 / 6%), 0 1px 2px rgb(18 32 72 / 6%),
@@ -661,6 +664,7 @@
   --ui-shot-now-glow: #98a6c9;
   --ui-shot-open-ink: #ffe7b8;
   --ui-shot-open-glow: #ffb938;
+  --ui-shot-drop: 60%;
 
   // 表格裡「怎麼做」的小籤
   --ui-way-add-text: #d5e4ff;
@@ -713,7 +717,9 @@
   // 示意圖的外框，與接在圖下面的細節
   --ui-board-bezel: #1b2030;
   --ui-board-shadow: 0 30px 60px -30px rgb(0 0 0 / 80%);
-  --ui-board-head-shadow: 0 7px 9px -7px rgb(0 0 0 / 70%);
+  --ui-board-tail: #232a3e;
+  --ui-board-tail-line: #46506d;
+  --ui-board-tail-shadow: 0 6px 12px -6px rgb(0 0 0 / 70%);
   --ui-board-pane: linear-gradient(180deg, #141824, #0f121b);
   --ui-board-pane-shadow:
     inset 0 1px 0 rgb(255 255 255 / 8%), 0 0 0 1px rgb(0 0 0 / 30%),

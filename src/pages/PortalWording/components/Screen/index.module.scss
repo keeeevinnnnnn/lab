@@ -1,6 +1,21 @@
 // 後台用的字體
 @import "https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap";
 
+// Roboto 還沒載好時先頂著，字寬調到一樣，載好後畫面才不會跳
+@font-face {
+  font-family: "Roboto Wait";
+  font-weight: 400;
+  src: local("Arial");
+  size-adjust: 98.5%;
+}
+
+@font-face {
+  font-family: "Roboto Wait";
+  font-weight: 600 800;
+  src: local("Arial Bold");
+  size-adjust: 96%;
+}
+
 // 示意畫面
 .portalScreen {
   // 標出改過的字，後台沒有用到的紫色
@@ -14,7 +29,7 @@
   :global {
     // 後台畫面裡的字
     .pane-body {
-      font-family: Roboto, "Inter Variable", sans-serif;
+      font-family: Roboto, "Roboto Wait", "Inter Variable", sans-serif;
     }
   }
 }

@@ -1,6 +1,6 @@
 import { PORTAL_BOARDS } from "../../board"
 import { PORTAL_ASK_LABEL } from "../../constants"
-import { PORTAL_ASK_BRIEFS } from "../../contentOpen"
+import { PORTAL_ASK_BRIEFS, PORTAL_PHONE_ASKS } from "../../contentOpen"
 import { PORTAL_DETAILS } from "../../detail"
 import type { PortalAskBrief, PortalBoardAsk } from "../../types"
 import { getSpecIndexKey } from "@/components/SpecPage/constants"
@@ -9,13 +9,12 @@ import type { SpecBacklink } from "@/components/SpecPage/types"
 import { useMemo } from "react"
 
 /** 一題縮成的那一句話，沒有另外寫的用題目的原文 */
-const getBrief = (
-  { row = "", text = "" }: SpecBacklink,
-  no: string,
-): PortalAskBrief =>
-  PORTAL_ASK_BRIEFS.find(
-    (brief) => brief.row === row && (!brief.no || brief.no === no),
-  ) ?? { row, who: PORTAL_ASK_LABEL, text }
+const getBrief = ({ row = "", text = "" }: SpecBacklink): PortalAskBrief =>
+  PORTAL_ASK_BRIEFS.find((brief) => brief.row === row) ?? {
+    row,
+    who: PORTAL_ASK_LABEL,
+    text,
+  }
 
 /** 一節大圖的圖與字、圖上看不到的細節、等回覆的題目 */
 const useBoardState = (no: string) => {
@@ -40,15 +39,15 @@ const useBoardState = (no: string) => {
       links: index?.backlinks.get(getSpecIndexKey(no, row)) ?? [],
     }))
     const links = byRow.flatMap((it) => it.links)
-    return [...new Set([...links, ...(index?.backlinks.get(no) ?? [])])].map(
-      (link) => ({
+    return [...new Set([...links, ...(index?.backlinks.get(no) ?? [])])]
+      .filter(({ row = "" }) => !PORTAL_PHONE_ASKS.includes(row))
+      .map((link) => ({
         link,
         rows: byRow
           .filter((it) => it.links.includes(link))
           .map(({ row }) => row),
-        brief: getBrief(link, no),
-      }),
-    )
+        brief: getBrief(link),
+      }))
   }, [board, index, no])
 
   return { board, detail, asks }

@@ -37,6 +37,10 @@
         + .detail-row {
           border-top: none;
         }
+
+        + .detail-row--where {
+          margin-top: 0;
+        }
       }
 
       &--stop {
@@ -58,9 +62,16 @@
         background: var(--ui-board-strip);
         border-radius: 0 0 14px 14px;
 
+        // 整塊只有這一條
+        &:first-child {
+          margin-top: -4px;
+          border-radius: 14px;
+        }
+
         &:has(+ .detail-panel) {
           margin-bottom: 0;
-          border-radius: 0;
+          border-bottom-right-radius: 0;
+          border-bottom-left-radius: 0;
         }
 
         + .detail-panel {
@@ -85,6 +96,8 @@
       align-items: flex-start;
       font-size: var(--ui-label-size);
       font-weight: 600;
+      word-break: keep-all;
+      text-wrap: balance;
 
       svg {
         flex: none;
@@ -117,23 +130,6 @@
 
     .detail-row strong {
       font-weight: 650;
-    }
-
-    // 最後才改的那一筆
-    .detail-order {
-      margin-right: 14px;
-    }
-
-    // 不只換字的一件
-    .detail-more {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 16px;
-      align-items: baseline;
-
-      + .detail-more {
-        margin-top: 6px;
-      }
     }
 
     // 同一個地方的幾個字
@@ -223,33 +219,6 @@
       &--ask {
         background: transparent;
         border-color: color-mix(in srgb, var(--ui-board-stop) 42%, transparent);
-      }
-    }
-
-    // 手機版的一行：一行一個字，新舊各自對齊
-    .detail-line {
-      display: grid;
-      grid-template-columns: 148px minmax(0, 1fr);
-      gap: 16px;
-
-      + .detail-line {
-        margin-top: 6px;
-      }
-
-      > span {
-        font-size: var(--ui-label-size);
-        color: var(--ui-board-mute);
-      }
-
-      .detail-words {
-        flex-flow: column nowrap;
-        align-items: flex-start;
-      }
-
-      .detail-word {
-        display: grid;
-        grid-template-columns: minmax(0, 204px) auto auto;
-        justify-items: start;
       }
     }
 

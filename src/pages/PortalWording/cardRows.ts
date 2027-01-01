@@ -11,13 +11,6 @@ const findAsks = (asks: PortalBoardAsk[], row?: string) =>
     .filter(({ rows }) => row !== undefined && rows.includes(row))
     .map(({ link }) => link)
 
-/** 名稱那一列叫什麼：只有一列的不用寫 */
-const getNameLabel = ({ cases, phone }: PortalBoardWord) => {
-  if (cases) return "欄名"
-  if (phone.length) return "電腦版"
-  return undefined
-}
-
 /** 格子裡的一種情況 → 一列，英文沒變又沒有譯文的寫一句 */
 const toCaseRow = ({
   when,
@@ -56,9 +49,14 @@ const toHoldRows = (
   },
 ]
 
-/** 要改的字：名稱有改的一列，手機版存的另一筆一列 */
-const toNameRows = (word: PortalBoardWord): PortalCardRow[] => {
-  const { now, after, locals, sources, cases = [], phone } = word
+/** 要改的字：名稱有改的一列，底下還有別種情況的才寫「欄名」 */
+const toNameRows = ({
+  now,
+  after,
+  locals,
+  sources,
+  cases = [],
+}: PortalBoardWord): PortalCardRow[] => {
   // 麵包屑的每一種情況都寫了整條，名稱不用再列一次
   if (cases.some((item) => item.now === now && item.after === after)) return []
   if (now === after) return []
@@ -66,22 +64,13 @@ const toNameRows = (word: PortalBoardWord): PortalCardRow[] => {
   return [
     {
       key: "name",
-      label: getNameLabel(word),
+      label: cases.length ? "欄名" : undefined,
       now,
       after,
       locals,
       rest: after ? undefined : "直接拿掉，不用準備譯文",
       sources,
     },
-    ...phone.map((item) => ({
-      key: `手機版 ${item.place}`,
-      label: item.place,
-      now: item.now,
-      after,
-      locals: [],
-      rest: "譯文同上",
-      sources: item.sources,
-    })),
   ]
 }
 

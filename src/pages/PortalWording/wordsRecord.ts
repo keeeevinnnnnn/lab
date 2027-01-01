@@ -6,7 +6,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
   no: "10",
   title: "三張交易記錄",
   change: "R14 到 R16",
-  summary: "只有資金明細有手機版，另外兩頁在手機上只有頁名。",
+  summary: "",
   crumbNow: "Funds Details",
   crumb: "Home > Transaction History",
   blocks: [
@@ -24,7 +24,7 @@ export const PORTAL_WORDS_RECORD: PortalWordPage = {
       title: "投注站兌換記錄（Station Transfer History）",
       crumbNow: "Betting Station Redemption Records",
       crumb: "Home > Station Transfer History",
-      unseen: ["Source Station 與 Destination Station 下拉的第一項，維持 Platform"],
+      lead: "Source Station 與 Destination Station 下拉的第一項，維持 Platform。\n這一頁與 Balance Ledger 在手機上只有頁名。",
       words: [
         { now: "Time", after: "Transfer Time" },
         { now: "Transfer Out Platform", after: "Source Station" },
@@ -92,21 +92,22 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
   no: "11",
   title: "充值、提現與實名驗證",
   change: "R17 到 R19",
-  summary: "手機版只有頁名與頁籤。提現這個頁籤，投注站有提現權限才看得到。\n充值頁與提現頁的第二個頁籤，下面叫充值表單、提現表單。",
+  summary: "提現這個頁籤，投注站有提現權限才看得到。",
   crumbNow: "Recharge Record",
   crumb: "Home > Deposit Record",
   blocks: [
     {
       no: "11.1",
       title: "充值記錄",
-      lead: "State 那一欄的 Top up successfully、Recharge failed 維持現在的字。",
-      unseen: ["匯出檔的帳號叫 Account，不是 Username"],
+      lead: "充值頁與提現頁在手機上只有頁名與頁籤。\nState 那一欄的狀態名稱是 Top up successfully、Recharge failed 這些。",
+      unseen: ["匯出檔也要拆成兩欄，帳號那一欄從 Account Info 改成 Account"],
+      sames: ["State 的狀態名稱都不改"],
       words: [
         { now: "Recharge Record", after: "Deposit Records", look: "tab" },
         { now: "Recharge", after: "Deposit", look: "tab" },
         { now: "Recharge Time", after: "Deposit Time" },
         { now: "Order No", after: "Order No." },
-        { now: "Transaction Amount/Fee", after: "Deposit Amount\nFee Amount", more: "一欄拆成兩欄，匯出檔也要拆" },
+        { now: "Transaction Amount/Fee", after: "Deposit Amount\nFee Amount", more: "一欄拆成兩欄" },
         { now: "Total number of top-ups", after: "Deposit Count" },
         { now: "Top up Bonus", after: "Deposit Bonus" },
         { now: "Total recharge", after: "Total Deposit Amount" },
@@ -116,6 +117,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     {
       no: "11.2",
       title: "充值表單",
+      name: "充值頁的 Deposit 頁籤",
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
       words: [
@@ -124,7 +126,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         ...METHOD_WORDS,
         { now: "Recharge Amount", after: "Deposit Amount" },
         { now: "Alert", after: "Confirmation", look: "title" },
-        { now: "Confirm if you are deposite toplayer001", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話後面直接接帳號，要改成整句帶金額與帳號，₱ 照系統的幣別代入" },
+        { now: "Confirm if you are deposite toplayer001", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入", moreLine: "確認那句的 ₱ 跟著系統的幣別" },
       ],
     },
     {
@@ -132,7 +134,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "提現記錄",
       crumbNow: "Withdrawal Record",
       crumb: "Home > Withdrawal Record",
-      contents: [
+      wordContents: [
         "**Player ID**：會員帳號，格子裡前面有「Member full name：」",
         "**Amount Withdrawn** 是實際出款，**Requested Amount** 是會員申請。跟運營的表格對調過，不是寫反",
       ],
@@ -152,6 +154,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
     {
       no: "11.4",
       title: "提現表單",
+      name: "提現頁的 Withdraw 頁籤",
       crumbNow: "Withdraw",
       crumb: "Home > Withdrawal Record > Withdraw",
       contents: ["**Turnover Requirement**：流水不夠時要扣掉的錢，不是要求的流水"],
@@ -164,7 +167,7 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "Turnover check", after: "Turnover Requirement" },
         { now: "Actual Withdrawal Amount", after: "Amount Withdrawn" },
         { now: "Alert", after: "Confirmation", look: "title" },
-        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額。下面三行的金額不變，名稱照圖改" },
+        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額。下面三行的金額不變，名稱照圖改", moreLine: "確認那句的 ₱ 跟著系統的幣別，金額放會員申請的，不是實際出款" },
       ],
     },
     {

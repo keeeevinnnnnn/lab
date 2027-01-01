@@ -14,10 +14,12 @@ import { memo } from "react"
 
 type FilterProps = {
   filter: PortalScreenFilter
+  /** 第幾格，上下兩張對同一格換行用 */
+  index: number
 }
 
 /** 篩選列的一格：快捷鈕、日期、勾選框、按鈕、輸入框 */
-const Filter = memo(({ filter }: FilterProps) => {
+const Filter = memo(({ filter, index }: FilterProps) => {
   /** 這張大圖的字 & 展開哪一個 */
   const { lines, openId, isDone } = useBoard()
 
@@ -25,6 +27,7 @@ const Filter = memo(({ filter }: FilterProps) => {
     return filter.quicks.map((name, i) => (
       <span
         key={i}
+        data-filter={`${index} ${i}`}
         className={clsx("screenShot-quick", !i && !filter.isNoneOn && "is-on")}
       >
         <Cell cell={name} />
@@ -32,7 +35,7 @@ const Filter = memo(({ filter }: FilterProps) => {
     ))
   if ("dates" in filter)
     return (
-      <span className="screenShot-dates">
+      <span className="screenShot-dates" data-filter={index}>
         {filter.dates.map((date, i) => (
           <i key={i}>{date}</i>
         ))}
@@ -40,13 +43,13 @@ const Filter = memo(({ filter }: FilterProps) => {
     )
   if ("check" in filter)
     return (
-      <span className="screenShot-check">
+      <span className="screenShot-check" data-filter={index}>
         <Cell cell={filter.check} />
       </span>
     )
   if ("button" in filter)
     return (
-      <span className="screenShot-button">
+      <span className="screenShot-button" data-filter={index}>
         <Cell cell={filter.button} />
       </span>
     )
@@ -63,6 +66,7 @@ const Filter = memo(({ filter }: FilterProps) => {
     if (isDone) return null
     return (
       <span
+        data-filter={index}
         data-row={word.row}
         className={clsx(
           "screenShot-filter board-pair",
@@ -81,7 +85,7 @@ const Filter = memo(({ filter }: FilterProps) => {
   }
 
   return (
-    <span className="screenShot-filter">
+    <span className="screenShot-filter" data-filter={index}>
       <Icon name={icon} className="screenShot-filterIcon" />
       <b>
         <Cell cell={name} />
@@ -126,7 +130,7 @@ const ScreenShot = memo(({ shot }: ScreenShotProps) => {
       {filters && (
         <div className="screenShot-filters">
           {filters.map((filter, i) => (
-            <Filter key={i} filter={filter} />
+            <Filter key={i} filter={filter} index={i} />
           ))}
         </div>
       )}

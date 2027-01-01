@@ -12,7 +12,7 @@ export const PORTAL_REFS_TABLE: Extract<SpecBlock, { type: "table" }> = {
     { cells: ["登入頁", "只有驗證碼這一欄多一行標籤", "帳號、密碼、驗證碼三欄都有標籤"] },
     { cells: ["直屬代理管理", "Enter username, name, email or phone", "Enter agent, username, email or phone"] },
     { cells: ["代理的充值彈窗", "Agent", "Agent Account"] },
-    { cells: ["代理的帳號狀態變更彈窗", "Change Account Status", "Manage Account"] },
+    { cells: ["代理的帳號狀態變更彈窗", "Change Account Status\n沒有頁籤，這次不做", "Manage Account\n多畫了四個頁籤"] },
     { cells: ["直屬會員管理", "Enter username, name, email or phone\nActive Status\nWithdrawals", "Enter agent username, email or phone\nAvailability\nWithdrawal Amount"] },
     { cells: ["會員的充值彈窗", "Account\nEnter amount\nCurrent Balance", "Agent Account\nEnter deposit amount\nAvailable Balance"] },
     { cells: ["邀請碼管理", "Users Registered\nAdd QR Code\nCopy Link\nQR Code", "Registered Users\nAdd Code\nCopy Invite Link\nView QR Code"] },

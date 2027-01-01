@@ -1,11 +1,7 @@
 import { PORTAL_GONE, PORTAL_NONE } from "./constants"
-import {
-  isPortalEdit,
-  isPortalMove,
-  PORTAL_WORDING_FILES,
-} from "./contentFiles"
+import { PORTAL_WORDING_FILES } from "./contentFiles"
 import type { PortalPair } from "./shotTypes"
-import type { PortalOrder, PortalWordSource, PortalWordWay } from "./types"
+import type { PortalWordSource, PortalWordWay } from "./types"
 import {
   getSpecRowFullKey,
   getSpecRowIdKey,
@@ -40,35 +36,24 @@ const getWay = (no: string) => {
   return NEW_ROW_ITEMS.includes(no) ? NEW_ROW_WAY : SHEET_WAY
 }
 
-/** 「換哪裡」那一格的第一處，去掉參照與後面補充的話 */
-const getFirstPlace = (where = "") =>
-  (where.split("\n")[0] ?? "").replace(/\[\[.*?\]\]|，跟.*$/g, "")
-
-/** 改字清單的每一列：現在、改版後、怎麼做，以及去哪裡改 */
+/** 改字清單的每一列：現在、改版後，以及去哪裡改 */
 const FILE_WORDS = PORTAL_WORDING_FILES.flatMap((section) =>
   section.items.flatMap(({ no, blocks }) =>
     blocks.flatMap((block) => {
       if (block.type !== "table") return []
       const { head, rows } = block
       const sheetAt = head.indexOf("試算表編號")
-      const howAt = head.indexOf("怎麼做")
-      const whereAt = head.indexOf("換哪裡")
 
       return rows.map(({ cells, id }) => {
         /** 現在的字，不含底下的小字 */
         const now = getSpecRowKey(cells[0] ?? "")
         /** 整個拿掉的，沒有新字也沒有譯文 */
         const isGone = cells[1] === PORTAL_GONE
-        const how = cells[howAt]
         const rowFull = getSpecRowFullKey(cells)
 
         return {
-          id,
           now,
           after: isGone ? "" : (cells[1] ?? ""),
-          isEdit: isPortalEdit(no, how),
-          /** 換成新增的或已有的那一筆，用在哪裡 */
-          movedPlace: isPortalMove(how) ? getFirstPlace(cells[whereAt]) : "",
           source: {
             no,
             row: now,
@@ -114,15 +99,3 @@ export const findPortalLayerSource = (name: string, layers: string[]) => {
   const words = FILE_WORDS.filter((word) => word.after === name)
   return (words.find((word) => layers.includes(word.now)) ?? words[0])?.source
 }
-
-/** 這幾個字裡，要等別處換好、最後才能改原本那一筆的 */
-export const findPortalOrders = (pairs: PortalPair[]): PortalOrder[] =>
-  FILE_WORDS.flatMap(({ id, now, after, isEdit }) => {
-    if (!id || !isEdit) return []
-    if (!pairs.some((pair) => pair.now === now && pair.after === after))
-      return []
-    const places = FILE_WORDS.flatMap((word) =>
-      word.id === id && !word.isEdit && word.movedPlace ? word.movedPlace : [],
-    )
-    return places.length ? [{ now, after, places }] : []
-  })

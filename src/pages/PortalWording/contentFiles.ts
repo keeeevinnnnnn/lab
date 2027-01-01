@@ -29,18 +29,12 @@ const HOW_HEADS = ["怎麼做", "換哪裡"]
 const ADD = "{{add|新增一筆}}"
 const EDIT = "{{edit|改原本那筆}}"
 const REUSE = "{{reuse|用已有的}}"
+/** 好幾個地方共用的那一筆，別處都換走了才改 */
+const LAST = "{{edit|最後才改原本那筆}}"
 /** 不是換字，整個拿掉 */
 const GONE = "{{edit|拿掉}}"
 /** 整個拿掉的，三種譯文都不用填 */
 const GONE_LOCALS = ["–", "–", "–"]
-
-/** 是不是直接改原本那一筆，how 是「怎麼做」那一格 */
-export const isPortalEdit = (no: string, how = "") =>
-  no === "16.1" || no.startsWith("15") || how.startsWith(EDIT)
-
-/** 是不是換成新增的或別處已經有的那一筆 */
-export const isPortalMove = (how = "") =>
-  how.startsWith(ADD) || how.startsWith(REUSE)
 
 /** 清單的一節：現在、改版後、三種譯文、試算表編號（試算表的才放），再接這一節自己多的幾欄 */
 const toFileItem = (
@@ -334,26 +328,26 @@ const SHEET_ITEMS: SpecItem[] = [
 // prettier-ignore
 const CODE_ITEMS: SpecItem[] = [
   toFileItem("17.1", "要先拆成兩筆", [
-    ["rechargeRecord", "Recharge Record", "Deposit Record", EDIT, "選單與頁名"],
+    ["rechargeRecord", "Recharge Record", "Deposit Record", LAST, "選單與頁名"],
     ["rechargeRecord", "Recharge Record", "Deposit Records", ADD, "充值頁的頁籤"],
     ["withdrawRecord", "Withdrawal record", "Withdrawal Records", ADD, "提現頁的頁籤\n> **不動**　選單與頁名、佣金提現"],
     ["kyc", "Verification Identity", "KYC", ADD, "選單與頁名\n> **不動**　實名驗證表單的標題"],
     ["member", "Username", "No. of Players", `${REUSE}\n> [[15.2#Number of Players]]`, "代理的會員頁的頁名\n> **不動**　列表的欄名 Username"],
     ["agent", "Agent", "Sub-Agents", `${REUSE}\n> [[15.2#Number of Downline Agents]]`, "下級代理頁的頁名\n> **不動**　列表的欄名 Agent"],
     ["subAccount", "Sub-Account Management", "Team Accounts", ADD, "子帳號管理頁的第一個頁籤，與麵包屑的最後一層\n> **不動**　選單與頁名"],
-    ["googlevalidCode", "Google CAPTCHA", "Enter 6-digit code", EDIT, "登入頁的提示文字"],
+    ["googlevalidCode", "Google CAPTCHA", "Enter 6-digit code", LAST, "登入頁的提示文字"],
     ["googlevalidCode", "Google CAPTCHA", "2FA QR Code", ADD, "子帳號管理的按鈕"],
     ["global.agentAccount", "Agent Account", "Agent", ADD, "代理的充值彈窗\n> **不動**　佣金報表、佣金提現、代理報表、會員報表，代理的改密碼、改狀態與佣金配置彈窗，代理列表的手機版明細"],
     ["global.agentAccount", "Agent Account", "Account", ADD, "會員的充值彈窗"],
     ["loginPwd", "Login password", "Account Password", ADD, "會員的充值彈窗\n> **不動**　新增代理的表單"],
-    ["online", "Online", "Active Status", EDIT, "代理的會員頁與會員列表的欄名"],
+    ["online", "Online", "Active Status", LAST, "代理的會員頁與會員列表的欄名"],
     ["online", "Online", "Activated", ADD, "代理的會員頁與會員列表那一欄的值，跟 Offline 一起換[[15.2#Offline]]"],
     ["amountAfter", "Amount after transaction", "Balance", ADD, "資金明細的列表、手機版與匯出檔\n> **不動**　佣金提現"],
     ["amountAfter", "Amount after transaction", "Balance After", ADD, "現金額度報表的列表與匯出檔"],
     ["B736", "Bet Count", "Bets Placed", `${REUSE}\n> [[15.6#Number of bets]]`, "代理報表的手機版明細與總計"],
-    ["betNum", "Number of Bets", "Bets Placed/Count", `${EDIT}\n> 名稱是 betNum`, "會員報表的體育報表"],
+    ["betNum", "Number of Bets", "Bets Placed/Count", `${LAST}\n> 名稱是 betNum`, "會員報表的體育報表"],
     ["betNum", "Number of Bets", "Bets Placed", ADD, "會員報表的第三方遊戲報表"],
-    ["noteOdd", "Number of Bets", "Settled Bets/Count", `${EDIT}\n> 名稱是 noteOdd`, "會員報表已結算的那一欄"],
+    ["noteOdd", "Number of Bets", "Settled Bets/Count", `${LAST}\n> 名稱是 noteOdd`, "會員報表已結算的那一欄"],
     ["noteOdd", "Number of Bets", "Single Bets", `${REUSE}\n> [[15.6#Number of Bets]]`, "代理報表的手機版明細與總計"],
     ["betMoney", "Bet Amount", "Stake Amount", ADD, "代理報表、會員報表的體育報表，手機版明細與總計的投注區\n> **不動**　投注站報表、會員報表電腦版的已結算區、投注記錄與投注站投注記錄"],
     ["all", "All", "All Status", ADD, "三方投注記錄與投注站投注記錄的狀態篩選\n> **不動**　子帳號管理的狀態篩選"],
@@ -363,10 +357,10 @@ const CODE_ITEMS: SpecItem[] = [
     ["constants.winAll1", "Profit", "Win/Loss", `${REUSE}\n> [[15.12#Profit/Loss]]`, "近期注單與投注站近期注單的匯出檔。不換的話，欄名只會寫 Win"],
     ["activityMoney", "Event amount", "Promotion Amount", ADD, "代理報表，與代理報表、會員報表的匯出檔\n> **另外**　會員報表的畫面跟紅包金額合成一個字[[17.2#Event amount/packet amount|Bonus Amount]]"],
     ["packetMoney", "packet amount", "Bonus Packet Amount", ADD, "代理報表，與代理報表、會員報表的匯出檔\n> **另外**　會員報表的畫面跟活動金額合成一個字[[17.2#Event amount/packet amount|Bonus Amount]]"],
-    ["betsTime", "Time", "Transfer Time", `${EDIT}\n> 名稱是 betsTime`, "投注站兌換記錄"],
+    ["betsTime", "Time", "Transfer Time", `${LAST}\n> 名稱是 betsTime`, "投注站兌換記錄"],
     ["betsTime", "Time", "Withdrawal Time", ADD, "提現記錄的列表與匯出檔\n> **不動**　佣金提現"],
     ["global.withdrawType", "Payment method", "Payment Method", ADD, "提現記錄的列表與匯出檔\n> **不動**　佣金提現"],
-    ["withdrawAmount", "Withdraw amount", "Requested Amount", `${EDIT}\n> 名稱是 withdrawAmount`, "提現記錄的列表與匯出檔、提現確認彈窗"],
+    ["withdrawAmount", "Withdraw amount", "Requested Amount", `${LAST}\n> 名稱是 withdrawAmount`, "提現記錄的列表與匯出檔、提現確認彈窗"],
     ["withdrawAmount", "Withdraw amount", "Withdrawal Amount", `${REUSE}\n> [[15.9#Withdrawal amount]]`, "提現表單的欄名"],
     ["withDrawMoney", "Withdrawal amount", "Requested Amount", `${REUSE}\n> 提現記錄那一筆，名稱是 withdrawAmount`, "出款彈窗裡，Withdrawal Amount 小標題下的第一行\n> **另外**　會員報表用的是同一筆，改成別的字[[17.2#Recharge amount/Withdrawal amount → Withdrawal Amount|Withdrawal Amount]]"],
     ["verify", "Real-name authentication", "Start KYC Verification", ADD, "實名驗證頁的按鈕\n> **不動**　充值與提現兩個表單查看 KYC 的彈窗標題"],

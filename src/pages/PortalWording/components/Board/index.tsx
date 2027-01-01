@@ -1,5 +1,6 @@
 import { PORTAL_PAIRED_KINDS } from "../../constants"
 import type { PortalBoard, PortalBoardAsk, PortalDetail } from "../../types"
+import { BOARD_LANG_SWAP, BOARD_LANG_SWAP_TIMING } from "./animations"
 import type { BoardHead } from "./boardContext"
 import Detail from "./components/Detail"
 import Frame from "./components/Frame"
@@ -7,8 +8,15 @@ import Pair from "./components/Pair"
 import Zone from "./components/Zone"
 import styles from "./index.module.scss"
 import useBoardMore from "./useBoardMore"
-import { useMemoizedFn } from "ahooks"
-import { memo, useMemo, useState, type UIEvent } from "react"
+import { useMemoizedFn, useUpdateLayoutEffect } from "ahooks"
+import {
+  memo,
+  useMemo,
+  useRef,
+  useState,
+  type PointerEvent,
+  type UIEvent,
+} from "react"
 
 type BoardProps = {
   board: PortalBoard
@@ -22,32 +30,65 @@ type BoardProps = {
 const Board = memo(({ board, detail, asks }: BoardProps) => {
   /** 改完的樣子看哪一種語言，0 是 English */
   const [lang, setLang] = useState(0)
+  /** 換語言之前，改完的樣子上每個字寫什麼 */
+  const beforeRef = useRef(new Map<Element, string | null>())
   /** 一節的最外層 & 重量寬表右邊還有沒有欄位 */
-  const { ref, markMore } = useBoardMore()
+  const { ref, markMore } = useBoardMore(lang)
 
-  const { shots, isStacked } = board
+  // 換了語言 → 只有換掉的字亮一下
+  useUpdateLayoutEffect(() => {
+    beforeRef.current.forEach((text, el) => {
+      if (el.textContent !== text)
+        el.animate(BOARD_LANG_SWAP, BOARD_LANG_SWAP_TIMING)
+    })
+  }, [lang])
+
+  const { shots, isStacked, note } = board
   /** 列表與選單 */
   const singles = shots.filter(
     ({ kind }) => !PORTAL_PAIRED_KINDS.includes(kind),
   )
   /** 左右各畫一張的 */
   const pairs = shots.filter(({ kind }) => PORTAL_PAIRED_KINDS.includes(kind))
+
+  /** 換一種語言 → 先記下現在的字，換好再比 */
+  const handleLang = useMemoizedFn((next: number) => {
+    const words = ref.current?.querySelectorAll(".board-done") ?? []
+    beforeRef.current = new Map(
+      [...words].map((el) => [el, el.textContent] as const),
+    )
+    setLang(next)
+  })
+
   /** 每一張圖的抬頭要寫的 */
   const head = useMemo<BoardHead>(
     () => ({
       lang,
-      onLang: setLang,
-      lateWords: detail.stops.flatMap(({ words }) => words),
-      hiddenCount: isStacked ? detail.hiddenCount : 0,
-      counts: {
-        stops: detail.stops.length,
-        asks: asks.length,
-        orders: detail.orders.length,
-      },
+      onLang: handleLang,
+      note,
+      hasLate: detail.stops.some(({ words }) => words.length > 0),
+      counts: { stops: detail.stops.length, asks: asks.length },
     }),
-    [lang, detail, isStacked, asks],
+    [lang, handleLang, note, detail, asks],
   )
   const zone = { board, asks, head }
+
+  /** 滑過要改的字 → 改完的樣子上同一個字亮起來，滑開就滅 */
+  const handleHover = useMemoizedFn((event: PointerEvent<HTMLDivElement>) => {
+    const { target, type, currentTarget } = event
+    /** 是不是這一節自己的圖，打開的說明裡可能有別節的 */
+    const isOwn = (el: Element) => el.closest("[data-board]") === currentTarget
+    const word =
+      type === "pointerover" && target instanceof Element && isOwn(target)
+        ? target.closest<HTMLElement>(".board-pair[data-word]")?.dataset.word
+        : undefined
+    currentTarget
+      .querySelectorAll<HTMLElement>(".board-done[data-word]")
+      .forEach((el) => {
+        const isHot = !!word && el.dataset.word === word && isOwn(el)
+        el.toggleAttribute("data-hot", isHot)
+      })
+  })
 
   /** 左右捲其中一張寬表 → 另一張捲到同一個位置 */
   const handleScroll = useMemoizedFn((event: UIEvent<HTMLDivElement>) => {
@@ -74,6 +115,8 @@ const Board = memo(({ board, detail, asks }: BoardProps) => {
       className={styles.board}
       data-board
       onScrollCapture={handleScroll}
+      onPointerOver={handleHover}
+      onPointerLeave={handleHover}
     >
       {/* 列表與選單：有才顯示 */}
       {singles.length > 0 && (

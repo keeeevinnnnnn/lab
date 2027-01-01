@@ -53,6 +53,25 @@
   }
 }
 
+// 掛在大圖上緣的
+.large {
+  gap: 9px;
+  padding: 4px 19px 4px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 23px;
+  border-width: 1.5px;
+  box-shadow:
+    inset 0 1px 0 var(--ui-shot-edge),
+    0 6px 14px -8px
+      color-mix(in srgb, var(--shot-glow) var(--ui-shot-drop), transparent);
+
+  &::before {
+    width: 8px;
+    height: 8px;
+  }
+}
+
 // 標出要改的字
 .mark {
   --shot-ink: var(--ui-shot-mark-ink);

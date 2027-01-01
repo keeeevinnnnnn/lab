@@ -17,7 +17,7 @@ type FrameProps = {
 
 /** 拿來查的一塊圖：抬頭 → 列表與選單 → 點開的字 → 圖下面的細節 */
 const Frame = memo(({ board, shots, children }: FrameProps) => {
-  const { isStacked, viewer } = board
+  const { isStacked } = board
 
   /** 畫的是不是改完的樣子 & 點開的字 */
   const { isDone, panel } = useBoard()
@@ -34,7 +34,7 @@ const Frame = memo(({ board, shots, children }: FrameProps) => {
       {/* 抬頭：列表上下兩張才顯示 */}
       {isStacked && (
         <div className="frame-head">
-          <Head viewer={viewer} />
+          <Head />
         </div>
       )}
 

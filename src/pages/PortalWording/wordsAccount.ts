@@ -10,7 +10,7 @@ const BACKEND_LABEL = "等後端"
 /** 忘記密碼上線之後才能拿掉的兩顆鈕，要等什麼 */
 const PASSWORD_WAIT: PortalWait = {
   label: "等忘記密碼上線",
-  text: "「忘記密碼」的功能上線，才能拿掉這兩顆鈕。先拿掉的話，下級代理忘了密碼沒有人能改",
+  text: "「忘記密碼」上線前先留著，不然下級代理忘了密碼沒人能改",
 }
 
 /** 代理列表與會員列表的搜尋欄，留下來的輸入框換提示文字，now 是現在的提示文字 */
@@ -18,11 +18,11 @@ const toSearchHint = (now: string): PortalWord => ({
   now,
   after: "Enter username, name, email or phone",
   look: "hint",
-  wait: {
-    label: BACKEND_LABEL,
-    text: "**搜尋要加上電話。**接口說明寫的是帳號、名稱、信箱都能查，只缺電話。後端加好之前，提示文字先不換，不然照著打電話會查不到",
-  },
+  wait: { label: BACKEND_LABEL, text: "等搜尋查得到電話號碼，再換這句" },
 })
+/** 代理列表與會員列表的搜尋欄怎麼改，只放進複製全文 */
+const SEARCH_LEAD =
+  "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**\n接口說明寫的是帳號、名稱、信箱都能查，只缺電話。"
 /** 同上，輸入框的名稱 */
 const SEARCH_NAME: PortalWord = { now: "Manual Input", after: "Account" }
 /** 同上，拿掉的下拉選單 */
@@ -62,8 +62,8 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
     {
       no: "2.2",
       title: "麵包屑",
-      lead: "**不只換字，要多出一層結構。**子帳號管理、佣金報表、投注記錄的最後一層，跟著目前的頁籤換。",
-      unseen: ["手機版只有頁名，沒有前面的 Home：表單頁籤是 Deposit、Withdraw，代理的會員頁是 No. of Players，下級代理頁是 Sub-Agents，其他頁是選單上的名字"],
+      lead: "**不只換字，要多出一層結構。**最後一層會換的是子帳號管理、佣金報表、投注記錄。\n手機版只有頁名，沒有前面的 Home：表單頁籤是 Deposit、Withdraw，代理的會員頁是 No. of Players，下級代理頁是 Sub-Agents，其他頁是選單上的名字。",
+      mores: ["最後一層跟著目前的頁籤換"],
       words: [
         { now: "Location > Agent Management", after: "Home > Main Agent Management", look: "crumb" },
         { now: "Location > Username", after: "Home > Main Agent Management > No. of Players", look: "crumb" },
@@ -105,8 +105,9 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
       no: "3.1",
       title: "Google 驗證碼欄位",
       lead: "填的是驗證器 App 上的六位數，不是圖形驗證碼。只有這一欄多一行標籤，帳號與密碼不加。\n這一欄只在 Account Login 頁籤，選填，沒開通驗證器的人也看得到。",
+      note: "Account Login 頁籤",
       words: [
-        { now: "", after: "Authenticator Code", more: "登入頁現在每一欄都只有提示文字，這一欄要多出一行標籤" },
+        { now: "", after: "Authenticator Code", more: "這一欄多出一行標籤" },
         { now: "Google CAPTCHA", after: "Enter 6-digit code", look: "hint" },
       ],
     },
@@ -173,7 +174,7 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
     {
       no: "4.1",
       title: "代理列表",
-      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**",
+      lead: SEARCH_LEAD,
       crumbCases: [
         { when: "投注站登入", now: "Location > Agent Management", after: "Home > Main Agent Management" },
         { when: "大代理登入", now: "Location > Agent Management", after: "Home > Agent Management" },
@@ -200,18 +201,20 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
       no: "4.2",
       title: "代理的充值彈窗",
       lead: "在代理列表按 Deposit 開的彈窗，按下確定再跳第二個。",
+      name: "在代理列表按 Deposit 開的彈窗",
       words: [
         { now: "Recharge", after: "Deposit", look: "title" },
         { now: "Agent Account", after: "Agent" },
         { now: "Recharge Amount", after: "Deposit Amount" },
         { now: "Please enter the deposit amount", after: "Enter amount", look: "hint" },
-        { now: "Confirm if you are deposite to Affiliate agent001?", after: "You are about to deposit ₱1,000.00 to affiliate agent001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入。現在會自動把每個字變大寫，要拿掉，不然帳號也會變成大寫開頭" },
+        { now: "Confirm if you are deposite to Affiliate agent001?", after: "You are about to deposit ₱1,000.00 to affiliate agent001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入。不要自動變大寫，不然帳號也會變", moreLine: "確認那句的 ₱ 跟著系統的幣別。不要自動變大寫，不然帳號也會變" },
       ],
     },
     {
       no: "4.3",
       title: "代理的會員頁",
       lead: "在代理列表點 No. of Players 進來的這一頁。",
+      note: "在代理列表點 No. of Players 進來，投注站登入看到的",
       crumbNow: "Username",
       crumb: "Home > Main Agent Management > No. of Players",
       crumbCases: [
@@ -219,7 +222,7 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
         { when: "大代理登入", now: "Location > Username", after: "Home > Agent Management > No. of Players" },
       ],
       unseen: ["大代理登入時，麵包屑是 Home > Agent Management > No. of Players"],
-      contents: [ACTIVE_NOTE],
+      wordContents: [ACTIVE_NOTE],
       words: [
         {
           now: "Online（欄名）", after: "Active Status",
@@ -237,7 +240,9 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
     {
       no: "4.4",
       title: "代理的帳號狀態變更彈窗",
-      lead: "在代理列表按 Status 開的彈窗。**三個選項現在排成一橫列，要改成一行一個，底下各多一行說明。**\n參考圖上的四個頁籤不在這份。",
+      lead: "在代理列表按 Status 開的彈窗。每個選項底下各多一行說明。\n參考圖上的四個頁籤不在這份。",
+      name: "在代理列表按 Status 開的彈窗",
+      mores: ["三個選項從橫排改成一行一個"],
       words: [
         { now: "Change Status", after: "Change Account Status", look: "title" },
         { now: "Normal", after: "Normal", below: "Account is active and fully operational.", look: "value" },
@@ -249,6 +254,7 @@ export const PORTAL_WORDS_AGENT: PortalWordPage = {
       no: "4.5",
       title: "代理的下級代理頁",
       lead: "在代理列表點 Sub-Agents 進來的這一頁。",
+      note: "在代理列表點 Sub-Agents 進來",
       crumbNow: "Agent",
       crumb: "Home > Main Agent Management > Sub-Agents",
       words: [
@@ -276,12 +282,10 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
     {
       no: "5.1",
       title: "會員列表",
-      lead: "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**\n投注站登入時，電腦版沒有最右邊的 Manage 這一欄；手機版明細的 Deposit 鈕，每一種登入都有。",
-      contents: [
-        ACTIVE_NOTE,
-        "**Deposits / Withdrawals** 是次數，後面的 **Withdrawals** 是提現的總金額",
-        "**IP Address**：註冊時的 IP",
-      ],
+      lead: `${SEARCH_LEAD}\n手機版明細的 Deposit 鈕，每一種登入都有。`,
+      unseen: ["投注站登入，電腦版沒有 Manage 欄"],
+      contents: ["**Deposits / Withdrawals** 是次數，後面的 **Withdrawals** 是總金額"],
+      wordContents: [ACTIVE_NOTE, "**IP Address**：註冊時的 IP"],
       words: [
         toSearchHint("Please enter account/name"),
         {
@@ -317,12 +321,12 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
     {
       no: "5.2",
       title: "會員的充值彈窗",
-      contents: ["**Current Balance**：正在操作的代理自己還能用的額度，不是這位會員的餘額"],
+      contents: ["**Current Balance**：代理自己的額度，不是會員的餘額"],
       words: [
         { now: "Agent Account", after: "Account" },
         { now: "Recharge Amount", after: "Deposit Amount" },
         { now: "Please enter the deposit amount", after: "Enter amount", look: "hint" },
-        { now: "Credit Balance: 0", after: "Current Balance: PHP 0.00", look: "line", more: "多了幣別與兩位小數，PHP 照系統的幣別代入。數字從藍色改成灰色，位置不動" },
+        { now: "Credit Balance: 0", after: "Current Balance: PHP 0.00", look: "line", more: "多了幣別與兩位小數，PHP 照系統的幣別代入。數字從藍色改成灰色，位置不動", moreLine: "PHP 跟著系統的幣別，數字改灰色" },
         { now: "Login password", after: "Account Password" },
       ],
     },
@@ -331,7 +335,8 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
       title: "會員充值的確認彈窗",
       words: [
         { now: "Hint", after: "Confirmation", look: "title" },
-        { now: "Confirm if you are deposite to membership 【player001】？", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入" },      ],
+        { now: "Confirm if you are deposite to membership 【player001】？", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入", moreLine: "確認那句的 ₱ 跟著系統的幣別" },
+      ],
     },
   ],
 }
@@ -349,7 +354,6 @@ export const PORTAL_WORDS_INVITE: PortalWordPage = {
     {
       no: "6.1",
       title: "列表與新增彈窗",
-      unseen: ["按 QR Code 開的彈窗，標題也從 Qr code 改成 QR Code"],
       words: [
         { now: "Invitation Code", after: "Invite Code" },
         { now: "Number Registered", after: "Users Registered" },
@@ -400,7 +404,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
     {
       no: "12.2",
       title: "子帳號角色權限管理（Role Permissions）",
-      waits: [{ label: BACKEND_LABEL, text: "設定權限時勾選的選單名稱是後端給的。選單改了名，這裡也要改成同樣的字[[2.1]]" }],
+      waits: [{ label: BACKEND_LABEL, text: "勾選權限時的選單名稱是後端給的，請後端跟著改[[2.1]]" }],
       crumb: "Home > Sub-Account Management > Role Permissions",
       words: [
         { now: "Role name", after: "Role" },

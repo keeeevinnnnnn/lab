@@ -50,6 +50,11 @@
         font-weight: 400;
         color: #0d2245;
       }
+
+      // 先維持舊的那一點，不貼到旁邊的箭頭
+      &:has(.board-done[data-late]) {
+        padding-right: 16px;
+      }
     }
 
     .screenShot-filterIcon {
@@ -233,6 +238,7 @@
       .board-old {
         font-size: 12px;
         line-height: 16px;
+        color: #6a4a72;
       }
 
       .board-word,

@@ -36,27 +36,34 @@ const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
     (item, i) => {
       if (typeof item === "string") return <Fragment key={i}>{item}</Fragment>
 
-      const { id, now, after, isHold } = item
+      const { id, now, after, wait, isHold } = item
       /** 規格表的哪一列，參照跳過來用；這一節沒有列到的字照舊字算 */
       const row = item.row ?? (now || PORTAL_NONE)
       /** 舊字只寫在拆出來的第一個前面 */
       const isFirst = (line ?? i) === 0
+      /** 同一個字在上下或左右兩張上的代號 */
+      const wordKey = `${id} ${after}`
       // 先不要改的在改完的樣子上照樣標出來，不然看起來像漏改
-      if (isDone && !isHold)
+      if (isDone && !isHold) {
+        /** 改完寫什麼：要拿掉、但要先等別人的，還是現在的字 */
+        const text = after || (wait && now)
         return (
-          after && (
+          text && (
             <span
               key={i}
+              data-word={wordKey}
+              data-late={wait && ""}
               className={clsx(
                 "board-done",
-                lang > 0 && now !== after && "board-done--local",
+                lang > 0 && !!after && now !== after && "board-done--local",
                 lookClassName,
               )}
             >
-              <Rich text={getPortalDoneText(after, lang)} isSlashBreak />
+              <Rich text={getPortalDoneText(text, lang)} isSlashBreak />
             </span>
           )
         )
+      }
       // 名稱不變，只有格子裡的字會變
       if (now === after)
         return (
@@ -68,6 +75,7 @@ const Cell = memo(({ cell, line, isStacked, lookClassName }: CellProps) => {
       return (
         <span
           key={i}
+          data-word={wordKey}
           data-row={isDone ? undefined : row}
           data-row-full={getSpecRowFullKey([row, after])}
           className={clsx(

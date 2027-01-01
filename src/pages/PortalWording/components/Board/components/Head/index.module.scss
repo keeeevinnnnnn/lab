@@ -1,0 +1,120 @@
+// 每一張圖的抬頭
+.head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 28px;
+  font-family: var(--ui-font);
+  font-size: var(--ui-label-size);
+  line-height: 20px;
+  color: var(--ui-text-2);
+
+  :global {
+    // 表格右邊還有欄位
+    .head-more {
+      display: none;
+      flex: none;
+      color: var(--ui-text);
+    }
+
+    // 第一次上線還是舊的
+    .head-late {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 6px;
+      vertical-align: 1px;
+      background: var(--ui-board-dot);
+      border-radius: 50%;
+    }
+
+    // 動手前有幾件事
+    .head-legend {
+      display: flex;
+      flex: none;
+      gap: 16px;
+      margin-left: auto;
+      color: var(--ui-text);
+      white-space: nowrap;
+
+      i {
+        box-sizing: border-box;
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 7px;
+        background: var(--ui-board-dot);
+        border: 2px solid var(--ui-board-dot);
+        border-radius: 50%;
+
+        &.is-ask {
+          background: transparent;
+        }
+      }
+
+      &--clear {
+        gap: 5px;
+        align-items: center;
+      }
+
+      svg {
+        width: 15px;
+        height: 15px;
+        color: var(--ui-board-icon);
+      }
+    }
+
+    // 切語言
+    .head-langs {
+      position: relative;
+      display: grid;
+      flex: none;
+      grid-template-columns: repeat(4, 72px);
+      padding: 2px;
+      margin-left: auto;
+      background: var(--ui-board-seg);
+      border-radius: var(--ui-radius-pill);
+
+      // 選中底
+      > i {
+        position: absolute;
+        top: 2px;
+        bottom: 2px;
+        left: 2px;
+        width: 72px;
+        background: var(--ui-board-seg-on);
+        border-radius: var(--ui-radius-pill);
+        box-shadow: var(--ui-board-seg-shadow);
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      button {
+        position: relative;
+        height: 24px;
+        padding: 0;
+        font: inherit;
+        font-size: 12px;
+        color: var(--ui-text-2);
+        cursor: pointer;
+        outline: none;
+        background: none;
+        border: none;
+        border-radius: var(--ui-radius-pill);
+        transition: color 0.15s ease-out;
+
+        &:hover {
+          color: var(--ui-text);
+        }
+
+        &:focus-visible {
+          box-shadow: 0 0 0 2px var(--ui-spot-edge);
+        }
+
+        &[aria-pressed="true"] {
+          font-weight: 600;
+          color: var(--ui-board-seg-ink);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,276 @@
+// 接在要改的字下面的細節
+.detail {
+  padding: 4px 18px;
+  font-size: var(--ui-body-size);
+  line-height: 24px;
+  color: var(--ui-text);
+  background: var(--ui-board-pane);
+  border-radius: 14px;
+  box-shadow: var(--ui-board-pane-shadow);
+
+  :global {
+    // 一列：在講什麼 & 內容
+    .detail-row {
+      display: grid;
+      grid-template-columns: 172px minmax(0, 1fr);
+      gap: 20px;
+      padding-block: 12px;
+
+      + .detail-row,
+      + .detail-panel + .detail-row {
+        border-top: 1px solid var(--ui-board-line);
+      }
+
+      // 要先等別人的：貼齊上緣的一條
+      &--stop,
+      &--ask {
+        padding: 13px 18px 14px;
+        margin: -4px -18px 0;
+        border-bottom: 1px solid var(--ui-board-stop-edge);
+        border-radius: 14px 14px 0 0;
+
+        .detail-label,
+        .detail-label svg {
+          color: var(--ui-board-stop);
+        }
+
+        + .detail-row {
+          border-top: none;
+        }
+      }
+
+      &--stop {
+        background: var(--ui-board-stop-wash);
+      }
+
+      &--ask {
+        background: linear-gradient(
+          100deg,
+          color-mix(in srgb, var(--ui-board-stop) 7%, transparent),
+          transparent 46%
+        );
+      }
+
+      // 去哪裡改：貼齊下緣的一條，點開的表接在同一條裡
+      &--where {
+        padding: 10px 18px;
+        margin: 6px -18px -4px;
+        background: var(--ui-board-strip);
+        border-radius: 0 0 14px 14px;
+
+        &:has(+ .detail-panel) {
+          margin-bottom: 0;
+          border-radius: 0;
+        }
+
+        + .detail-panel {
+          --spec-peek-bg: var(--ui-board-strip);
+
+          padding-bottom: 4px;
+          margin: 0 -18px -4px;
+          background: var(--ui-board-strip);
+          border-radius: 0 0 14px 14px;
+
+          .specPeek-tip {
+            display: none;
+          }
+        }
+      }
+    }
+
+    // 在講什麼
+    .detail-label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: var(--ui-label-size);
+      font-weight: 600;
+
+      svg {
+        flex: none;
+        width: 16px;
+        height: 16px;
+        margin-top: 4px;
+        color: var(--ui-board-icon);
+      }
+    }
+
+    .detail-body {
+      min-width: 0;
+    }
+
+    // 動手前先看的幾件事
+    .detail-stops {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px 36px;
+      text-wrap: pretty;
+    }
+
+    // 哪幾個字 & 要等誰
+    .detail-who {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 10px;
+      align-items: center;
+    }
+
+    .detail-row strong {
+      font-weight: 650;
+    }
+
+    // 最後才改的那一筆
+    .detail-order {
+      margin-right: 14px;
+    }
+
+    // 不只換字的一件
+    .detail-more {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 16px;
+      align-items: baseline;
+
+      + .detail-more {
+        margin-top: 6px;
+      }
+    }
+
+    // 同一個地方的幾個字
+    .detail-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 28px;
+      align-items: center;
+    }
+
+    // 點得開的字
+    .detail-word {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0 9px;
+      align-items: center;
+      max-width: 100%;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      outline: none;
+      background: none;
+      border: none;
+      border-radius: 6px;
+
+      s {
+        color: var(--ui-board-old);
+        text-decoration: line-through 1px;
+        text-decoration-color: color-mix(
+          in srgb,
+          var(--ui-board-old) 65%,
+          transparent
+        );
+      }
+
+      mark {
+        padding-inline: 8px;
+        font-weight: 650;
+        color: var(--ui-diff-ink);
+        background: var(--ui-diff-cell);
+        border-radius: 6px;
+        transition: background-color 0.15s ease-out;
+      }
+
+      &:hover mark {
+        background: color-mix(
+          in srgb,
+          var(--ui-diff-solid) 24%,
+          var(--ui-diff-cell)
+        );
+      }
+
+      &[aria-expanded="true"] mark {
+        color: #fff;
+        background: var(--ui-diff-solid);
+      }
+
+      &:focus-visible {
+        box-shadow: 0 0 0 2px var(--ui-spot-edge);
+      }
+
+      // 參照跳過來
+      &[data-landed] {
+        outline: 2px solid var(--ui-mark-line);
+        outline-offset: 4px;
+      }
+    }
+
+    // 要先等誰、還要問誰
+    .detail-state {
+      flex: none;
+      place-self: start;
+      padding-inline: 8px;
+      margin-block: 1px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 20px;
+      color: var(--ui-board-stop);
+      white-space: nowrap;
+      background: var(--ui-board-stop-bg);
+      border: 1px solid transparent;
+      border-radius: 6px;
+
+      &--ask {
+        background: transparent;
+        border-color: color-mix(in srgb, var(--ui-board-stop) 42%, transparent);
+      }
+    }
+
+    // 手機版的一行：一行一個字，新舊各自對齊
+    .detail-line {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      gap: 16px;
+
+      + .detail-line {
+        margin-top: 6px;
+      }
+
+      > span {
+        font-size: var(--ui-label-size);
+        color: var(--ui-board-mute);
+      }
+
+      .detail-words {
+        flex-flow: column nowrap;
+        align-items: flex-start;
+      }
+
+      .detail-word {
+        display: grid;
+        grid-template-columns: minmax(0, 204px) auto auto;
+        justify-items: start;
+      }
+    }
+
+    // 改字清單的哪幾節
+    .detail-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 28px;
+      font-size: var(--ui-label-size);
+      color: var(--ui-board-mute);
+
+      > span > a + a {
+        margin-left: 10px;
+      }
+
+      b {
+        margin: 0 10px 0 3px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ui-text);
+      }
+    }
+  }
+}

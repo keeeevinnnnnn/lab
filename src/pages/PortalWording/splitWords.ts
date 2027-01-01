@@ -97,6 +97,9 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "代理報表、會員報表的體育報表", after: "Stake Amount" },
     { place: "代理報表、會員報表的第三方遊戲報表，三方投注記錄", after: "Bet Amount" },
   ] },
+  { now: "Sub-Account Management", places: [
+    { place: "子帳號管理頁的第一個頁籤", after: "Team Accounts" },
+  ] },
   { now: "Time", places: [
     { place: "佣金報表的欄名與手機版卡片", after: "Settlement Time" },
     { place: "投注站兌換記錄", after: "Transfer Time" },

@@ -34,7 +34,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
   change: "有意見再說",
   group: "要回答的題目",
   summary:
-    "這些不用逐題回答，前面各章已經照這樣寫。運營寫明要改的照寫，標可選或沒寫到的先不動。\n第 1 到 11 條的字面容易看錯，先看這幾條。覺得不對，說第幾條，我們再改。",
+    "這些不用逐題回答，前面各章已經照這樣寫。運營寫了的都改，沒寫到的不動。\n第 1 到 11 條的字面容易看錯，第 12 到 16 條是我們自己判斷的，先看這兩段。覺得不對，說第幾條，我們再改。",
   copyNote: "先定的做法，前面各章已經照這樣寫；有人提出意見才改",
   items: [
     {
@@ -56,7 +56,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
             { cells: ["7", "代理報表的兩欄輸贏", "改成 Member Win/Loss、Actual Win/Loss，後面的括號拿掉", "拿掉之後，看不出一欄不含返水、一欄含返水，同一列兩個數字會不一樣[[8.1#Member Win/Loss (excl. rebate)#Actual Win/Loss (incl. rebate)|這兩欄]]", "運營"] },
             { cells: ["8", "三方投注記錄的 Update time", "改成 Settled Time", "格子裡是注單最後更新的時間，不一定是結算。運營自己也標了待確認，參考圖畫的是 Last Modified[[14.2#Update time]]", "運營"] },
             { cells: ["9", "會員充值彈窗的 Credit Balance", "改成 Current Balance。代理的充值彈窗、充值表單、個人中心維持 Credit Balance", "會被當成這位會員的餘額，其實是正在操作的代理自己還能用的額度。參考圖畫的是 Available Balance[[5.2#Credit Balance: 0]]", "運營"] },
-            { cells: ["10", "充值給會員的確認句", "照寫 to affiliate player001", "充值的對象是會員，affiliate 是代理，要不要改成 to player[[5.3#Confirm if you are deposite to membership 【player001】？|會員充值的確認句]]", "運營"] },
+            { cells: ["10", "給會員充值、提款的確認句", "照寫 to affiliate player001", "對象是會員，affiliate 是代理，要不要改成 to player[[5.3#Confirm if you are deposite to membership 【player001】？|充值的確認句]][[11.4#Confirm if you are withdrawal to【player001】？|提款的確認句]]", "運營"] },
             { cells: ["11", "近期注單匯出檔的輸贏欄", "跟畫面一樣寫 Win/Loss", "只換字的話，匯出檔的欄名會只剩 Win，要多動一小段程式[[17.1#Profit]]", "運營"] },
           ],
         },
@@ -64,7 +64,7 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
     },
     {
       no: "19.2",
-      title: "運營寫了，這次沒有做的",
+      title: "表格沒寫清楚，我們對過參考圖與程式才定的",
       isDigest: true,
       blocks: [
         {
@@ -72,8 +72,11 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
           head: ["#", "什麼", "我們會這樣做", "為什麼請你看一眼", "誰看"],
           // prettier-ignore
           rows: [
-            { cells: ["12", "三個在畫面上找不到的字", "先不改", "· R8 的 Upline → Username：會員的充值彈窗沒有這一欄，是不是指新增代理的彈窗\n· R21 兩張方案的 Time → Settlement Time：方案的列表只有 Created Time[[13.2#Created Time]]，是不是多寫了\n· 會員的提款確認句 You are about to withdraw …：會員管理裡沒有提款彈窗，是不是指提現表單的確認彈窗", "運營"] },
-            { cells: ["13", "佣金報表四個頁籤的新名字", "先不換", "運營標可選，說要換再換。新的字已經列在清單裡[[16.4#Neg. profit report#Turnover report#Neg. profit plan#Turnover plan|四個新名字]]", "運營"] },
+            { cells: ["12", "佣金報表的四個頁籤，運營標「可選」", "直接換成新名字。代理列表的佣金設定彈窗也跟著叫 GGR", "· 參考圖用紅框標出這四個頁籤\n· 負盈利佣金本來就是照 GGR 算的，新名字對得上\n· 四個字只有這一頁在用，換了不影響別的地方[[13.1#Neg. profit report#Turnover report#Neg. profit plan#Turnover plan|四個頁籤]]", "運營"] },
+            { cells: ["13", "R8 會員的提款確認句，會員管理裡沒有提款彈窗", "用在提現表單的確認彈窗。充值表單的確認彈窗是同一種，一起換", "舊版後台在會員管理裡提款，新版搬到提現表單，只有那裡會問確不確定[[11.4#Confirm if you are withdrawal to【player001】？|提現]][[11.2#Confirm if you are deposite toplayer001|充值]]", "運營"] },
+            { cells: ["14", "兩個列表的搜尋欄合成一格之後叫什麼", "叫 Account", "表格只寫了提示文字，兩張參考圖畫的都是 Account。這一格查得到帳號、名稱、信箱，叫 Username 太窄[[4.1#Manual Input|代理列表]][[5.1#Manual Input|會員列表]]", "運營"] },
+            { cells: ["15", "R8 的 Upline → Username", "不用另外改", "這是舊版後台的字。同一行現在叫 Agent Account，已經照 R9 改成 Account[[5.2#Agent Account]]", "運營"] },
+            { cells: ["16", "R21 兩張方案的 Time → Settlement Time", "沒有東西可以改", "方案的列表、新增與查看的彈窗都沒有 Time，只有 Created Time，已經照運營改成 Date Created[[13.2#Created Time]]", "運營"] },
           ],
         },
       ],
@@ -88,9 +91,8 @@ export const PORTAL_WORDING_DECIDED: SpecSection = {
           head: ["#", "什麼", "我們會這樣做", "為什麼請你看一眼", "誰看"],
           // prettier-ignore
           rows: [
-            { cells: ["14", "運營沒有列到的狀態、句子與零星的字", "維持原樣。要一起換的話，請給新的字", "· 充值頁都叫 Deposit 了，狀態還寫 Top up successfully、Recharge failed\n· 驗證通過，會員列表叫 Verified[[5.1#驗證通過|會員列表]]，充值、提現、實名驗證叫 Approved[[11.2#驗證通過|充值表單]]\n· 只停一個帳號的叫 Deactivated，連底下整條線一起停的還叫 DisabledAll[[4.1#整線停用|整線停用]]\n· 充值與提現表單的確認句還是 Confirm if you are deposite to …、Confirm if you are withdrawal to …，英文有錯字\n· 快捷鈕只有 Last Week 變大寫[[7.1#Last weed]]，This week、This month、Last month 沒有\n· Source Station 的下拉，第一個選項還叫 Platform[[10.2#Transfer Out Platform]]\n· 按 2FA QR Code 開的彈窗，裡面還寫 captcha[[12.1#Google CAPTCHA]]\n· 代理列表與會員列表的搜尋欄合成一格後，名稱用 Username，參考圖畫的是 Account[[4.1#Manual Input|搜尋欄]]", "運營"] },
-            { cells: ["15", "選單第一項 Main，與子帳號管理的兩個頁籤", "維持原樣，只換麵包屑", "· 選單第一項叫 Main，麵包屑第一層叫 Home\n· 頁籤是 Sub-Account Management、Sub- Account Permission Management，麵包屑是 Team Accounts、Role Permissions", "運營"] },
-            { cells: ["16", "匯出檔的欄名與檔名", "維持現在的做法，跟著語言變", "切成 Filipino 再匯出，欄名與檔名就是 Filipino，收檔案的人不一定看得懂", "產品"] },
+            { cells: ["17", "表格與參考圖都沒有給字的", "維持原樣。要一起換的話，請給新的字", "· 充值頁都叫 Deposit 了，狀態還寫 Top up successfully、Recharge failed\n· 驗證通過，會員列表叫 Verified[[5.1#驗證通過|會員列表]]，充值、提現、實名驗證叫 Approved[[11.2#驗證通過|充值表單]]\n· 只停一個帳號的叫 Deactivated，連底下整條線一起停的還叫 DisabledAll[[4.1#整線停用|整線停用]]\n· Source Station 的下拉，第一個選項還叫 Platform[[10.2#Transfer Out Platform]]\n· 方案都叫 GGR 了，新增方案的彈窗還有一欄叫 Max negative profit tier[[13.2#Neg. profit plan]]", "運營"] },
+            { cells: ["18", "匯出檔的欄名與檔名", "維持現在的做法，跟著語言變", "切成 Filipino 再匯出，欄名與檔名就是 Filipino，收檔案的人不一定看得懂", "產品"] },
           ],
         },
       ],

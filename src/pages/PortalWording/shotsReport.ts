@@ -10,7 +10,13 @@ import type {
 /** 已結算那一區的分組標題 */
 const SETTLED_AREA = "Settled Area (by Time)"
 /** 兩張報表日期的快捷鈕 */
-const QUICKS = ["Today", "Yesterday", "This week", "This month", "Last month"]
+const QUICKS: PortalCell[] = [
+  "Today",
+  "Yesterday",
+  { now: "This week", after: "This Week" },
+  { now: "This month", after: "This Month" },
+  { now: "Last month", after: "Last Month" },
+]
 /** 日期區間，預設是今天 */
 const TODAY: PortalScreenFilter = { dates: ["2026-12-1", "2026-12-1"] }
 /** 投注記錄的總計彈窗裡，跟報表同一筆的字 */
@@ -50,7 +56,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
         kind: "screen",
         filters: [
           TODAY,
-          { quicks: ["Today", "Yesterday", "This week", 2, "This month", "Last month"], isNoneOn: true },
+          { quicks: ["Today", "Yesterday", 11, 2, 12, 13], isNoneOn: true },
           { button: "Search" },
           { button: "Export" },
         ],
@@ -83,7 +89,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "screen",
         filters: AGENT_FILTERS,
-        tabs: [{ name: "Sports", isOn: true }, { name: "3rd Party Games" }, { name: "Funds Report" }],
+        tabs: [{ name: "Sports", isOn: true }, { name: "3rd Party Games" }, { name: 12 }],
         hasTotal: true,
         columns: [
           { name: "Agent Account", values: ["agent001", "Total"] },
@@ -106,7 +112,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "screen",
         filters: AGENT_FILTERS,
-        tabs: [{ name: "Sports" }, { name: "3rd Party Games", isOn: true }, { name: "Funds Report" }],
+        tabs: [{ name: "Sports" }, { name: "3rd Party Games", isOn: true }, { name: 8 }],
         hasTotal: true,
         columns: [
           { name: "Account", values: ["agent001", "Total"] },
@@ -129,7 +135,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
       {
         kind: "screen",
         filters: AGENT_FILTERS,
-        tabs: [{ name: "Sports" }, { name: "3rd Party Games" }, { name: "Funds Report", isOn: true }],
+        tabs: [{ name: "Sports" }, { name: "3rd Party Games" }, { name: 7, isOn: true }],
         hasTotal: true,
         columns: [
           { name: "Account", values: ["agent001", "Total"] },

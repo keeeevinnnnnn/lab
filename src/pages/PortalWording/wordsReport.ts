@@ -33,9 +33,19 @@ export const PORTAL_WORDS_STATION: PortalWordPage = {
         { now: "Add Member", after: "New Members" },
         { now: "Active member", after: "Active Members" },
         { now: "SPORT/ThirdBalance/LockingQuota", after: "Balance Summary", more: "五個字合成一個，匯出檔也是。格子裡照舊三個數字：體育、三方、鎖定的額度" },
+        { now: "This week", after: "This Week", look: "button" },
+        { now: "This month", after: "This Month", look: "button" },
+        { now: "Last month", after: "Last Month", look: "button" },
       ],
     },
   ],
+}
+
+/** 代理報表第三個頁籤的字，三節都看得到 */
+const FUND_TAB: PortalWord = {
+  now: "Funds Report",
+  after: "Fund Reports",
+  look: "tab",
 }
 
 /** 要改的字：代理報表 */
@@ -44,7 +54,7 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
   no: "8",
   title: "代理報表",
   change: "R12 · Agent Performance Report",
-  summary: "頁籤的字不改。",
+  summary: "",
   crumbNow: "Agent Report",
   crumb: "Home > Agent Performance Report",
   blocks: [
@@ -68,6 +78,7 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
         { now: "Bet Amount", after: "Stake Amount", fileNo: "16.3" },
         { now: "Bet Amount (Bet Area)", after: "Stake Amount (Bet Area)" },
         { now: "Bet Amount (Settled Area)", after: "Stake Amount (Settled Area)" },
+        FUND_TAB,
       ],
     },
     {
@@ -82,11 +93,13 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
         { now: "Winning and Losing Amount", after: "Win/Loss Amount", phone: [{ now: "Actual Win/Loss", place: PHONE_CARD }] },
         { now: "Third-party Game Rebates", after: "Game Rebates", phone: [{ now: "Third-party game rebate", place: PHONE_POPUPS }] },
         { now: "Stake", after: "Bet Amount", sheet: "B234" },
+        FUND_TAB,
       ],
     },
     {
       no: "8.3",
-      title: "資金報表（Funds Report）",
+      title: "資金報表（Fund Reports）",
+      unseen: ["匯出檔的檔名也會變：Fund Reports"],
       words: [
         { now: "Recharge Amount", after: "Deposit Amount" },
         { now: "Admin top-up", after: "Manual Credit", phone: [{ now: "Admin top-up", place: PHONE_POPUPS, fileNo: "16.1" }] },
@@ -94,6 +107,7 @@ export const PORTAL_WORDS_AGENT_REPORT: PortalWordPage = {
         { now: "Event amount", after: "Promotion Amount" },
         { now: "packet amount", after: "Bonus Packet Amount" },
         { now: "Recharge discount/fee", after: "Deposit Bonus/Commission", phone: [{ now: "Recharge discount/handling fee", place: PHONE_POPUPS }] },
+        FUND_TAB,
       ],
     },
   ],
@@ -144,18 +158,14 @@ export const PORTAL_WORDS_PLAYER_REPORT: PortalWordPage = {
   ],
 }
 
-/** 佣金報表四個頁籤的字，這次先不要改 */
+/** 佣金報表四個頁籤的字，兩節共用 */
+// prettier-ignore
 const COMMISSION_TABS: PortalWord[] = [
-  ["Neg. profit report", "GGR Commission Report"],
-  ["Turnover report", "Turnover Commission Report"],
-  ["Neg. profit plan", "GGR Commission Plan"],
-  ["Turnover plan", "Turnover Commission Plan"],
-].map(([now, after]) => ({
-  now,
-  after,
-  look: "tab",
-  hold: "運營標可選，說要換再換",
-}))
+  { now: "Neg. profit report", after: "GGR Commission Report", look: "tab" },
+  { now: "Turnover report", after: "Turnover Commission Report", look: "tab" },
+  { now: "Neg. profit plan", after: "GGR Commission Plan", look: "tab" },
+  { now: "Turnover plan", after: "Turnover Commission Plan", look: "tab" },
+]
 
 /** 要改的字：佣金報表 */
 // prettier-ignore
@@ -170,8 +180,8 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
     {
       no: "13.1",
       title: "流水佣金報表與負盈利佣金報表",
-      lead: "圖上畫的是 Turnover report。Neg. profit report 的第四欄是 GGR，不是 Total Valid Bet，其他一樣。",
-      crumb: "Home > Commission Report > Turnover report",
+      lead: "圖上畫的是 Turnover Commission Report。GGR Commission Report 的第四欄是 GGR，不是 Valid Bet Amount，其他一樣。",
+      crumb: "Home > Commission Report > Turnover Commission Report",
       words: [
         ...COMMISSION_TABS,
         { now: "Time", after: "Settlement Time" },
@@ -183,8 +193,8 @@ export const PORTAL_WORDS_COMMISSION: PortalWordPage = {
     {
       no: "13.2",
       title: "負盈利佣金方案與流水佣金方案",
-      lead: "圖上畫的是 Neg. profit plan，Turnover plan 一樣。",
-      crumb: "Home > Commission Report > Neg. profit plan",
+      lead: "圖上畫的是 GGR Commission Plan，Turnover Commission Plan 一樣。",
+      crumb: "Home > Commission Report > GGR Commission Plan",
       words: [
         ...COMMISSION_TABS,
         { now: "Created Time", after: "Date Created" },

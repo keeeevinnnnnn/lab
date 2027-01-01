@@ -16,13 +16,13 @@ const toSearchHint = (now: string): PortalWord => ({
   },
 })
 /** 同上，輸入框的名稱 */
-const SEARCH_NAME: PortalWord = { now: "Manual Input", after: "Username" }
+const SEARCH_NAME: PortalWord = { now: "Manual Input", after: "Account" }
 /** 同上，拿掉的下拉選單 */
 const SEARCH_GONE: PortalWord = {
   now: "Select Account",
   after: "",
   look: "hint",
-  more: "整格下拉選單拿掉，名稱 Username 給旁邊的輸入框用",
+  more: "整格下拉選單拿掉，前面的名稱 Username 也一起拿掉",
 }
 
 /** 要改的字：選單與麵包屑 */
@@ -48,6 +48,7 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
         { now: "Cash Balance Report", after: "Balance Ledger", look: "menu" },
         { now: "Recharge Record", after: "Deposit Record", look: "menu" },
         { now: "Verification Identity", after: "KYC", look: "menu" },
+        { now: "Main", after: "Home", look: "menu" },
       ],
     },
     {
@@ -104,7 +105,7 @@ export const PORTAL_WORDS_LOGIN: PortalWordPage = {
     {
       no: "3.2",
       title: "個人中心",
-      lead: "登入後第一個看到的頁，選單的第一項 Main 也是到這裡。",
+      lead: "登入後第一個看到的頁，選單的第一項 Home 也是到這裡。",
       words: [
         { now: "Current Balance", after: "Balance" },
         { now: "Note", after: "Remarks" },
@@ -355,20 +356,26 @@ export const PORTAL_WORDS_INVITE: PortalWordPage = {
   ],
 }
 
+/** 子帳號管理兩個頁籤的字，兩節共用 */
+// prettier-ignore
+const SUB_TABS: PortalWord[] = [
+  { now: "Sub-Account Management", after: "Team Accounts", look: "tab" },
+  { now: "Sub- Account Permission Management", after: "Role Permissions", look: "tab" },
+]
+
 /** 要改的字：子帳號管理 */
 // prettier-ignore
 export const PORTAL_WORDS_SUB: PortalWordPage = {
   no: "12",
   title: "子帳號管理",
   change: "R20 · Sub-Account Management",
-  summary: "Team Accounts、Role Permissions 只用在麵包屑，頁籤的字不改。",
+  summary: "",
   crumbNow: "Sub-Account Management",
   crumb: "Home > Sub-Account Management > Team Accounts",
   blocks: [
     {
       no: "12.1",
       title: "子帳號管理（Team Accounts）",
-      unseen: ["按 2FA QR Code 開的彈窗，Click here to void previous captcha 那一句不改"],
       words: [
         { now: "Role account", after: "Role" },
         {
@@ -381,6 +388,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
         },
         { now: "Add Time", after: "Date Created" },
         { now: "Google CAPTCHA", after: "2FA QR Code", look: "button" },
+        ...SUB_TABS,
       ],
     },
     {
@@ -391,6 +399,7 @@ export const PORTAL_WORDS_SUB: PortalWordPage = {
       words: [
         { now: "Role name", after: "Role" },
         { now: "Add Time", after: "Date Created" },
+        ...SUB_TABS,
       ],
     },
   ],

@@ -16,15 +16,13 @@ export type PortalOverviewLine = {
   to: string
 }
 
-/** 改字清單要改的列數，與標著先不要改的列數 */
-const countFileRows = (sections: SpecSection[], isHold = false) =>
-  sections
-    .flatMap(({ items }) => items.flatMap(({ blocks }) => blocks))
+/** 一份改字清單要改幾列 */
+const countFileRows = ({ items }: SpecSection) =>
+  items
+    .flatMap(({ blocks }) => blocks)
     .reduce(
       (sum, block) =>
-        block.type === "table" &&
-        block.versions &&
-        !!block.versions.isHold === isHold
+        block.type === "table" && block.versions
           ? sum + block.rows.length
           : sum,
       0,
@@ -50,7 +48,7 @@ const toFileLine = (
   section: SpecSection | undefined,
 ): PortalOverviewLine => ({
   text,
-  count: `${section ? countFileRows([section]) : 0} 列`,
+  count: `${section ? countFileRows(section) : 0} 列`,
   to: section?.items[0]?.no ?? "",
 })
 /** 等回答的一行，一個回答的人一節 */
@@ -98,7 +96,7 @@ export const PORTAL_OVERVIEW = {
     lines: [
       {
         text: "英文換字",
-        when: "現在就能做，標著先不要改、要後端改、要先等的除外",
+        when: "現在就能做，標著要後端改、要先等的除外",
         to: PORTAL_WORDING_COMMON.items[0]?.no ?? "",
         isReady: true,
       },
@@ -176,7 +174,7 @@ export const PORTAL_OVERVIEW = {
       },
     ],
   ],
-  note: `跟運營文件或參考圖不一樣時，照這份。這次改的字都附了三種譯文，是初稿，還沒有請母語的人看過；沒改到的字大多還沒有譯文。清單裡另有 ${countFileRows(PORTAL_WORDING_FILES, true)} 列標著先不要改，沒有算進來。`,
+  note: "跟運營文件或參考圖不一樣時，照這份。這次改的字都附了三種譯文，是初稿，還沒有請母語的人看過；沒改到的字大多還沒有譯文。",
 }
 
 /** 複製全文時寫在最前面的總覽 */

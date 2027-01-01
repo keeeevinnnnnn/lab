@@ -118,12 +118,13 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "充值表單",
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
-      unseen: ["按下 Submit 後的確認彈窗，Confirm if you are deposite to 那一句不改"],
       words: [
         { now: "", after: "Player Information", look: "title", more: "表單現在沒有標題，要多一行" },
         ...VERIFY_WORDS,
         ...METHOD_WORDS,
         { now: "Recharge Amount", after: "Deposit Amount" },
+        { now: "Alert", after: "Confirmation", look: "title" },
+        { now: "Confirm if you are deposite toplayer001", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話後面直接接帳號，要改成整句帶金額與帳號，₱ 照系統的幣別代入" },
       ],
     },
     {
@@ -162,6 +163,8 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
         { now: "User balance", after: "Available Balance" },
         { now: "Turnover check", after: "Turnover Requirement" },
         { now: "Actual Withdrawal Amount", after: "Amount Withdrawn" },
+        { now: "Alert", after: "Confirmation", look: "title" },
+        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "現在是一句話加帳號加問號拼起來的，要改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額，下面三行照舊" },
       ],
     },
     {

@@ -134,15 +134,15 @@ const toBoardWord = (
 
 /** 一條麵包屑的譯文與去哪裡改：一層一層查，查不到的是這次沒改的那一層 */
 const getCrumbSources = (now: string, after: string) => {
-  /** 現在的頁名 */
-  const page = now.split(" > ").at(-1)
+  /** 現在的每一層 */
+  const layers = now.split(" > ")
 
   return {
     locals: getPortalCrumbLocals(after),
     sources: after.split(" > ").flatMap((name) => {
       const words = FILE_WORDS.filter((word) => word.after === name)
-      // 好幾筆都改成同一個字時，取舊字就是現在頁名的那一筆
-      const word = words.find((it) => it.now === page) ?? words[0]
+      // 好幾筆都改成同一個字時，取舊字就在現在這條麵包屑裡的那一筆
+      const word = words.find((it) => layers.includes(it.now)) ?? words[0]
       return word?.source ?? []
     }),
   }

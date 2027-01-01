@@ -1,5 +1,5 @@
 import { PORTAL_SAME as SAME } from "./shotSame"
-import type { PortalScreenLine, PortalShotPlan } from "./shotTypes"
+import type { PortalPair, PortalScreenLine, PortalShotPlan } from "./shotTypes"
 
 /** 表格最後一欄的欄名，這兩頁的表格沒有列到它 */
 const ACTION = { now: "Action", after: "Manage", fileNo: "15.2" }
@@ -20,6 +20,12 @@ const EDIT_ACTIONS: PortalScreenLine[] = [
 /** 人數是 0，一樣點得開 */
 const ZERO: PortalScreenLine = { text: "0", look: "link" }
 
+/** 兩個 2FA 彈窗裡，重新產生 QR Code 的按鈕 */
+const RESET_QR: PortalPair = {
+  now: "Click here to void previous captcha",
+  after: "Reset QR Code",
+}
+
 /** 每一節怎麼畫：選單與麵包屑、登入頁、直屬代理管理、直屬會員管理、邀請碼管理、子帳號管理 */
 // prettier-ignore
 export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
@@ -28,7 +34,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
       {
         kind: "menu",
         items: [
-          { icon: "home", name: "Main", isActive: true },
+          { icon: "home", name: 8, isActive: true },
           { icon: "users", name: "Main Agent Management" },
           { icon: "user", name: "Player Management" },
           { icon: "code", name: 1 },
@@ -51,6 +57,10 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
   "2.2": { shots: [{ kind: "rows", cells: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21] }] },
   "3.1": { shots: [{ kind: "login", label: 1, hint: 2 }] },
   "3.2": {
+    strips: [
+      { place: "代理登入，按 Google Verification Code 卡片開的彈窗", cells: [RESET_QR] },
+      { place: "投注站登入，GGR(Daily) 圖表的切換", cells: [{ now: "This month", after: "This Month" }, { now: "Last month", after: "Last Month" }] },
+    ],
     shots: [
       { kind: "cards", name: "代理登入看到的卡片", cards: [{ name: 1, value: "₱ 2,450.00" }, { name: "Google Verification Code", value: "Create key" }, { name: "Agent Commission", value: "₱ 320.00" }] },
       {
@@ -67,7 +77,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
     ],
   },
   "4.1": {
-    strips: [{ place: "Status 下拉的選項", cells: [{ of: 4, now: "Frozen" }, { of: 4, now: "Disabled" }] }, { place: "手機版明細的按鈕", cells: [10, { now: "Edit Password", after: "" }, "Commission setting", "Status"] }, { place: "按新增代理開的表單，有權限才看得到這顆鈕", cells: [5] }],
+    strips: [{ place: "Status 下拉的選項", cells: [{ of: 4, now: "Frozen" }, { of: 4, now: "Disabled" }] }, { place: "手機版明細的按鈕", cells: [10, { now: "Edit Password", after: "" }, "Commission setting", "Status"] }, { place: "按 Commission setting 開的彈窗", cells: [{ now: "Select Negative Profit Commission Plan", after: "Select GGR Commission Plan" }] }, { place: "按新增代理開的表單，有權限才看得到這顆鈕", cells: [5] }],
     shots: [
       {
         kind: "screen",
@@ -251,7 +261,10 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
     ],
   },
   "12.1": {
-    strips: [{ place: "Status 下拉的選項", cells: [{ of: 2, now: "Block Up" }] }],
+    strips: [
+      { place: "Status 下拉的選項", cells: [{ of: 2, now: "Block Up" }] },
+      { place: "按 2FA QR Code 開的彈窗", cells: [RESET_QR] },
+    ],
     shots: [
       {
         kind: "screen",
@@ -262,7 +275,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { button: "Search" },
           { button: "+ Add" },
         ],
-        tabs: [{ name: "Sub-Account Management", isOn: true }, { name: "Sub- Account Permission Management" }],
+        tabs: [{ name: 5, isOn: true }, { name: 6 }],
         columns: [
           { name: "Account", values: ["staff001", "staff002"] },
           { name: "Name", values: ["Ana R.", "Ben T."] },
@@ -294,7 +307,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
       {
         kind: "screen",
         filters: [{ icon: "user", name: 1 }, { button: "Search" }, { button: "+ Add" }],
-        tabs: [{ name: "Sub-Account Management" }, { name: "Sub- Account Permission Management", isOn: true }],
+        tabs: [{ name: 3 }, { name: 4, isOn: true }],
         columns: [
           { name: 1, values: ["Cashier", "Manager"] },
           { name: 2, values: ["2026-10-02 14:20", "2026-11-18 09:30"] },

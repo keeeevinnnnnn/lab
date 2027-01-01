@@ -132,7 +132,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
     ],
   },
   "11.2": {
-    strips: [ID_STRIP, { place: "按 Submit 開的確認彈窗", cells: [10] }],
+    strips: [ID_STRIP],
     shots: [
       {
         kind: "form",
@@ -142,6 +142,15 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
           { name: 10, isRequired: true, parts: [{ type: "hint", text: "Please enter" }, { type: "sum", name: "Credit Balance", value: "10,000.00" }] },
           { name: "Remarks", parts: [{ type: "hint", text: "Please enter…" }] },
           { name: ACTION, parts: [{ type: "button", name: "Submit" }] },
+        ],
+      },
+      {
+        kind: "dialog",
+        name: "按 Submit 開的確認彈窗",
+        title: 11,
+        rows: [
+          { type: "text", text: 12 },
+          { type: "amount", name: 10, value: "1,000.00" },
         ],
       },
     ],
@@ -196,9 +205,9 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
       {
         kind: "dialog",
         name: "按 Submit 開的確認彈窗",
-        title: "Alert",
+        title: 14,
         rows: [
-          { type: "text", text: "Confirm if you are withdrawal to【player001】？" },
+          { type: "text", text: 15 },
           { type: "amount", name: { now: "Withdraw amount", after: "Requested Amount" }, value: "1,000.00" },
           { type: "amount", name: 12, value: "50.00" },
           { type: "amount", name: 13, value: "950.00" },

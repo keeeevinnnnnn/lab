@@ -228,6 +228,11 @@
       color: rgb(255 255 255 / 72%);
     }
 
+    // 白底那一項的舊字
+    .sidebar-item--active .board-old:not(.screenShot-look) {
+      color: #6d7693;
+    }
+
     // 一列一個字
     .board-rows {
       width: 100%;

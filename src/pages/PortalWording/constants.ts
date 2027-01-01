@@ -2,6 +2,7 @@ import { collectPortalCells, getPortalCellKey, isPortalPair } from "./shotCells"
 import type {
   PortalMenuItem,
   PortalPair,
+  PortalScreenFilter,
   PortalShot,
   PortalShotPlan,
 } from "./shotTypes"
@@ -198,6 +199,15 @@ const joinPortalNotes = (notes: (string | boolean | undefined)[]) =>
 /** 要先等誰做完，寫成一句 */
 const toPortalWaitText = ({ label, text }: PortalWait) => `${label}：${text}`
 
+/** 這個字在篩選列的哪裡 */
+const getPortalFilterPlace = (filters: PortalScreenFilter[]) => {
+  if (filters.some((filter) => "quicks" in filter)) return "日期的快捷鈕"
+  // 沒另外寫提示文字的，提示文字也是這個字
+  if (filters.some((filter) => "icon" in filter && !filter.hint))
+    return "篩選的名稱與提示文字"
+  return "篩選的名稱"
+}
+
 /** 這個字在畫面的每一處：圖上它是什麼 → 有名字的那幾張圖 → 圖下方那幾行寫的位置 */
 const getPortalPlace = (
   no: string,
@@ -221,8 +231,6 @@ const getPortalPlace = (
   const filters = mains
     .flatMap((shot) => (shot.kind === "screen" ? (shot.filters ?? []) : []))
     .filter(hasCell)
-  /** 沒另外寫提示文字的，提示文字也是這個字 */
-  const isBoth = filters.some((filter) => "icon" in filter && !filter.hint)
   const isColumn = mains.some(
     (shot) =>
       shot.kind !== "screen" || !filters.length || hasCell(shot.columns),
@@ -231,7 +239,7 @@ const getPortalPlace = (
   return [
     ...(isColumn || (mains.length && look !== "field") ? [label] : []),
     ...(filters.length && look === "field"
-      ? [isBoth ? "篩選的名稱與提示文字" : "篩選的名稱"]
+      ? [getPortalFilterPlace(filters)]
       : []),
     ...names,
     ...strips.filter(({ cells }) => hasCell(cells)).map(({ place }) => place),
@@ -388,14 +396,16 @@ export const PORTAL_UNSEEN_LABEL = "圖上沒畫"
 /** 短清單上，新字容易看錯時講格子裡放的是什麼 */
 export const PORTAL_CONTENTS_LABEL = "裝的是什麼"
 
-/** 有大圖的章，卡頭的操作提示 */
-const PORTAL_BOARD_HINT: SpecHint = {
+/** 有大圖的章，卡頭的操作提示；這一章有先不要改的字才多放那一塊 */
+const toPortalHint = ({ blocks }: PortalWordPage): SpecHint => ({
   marks: [
     { tone: "new", label: PORTAL_MARKED_LABEL },
-    { tone: "hold", label: PORTAL_HOLD_LABEL },
+    ...(blocks.some(({ words }) => words.some(({ hold }) => hold))
+      ? [{ tone: "hold" as const, label: PORTAL_HOLD_LABEL }]
+      : []),
   ],
   text: "點圖上的字看說明",
-}
+})
 
 /** 一個頁面要改的字 → 規格的一章 */
 export const toPortalSection = (page: PortalWordPage): SpecSection => ({
@@ -404,7 +414,7 @@ export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   change: page.change,
   group: "英文用字",
   summary: page.summary,
-  hint: PORTAL_BOARD_HINT,
+  hint: toPortalHint(page),
   items: page.blocks.map((block, i) => toPortalItem(page, block, i)),
 })
 

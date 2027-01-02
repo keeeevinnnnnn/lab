@@ -17,27 +17,10 @@ export type SpecMark = "on" | "off" | "unknown"
  */
 export type SpecShotTone = "mark" | "done" | "now" | "open"
 
-/**
- * 示意圖上的記號是哪一種：
- * new → 要改的
- * hold → 先不要改的
- */
-export type SpecHintTone = "new" | "hold"
-
-/** 卡頭的操作提示：圖上的記號各是什麼意思，再接一句怎麼操作 */
-export type SpecHint = {
-  /** 記號，長得跟圖上一樣 */
-  marks: { tone: SpecHintTone; label: string }[]
-  /** 怎麼操作，例「點圖上的字看說明」 */
-  text: string
-}
-
-/** 右側畫面可以切過去的一個情境 */
+/** 示意畫面的一個情境 */
 export type SpecScene<Scene extends string = string> = {
   value: Scene
   label: string
-  /** 不放進欄頭的情境鈕，只能從規則點過去 */
-  isHidden?: boolean
 }
 
 /** 照先後順序的一個步驟 */
@@ -99,42 +82,12 @@ export type SpecPickFrom = {
  */
 export type SpecLayer = "app" | "system" | "unknown"
 
-/** 右欄欄頭顯示的出處 */
-export type SpecSource = {
-  /** 小節編號 */
-  no: string
-  /** 小節名稱 */
-  title: string
-  /** 所在的章 */
-  chapterNo: string
-}
-
-/**
- * 出處那一節現在在哪：
- * seen → 還看得到
- * up → 捲到上面去了
- * down → 在下面還沒捲到
- */
-export type SpecItemSide = "seen" | "up" | "down"
-
 /** 點參照跳走之前，讀者原本在哪 */
 export type SpecJumpFrom = {
   /** 原本在讀的小節 */
   no?: string
   /** 點的那顆參照所在的列或小節，回來時標出來 */
   el?: Element | null
-}
-
-/** 一題的一個選項 */
-export type SpecOption<Scene extends string = string> = {
-  value: string
-  label: string
-  /** 選了會怎樣 */
-  text?: string
-  /** 選了之後的畫面 */
-  scene?: Scene
-  /** 提供給產品參考的選項 */
-  isSuggested?: boolean
 }
 
 /**
@@ -208,7 +161,6 @@ export type SpecPlansBlock = {
  * steps → 照先後順序走的步驟
  * journey → 跨章節從頭走到尾的幾條路，走到原文沒寫的地方就停
  * switches → 幾個可以撥的條件，撥成什麼組合就顯示原文寫的結果
- * choice → 要讀者決定的一題，選了畫面跟著換
  */
 export type SpecBlock<Scene extends string = string> =
   | { type: "text"; text: string; tag?: SpecTag }
@@ -267,17 +219,6 @@ export type SpecBlock<Scene extends string = string> =
       /** 原文寫了結果的組合，由上往下第一個對得上的算數 */
       cases: SpecSwitchCase<Scene>[]
     }
-  | {
-      type: "choice"
-      /** 整頁唯一，記這一題選了什麼 */
-      id: string
-      /** 一個小節有好幾題時，這一題在問什麼 */
-      title?: string
-      options: SpecOption<Scene>[]
-    }
-
-/** 要讀者決定的一題 */
-export type SpecChoiceBlock = Extract<SpecBlock, { type: "choice" }>
 
 /** 規格的一個小節 */
 export type SpecItem<Scene extends string = string> = {
@@ -306,9 +247,7 @@ export type SpecSection<Scene extends string = string> = {
   change: string
   /** 章節摘要，空字串就不顯示 */
   summary: string
-  /** 卡頭最右邊的操作提示，只在畫面上看得到，不進複製全文 */
-  hint?: SpecHint
-  /** 這一章整章要對方回覆 → 外框換成琥珀 */
+  /** 這一章整章要對方回覆 → 頂列的分頁上標出還有幾題 */
   tone?: "ask"
   /**
    * 這一章會動到別的小節：在那些小節底下標一句指回來。
@@ -382,18 +321,10 @@ export type SpecIndex = {
   backlinks: Map<string, SpecBacklink[]>
 }
 
-/** 導覽的一段：同一個分類連著的幾章，或不進分類的幾章 */
-export type SpecNavPart<Scene extends string = string> = {
-  /** 分類名稱，沒有就是不進分類 */
-  group?: string
-  sections: SpecSection<Scene>[]
-}
-
-/** 規格內容各處共用的狀態與操作 */
 /**
  * 規格書的主題：
- * light → 淺色（預設）
- * dark → 深色
+ * light → 淺色
+ * dark → 深色（預設）
  **/
 export type SpecTheme = "light" | "dark"
 
@@ -404,6 +335,7 @@ export type SpecTheme = "light" | "dark"
  **/
 export type SpecLang = "tw" | "cn"
 
+/** 規格內容各處共用的狀態與操作 */
 export type SpecContextValue = {
   /** 用的是讀本外殼：參照是短籤、看畫面的鈕是圖示、列不鋪底 */
   isBook?: boolean
@@ -435,8 +367,4 @@ export type SpecContextValue = {
   hostNo?: string
   /** 狀態圖例的樣本 */
   samples: Record<string, ReactNode>
-  /** 每一題選了哪個選項 */
-  answers: Record<string, string>
-  /** 選某一題的選項，再點一次取消 */
-  onAnswer: (id: string, value: string) => void
 }

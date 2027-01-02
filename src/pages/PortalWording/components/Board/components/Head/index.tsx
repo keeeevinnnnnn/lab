@@ -3,6 +3,7 @@ import {
   PORTAL_LANGS_AFTER,
   PORTAL_MARKED_LABEL,
 } from "../../../../constants"
+import { setPortalView, usePortalView } from "../../../../view"
 import { useBoard } from "../../boardContext"
 import styles from "./index.module.scss"
 import ShotTag from "@/components/SpecPage/components/ShotTag"
@@ -60,13 +61,46 @@ const Langs = memo(() => {
 
 Langs.displayName = "Langs"
 
+/** 同一個位置換著看兩面：要改的字、改完的樣子 */
+const Sides = memo(() => {
+  const { side } = usePortalView()
+
+  return (
+    <span className="head-sides" role="group" aria-label="看哪一面">
+      <button
+        type="button"
+        className="head-side"
+        aria-pressed={side === "mark"}
+        onClick={() => setPortalView({ side: "mark" })}
+      >
+        <ShotTag tone="mark" label={PORTAL_MARKED_LABEL} isLarge />
+      </button>
+      <button
+        type="button"
+        className="head-side"
+        aria-pressed={side === "done"}
+        onClick={() => setPortalView({ side: "done" })}
+      >
+        <ShotTag tone="done" label={PORTAL_DONE_LABEL} isLarge />
+      </button>
+    </span>
+  )
+})
+
+Sides.displayName = "Sides"
+
+type HeadProps = {
+  /** 兩面在同一個位置換著看，標籤就是切換鈕 */
+  hasSides?: boolean
+}
+
 /** 每一張圖的抬頭：這一張是什麼 → 接在標籤後面的幾句 → 切語言看 */
-const Head = memo(() => {
+const Head = memo(({ hasSides = false }: HeadProps) => {
   /** 畫的是哪一張 & 接在標籤後面的 */
   const { isDone, note, hasLate } = useBoard()
 
-  // 改完的樣子
-  if (isDone)
+  // 左右並排時的改完的樣子
+  if (isDone && !hasSides)
     return (
       <div className={styles.head}>
         <ShotTag tone="done" label={PORTAL_DONE_LABEL} isLarge />
@@ -85,8 +119,12 @@ const Head = memo(() => {
 
   return (
     <div className={styles.head}>
-      <ShotTag tone="mark" label={PORTAL_MARKED_LABEL} isLarge />
-      {/* 接在標籤後面的幾句，都沒有就不顯示 */}
+      {hasSides ? (
+        <Sides />
+      ) : (
+        <ShotTag tone="mark" label={PORTAL_MARKED_LABEL} isLarge />
+      )}
+      {/* 接在標籤後面的幾句，都沒有就不顯示；換著看時兩面寫一樣的 */}
       <span className="head-tail">
         {/* 表格可以往右捲：右邊還有欄位才顯示 */}
         <span className="head-more">表格可以往右捲</span>
@@ -94,6 +132,7 @@ const Head = memo(() => {
         {note && <span className="head-note">{note}</span>}
         <Legend />
       </span>
+      {isDone && <Langs />}
     </div>
   )
 })

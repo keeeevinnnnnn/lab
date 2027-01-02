@@ -15,6 +15,7 @@ import { PORTAL_SHOTS_ACCOUNT } from "./shotsAccount"
 import { PORTAL_SHOTS_RECORD } from "./shotsRecord"
 import { PORTAL_SHOTS_REPORT } from "./shotsReport"
 import type {
+  PortalBoard,
   PortalWait,
   PortalWord,
   PortalWordBlock,
@@ -38,10 +39,8 @@ import {
   PORTAL_WORDS_PLAYER_REPORT,
   PORTAL_WORDS_STATION,
 } from "./wordsReport"
-import type { SpecBookGroup } from "@/components/SpecBook/types"
 import type {
   SpecBlock,
-  SpecHint,
   SpecItem,
   SpecSection,
   SpecShotTone,
@@ -91,21 +90,6 @@ const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
   crumb: "麵包屑",
 }
 
-/** 內容的四個分類 */
-export const PORTAL_WORDING_GROUPS: Record<string, SpecBookGroup> = {
-  語言切換: { lead: "有哪幾種語言、在哪裡切。" },
-  英文用字: {
-    lead: "一頁一章，沒有標記的字不用改。圖上是電腦版；手機版沒有麵包屑，其他字跟匯出檔一樣照改字清單換。圖是照後台重畫的，數字是假的。",
-  },
-  改字清單: {
-    lead: "照著改檔用的，一筆字只列一次。",
-  },
-  要回答的題目: {
-    lead: "還要有人回答的題目，與先照做、有意見再說的事。",
-    isNotes: true,
-  },
-}
-
 /** 語言切換的示意畫面：現在與改版後在哪裡切 */
 export const PORTAL_LANG_SCENE = "lang.where"
 
@@ -114,7 +98,6 @@ export const PORTAL_WORDING_SCENES = [
   {
     value: PORTAL_LANG_SCENE,
     label: "在哪裡切換語言：登入後與登入頁",
-    isHidden: true as const,
   },
 ]
 
@@ -453,17 +436,6 @@ export const PORTAL_SAMES_LABEL = "維持原字"
 /** 新字容易看錯時，講格子裡放的是什麼 */
 export const PORTAL_CONTENTS_LABEL = "裝的是什麼"
 
-/** 有大圖的章，卡頭的操作提示；這一章有先不要改的字才多放那一塊 */
-const toPortalHint = ({ blocks }: PortalWordPage): SpecHint => ({
-  marks: [
-    { tone: "new", label: PORTAL_MARKED_LABEL },
-    ...(blocks.some(({ words }) => words.some(({ hold }) => hold))
-      ? [{ tone: "hold" as const, label: PORTAL_HOLD_LABEL }]
-      : []),
-  ],
-  text: "點圖上的字看說明",
-})
-
 /** 一個頁面要改的字 → 規格的一章 */
 export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   no: page.no,
@@ -471,7 +443,6 @@ export const toPortalSection = (page: PortalWordPage): SpecSection => ({
   change: page.change,
   group: "英文用字",
   summary: page.summary,
-  hint: toPortalHint(page),
   items: page.blocks.map((block, i) => toPortalItem(page, block, i)),
 })
 
@@ -486,6 +457,15 @@ export const PORTAL_PAIRED_KINDS: PortalShot["kind"][] = [
   "login",
   "cards",
 ]
+
+/** 一節的縮圖照多寬（px）畫：列表與選單照整頁，彈窗與表單照一張；沒有大圖就沒有 */
+export const getPortalThumbWidth = (board?: PortalBoard) => {
+  if (!board) return undefined
+  const isPaired = board.shots.every(({ kind }) =>
+    PORTAL_PAIRED_KINDS.includes(kind),
+  )
+  return isPaired ? 500 : 1080
+}
 
 /** 並排的兩張圖，右邊沒有標記那一張的名字 */
 export const PORTAL_DONE_LABEL = "改完的樣子"

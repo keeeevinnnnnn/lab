@@ -39,7 +39,7 @@ export const PORTAL_WORDS_SHELL: PortalWordPage = {
   no: "2",
   title: "選單與麵包屑",
   change: "每一頁都適用",
-  summary: "",
+  summary: "從這裡到第 14 章，沒有標記的字不用改。圖上是電腦版，照後台重畫，數字是假的；手機版沒有麵包屑，其他字跟匯出檔一樣照改字清單換。跟運營文件或參考圖不一樣時，照這份。",
   crumbNow: "",
   crumb: "",
   blocks: [

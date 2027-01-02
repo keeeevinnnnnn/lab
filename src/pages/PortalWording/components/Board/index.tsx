@@ -1,5 +1,6 @@
 import { PORTAL_PAIRED_KINDS } from "../../constants"
 import type { PortalBoard, PortalBoardAsk, PortalDetail } from "../../types"
+import { setPortalView, usePortalView } from "../../view"
 import { BOARD_LANG_SWAP, BOARD_LANG_SWAP_TIMING } from "./animations"
 import type { BoardHead } from "./boardContext"
 import Detail from "./components/Detail"
@@ -9,14 +10,8 @@ import Zone from "./components/Zone"
 import styles from "./index.module.scss"
 import useBoardMore from "./useBoardMore"
 import { useMemoizedFn, useUpdateLayoutEffect } from "ahooks"
-import {
-  memo,
-  useMemo,
-  useRef,
-  useState,
-  type PointerEvent,
-  type UIEvent,
-} from "react"
+import clsx from "clsx"
+import { memo, useMemo, useRef, type PointerEvent, type UIEvent } from "react"
 
 type BoardProps = {
   board: PortalBoard
@@ -26,10 +21,10 @@ type BoardProps = {
   asks: PortalBoardAsk[]
 }
 
-/** 一節的示意圖：要改的字與圖上看不到的細節在同一框，改完的樣子只有圖 */
+/** 一節的示意圖：列表在同一個位置換著看兩面，圖上看不到的細節接在要改的字下面 */
 const Board = memo(({ board, detail, asks }: BoardProps) => {
-  /** 改完的樣子看哪一種語言，0 是 English */
-  const [lang, setLang] = useState(0)
+  /** 正在看哪一面 & 改完的樣子看哪一種語言 */
+  const { side, lang } = usePortalView()
   /** 換語言之前，改完的樣子上每個字寫什麼 */
   const beforeRef = useRef(new Map<Element, string | null>())
   /** 一節的最外層 & 重量寬表右邊還有沒有欄位 */
@@ -57,7 +52,7 @@ const Board = memo(({ board, detail, asks }: BoardProps) => {
     beforeRef.current = new Map(
       [...words].map((el) => [el, el.textContent] as const),
     )
-    setLang(next)
+    setPortalView({ lang: next })
   })
 
   /** 每一張圖的抬頭要寫的 */
@@ -112,7 +107,7 @@ const Board = memo(({ board, detail, asks }: BoardProps) => {
   return (
     <div
       ref={ref}
-      className={styles.board}
+      className={clsx(styles.board, isStacked && styles[side])}
       data-board
       onScrollCapture={handleScroll}
       onPointerOver={handleHover}
@@ -124,7 +119,7 @@ const Board = memo(({ board, detail, asks }: BoardProps) => {
           <Frame board={board} shots={singles}>
             {details}
           </Frame>
-          {/* 改完的樣子：列表才另外畫一張 */}
+          {/* 改完的樣子：列表才另外畫一張，跟要改的字疊在同一個位置 */}
           {isStacked && (
             <div className="board-below">
               <Zone {...zone} isDone>

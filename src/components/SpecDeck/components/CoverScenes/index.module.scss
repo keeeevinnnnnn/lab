@@ -1,0 +1,52 @@
+// 示意畫面：手機並排站在淡色底上，後台一張鋪滿
+.coverScenes {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 34px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ui-deck-mat);
+
+  --spec-screen-scale: 1;
+
+  :global {
+    .coverScenes-pic {
+      flex: none;
+      width: 320px;
+
+      &[hidden] {
+        display: none;
+      }
+
+      // 只留畫面本身，旁邊的說明與標註不放
+      :not([data-shot], [data-shot] *, :has([data-shot])) {
+        display: none;
+      }
+
+      [data-shot] {
+        margin: 0;
+      }
+    }
+  }
+
+  &[data-pics="phone"] {
+    :global([data-shot]) {
+      box-shadow:
+        0 40px 50px -24px rgb(24 36 96 / 50%),
+        0 0 0 7px #fff;
+    }
+  }
+
+  &[data-pics="wide"]:not([data-short]) {
+    align-items: flex-start;
+    background: #fff;
+  }
+
+  // 只有幾列的後台表單
+  &[data-short] {
+    :global(.coverScenes-pic) {
+      transform: scale(0.9);
+    }
+  }
+}

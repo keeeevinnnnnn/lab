@@ -118,11 +118,14 @@ export const placePeekTip = (
   if (!tip) return
   const view = box.getBoundingClientRect()
   const target = (link.querySelector("mark") ?? link).getBoundingClientRect()
+  /** 整頁等比放大時，畫面上量到的距離要除回來 */
+  const zoom = box.currentCSSZoom
   const middle =
-    target.left - view.left + Math.min(target.width / 2, PEEK_TIP_MAX)
+    (target.left - view.left) / zoom +
+    Math.min(target.width / zoom / 2, PEEK_TIP_MAX)
   const x = Math.max(
     PEEK_TIP_EDGE,
-    Math.min(view.width - PEEK_TIP_EDGE, middle),
+    Math.min(view.width / zoom - PEEK_TIP_EDGE, middle),
   )
   const from = tip.style.transform
   const to = `translateX(${x}px) rotate(45deg)`
@@ -157,6 +160,8 @@ export const playPeek = ({ box, main, before, move }: PlayPeekOptions) => {
 
   const isClosing = move === "close"
   const limit = main.clientHeight
+  /** 整頁等比放大時，畫面上量到的距離要除回來 */
+  const zoom = box.currentCSSZoom
   const viewBottom = main.getBoundingClientRect().bottom
   const rest = readPeekSpot(box, main)
   const closed = !before || isClosing ? readClosedSpot(box, main) : rest
@@ -173,7 +178,7 @@ export const playPeek = ({ box, main, before, move }: PlayPeekOptions) => {
     if (!from && !to) return
     const top = Math.min(from, to)
     const frames = [from, to].map((y) => ({
-      transform: `translateY(${Math.min(y, top + limit)}px)`,
+      transform: `translateY(${Math.min(y, top + limit) / zoom}px)`,
     }))
     animations.push(el.animate(frames, timing))
   }
@@ -195,7 +200,7 @@ export const playPeek = ({ box, main, before, move }: PlayPeekOptions) => {
     animations.push(
       inner.animate(
         [from, to].map((y) => ({
-          transform: `translateY(${-Math.min(y, top + limit)}px)`,
+          transform: `translateY(${-Math.min(y, top + limit) / zoom}px)`,
         })),
         timing,
       ),
@@ -205,7 +210,7 @@ export const playPeek = ({ box, main, before, move }: PlayPeekOptions) => {
   // 內容變短了：下面補一段底，跟著一起縮上來
   const fill = box.querySelector<HTMLElement>(".specPeek-fill")
   if (from > 0 && fill) {
-    const height = Math.min(from, limit) + PEEK_FILL_LAP
+    const height = Math.min(from, limit) / zoom + PEEK_FILL_LAP
     fill.style.height = `${height}px`
     box.dataset.filling = ""
     const animation = fill.animate(

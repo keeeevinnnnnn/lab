@@ -30,10 +30,10 @@ const useBoardMore = (lang: number) => {
       /** 右邊還剩多少沒露出來 */
       const rest = scroll.scrollWidth - scroll.clientWidth - scroll.scrollLeft
       el.toggleAttribute("data-more", rest > 2)
-      el.style.setProperty(
-        "--fade-top",
-        `${top - shot.getBoundingClientRect().top}px`,
-      )
+      // 整頁等比放大時，畫面上量到的距離要除回來
+      const fadeTop =
+        (top - shot.getBoundingClientRect().top) / shot.currentCSSZoom
+      el.style.setProperty("--fade-top", `${fadeTop}px`)
     })
   })
 
@@ -61,7 +61,9 @@ const useBoardMore = (lang: number) => {
       const last = items[first - 1]
       if (!last) return
       const gap =
-        below.getBoundingClientRect().right - last.getBoundingClientRect().right
+        (below.getBoundingClientRect().right -
+          last.getBoundingClientRect().right) /
+        last.currentCSSZoom
       last.style.marginRight = `${Math.max(0, gap - 1)}px`
     })
   })

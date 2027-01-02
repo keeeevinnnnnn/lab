@@ -178,9 +178,30 @@
       display: flex;
       gap: 8px;
       justify-content: flex-end;
+    }
 
-      .specPage-btn:disabled {
+    .specJourney-btn {
+      flex: none;
+      height: 32px;
+      padding-inline: 14px;
+      font-size: var(--ui-label-size);
+      color: var(--ui-text);
+      white-space: nowrap;
+      cursor: pointer;
+      outline: none;
+      background: var(--ui-surface);
+      border: 1px solid var(--ui-line);
+      border-radius: var(--ui-radius-pill);
+      transition: background-color 0.15s ease-out;
+
+      &:hover {
+        background: var(--ui-chip);
+      }
+
+      &:disabled {
+        color: var(--ui-text-3);
         pointer-events: none;
+        background: transparent;
         opacity: var(--ui-off-opacity);
       }
     }

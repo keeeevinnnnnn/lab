@@ -1,5 +1,6 @@
 // 一節的示意圖
 .board {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -14,33 +15,14 @@
       --ui-diff-solid: #a313b3;
     }
 
-    // 下面那張
-    .board-below {
-      margin-top: 20px;
-    }
-
-    // 左右並排的幾組 & 細節的台面
+    // 左右並排的幾組 & 細節
     .board-stage {
       display: flex;
       flex-direction: column;
       gap: 28px;
-      padding: 18px 20px 14px;
-      background:
-        linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel))
-          padding-box,
-        linear-gradient(
-            160deg,
-            color-mix(in srgb, var(--ui-board-edge) 70%, #fff),
-            color-mix(in srgb, var(--ui-board-edge) 16%, var(--ui-board-bezel))
-              34%,
-            color-mix(in srgb, var(--ui-board-edge) 34%, var(--ui-board-bezel))
-          )
-          border-box;
-      border: 1px solid transparent;
-      border-radius: 20px;
-      box-shadow: var(--ui-board-shadow);
+      padding-block: 18px 14px;
 
-      // 一塊台面只留第一組的切語言
+      // 一節只留第一組的切語言
       > * ~ * .head-langs {
         display: none;
       }
@@ -52,7 +34,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
 
       .board-shot + .board-shot {
-        border-left: 1px solid var(--ui-line);
+        border-left: 1px solid #e3e7ef;
       }
     }
 
@@ -77,8 +59,8 @@
         font-size: var(--ui-label-size);
         font-weight: 600;
         line-height: 20px;
-        color: var(--ui-text);
-        border-bottom: 1px solid var(--ui-line);
+        color: #0b1020;
+        border-bottom: 1px solid #e3e7ef;
       }
 
       &--menu {
@@ -354,4 +336,14 @@
       }
     }
   }
+}
+
+// 兩面疊在同一個位置，沒在看的那一面收起來；寬度留著，兩面才對得齊
+.mark > :global(.board-below),
+.done > :global([data-frame]) {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  height: 0;
+  overflow: clip;
 }

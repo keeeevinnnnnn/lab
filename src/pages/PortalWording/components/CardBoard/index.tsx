@@ -1,6 +1,5 @@
 import Board from "../Board"
 import useBoardState from "../Board/useBoardState"
-import styles from "./index.module.scss"
 
 type CardBoardProps = {
   /** 小節編號 */
@@ -14,11 +13,7 @@ const CardBoard = ({ no }: CardBoardProps) => {
 
   if (!board || !detail) return null
 
-  return (
-    <div className={styles.cardBoard}>
-      <Board board={board} detail={detail} asks={asks} />
-    </div>
-  )
+  return <Board board={board} detail={detail} asks={asks} />
 }
 
 export default CardBoard

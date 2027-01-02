@@ -1,0 +1,48 @@
+// 縮圖：照原本的寬度畫，整張縮小；窄的幾張並排
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  justify-content: center;
+  width: 1080px;
+  transform: scale(0.752);
+  transform-origin: 0 0;
+}
+
+// 都是窄的：上面留空
+.narrow {
+  padding-top: 44px;
+}
+
+// 內容的前幾列
+.coverArt {
+  width: 1080px;
+  padding: 26px 48px;
+  font-size: 28px;
+  line-height: 68px;
+  color: #10131c;
+  transform: scale(0.752);
+  transform-origin: 0 0;
+
+  :global {
+    .coverArt-row {
+      display: flex;
+      gap: 32px;
+      white-space: nowrap;
+      border-bottom: 1px solid rgb(10 20 60 / 9%);
+
+      span {
+        color: #757d95;
+      }
+
+      b {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 600;
+      }
+    }
+  }
+}

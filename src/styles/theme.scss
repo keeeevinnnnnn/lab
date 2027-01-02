@@ -23,17 +23,12 @@
   // demo 展示區的底：demo 是照白底設計的，維持白
   --ui-demo-bg: #fff;
 
-  // 規格書的內容面板、選中底、面板裡的凹槽、表格列滑過、側邊欄欄頭；深色版各有自己的值
+  // 規格書的內容面板、選中底、面板裡的凹槽、表格列滑過；深色版各有自己的值
   --ui-panel-bg: #fff;
-  --ui-panel-shadow: var(--ui-demo-shadow);
   --ui-select-bg: #fff;
   --ui-select-shadow: var(--ui-demo-shadow);
   --ui-well: var(--ui-bg);
   --ui-row-hover: var(--ui-bg);
-  --ui-sidebar-top: #f4f6f9;
-
-  // 規格書的側邊欄寬度：跟著視窗變寬，448 到 800
-  --ui-spec-sidebar-width: clamp(448px, calc(62vw - 372px), 800px);
 
   // 規格書不能按的控制項淡到多少
   --ui-off-opacity: 0.4;
@@ -54,7 +49,7 @@
   --ui-tap-press: rgb(112 92 255 / 22%);
   --ui-tap-none: rgb(13 27 58 / 45%);
 
-  // 規格書「回到起始畫面」鈕
+  // 規格書的「放大」與「關閉」鈕
   --ui-reset-bg: linear-gradient(180deg, #fff, #e9edf7);
   --ui-reset-line: rgb(51 72 127 / 26%);
   --ui-reset-shadow:
@@ -141,26 +136,6 @@
   --ui-bezel-bg:
     linear-gradient(180deg, #f4f6f9, #eaedf2) padding-box,
     linear-gradient(180deg, #fff, #d9dde5) border-box;
-
-  // 規格書的章節外框：七個冷色輪著用，相鄰兩章錯開
-  @each $index, $hue in (0: 230, 1: 260, 2: 220, 3: 250, 4: 210, 5: 240, 6: 200)
-  {
-    --ui-chapter-bg-#{$index}:
-      linear-gradient(180deg, hsl(#{$hue}deg 46% 94%), hsl(#{$hue}deg 42% 89%))
-        padding-box,
-      linear-gradient(180deg, #fff, #cfd6e4) border-box;
-  }
-
-  // 要對方回覆的章節：琥珀外框
-  --ui-chapter-ask-bg:
-    linear-gradient(180deg, #fbf4e4, #f6ead0) padding-box,
-    linear-gradient(180deg, #fff, #e6c98a) border-box;
-  --ui-chapter-gap: 44px;
-
-  // 分類標題：襯在後面的大字
-  --ui-group-ghost: linear-gradient(180deg, rgb(51 72 127 / 9%), transparent);
-  --ui-chapter-number-size: 52px;
-  --ui-chapter-title-size: 26px;
   --ui-demo-shadow:
     0 0 0 1px rgb(10 18 34 / 3%), 0 1px 1px rgb(10 18 34 / 4%),
     0 12px 24px -16px rgb(13 27 58 / 28%);
@@ -249,10 +224,6 @@
   --ui-way-reuse-text: #17604a;
   --ui-way-reuse-bg: #e0f2eb;
 
-  // 卡頭的操作提示：放記號的淡底
-  --ui-hint-bg: rgb(255 255 255 / 60%);
-  --ui-hint-line: rgb(255 255 255 / 85%);
-
   // 展開列：光邊與落地影
   --ui-more-bg: #fff;
   --ui-more-head: linear-gradient(180deg, #fff, #f5f8ff);
@@ -322,12 +293,8 @@
 
   // 規格書：示意圖的外框，與接在圖下面的細節；琥珀是要先等別人的
   --ui-board-bezel: #eceff6;
-  --ui-board-edge: #7f8fc4;
-  --ui-board-shadow:
-    0 1px 2px rgb(18 32 72 / 4%), 0 28px 56px -36px rgb(18 32 92 / 34%);
   --ui-board-tail: #fff;
   --ui-board-tail-line: #cfd6e6;
-  --ui-board-tail-shadow: 0 4px 10px -6px rgb(40 52 90 / 45%);
   --ui-board-pane: linear-gradient(180deg, #fff, #fafbfe);
   --ui-board-pane-shadow:
     0 0 0 1px rgb(18 32 72 / 6%), 0 1px 2px rgb(18 32 72 / 6%),
@@ -351,6 +318,88 @@
   );
   --ui-board-stop-edge: rgb(214 148 40 / 32%);
   --ui-board-dot: #f0a020;
+
+  // 規格書外殼「大畫面」：底色、文字由主到次、先別動的琥珀、焦點
+  --ui-deck-page: #eceef1;
+  --ui-deck-text: #0b0d12;
+  --ui-deck-text-2: #4b5160;
+  --ui-deck-text-3: #6b7180;
+  --ui-deck-amber: #96590a;
+  --ui-deck-focus: #3f62f0;
+  --ui-deck-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // 大畫面：細線、滑過的淡底、玻璃邊緣的一圈光
+  --ui-deck-hair: rgb(12 18 36 / 10%);
+  --ui-deck-wash: rgb(12 18 36 / 6%);
+  --ui-deck-rim: linear-gradient(
+    165deg,
+    #fff,
+    rgb(255 255 255 / 40%) 40%,
+    rgb(150 166 220 / 34%) 76%,
+    #fff
+  );
+
+  // 大畫面：標題的第一行與第二行
+  --ui-deck-title: linear-gradient(180deg, #0b0d12, #2b3040);
+  --ui-deck-title-2: linear-gradient(180deg, #555d71, #7d869b);
+
+  // 大畫面：主要按鈕、一般按鈕、小圖示底
+  --ui-deck-solid: #0b0d12;
+  --ui-deck-solid-ink: #fff;
+  --ui-deck-solid-shadow: 0 16px 34px -12px rgb(11 13 18 / 50%);
+  --ui-deck-btn: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 86%),
+    rgb(255 255 255 / 56%)
+  );
+  --ui-deck-slab: var(--ui-deck-btn);
+  --ui-deck-slab-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 70%), inset 0 1px 0 #fff,
+    0 1px 2px rgb(20 28 60 / 8%), 0 10px 24px -12px rgb(20 28 60 / 26%);
+
+  // 大畫面：頂列
+  --ui-deck-bar: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 78%),
+    rgb(246 248 252 / 56%)
+  );
+  --ui-deck-bar-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 70%), inset 0 1.5px 0 #fff,
+    0 30px 50px -30px rgb(20 28 60 / 42%), 0 2px 5px rgb(20 28 60 / 5%);
+
+  // 大畫面：章節清單與選中的那一列
+  --ui-deck-bed: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 80%),
+    rgb(246 248 252 / 58%)
+  );
+  --ui-deck-bed-shadow: 0 60px 80px -44px rgb(30 44 110 / 50%);
+  --ui-deck-on: linear-gradient(180deg, #fff, rgb(255 255 255 / 72%));
+  --ui-deck-on-shadow:
+    inset 0 1px 0 #fff, 0 1px 2px rgb(20 28 60 / 10%),
+    0 10px 20px -10px rgb(20 28 60 / 34%);
+
+  // 大畫面：螢幕的外框、螢幕裡示意畫面的底
+  --ui-deck-tv: linear-gradient(160deg, #fff, #dfe5f4);
+  --ui-deck-tv-shadow: 0 60px 90px -40px rgb(30 44 110 / 50%);
+  --ui-deck-mat: linear-gradient(160deg, #e9eefb, #b9c6f1);
+
+  // 大畫面：打開的小面板、底部的小節卡、找字面板
+  --ui-deck-pop: rgb(250 251 253 / 84%);
+  --ui-deck-pop-shadow:
+    var(--ui-deck-slab-shadow), 0 40px 80px -24px rgb(20 28 60 / 40%);
+  --ui-deck-dock: rgb(248 249 252 / 84%);
+  --ui-deck-dock-shadow:
+    inset 0 0 0 1px var(--ui-deck-hair), inset 0 1px 0 #fff,
+    0 30px 60px -24px rgb(4 8 30 / 60%);
+  --ui-deck-scrim: rgb(190 200 224 / 46%);
+  --ui-deck-tile: linear-gradient(180deg, #fff, #fbfcfe);
+  --ui-deck-tile-on: #5c7cff;
+
+  // 大畫面：打開一節之後，主視覺的影子
+  --ui-deck-hero-shadow:
+    0 0 0 1px rgb(18 32 72 / 7%), 0 2px 4px rgb(18 32 72 / 4%),
+    0 40px 80px -40px rgb(18 32 92 / 45%);
 
   // 樣品頁：深色版（預設），淺色版在檔尾
   --ui-lab-bg: #0f1218;
@@ -538,35 +587,17 @@
     linear-gradient(180deg, #1a1e28, #141821) padding-box,
     linear-gradient(180deg, #454d66, #232838) border-box;
 
-  // 章節外框：色相跟淺色版相同
-  @each $index, $hue in (0: 230, 1: 260, 2: 220, 3: 250, 4: 210, 5: 240, 6: 200)
-  {
-    --ui-chapter-bg-#{$index}:
-      linear-gradient(180deg, hsl(#{$hue}deg 38% 20%), hsl(#{$hue}deg 36% 13%))
-        padding-box,
-      linear-gradient(180deg, hsl(#{$hue}deg 40% 42%), hsl(#{$hue}deg 30% 20%))
-        border-box;
-  }
-
-  // 要對方回覆的章節
-  --ui-chapter-ask-bg:
-    linear-gradient(180deg, hsl(38deg 52% 19%), hsl(32deg 50% 11%)) padding-box,
-    linear-gradient(180deg, hsl(40deg 78% 56%), hsl(36deg 55% 26%)) border-box;
-
   // 示意畫面：維持白底，外面一圈光
   --ui-demo-shadow:
     0 0 0 1px rgb(255 255 255 / 9%), 0 24px 60px -24px rgb(80 110 255 / 38%),
     0 0 90px -30px rgb(255 255 255 / 14%);
 
-  // 內容面板：半透明，章節的顏色透進來
+  // 內容面板：半透明，後面的光透進來
   --ui-panel-bg: linear-gradient(
     180deg,
     rgb(10 12 18 / 50%),
     rgb(10 12 18 / 60%)
   );
-  --ui-panel-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 8%), 0 0 0 1px rgb(0 0 0 / 30%),
-    0 12px 24px -16px rgb(0 0 0 / 85%);
 
   // 選中底
   --ui-select-bg: linear-gradient(
@@ -602,7 +633,7 @@
   --ui-mark-line: #4d83ff;
   --ui-mark-halo: rgb(77 131 255 / 30%);
 
-  // 「回到起始畫面」鈕：靛藍玻璃加一圈光
+  // 「放大」與「關閉」鈕：靛藍玻璃加一圈光
   --ui-reset-bg: linear-gradient(
     180deg,
     rgb(124 149 255 / 30%),
@@ -614,7 +645,6 @@
     0 8px 20px -8px rgb(80 110 255 / 80%);
 
   // 側邊欄
-  --ui-sidebar-top: #171b24;
   --ui-sidebar-bg: linear-gradient(180deg, #171b24, #12151c);
   --ui-sidebar-shadow:
     inset 1px 0 0 rgb(255 255 255 / 6%), -1px 0 0 rgb(0 0 0 / 50%),
@@ -674,10 +704,6 @@
   --ui-way-reuse-text: #b5efd8;
   --ui-way-reuse-bg: rgb(70 190 145 / 20%);
 
-  // 卡頭的操作提示
-  --ui-hint-bg: rgb(255 255 255 / 6%);
-  --ui-hint-line: rgb(255 255 255 / 10%);
-
   // 展開列
   --ui-more-bg: #171b27;
   --ui-more-head: linear-gradient(180deg, #202637, #1a2031);
@@ -716,10 +742,8 @@
 
   // 示意圖的外框，與接在圖下面的細節
   --ui-board-bezel: #1b2030;
-  --ui-board-shadow: 0 30px 60px -30px rgb(0 0 0 / 80%);
   --ui-board-tail: #232a3e;
   --ui-board-tail-line: #46506d;
-  --ui-board-tail-shadow: 0 6px 12px -6px rgb(0 0 0 / 70%);
   --ui-board-pane: linear-gradient(180deg, #141824, #0f121b);
   --ui-board-pane-shadow:
     inset 0 1px 0 rgb(255 255 255 / 8%), 0 0 0 1px rgb(0 0 0 / 30%),
@@ -741,4 +765,76 @@
     rgb(255 178 60 / 4%) 62%
   );
   --ui-board-stop-edge: rgb(255 190 90 / 26%);
+
+  // 規格書外殼「大畫面」
+  --ui-deck-page: #050506;
+  --ui-deck-text: #f6f7f9;
+  --ui-deck-text-2: #b4b8c2;
+  --ui-deck-text-3: #858a96;
+  --ui-deck-amber: #f2bd70;
+  --ui-deck-focus: #aebcff;
+  --ui-deck-hair: rgb(235 240 255 / 11%);
+  --ui-deck-wash: rgb(226 233 255 / 10%);
+  --ui-deck-rim: linear-gradient(
+    165deg,
+    rgb(240 244 255 / 72%),
+    rgb(226 233 255 / 16%) 34%,
+    rgb(226 233 255 / 8%) 68%,
+    rgb(226 233 255 / 38%)
+  );
+  --ui-deck-title: linear-gradient(180deg, #fff 20%, #cdd3e2);
+  --ui-deck-title-2: linear-gradient(180deg, #d3daeb, #96a0bd);
+  --ui-deck-solid: #f6f7f9;
+  --ui-deck-solid-ink: #0b0d12;
+  --ui-deck-solid-shadow:
+    inset 0 -2px 6px rgb(120 140 220 / 24%),
+    0 14px 50px -10px rgb(150 172 255 / 55%);
+  --ui-deck-btn: linear-gradient(
+    180deg,
+    rgb(46 51 74 / 82%),
+    rgb(18 20 32 / 78%)
+  );
+  --ui-deck-slab: linear-gradient(
+    180deg,
+    rgb(226 233 255 / 20%),
+    rgb(226 233 255 / 9%)
+  );
+  --ui-deck-slab-shadow:
+    inset 0 0 0 1px rgb(226 233 255 / 13%),
+    inset 0 1px 0 rgb(240 244 255 / 30%), 0 16px 30px -16px #000;
+  --ui-deck-bar: linear-gradient(
+    180deg,
+    rgb(52 57 78 / 62%),
+    rgb(22 24 36 / 58%)
+  );
+  --ui-deck-bar-shadow:
+    inset 0 0 0 1px rgb(226 233 255 / 12%),
+    inset 0 1.5px 0 rgb(240 244 255 / 34%), inset 0 -1px 0 rgb(0 0 0 / 40%),
+    0 30px 60px -24px #000;
+  --ui-deck-bed: linear-gradient(
+    180deg,
+    rgb(52 57 78 / 60%),
+    rgb(20 22 34 / 64%)
+  );
+  --ui-deck-bed-shadow: 0 60px 90px -40px #000;
+  --ui-deck-on: linear-gradient(
+    180deg,
+    rgb(236 241 255 / 34%),
+    rgb(206 218 255 / 16%)
+  );
+  --ui-deck-on-shadow:
+    inset 0 0 0 1px rgb(236 241 255 / 20%),
+    inset 0 1px 0 rgb(255 255 255 / 46%), 0 10px 20px -10px rgb(0 0 0 / 70%);
+  --ui-deck-tv: linear-gradient(160deg, #3a4060, #12141f);
+  --ui-deck-tv-shadow: 0 60px 90px -40px #000;
+  --ui-deck-pop: rgb(18 20 30 / 74%);
+  --ui-deck-pop-shadow: var(--ui-deck-slab-shadow), 0 40px 80px -20px #000;
+  --ui-deck-dock: rgb(16 17 24 / 82%);
+  --ui-deck-dock-shadow:
+    inset 0 0 0 1px var(--ui-deck-hair), inset 0 1px 0 rgb(226 235 255 / 26%),
+    0 30px 60px -24px rgb(4 8 30 / 60%);
+  --ui-deck-scrim: rgb(6 8 16 / 46%);
+  --ui-deck-tile: linear-gradient(180deg, #161a23, #11141b);
+  --ui-deck-hero-shadow:
+    0 0 0 1px rgb(255 255 255 / 10%), 0 50px 100px -40px rgb(60 90 200 / 45%);
 }

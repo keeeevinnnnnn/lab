@@ -1,0 +1,61 @@
+// 規格書頁外殼「大畫面」：給桌機看的，照 1440 × 860 設計，--deck-zoom 等比放大
+.specDeck {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  color: var(--ui-deck-text);
+  background: var(--ui-deck-page);
+
+  // 鍵盤的焦點框，用滑鼠時不畫
+  --deck-ring: var(--ui-deck-focus);
+
+  &[data-mouse] {
+    --deck-ring: transparent;
+  }
+
+  :global {
+    // 後面的房間：直紋玻璃牆與亮面地板
+    .specDeck-room {
+      position: absolute;
+      inset: 0 -23% 0 0;
+      pointer-events: none;
+      background: url("./images/room-light.webp") center / 100% 100% no-repeat;
+
+      :root[data-spec-theme="dark"] & {
+        background: url("./images/room-dark.webp") center / 100% 100% no-repeat;
+      }
+
+      // 打開後退到後面，夠暗才不會干擾上面的字
+      &--dim {
+        right: 0;
+        opacity: 0.26;
+      }
+    }
+
+    // 首頁
+    .specDeck-home {
+      position: absolute;
+      inset: 0;
+
+      &[hidden] {
+        display: block;
+        content-visibility: hidden;
+        pointer-events: none;
+      }
+    }
+  }
+}
+
+// 外殼裡的按鈕不帶瀏覽器預設的樣子，權重最低，各處自己的寫法照常蓋過
+:where(.specDeck) button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--deck-ring);
+  }
+}

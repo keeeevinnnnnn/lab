@@ -160,12 +160,7 @@ const formatSpecBlock = (
         ? []
         : ["其餘的組合：原文沒寫"]),
     ]
-  return [
-    ...(block.title ? [block.title] : []),
-    ...block.options.map(
-      (option) => `- ${option.label}${option.text ? `：${option.text}` : ""}`,
-    ),
-  ]
+  return []
 }
 
 /**

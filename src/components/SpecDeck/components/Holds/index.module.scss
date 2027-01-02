@@ -1,0 +1,63 @@
+// 先別動的幾件
+.deckHolds {
+  position: relative;
+
+  :global {
+    .deckHolds-dot {
+      width: 8px;
+      height: 8px;
+      margin-right: 2px;
+      background: var(--ui-deck-amber);
+      border-radius: 50%;
+    }
+
+    .deckHolds-arrow {
+      color: var(--ui-deck-text-2);
+      transition: transform 0.2s ease-out;
+    }
+
+    .deckHolds-btn--open .deckHolds-arrow {
+      transform: rotate(180deg);
+    }
+
+    // 列出來的那一塊
+    .deckHolds-list {
+      position: absolute;
+      top: 56px;
+      left: 0;
+      width: 400px;
+      padding: 8px;
+      background: var(--ui-deck-pop);
+      border-radius: 24px;
+      box-shadow: var(--ui-deck-pop-shadow);
+      backdrop-filter: blur(30px) saturate(1.5);
+    }
+
+    .deckHolds-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+      padding: 13px 18px;
+      text-align: left;
+      border-radius: 17px;
+      transition: background-color 0.12s ease-out;
+
+      &:hover {
+        background: var(--ui-deck-wash);
+      }
+
+      b {
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 24px;
+      }
+
+      span {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ui-deck-amber);
+      }
+    }
+  }
+}

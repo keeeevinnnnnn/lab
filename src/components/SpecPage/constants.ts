@@ -1,13 +1,10 @@
 import type {
   SpecBacklink,
   SpecBlock,
-  SpecChoiceBlock,
   SpecIndex,
   SpecLang,
   SpecLayer,
-  SpecNavPart,
   SpecRefTarget,
-  SpecSource,
   SpecSection,
   SpecSwitchCase,
   SpecTheme,
@@ -207,14 +204,12 @@ export const getSpecIndexKey = (no: string, row?: string) =>
 
 /** 規格文字裡的粗體記號 **文字** */
 export const SPEC_BOLD_PATTERN = /\*\*([^*]+)\*\*/
-/** 章節外框的顏色有幾個，跟 theme.scss 的 --ui-chapter-bg-* 同數 */
-export const SPEC_CHAPTER_HUE_COUNT = 7
 /** 記住規格書主題的 localStorage 鍵，跟樣品頁分開記 */
 const SPEC_THEME_KEY = "spec-theme"
 
-/** 上次選的主題，沒選過是淺色 */
+/** 上次選的主題，沒選過是深色 */
 export const readSpecTheme = (): SpecTheme =>
-  localStorage.getItem(SPEC_THEME_KEY) === "dark" ? "dark" : "light"
+  localStorage.getItem(SPEC_THEME_KEY) === "light" ? "light" : "dark"
 
 /**
  * 套用主題：寫到 html 的 data-spec-theme（theme.scss 照它換整組變數）並記住。
@@ -338,52 +333,12 @@ export const getSpecLocalRefs = (sections: SpecSection[]) => {
   return refs
 }
 
-/**
- * 把章節照導覽的分類切成幾段：同一個分類連著的幾章一段。
- * 用在左邊的章節導覽
- */
-export const getSpecNavParts = <Scene extends string>(
-  sections: SpecSection<Scene>[],
-) =>
-  sections.reduce<SpecNavPart<Scene>[]>((parts, section) => {
-    const last = parts[parts.length - 1]
-    if (last && last.group === section.group) {
-      return [
-        ...parts.slice(0, -1),
-        { ...last, sections: [...last.sections, section] },
-      ]
-    }
-    return [...parts, { group: section.group, sections: [section] }]
-  }, [])
-
-/** 導覽的分類展開要多久（毫秒），展開完才量得到裡面章節的位置 */
-export const SPEC_NAV_FOLD_MS = 400
-
-/** 一個分類從第幾章到第幾章，只有一章就只寫那一章 */
-export const getSpecNavRange = (sections: SpecSection[]) => {
-  const first = sections[0]?.no ?? ""
-  const last = sections[sections.length - 1]?.no ?? ""
-  return first === last ? first : `${first}–${last}`
-}
-
-/** 整頁要讀者決定的每一題，連同它所在的小節 */
-export const getSpecChoices = (sections: SpecSection[]) =>
-  sections.flatMap((section) =>
-    section.items.flatMap((item) =>
-      item.blocks
-        .filter((block): block is SpecChoiceBlock => block.type === "choice")
-        .map((block) => ({ item, block })),
-    ),
-  )
-
 /** 一塊內容連到哪些畫面，照出現的順序 */
-const getSpecBlockScenes = (block: SpecBlock): string[] => {
+export const getSpecBlockScenes = (block: SpecBlock): string[] => {
   if (block.type === "table" || block.type === "matrix")
     return block.rows.flatMap((row) => row.scene ?? [])
   if (block.type === "compare")
     return block.rows.flatMap((row) => row.cells.map((cell) => cell.scene))
-  if (block.type === "choice")
-    return block.options.flatMap((option) => option.scene ?? [])
   if (block.type === "steps")
     return block.items.flatMap((step) => [
       step.scene,
@@ -426,56 +381,10 @@ export const getSpecChapterScene = (
 }
 
 /**
- * 每一張畫面的出處：它第一次出現在哪個小節。
- * 用在從示意畫面上點過來、沒有小節可以報的時候
- */
-export const getSpecSceneSources = (sections: SpecSection[]) => {
-  const sources = new Map<string, string>()
-  // 同一章裡先看表格這類一列一張的，步驟的畫面排後面：同一張兩邊都有時，表格那一列才找得到原句
-  const passes = [
-    (block: SpecBlock) => block.type !== "steps",
-    (block: SpecBlock) => block.type === "steps",
-  ]
-  sections.forEach((section) =>
-    passes.forEach((isWanted) =>
-      section.items.forEach((item) =>
-        item.blocks
-          .filter(isWanted)
-          .flatMap(getSpecBlockScenes)
-          .forEach((scene) => {
-            if (!sources.has(scene)) sources.set(scene, item.no)
-          }),
-      ),
-    ),
-  )
-  return sources
-}
-
-/** 用小節編號查出處，查不到就沒有 */
-export const getSpecSource = (
-  sections: SpecSection[],
-  no: string | undefined,
-): SpecSource | null => {
-  if (!no) return null
-  const section = sections.find((item) =>
-    item.items.some((child) => child.no === no),
-  )
-  const item = section?.items.find((child) => child.no === no)
-  if (!section || !item) return null
-  return { no, title: item.title, chapterNo: section.no }
-}
-
-/** 點參照跳過去，隔超過幾個畫面高就直接到位，不一路捲過去 */
-export const SPEC_REF_DIRECT_SCREENS = 1.5
-
-/** 跳到的小節，標題離內容區頂端留多少 */
-export const SPEC_REF_LAND_GAP = 96
-
-/**
- * 找某個編號在中間欄的位置：小節優先，沒有這個小節才找規則表開頭寫著這個編號的那一列。
+ * 找某個編號在內容裡的位置：小節優先，沒有這個小節才找規則表開頭寫著這個編號的那一列。
  * 總覽表的列名常常就是別的小節的編號，不分先後會停在總覽表
  */
-export const findSpecItem = (main: HTMLElement, no: string) =>
+const findSpecItem = (main: HTMLElement, no: string) =>
   main.querySelector<HTMLElement>(`.specSection-panel[data-item="${no}"]`) ??
   main.querySelector<HTMLElement>(`[data-item="${no}"]`)
 
@@ -495,36 +404,8 @@ export const findSpecRow = (
   )
 }
 
-/** 開頭總覽在內容裡的編號，不是章號，不顯示出來 */
-export const SPEC_OVERVIEW_NO = "overview"
-
 /** 瀏覽紀錄裡記「從哪裡跳過來」的欄位名 */
 export const SPEC_BACK_STATE = "specBack"
-/** 返回條在內容頂端佔掉的高度，落在章開頭時多讓這一段 */
-export const SPEC_BACK_BAR_GAP = 44
-/** 返回條上的列名最多幾個字 */
-const SPEC_BACK_ROW_MAX = 14
-
-/**
- * 返回條上寫的「從哪裡來」：小節編號，點的是規則表的一列就加上列名。
- * 用在參照跳轉（useSpecJump）
- */
-export const getSpecBackLabel = (el: Element | null | undefined) => {
-  const item = el?.closest<HTMLElement>(":not(tr)[data-item]")
-  const no = item?.dataset.item ?? ""
-  const row = el?.closest<HTMLElement>("tr[data-row]")?.dataset.row ?? ""
-  const title = item?.querySelector(".specSection-itemTitle")?.textContent ?? ""
-  // 點的是章導言裡的參照 → 寫章的編號與名稱；開頭總覽沒有章號，只寫名稱
-  const chapter = el?.closest<HTMLElement>("section[data-no]")
-  const chapterNo = chapter?.dataset.no ?? ""
-  const chapterTitle = chapter?.querySelector("h2")?.textContent ?? ""
-  if (chapterNo === SPEC_OVERVIEW_NO) return chapterTitle
-  if (!item) return `${chapterNo} ${chapterTitle}`.trim()
-  if (!row) return `${no} ${title}`.trim()
-  const name =
-    row.length > SPEC_BACK_ROW_MAX ? `${row.slice(0, SPEC_BACK_ROW_MAX)}…` : row
-  return `${no}「${name}」`
-}
 
 /** 從瀏覽紀錄讀出「從哪裡跳過來」，不是跳過來的回 null */
 export const readSpecBackLabel = (state: unknown) => {
@@ -543,9 +424,6 @@ export const SPEC_ROW_PARAM = "row"
 /** 標在落點那一列上的屬性，離開這筆瀏覽紀錄才拿掉 */
 export const SPEC_LANDED_ATTR = "data-landed"
 
-/** 跳到一章的第一個小節，章標題離內容區頂端留多少 */
-export const SPEC_CHAPTER_LAND_GAP = 28
-
 /** 落地之後最多再對準多久（毫秒） */
 const SPEC_KEEP_LAND_MS = 4000
 
@@ -554,7 +432,7 @@ const SPEC_TOUCH_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"]
 
 /**
  * 剛打開時字體與圖還沒到齊，上面的內容高度還會變 → 一直對準，直到讀者動手。
- * 用在參照跳轉（useSpecJump）
+ * 用在換到某一節的時候（useDeckRoute）
  *
  * land → 捲到落點
  * 回傳 → 停止對準
@@ -613,9 +491,6 @@ export const findSpecSwitchCase = (
   cases.find((item) =>
     item.when.every((value, i) => value === -1 || value === picked[i]),
   ) ?? null
-
-/** 點章節跳過去，隔幾章以上就直接到位，不一路捲過去 */
-export const SPEC_JUMP_DIRECT_FROM = 3
 
 /** 示意畫面上的鈕按下去的樣子停多久（毫秒），停完畫面才換 */
 export const SPEC_TAP_MS = 140

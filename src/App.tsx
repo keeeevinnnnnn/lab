@@ -7,8 +7,6 @@ import "@fontsource-variable/manrope"
 import { lazy, memo, Suspense, type ComponentType } from "react"
 import { HashRouter, Route, Routes } from "react-router-dom"
 
-/** 規格書示意頁 */
-const DailySpec = lazy(() => import("@/pages/DailySpec"))
 /** 動效配方展示頁 */
 const MotionCraft = lazy(() => import("@/pages/MotionCraft"))
 /** 動效樣品的單件頁 */
@@ -23,8 +21,6 @@ const MotionCraftDetail = lazy(
 const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
 /** 代理後台語言切換與英文用字規格書 */
 const PortalWording = lazy(() => import("@/pages/PortalWording"))
-/** 周卡改版待確認事項 */
-const WeeklyCardDeposit = lazy(() => import("@/pages/WeeklyCardDeposit"))
 
 /** 只放在本機、不進倉庫的頁面：資料夾在才找得到 */
 const localPages = import.meta.glob<{ default: ComponentType }>(
@@ -49,11 +45,6 @@ const App = memo(() => {
             <Route path="/card/:name" element={<MotionCraftCard />} />
             <Route path="/card/:name/detail" element={<MotionCraftDetail />} />
             <Route path="/mystery-box" element={<MysteryBox />} />
-            <Route path="/daily-spec" element={<DailySpec />} />
-            <Route
-              path="/weekly-card-deposit"
-              element={<WeeklyCardDeposit />}
-            />
             <Route path="/agent-portal-wording" element={<PortalWording />} />
             {IgamingReport && (
               <Route

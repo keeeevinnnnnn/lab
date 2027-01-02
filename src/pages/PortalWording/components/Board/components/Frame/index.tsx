@@ -19,27 +19,20 @@ type FrameProps = {
 const Frame = memo(({ board, shots, children }: FrameProps) => {
   const { isStacked } = board
 
-  /** 畫的是不是改完的樣子 & 點開的字 */
-  const { isDone, panel } = useBoard()
+  /** 點開的字 */
+  const { panel } = useBoard()
 
   return (
-    <div
-      className={clsx(
-        styles.frame,
-        isStacked && styles.stacked,
-        isStacked && (isDone ? styles.done : styles.mark),
-      )}
-      data-frame
-    >
-      {/* 抬頭：列表上下兩張才顯示 */}
+    <div className={clsx(styles.frame, isStacked && styles.stacked)} data-frame>
+      {/* 抬頭：可以換著看兩面的列表才顯示 */}
       {isStacked && (
         <div className="frame-head">
-          <Head />
+          <Head hasSides />
         </div>
       )}
 
       {/* 示意圖，好幾張的左右並排 */}
-      <div className="board-frame">
+      <div className="board-frame" data-hero>
         <div className={clsx(shots.length > 1 && "board-shots--side")}>
           {shots.map((shot, i) => (
             <figure key={i} className={`board-shot board-shot--${shot.kind}`}>

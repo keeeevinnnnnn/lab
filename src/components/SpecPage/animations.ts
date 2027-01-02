@@ -5,27 +5,6 @@ import type {
   Transition,
 } from "framer-motion"
 
-/** 導覽的分類：原地展開收起，下面的跟著讓位 */
-export const SPEC_NAV_GROUP_FOLD: MotionProps = {
-  initial: { height: 0, opacity: 0 },
-  animate: {
-    height: "auto",
-    opacity: 1,
-    transition: {
-      height: { duration: 0.36, ease: EASE.power3Out },
-      opacity: { duration: 0.2, ease: "linear", delay: 0.08 },
-    },
-  },
-  exit: {
-    height: 0,
-    opacity: 0,
-    transition: {
-      height: { duration: 0.24, ease: EASE.power3Out },
-      opacity: { duration: 0.12, ease: "linear" },
-    },
-  },
-}
-
 /** 示意畫面上圈住重點的框：從外面收到位 */
 export const SPEC_SCREEN_MARK_FRAME: MotionProps = {
   initial: { opacity: 0, scale: 1.04 },
@@ -51,23 +30,7 @@ export const SPEC_SCREEN_MARK_TEXT: MotionProps = {
   },
 }
 
-/** 返回條：從上緣滑下來，收的時候往上退 */
-export const SPEC_BACK_ENTER: MotionProps = {
-  initial: { opacity: 0, y: -20 },
-  animate: {
-    opacity: 1,
-    y: 8,
-    transition: {
-      duration: 0.4,
-      ease: EASE.power3Out,
-      delay: 0.2,
-      opacity: { duration: 0.2, ease: "linear", delay: 0.2 },
-    },
-  },
-  exit: { opacity: 0, y: -8, transition: { duration: 0.18, ease: "easeIn" } },
-}
-
-/** 「回到起始畫面」鈕 hover：整顆微亮 */
+/** 「放大」與「關閉」鈕 hover：整顆微亮 */
 export const SPEC_RESET_HOVER: TargetAndTransition = {
   filter: "brightness(1.14)",
   transition: { duration: 0.2, ease: "easeOut" },
@@ -187,7 +150,7 @@ export const SPEC_SCREEN_TEXT_SWAP: MotionProps = {
   animate: { opacity: 1, transition: { duration: 0.12, ease: "linear" } },
 }
 
-/** 章節導覽與步驟列的選中底滑到新的一項 */
+/** 分段切換與步驟列的選中底滑到新的一項 */
 export const SPEC_NAV_MOVE: Transition = {
   type: "spring",
   duration: 0.3,

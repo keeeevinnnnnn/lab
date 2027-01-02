@@ -1,0 +1,21 @@
+// 一節的縮圖
+.thumb {
+  display: block;
+
+  :global {
+    // 選單只佔中間一塊，四周鋪淡底
+    .board-shot--menu {
+      background: linear-gradient(160deg, #e6ecfb, #b4c2f0);
+    }
+
+    // 先維持舊的，縮圖上不點
+    .board-done[data-late]::before {
+      display: none;
+    }
+  }
+
+  // 彈窗與表單只畫一張
+  .single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

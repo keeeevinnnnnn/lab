@@ -1,6 +1,7 @@
 import { useSpec } from "../../context"
 import type { SpecCompareBlock } from "../../types"
 import Play from "../Play"
+import Rich from "../Rich"
 import styles from "./index.module.scss"
 import MotionButton from "@/components/MotionButton"
 import Spotlight from "@/components/Spotlight"
@@ -48,7 +49,9 @@ const Compare = memo(({ block }: CompareProps) => {
               onClick={() => onPick(cell.scene)}
             >
               <Spotlight />
-              <span className="specCompare-text">{cell.text}</span>
+              <span className="specCompare-text">
+                <Rich text={cell.text} />
+              </span>
               <Play
                 active={cell.scene === sceneKey}
                 echo={cell.scene === echoKey}

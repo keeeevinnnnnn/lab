@@ -56,7 +56,7 @@ const LangScreen = memo(() => {
   return (
     <div className={styles.langScreen}>
       <h4 className="langScreen-title">登入後</h4>
-      <div className="langScreen-side">
+      <div className="langScreen-side" data-shot="panel" data-width={470}>
         {/* 現在：側邊欄最後一項 */}
         <Pane isAfter={false} word="側邊欄最後一項">
           <Sidebar

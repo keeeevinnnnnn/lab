@@ -120,14 +120,14 @@ const Journey = memo(({ items }: JourneyProps) => {
       {!isPeek && (
         <div className="specJourney-pager">
           <MotionButton
-            className="specPage-btn"
+            className="specJourney-btn"
             disabled={stopIndex <= 0}
             onClick={() => handleStop(stopIndex - 1)}
           >
             上一張
           </MotionButton>
           <MotionButton
-            className="specPage-btn"
+            className="specJourney-btn"
             disabled={isLast}
             onClick={() => handleStop(stopIndex + 1)}
           >

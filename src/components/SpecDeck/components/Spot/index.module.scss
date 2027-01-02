@@ -1,0 +1,58 @@
+// 找到的字，浮在小節卡上面
+.deckSpot {
+  position: absolute;
+  bottom: 134px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 70%;
+  height: 44px;
+  padding-right: 8px;
+  padding-left: 18px;
+  font-size: 13px;
+  white-space: nowrap;
+  zoom: var(--deck-zoom);
+  background: var(--ui-deck-dock);
+  border-radius: var(--ui-radius-pill);
+  box-shadow: var(--ui-deck-dock-shadow);
+  backdrop-filter: blur(22px) saturate(1.5);
+
+  s,
+  b,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  s,
+  span {
+    color: var(--ui-deck-text-2);
+  }
+
+  :global {
+    .deckSpot-close {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      color: var(--ui-deck-text-2);
+      border-radius: 50%;
+      transition:
+        color 0.15s ease-out,
+        background-color 0.15s ease-out;
+
+      &:hover {
+        color: var(--ui-deck-text);
+        background: var(--ui-deck-wash);
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+}

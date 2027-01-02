@@ -1,0 +1,20 @@
+// 首頁：照 1440 × 860 排，跟著視窗等比放大
+.deckHome {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ui-deck-text);
+  zoom: var(--deck-zoom);
+  isolation: isolate;
+
+  :global {
+    // 清單右邊
+    .deckHome-stage {
+      position: absolute;
+      inset: 100px 0 0 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}

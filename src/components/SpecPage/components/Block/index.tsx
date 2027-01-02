@@ -12,7 +12,6 @@ import {
 } from "../../constants"
 import { useSpec } from "../../context"
 import type { SpecBlock } from "../../types"
-import Choice from "../Choice"
 import Compare from "../Compare"
 import History from "../History"
 import Journey from "../Journey"
@@ -198,8 +197,6 @@ const Block = ({ block }: BlockProps) => {
 
   if (block.type === "switches")
     return <Switches items={block.items} cases={block.cases} />
-
-  if (block.type === "choice") return <Choice block={block} />
 
   if (block.type === "compare") return <Compare block={block} />
 

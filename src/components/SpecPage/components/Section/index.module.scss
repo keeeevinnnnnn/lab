@@ -1,116 +1,34 @@
-// 規格的一章：外框卡，裡面每個小節一塊面板
+// 規格內容：一個小節一塊面板
 .specSection {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px;
-  background: var(--ui-bezel-bg);
-  border: 1px solid transparent;
-  border-radius: 32px;
-  box-shadow: var(--ui-card-shadow);
-
-  // 一章一色
-  @for $index from 0 through 6 {
-    &[data-hue="#{$index}"] {
-      background: var(--ui-chapter-bg-#{$index});
-    }
-  }
-
-  // 要回覆的章
-  &[data-tone="ask"] {
-    background: var(--ui-chapter-ask-bg);
-  }
 
   :global {
-    // 卡頭
-    .specSection-head {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      padding-block: 10px 0;
-      padding-inline: 16px;
-    }
-
-    // 大編號
-    .specSection-no {
-      font-size: var(--ui-chapter-number-size);
-      font-weight: 500;
-      line-height: 1;
-      color: transparent;
-      letter-spacing: -0.02em;
-      background: var(--ui-title-ink);
-      background-clip: text;
-    }
-
-    .specSection-headText {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    // 章節名稱
-    .specSection-title {
-      margin: 0;
-      font-size: var(--ui-chapter-title-size);
-      font-weight: 700;
-      color: transparent;
-      background: var(--ui-title-ink);
-      background-clip: text;
-    }
-
-    // 章節名稱下的小字
-    .specSection-change {
-      font-size: 11px;
-      color: var(--ui-text-3);
-      letter-spacing: 0.08em;
-    }
-
     // 章節摘要
     .specSection-summary {
       --spec-peek-bg: var(--ui-peek-tint);
 
-      padding-inline: 16px;
-      margin-block: 4px 8px;
+      max-width: 860px;
+      margin-bottom: 6px;
       font-size: var(--ui-body-size);
-      line-height: 1.9;
+      line-height: 1.6;
       color: var(--ui-text-2);
-    }
-
-    // 兩欄並排
-    .specSection-cols {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
-      gap: 8px;
-      align-items: start;
-    }
-
-    // 左欄小節
-    .specSection-colMain {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    // 右欄畫面
-    .specSection-aside {
-      --spec-screen-scale: 1;
-
-      position: sticky;
-      top: 0;
-      min-width: 0;
-      max-height: 100vh;
-      padding: 16px 12px 24px;
-      overflow-y: auto;
-      scrollbar-width: none;
     }
 
     // 小節面板
     .specSection-panel {
       padding: 20px;
       background: var(--ui-panel-bg);
-      border-radius: 24px;
-      box-shadow: var(--ui-panel-shadow);
+      border-radius: 20px;
+      box-shadow: var(--ui-deck-hero-shadow);
+
+      // 整節自己畫的大圖自帶底
+      &:has(> .specSection-body > [data-board]) {
+        padding: 0;
+        background: none;
+        box-shadow: none;
+      }
 
       // 既有規則：凹下去，預設收著
       &--legacy {
@@ -141,6 +59,10 @@
         &[open] .specSection-itemHead::after {
           content: "收合";
         }
+
+        .specSection-body {
+          margin-top: 14px;
+        }
       }
     }
 
@@ -149,19 +71,6 @@
       display: flex;
       gap: 10px;
       align-items: center;
-    }
-
-    // 小節編號標籤
-    .specSection-itemNo {
-      flex: none;
-      padding: var(--ui-tag-padding);
-      font-size: var(--ui-tag-size);
-      font-weight: var(--ui-tag-weight);
-      color: var(--ui-tag-ink-text);
-      letter-spacing: var(--ui-tag-spacing);
-      background: var(--ui-tag-ink-bg);
-      border-radius: var(--ui-radius-pill);
-      box-shadow: var(--ui-tag-ink-shadow);
     }
 
     // 既有小節編號
@@ -190,7 +99,6 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin-top: 16px;
     }
 
     // 一段話
@@ -203,8 +111,7 @@
 
     // 一行最多幾個字
     p.specSection-text,
-    .specSection-text > .specSection-line,
-    .specSection-summary > .specSection-line {
+    .specSection-text > .specSection-line {
       max-width: 68ch;
     }
 
@@ -453,6 +360,9 @@
       flex-direction: column;
       gap: 10px;
       min-width: 0;
+    }
+
+    .specSection-group {
       overflow-x: auto;
     }
 
@@ -469,7 +379,7 @@
     .specSection-step {
       display: flex;
       gap: 10px;
-      align-items: center;
+      align-items: flex-start;
       padding: 10px 12px;
       font-size: var(--ui-body-size);
       background: var(--ui-well);
@@ -479,6 +389,7 @@
     .specSection-stepText {
       flex: 1;
       min-width: 0;
+      line-height: 22px;
     }
 
     .specSection-stepNo {
@@ -905,35 +816,6 @@
       cursor: help;
       background: var(--ui-tag-ask-bg);
       border-radius: var(--ui-radius-pill);
-    }
-
-    // 複製連結
-    .specSection-copyLink {
-      padding: 0 6px;
-      font: inherit;
-      font-size: var(--ui-label-size);
-      font-weight: var(--ui-label-weight);
-      line-height: 22px;
-      color: var(--ui-text-3);
-      cursor: pointer;
-      outline: none;
-      background: transparent;
-      border: none;
-      border-radius: 6px;
-      opacity: 0.55;
-      transition:
-        color 0.15s ease-out,
-        opacity 0.15s ease-out;
-
-      &:hover {
-        color: var(--ui-text);
-        opacity: 1;
-      }
-
-      &:focus-visible {
-        outline: 2px solid var(--ui-spot-edge);
-        opacity: 1;
-      }
     }
 
     // 看畫面的小鈕

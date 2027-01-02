@@ -10,12 +10,13 @@ const Spotlight = memo(() => {
     const layer = layerRef.current
     const host = layer?.parentElement
     if (!layer || !host) return
-    // 滑鼠在外層元素上移動 → 記下相對左上角的位置
+    // 滑鼠在外層元素上移動 → 記下相對左上角的位置，整頁等比放大時要除回來
     const handleMove = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return
-      const rect = host.getBoundingClientRect()
-      layer.style.setProperty("--spot-x", `${event.clientX - rect.left}px`)
-      layer.style.setProperty("--spot-y", `${event.clientY - rect.top}px`)
+      const { left, top } = host.getBoundingClientRect()
+      const zoom = host.currentCSSZoom
+      layer.style.setProperty("--spot-x", `${(event.clientX - left) / zoom}px`)
+      layer.style.setProperty("--spot-y", `${(event.clientY - top) / zoom}px`)
       layer.style.opacity = "1"
     }
     const handleLeave = () => {

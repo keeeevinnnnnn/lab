@@ -39,7 +39,12 @@ const Fit = memo(({ width, children }: FitProps) => {
   )
 
   return (
-    <div ref={boxRef} className={styles.specFit}>
+    <div
+      ref={boxRef}
+      className={styles.specFit}
+      data-shot="wide"
+      data-width={width}
+    >
       {/* 放大 */}
       {canEnlarge && (
         <div className="specFit-bar">

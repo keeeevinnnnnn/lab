@@ -19,16 +19,11 @@ colors:
   ask: "#ffb938"
   on-ask: "#6b3d00"
 typography:
-  chapter-number:
+  number:
     fontFamily: Manrope Variable
-    fontSize: 52px
-    fontWeight: 500
+    fontSize: 30px
+    fontWeight: 200
     lineHeight: 1
-  chapter-title:
-    fontFamily: Manrope Variable
-    fontSize: 26px
-    fontWeight: 700
-    lineHeight: 1.2
   subtitle:
     fontFamily: Manrope Variable
     fontSize: 16px
@@ -57,8 +52,6 @@ rounded:
 spacing:
   panel: 20px
   card: 28px
-  chapter-gap: 44px
-  nav-width: 252px
 components:
   card:
     backgroundColor: "{colors.surface}"
@@ -122,7 +115,7 @@ components:
 
 # Lab Shell
 
-這份檔描述展示站「自己的外殼」長什麼樣。數值的源頭是 `src/styles/theme.scss` 的 `--ui-*` 變數，這裡只列核心的那一組；兩邊對不上時以 `theme.scss` 為準，並回頭修正這份檔。深色版的值在 `theme.scss` 檔尾，這裡不重列。
+這份檔描述展示站「自己的外殼」長什麼樣。數值的源頭是 `src/styles/theme.scss` 的 `--ui-*` 變數，這裡只列核心的那一組；兩邊對不上時以 `theme.scss` 為準，並回頭修正這份檔。深色版的值在 `theme.scss` 檔尾，這裡不重列。規格書的外殼（`src/components/SpecDeck`）預設深色，另外多一組 `--ui-deck-*`，也不重列。
 
 ## Overview
 
@@ -138,7 +131,7 @@ components:
 - **background 霧白 `#f5f6f8`**：頁面底。上面疊一層很淡的深藍光暈
 - **surface 白 `#ffffff`**：卡片與內容面板。白色留給「要讀的東西」
 - **text 三階**：主 `#0a1222`、說明 `#48536a`、輔助 `#8b95a8`。輔助那一階對比只有 3.0，只給編號與分類標籤這類不讀也沒關係的字
-- **mark 亮藍 `#2f6bff`**：圈住示意畫面上的重點、返回條的框。不拿來當一般強調色
+- **mark 亮藍 `#2f6bff`**：圈住示意畫面上的重點。不拿來當一般強調色
 - **ask 琥珀 `#ffb938`**：只給「待確認」「提案可能改寫」這類要人回覆的事
 
 ## Typography
@@ -150,16 +143,16 @@ components:
 
 ## Layout
 
-- 左邊導覽固定 252，中間內容吃其餘寬度；規格書有畫面的章，列表 54%、畫面 46%
+- 規格書一個畫面只有一個主角：首頁是一面大螢幕加全部章節的清單，打開後中間只有一節
+- 規格書照 1440 × 860 設計，其他視窗整頁等比放大縮小
 - 內文一行不超過約 40 個中文字
-- 一章一張外框卡，章與章間距 44；一個小節一塊白色面板
-- 三欄靠左排，不置中
+- 動效預覽與樣品頁三欄靠左排，不置中
 
 ## Elevation & Depth
 
 層次來自三層深淺，不靠邊線：頁面底（霧白加光暈）→ 外框卡（淺灰漸層加一圈漸層細邊）→ 白色面板（靠陰影浮起來，不畫邊線）。
 
-毛玻璃只給固定浮在內容上的元素（固定的欄頭、返回條、播放列）。它是唯一有持續成本的細節，卡片與一般區塊不用。
+毛玻璃只給固定浮在內容上的元素（固定的頂列、章節清單、小節卡、播放列）。它是唯一有持續成本的細節，卡片與一般區塊不用。
 
 ## Shapes
 

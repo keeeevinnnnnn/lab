@@ -7,6 +7,37 @@
   isolation: isolate;
 
   :global {
+    // 換著看兩面
+    .head-sides {
+      display: flex;
+      flex: none;
+      gap: 2px;
+      padding: 3px;
+      background: var(--ui-deck-wash);
+      border-radius: var(--ui-radius-pill);
+    }
+
+    .head-side {
+      border-radius: var(--ui-radius-pill);
+
+      // 沒在看的那一面只留字
+      &[aria-pressed="false"] {
+        opacity: 0.62;
+        filter: saturate(0);
+        transition: opacity 0.15s ease-out;
+
+        > * {
+          background: none;
+          border-color: transparent;
+          box-shadow: none;
+        }
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
     // 接在標籤後面的幾句，左緣藏在標籤底下
     .head-tail {
       position: relative;
@@ -27,7 +58,6 @@
       background: var(--ui-board-tail);
       border: 1px solid var(--ui-board-tail-line);
       border-radius: 0 var(--ui-radius-pill) var(--ui-radius-pill) 0;
-      box-shadow: var(--ui-board-tail-shadow);
 
       &:has(.head-note, .head-wait) {
         display: flex;

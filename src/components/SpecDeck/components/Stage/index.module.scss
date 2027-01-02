@@ -1,0 +1,61 @@
+// 打開後的一頁，整塊自己捲
+.deckStage {
+  // 原地打開的那一塊，欄頭停在頂列下面
+  --spec-peek-top: 108px;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overflow-anchor: none;
+  color: var(--ui-text);
+  scrollbar-width: none;
+
+  :global {
+    .deckStage-in {
+      padding: 124px 24px 150px;
+      zoom: var(--deck-zoom);
+
+      // 右半放示意畫面
+      &--split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 46%;
+        gap: 8px;
+        align-items: start;
+      }
+    }
+
+    .deckStage-main {
+      min-width: 0;
+    }
+
+    // 舊規則
+    .deckStage-note {
+      margin-bottom: 14px;
+      font-size: var(--ui-body-size);
+      color: var(--ui-text-2);
+    }
+
+    // 示意畫面停在頂列下面，不跟著捲走
+    .deckStage-aside {
+      --spec-screen-scale: 0.9;
+
+      position: sticky;
+      top: 116px;
+      min-width: 0;
+      padding: 0 12px 24px;
+
+      [data-shot="phone"] {
+        max-width: 330px;
+      }
+    }
+
+    // 找字找到的那幾個
+    [data-found] {
+      outline: 2px solid var(--ui-deck-focus);
+      outline-offset: 3px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 7px
+        color-mix(in srgb, var(--ui-deck-focus) 22%, transparent);
+    }
+  }
+}

@@ -9,8 +9,6 @@ export const SpecContext = createContext<SpecContextValue>({
   onJump: () => undefined,
   localRefs: new Set(),
   samples: {},
-  answers: {},
-  onAnswer: () => undefined,
 })
 
 /** 取規格內容共用的狀態與操作 */

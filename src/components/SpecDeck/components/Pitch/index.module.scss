@@ -1,0 +1,114 @@
+// 大畫面上面的一句話
+.deckPitch {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 252px;
+  padding-top: 14px;
+  padding-bottom: 22px;
+  text-align: center;
+  animation: deck-pitch-enter 0.3s var(--ui-deck-ease) both;
+
+  :global {
+    .deckPitch-title {
+      font-weight: 500;
+      line-height: 66px;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+
+      span {
+        display: block;
+        padding-inline: 0.06em;
+        color: transparent;
+        background: var(--ui-deck-title);
+        background-clip: text;
+
+        // 第二行淡一階
+        & + span {
+          background: var(--ui-deck-title-2);
+          background-clip: text;
+        }
+      }
+
+      // 行尾的標點右邊是空的，左邊補一樣寬才在正中
+      .deckPitch-line--hang {
+        padding-left: 0.66em;
+      }
+    }
+
+    .deckPitch-change {
+      max-width: 1030px;
+      margin-inline: auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 21px;
+      line-height: 66px;
+      color: var(--ui-deck-text-2);
+      white-space: nowrap;
+    }
+
+    .deckPitch-acts {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .deckPitch-btn {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      height: 46px;
+      padding-right: 16px;
+      padding-left: 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ui-deck-text);
+      white-space: nowrap;
+      background: var(--ui-deck-btn);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-deck-slab-shadow);
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      &--main {
+        color: var(--ui-deck-solid-ink);
+        background: var(--ui-deck-solid);
+        box-shadow: var(--ui-deck-solid-shadow);
+      }
+    }
+
+    // 先別動：在等誰
+    .deckPitch-wait {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding-inline: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      background: var(--ui-deck-btn);
+      border-radius: var(--ui-radius-pill);
+      box-shadow: var(--ui-deck-slab-shadow);
+
+      i {
+        width: 8px;
+        height: 8px;
+        background: var(--ui-deck-amber);
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+// stylelint-disable-next-line keyframes-name-pattern
+@keyframes :global(deck-pitch-enter) {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

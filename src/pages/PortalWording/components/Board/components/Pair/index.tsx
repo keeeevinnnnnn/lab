@@ -24,7 +24,7 @@ const Pair = memo(({ shot }: PairProps) => {
         {shot.name && <div className="pair-name">{shot.name}</div>}
 
         {/* 要改的字 */}
-        <figure className="pair-shot">
+        <figure className="pair-shot" data-hero-last>
           <figcaption>
             <Head />
           </figcaption>

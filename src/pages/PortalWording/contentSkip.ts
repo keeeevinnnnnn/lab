@@ -5,7 +5,7 @@ export const PORTAL_WORDING_SKIP: SpecSection = {
   no: "18",
   title: "這次不做的 5 件",
   change: "各缺一樣東西",
-  group: "這次不做的",
+  group: "另外記下來的",
   summary: "每一件都不擋英文上線。缺的東西到了就做，做法前面各章都寫好了。",
   items: [
     {

@@ -56,7 +56,7 @@ export const PORTAL_BRIEF: SpecDeckBrief = {
       ],
     },
     { title: "從哪裡改", chapters: ["15", "16", "17"] },
-    { title: "這次不做的", chapters: ["18"] },
+    { title: "另外記下來的", chapters: ["18", "19"] },
   ],
   changes: {
     "1": "拿掉中文，多三種語言",
@@ -77,6 +77,7 @@ export const PORTAL_BRIEF: SpecDeckBrief = {
     "16": "檔與試算表都要改",
     "17": "先改程式，才換得上去",
     "18": "缺的東西到了再做",
+    "19": "名字要對得上那一格放的東西",
   },
   cover: "5",
 }

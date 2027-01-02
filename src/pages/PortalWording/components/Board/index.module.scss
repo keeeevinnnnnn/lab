@@ -16,15 +16,34 @@
 
     // 下面那張
     .board-below {
-      margin-top: 40px;
+      margin-top: 20px;
     }
 
-    // 左右並排的幾組 & 細節
+    // 同一節有列表又有彈窗
+    .board-below + .board-stage {
+      margin-top: 20px;
+    }
+
+    // 左右並排的幾組 & 細節的外框
     .board-stage {
       display: flex;
       flex-direction: column;
       gap: 28px;
-      padding-block: 18px 14px;
+      padding: 18px 20px 14px;
+      background:
+        linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel))
+          padding-box,
+        linear-gradient(
+            160deg,
+            color-mix(in srgb, var(--ui-board-edge) 70%, #fff),
+            color-mix(in srgb, var(--ui-board-edge) 16%, var(--ui-board-bezel))
+              34%,
+            color-mix(in srgb, var(--ui-board-edge) 34%, var(--ui-board-bezel))
+          )
+          border-box;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      box-shadow: var(--ui-board-shadow);
 
       // 一節只留第一組的切語言
       > * ~ * .head-langs {

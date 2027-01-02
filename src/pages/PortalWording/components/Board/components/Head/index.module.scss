@@ -27,6 +27,7 @@
       background: var(--ui-board-tail);
       border: 1px solid var(--ui-board-tail-line);
       border-radius: 0 var(--ui-radius-pill) var(--ui-radius-pill) 0;
+      box-shadow: var(--ui-board-tail-shadow);
 
       &:has(.head-note, .head-wait) {
         display: flex;

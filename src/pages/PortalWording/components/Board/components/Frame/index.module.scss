@@ -14,31 +14,36 @@
   }
 }
 
-// 上下兩張的其中一張：圖浮在一圈淡框上
+// 上下兩張的其中一張：外框裡浮著圖與細節
 .stacked {
+  position: relative;
   display: block;
+  padding: 0 6px 6px;
+  margin-top: 17px;
+  background:
+    linear-gradient(var(--ui-board-bezel), var(--ui-board-bezel)) padding-box,
+    linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--frame-glow) 70%, #fff),
+        color-mix(in srgb, var(--frame-glow) 16%, var(--ui-board-bezel)) 34%,
+        color-mix(in srgb, var(--frame-glow) 34%, var(--ui-board-bezel))
+      )
+      border-box;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  box-shadow: var(--ui-board-shadow);
 
   :global {
+    // 抬頭，掛在框線的上緣
     .frame-head {
-      margin-bottom: 14px;
+      padding-inline: 12px;
+      margin-top: -18px;
+      margin-bottom: 10px;
     }
 
-    .board-frame {
-      background: #fff;
-      border: none;
-      border-radius: 20px;
-      box-shadow:
-        var(--ui-deck-hero-shadow),
-        0 0 0 8px var(--ui-deck-wash);
-
-      > * {
-        padding-inline: 8px;
-      }
-    }
-
-    // 圖的四周已經有留空，裡面少留一點
-    .board-shot--screen > :not(figcaption) {
-      padding-inline: 6px;
+    .head-langs {
+      background: var(--ui-board-bezel);
+      box-shadow: 0 0 0 1px var(--ui-line);
     }
 
     // 點開的字
@@ -48,7 +53,18 @@
 
     // 圖下面的細節
     .board-frame ~ :last-child:not(.frame-panel) {
-      margin-top: 14px;
+      margin-top: 6px;
+    }
+
+    .board-frame {
+      border: none;
+      border-radius: 18px;
+      box-shadow: var(--ui-board-pane-shadow);
+    }
+
+    // 外框佔掉的寬度從圖的內距補回
+    .board-shot--screen > :not(figcaption) {
+      padding-inline: 6px;
     }
   }
 
@@ -84,4 +100,16 @@
       }
     }
   }
+}
+
+// 要改的字：點開時框先長高，下面那張圖從它底下滑出來
+.mark {
+  --frame-glow: var(--ui-shot-mark-glow);
+
+  z-index: 1;
+}
+
+// 改完的樣子
+.done {
+  --frame-glow: var(--ui-shot-done-glow);
 }

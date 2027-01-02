@@ -19,11 +19,18 @@ type FrameProps = {
 const Frame = memo(({ board, shots, children }: FrameProps) => {
   const { isStacked } = board
 
-  /** 點開的字 */
-  const { panel } = useBoard()
+  /** 畫的是不是改完的樣子 & 點開的字 */
+  const { isDone, panel } = useBoard()
 
   return (
-    <div className={clsx(styles.frame, isStacked && styles.stacked)} data-frame>
+    <div
+      className={clsx(
+        styles.frame,
+        isStacked && styles.stacked,
+        isStacked && (isDone ? styles.done : styles.mark),
+      )}
+      data-frame
+    >
       {/* 抬頭：列表上下兩張才顯示 */}
       {isStacked && (
         <div className="frame-head">

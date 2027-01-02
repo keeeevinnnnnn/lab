@@ -85,8 +85,6 @@ const SpecDeck = <Scene extends string>({
   const [isMouse, setIsMouse] = useState(true)
   /** 開頁的動畫還沒播完 */
   const [isFresh, setIsFresh] = useState(true)
-  /** 首頁時，頂列滑到哪一類 */
-  const [litZone, setLitZone] = useState<number>()
   /** 找字面板打開了 */
   const [isFinding, setIsFinding] = useState(false)
 
@@ -203,7 +201,6 @@ const SpecDeck = <Scene extends string>({
           chapterNo={page?.section.no}
           isActive={!isOpened && !isFinding}
           isFresh={isFresh}
-          litZone={isOpened ? undefined : litZone}
           thumb={thumb}
           renderScreen={renderScreen && drawScreen}
           onOpen={handleOpen}
@@ -235,14 +232,12 @@ const SpecDeck = <Scene extends string>({
 
       {/* 頂列 */}
       <Head
-        brief={brief}
         zones={zones}
         page={page}
         from={from}
         hasWords={!!words}
         theme={theme}
         lang={lang}
-        onLit={setLitZone}
         onBack={onBack}
         onOpen={handleOpen}
         onFind={handleFind}

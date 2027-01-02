@@ -15,8 +15,6 @@ type HomeProps = {
   isActive: boolean
   /** 第一次打開，播開頁的動畫 */
   isFresh: boolean
-  /** 頂列滑到哪一類，那一類亮著 */
-  litZone?: number
   thumb?: SpecDeckThumb
   renderScreen?: (scene: string) => ReactNode
   /** 打開某一節 */
@@ -31,7 +29,6 @@ const Home = memo(
     chapterNo,
     isActive,
     isFresh,
-    litZone,
     thumb,
     renderScreen,
     onOpen,
@@ -86,7 +83,6 @@ const Home = memo(
           zones={zones}
           pickedNo={picked?.no}
           isFresh={isFresh}
-          litZone={litZone}
           onPick={handlePick}
           onOpen={onOpen}
         />

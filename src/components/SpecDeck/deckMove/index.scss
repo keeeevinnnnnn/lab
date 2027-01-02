@@ -45,6 +45,11 @@ html[data-deck-move] {
     z-index: 2;
   }
 
+  // 玻璃跟小節卡同一個圓角
+  &::view-transition-group(deck-strip) {
+    border-radius: calc(24px * var(--deck-move-zoom));
+  }
+
   &::view-transition-old(deck-head) {
     animation: deck-fade-out 70ms linear both;
   }
@@ -56,6 +61,41 @@ html[data-deck-move] {
   // 打開後的內容
   &::view-transition-group(deck-page) {
     z-index: 0;
+  }
+}
+
+// 要去的是打開後的一頁：框停在主視覺露出來的那一塊，圖照原本的比例
+html[data-deck-move="in"],
+html[data-deck-move="swap"] {
+  &::view-transition-group(deck-hero) {
+    width: var(--deck-to-width);
+    height: var(--deck-to-height);
+    transform: var(--deck-to-at);
+  }
+
+  &::view-transition-new(deck-hero) {
+    height: auto;
+    translate: 0 var(--deck-to-cut);
+  }
+}
+
+// 底部跟打開後的那一頁一樣，碰到小節卡之前先淡掉
+html[data-deck-short]::view-transition-image-pair(deck-hero) {
+  mask: linear-gradient(
+    #000 calc(100% - 40px * var(--deck-move-zoom)),
+    transparent
+  );
+}
+
+// 離開的是打開後的一頁：框從主視覺露出來的那一塊開始
+html[data-deck-from] {
+  &::view-transition-group(deck-hero) {
+    animation-name: deck-hero-leave;
+  }
+
+  &::view-transition-old(deck-hero) {
+    height: auto;
+    translate: 0 var(--deck-from-cut);
   }
 }
 
@@ -151,9 +191,9 @@ html[data-deck-move="swap"] {
     animation-duration: 460ms;
   }
 
+  // 新的是半透明的面板時，舊的要先退掉才不會透出來
   &::view-transition-old(deck-hero) {
-    opacity: 1;
-    animation: none;
+    animation: deck-fade-out 80ms linear 40ms both;
   }
 
   &::view-transition-new(deck-hero) {
@@ -166,6 +206,14 @@ html[data-deck-move="swap"] {
 
   &::view-transition-new(deck-strip) {
     animation: none;
+  }
+}
+
+@keyframes deck-hero-leave {
+  from {
+    width: var(--deck-from-width);
+    height: var(--deck-from-height);
+    transform: var(--deck-from-at);
   }
 }
 

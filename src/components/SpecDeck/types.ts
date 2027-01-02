@@ -23,13 +23,9 @@ export type SpecDeckHold = {
   chapters: string[]
 }
 
-/** 首頁要寫的幾句：前三樣要給，其餘沒給就照規格內容自己排 */
+/** 首頁要寫的幾句：標題要給，其餘沒給就照規格內容自己排 */
 export type SpecDeckBrief = {
-  /** 哪個產品 */
-  name: string
-  /** 這份規格在談什麼 */
-  sub: string
-  /** 一句話講完這個需求，中間放一個逗號就分成兩行 */
+  /** 一句話講完哪個產品要改什麼，中間放一個逗號就分成兩行 */
   headline: string
   /** 現在就能開工的：鈕上的字 & 打開哪一節；沒給就是「從第一章開始」 */
   ready?: { text: string; go: string }

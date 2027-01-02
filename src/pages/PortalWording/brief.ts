@@ -2,8 +2,6 @@ import type { SpecDeckBrief } from "@/components/SpecDeck/types"
 
 /** 首頁要寫的幾句 */
 export const PORTAL_BRIEF: SpecDeckBrief = {
-  name: "代理後台",
-  sub: "語言與英文用字",
   headline: "代理後台換一套英文，語言從兩種變四種",
   ready: { text: "英文換字，現在就能做", go: "2.1" },
   holds: [

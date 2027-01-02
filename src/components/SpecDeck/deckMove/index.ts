@@ -41,6 +41,10 @@ const findShown = (root: ParentNode | null, queries: string[]) =>
     .find((el) => el.checkVisibility({ visibilityProperty: true }))
 
 const findPage = () => document.querySelector<HTMLElement>(PAGE)
+/** 整頁放大了幾倍 */
+const readZoom = () =>
+  document.querySelector<HTMLElement>(`[data-deck-part="head"]`)
+    ?.currentCSSZoom ?? 1
 /** 首頁的大畫面，現在放的是這一章才算 */
 const findCover = (chapter: string) =>
   document.querySelector<HTMLElement>(`[data-cover="${chapter}"]`)
@@ -59,6 +63,41 @@ const readEdge = (el: HTMLElement) => {
       (_, size: string) => `${Number(size) * el.currentCSSZoom}px`,
     )
   return { radius: toReal(borderRadius), shadow: toReal(boxShadow) }
+}
+
+/** 主視覺露出來至少多高（px）才拿來過場 */
+const VIEW_MIN = 80
+
+/**
+ * 主視覺在畫面上露出來的那一塊，過場只拿這一塊：
+ * cut → 上面捲走了圖高的幾 %
+ * isShort → 底部被小節卡那一段淡掉了
+ **/
+const readView = (hero: HTMLElement) => {
+  const page = findPage()
+  const style = page && getComputedStyle(page)
+  /** 離上下緣多遠就完全淡掉 */
+  const readFade = (name: string) =>
+    (Number.parseFloat(style?.getPropertyValue(name) ?? "") || 0) * readZoom()
+  const rect = hero.getBoundingClientRect()
+  const top = Math.max(rect.top, readFade("--deck-fade-top"))
+  const limit = window.innerHeight - readFade("--deck-fade-bottom")
+  return {
+    at: `translate(${rect.left}px, ${top}px)`,
+    width: rect.width,
+    height: Math.min(rect.bottom, limit) - top,
+    cut: ((rect.top - top) / rect.height) * 100,
+    isShort: rect.bottom > limit,
+  }
+}
+
+/** 把露出來的那一塊交給樣式檔：from 是離開的那一頁，to 是要去的那一頁 */
+const setView = (side: "from" | "to", view: ReturnType<typeof readView>) => {
+  const { style } = document.documentElement
+  style.setProperty(`--deck-${side}-at`, view.at)
+  style.setProperty(`--deck-${side}-width`, `${view.width}px`)
+  style.setProperty(`--deck-${side}-height`, `${view.height}px`)
+  style.setProperty(`--deck-${side}-cut`, `${view.cut}%`)
 }
 
 type DeckMoveOptions = {
@@ -117,16 +156,32 @@ export const startDeckMove = ({
     running = null
     clearNames()
     delete root.dataset.deckMove
+    delete root.dataset.deckFrom
+    delete root.dataset.deckShort
+  }
+  /** 離開的那一頁由主視覺接手，捲到看不見就不用 */
+  const setFrom = () => {
+    const hero = findHero()
+    const view = hero && readView(hero)
+    if (!view || view.height < VIEW_MIN) return
+    setName(hero, HERO_NAME)
+    setView("from", view)
+    root.dataset.deckFrom = "page"
   }
 
   root.dataset.deckMove = way
+  root.style.setProperty("--deck-move-zoom", `${readZoom()}`)
   if (way === "in") setName(findCoverHero(), HERO_NAME)
   if (way === "out") {
-    setName(findHero(), HERO_NAME)
+    setFrom()
     setName(findPage(), PAGE_NAME)
   }
-  // 換節從小節卡長大；換到別章沒有小節卡可以長，舊的那塊留在原地等新的蓋上
-  if (way === "swap") setName((to && findTile(to)) || findHero(), HERO_NAME)
+  if (way === "swap") {
+    // 換節從小節卡長大；換到別章沒有小節卡可以長，舊的那塊留在原地等新的蓋上
+    const tile = to && findTile(to)
+    if (tile) setName(tile, HERO_NAME)
+    else setFrom()
+  }
 
   const transition = document.startViewTransition(() => {
     clearNames()
@@ -139,6 +194,10 @@ export const startDeckMove = ({
     const { radius, shadow } = readEdge(hero)
     root.style.setProperty("--deck-hero-radius", radius)
     root.style.setProperty("--deck-hero-shadow", shadow)
+    if (way === "out") return
+    const view = readView(hero)
+    setView("to", view)
+    if (view.isShort) root.dataset.deckShort = ""
   })
   running = { way, transition, onStop: handleStop }
   transition.ready.catch(() => undefined)

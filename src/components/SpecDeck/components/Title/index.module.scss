@@ -1,0 +1,91 @@
+// 打開後的頂列左邊
+.deckTitle {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+
+  :global {
+    .deckTitle-back {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin-top: 4px;
+      margin-right: 12px;
+      margin-left: -6px;
+      border-radius: 50%;
+
+      svg {
+        width: 30px;
+        height: 30px;
+        transition: transform 0.25s var(--ui-deck-ease);
+      }
+
+      &:hover svg {
+        transform: translateX(-3px);
+      }
+    }
+
+    // 章名
+    .deckTitle-chapter {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+      border-radius: 12px;
+
+      b {
+        min-width: 0;
+        padding-right: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 56px;
+        color: transparent;
+        letter-spacing: -0.035em;
+        background: var(--ui-deck-title);
+        background-clip: text;
+      }
+
+      svg {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        margin-top: 6px;
+        color: var(--ui-deck-text-3);
+        transition:
+          color 0.15s ease-out,
+          transform 0.25s var(--ui-deck-ease);
+      }
+
+      &:hover svg {
+        color: var(--ui-deck-text);
+        transform: translateY(3px);
+      }
+
+      &[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    // 這一節
+    .deckTitle-item {
+      min-width: 0;
+      margin-top: 12px;
+      margin-left: 22px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 18px;
+      line-height: 28px;
+      color: var(--ui-deck-text-2);
+
+      em {
+        margin-right: 18px;
+        font-style: normal;
+      }
+    }
+  }
+}

@@ -247,7 +247,7 @@ export type SpecSection<Scene extends string = string> = {
   change: string
   /** 章節摘要，空字串就不顯示 */
   summary: string
-  /** 這一章整章要對方回覆 → 頂列的分頁上標出還有幾題 */
+  /** 這一章整章要對方回覆 → 全部章節的面板上標出還有幾題 */
   tone?: "ask"
   /**
    * 這一章會動到別的小節：在那些小節底下標一句指回來。

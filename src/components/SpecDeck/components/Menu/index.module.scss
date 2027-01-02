@@ -1,84 +1,93 @@
-// 章節清單：外層連著頂列，滑下來中間不會斷
+// 全部章節的面板，左緣對齊頂列
 .deckMenu {
   position: absolute;
-  top: 100px;
-  left: 50%;
-  z-index: 4;
-  padding-top: 10px;
-  transform: translateX(-50%);
+  top: 78px;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 34px;
+  width: max-content;
+  max-width: 100%;
+  padding: 26px 30px 28px;
+  background: var(--ui-deck-pop);
+  border-radius: 32px;
+  box-shadow: var(--ui-deck-pop-shadow);
+  backdrop-filter: blur(34px) saturate(1.5);
 
   :global {
+    // 一類
+    .deckMenu-title {
+      padding-left: 12px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ui-deck-text-3);
+
+      span {
+        margin-left: 8px;
+        font-weight: 700;
+        color: var(--ui-deck-amber);
+      }
+    }
+
+    // 由上往下排，滿一欄才換下一欄
     .deckMenu-list {
       display: grid;
-      grid-auto-columns: 236px;
       grid-auto-flow: column;
-      gap: 4px;
-      padding: 10px;
-      background: var(--ui-deck-pop);
-      border-radius: 28px;
-      box-shadow: var(--ui-deck-pop-shadow);
-      backdrop-filter: blur(34px) saturate(1.5);
-
-      // 章多的那一類
-      &--many {
-        grid-template-columns: repeat(4, 236px);
-        grid-auto-flow: row;
-      }
+      column-gap: 8px;
     }
 
     // 一章
     .deckMenu-item {
-      position: relative;
       display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 14px 18px;
+      align-items: center;
+      height: 42px;
+      padding-right: 16px;
+      padding-left: 12px;
       text-align: left;
-      border-radius: 19px;
+      border-radius: 13px;
       transition: background-color 0.12s ease-out;
 
-      &--here,
       &:hover {
         background: var(--ui-deck-wash);
       }
 
       em {
+        flex: none;
+        width: 32px;
         font-size: 13px;
         font-style: normal;
-        line-height: 20px;
         color: var(--ui-deck-text-3);
       }
 
-      b,
-      span {
-        width: 100%;
+      b {
+        max-width: 190px;
         overflow: hidden;
         text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      b {
         font-size: 17px;
-        font-weight: 600;
+        font-weight: 500;
         line-height: 26px;
-        color: var(--ui-deck-text);
-      }
-
-      span {
-        font-size: 14px;
-        line-height: 21px;
-        color: var(--ui-deck-text-2);
+        white-space: nowrap;
       }
 
       // 先別動
       i {
-        position: absolute;
-        top: 20px;
-        right: 18px;
+        flex: none;
         width: 7px;
         height: 7px;
+        margin-left: 10px;
         background: var(--ui-deck-amber);
         border-radius: 50%;
+      }
+
+      // 正在看的那一章
+      &--here {
+        background: var(--ui-deck-on);
+        box-shadow: var(--ui-deck-on-shadow);
+
+        b {
+          font-weight: 700;
+        }
       }
     }
   }

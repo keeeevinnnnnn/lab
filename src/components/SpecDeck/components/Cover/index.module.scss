@@ -12,15 +12,15 @@
       position: absolute;
       top: 0;
       left: 50%;
-      width: 832px;
-      height: 462px;
-      margin-left: -416px;
+      width: 932px;
+      height: 518px;
+      margin-left: -466px;
       background: var(--ui-deck-tv);
-      border-radius: 30px;
+      border-radius: 34px;
       box-shadow: var(--ui-deck-tv-shadow);
       transform: rotateY(-14deg) rotateX(1deg);
       transition: transform 0.4s var(--ui-deck-ease);
-      -webkit-box-reflect: below 6px
+      -webkit-box-reflect: below 7px
         linear-gradient(transparent 82%, rgb(0 0 0 / 22%));
 
       &:hover {
@@ -35,10 +35,10 @@
     // 螢幕裡面
     .deckCover-art {
       position: absolute;
-      inset: 10px;
+      inset: 11px;
       overflow: hidden;
       background: #fff;
-      border-radius: 21px;
+      border-radius: 23px;
     }
 
     // 一章一層

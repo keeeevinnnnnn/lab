@@ -7,11 +7,26 @@
   zoom: var(--deck-zoom);
   isolation: isolate;
 
+  // 左邊壓暗，清單的字才不會疊在房間的亮光上
+  &::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 620px;
+    pointer-events: none;
+    content: "";
+    background: linear-gradient(
+      90deg,
+      var(--ui-deck-page) 8%,
+      color-mix(in srgb, var(--ui-deck-page) 82%, transparent) 42%,
+      transparent
+    );
+  }
+
   :global {
     // 清單右邊
     .deckHome-stage {
       position: absolute;
-      inset: 100px 0 0 330px;
+      inset: 22px 0 0 330px;
       display: flex;
       flex-direction: column;
       align-items: center;

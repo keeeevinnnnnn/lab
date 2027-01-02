@@ -1,7 +1,11 @@
 // 打開後的一頁，整塊自己捲
 .deckStage {
   // 原地打開的那一塊，欄頭停在頂列下面
-  --spec-peek-top: 108px;
+  --spec-peek-top: 120px;
+
+  // 離上下緣多遠就完全淡掉，換頁的過場也照這兩個數字
+  --deck-fade-top: 92px;
+  --deck-fade-bottom: 118px;
 
   position: absolute;
   inset: 0;
@@ -9,6 +13,15 @@
   overflow-anchor: none;
   color: var(--ui-text);
   scrollbar-width: none;
+
+  // 碰到頂列與底部的小節卡之前先淡掉，才不會疊在那些字後面
+  mask: linear-gradient(
+    180deg,
+    transparent calc(var(--deck-fade-top) * var(--deck-zoom)),
+    #000 calc((var(--deck-fade-top) + 28px) * var(--deck-zoom)),
+    #000 calc(100% - (var(--deck-fade-bottom) + 40px) * var(--deck-zoom)),
+    transparent calc(100% - var(--deck-fade-bottom) * var(--deck-zoom))
+  );
 
   :global {
     .deckStage-in {
@@ -40,7 +53,7 @@
       --spec-screen-scale: 0.9;
 
       position: sticky;
-      top: 116px;
+      top: 124px;
       min-width: 0;
       padding: 0 12px 24px;
 

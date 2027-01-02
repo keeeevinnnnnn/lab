@@ -1,34 +1,24 @@
-// 章節清單：左邊微微轉向大畫面的一片玻璃
+// 章節清單：沒有框，字直接放在畫面上；從左緣開始排，選中的那道光才不會被裁掉
 .deckList {
   position: absolute;
-  inset: 116px auto 20px 28px;
+  inset: 34px auto 30px 0;
   z-index: 3;
   display: flex;
   align-items: center;
-  width: 306px;
-  perspective: 1500px;
-  perspective-origin: 130% 46%;
+  width: 430px;
 
   :global {
-    .deckList-glass {
-      position: relative;
+    .deckList-nav {
       display: flex;
       width: 100%;
       max-height: 100%;
-      overflow: hidden;
-      background: var(--ui-deck-bed);
-      border-radius: 32px;
-      box-shadow: var(--ui-deck-bed-shadow);
-      backdrop-filter: blur(26px) saturate(1.5);
-      transform: rotateY(8deg);
-      transform-origin: 0 50%;
 
       &--fresh {
-        animation: deck-list-enter 0.9s var(--ui-deck-ease) both;
+        animation: deck-list-enter 0.7s var(--ui-deck-ease) both;
       }
 
       // 章多，字小一級
-      &--dense .deckList-row b {
+      &--dense .deckList-name {
         font-size: 16px;
       }
     }
@@ -40,7 +30,8 @@
       flex: 1;
       flex-direction: column;
       min-width: 0;
-      padding: 12px;
+      padding-right: 88px;
+      padding-left: 36px;
       overflow: hidden auto;
       scrollbar-width: none;
 
@@ -54,115 +45,103 @@
           content: "";
         }
       }
-
-      // 頂列滑到某一類，其他類變淡
-      &--lit .deckList-row:not(.deckList-row--hot) {
-        opacity: 0.28;
-      }
     }
 
-    // 選中底
+    // 選中：從畫面左緣照進來的一道光
     .deckList-bed {
       position: absolute;
       top: 0;
-      right: 12px;
-      left: 12px;
-      background: var(--ui-deck-on);
-      border-radius: 13px;
-      box-shadow: var(--ui-deck-on-shadow);
-      transition: transform 0.26s var(--ui-deck-ease);
+      right: 88px;
+      left: 0;
+      background: radial-gradient(
+        74% 62% at 0 50%,
+        var(--ui-deck-streak),
+        transparent
+      );
+      transition: transform 0.38s var(--ui-deck-ease);
+
+      &::before {
+        position: absolute;
+        inset: 22% auto 22% 0;
+        width: 3px;
+        content: "";
+        background: var(--ui-deck-streak-edge);
+        border-radius: 0 3px 3px 0;
+      }
     }
 
     // 一章
     .deckList-row {
       position: relative;
       display: flex;
-      flex: 0 1 44px;
+      flex: 0 1 42px;
       align-items: center;
       min-height: 28px;
-      padding-inline: 15px;
       text-align: left;
       border-radius: 12px;
-      transition: opacity 0.2s ease-out;
 
       em {
         flex: none;
-        min-width: 30px;
-        padding-right: 8px;
+        width: 34px;
         font-size: 13px;
         font-style: normal;
         color: var(--ui-deck-text-3);
-      }
-
-      b {
-        flex: 1;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        font-size: 17px;
-        font-weight: 500;
-        line-height: 26px;
-        white-space: nowrap;
-        opacity: 0.86;
-      }
-
-      // 先別動
-      i {
-        flex: none;
-        width: 7px;
-        height: 7px;
-        margin-left: 8px;
-        background: var(--ui-deck-amber);
-        border-radius: 50%;
-      }
-
-      &[aria-current="true"] {
-        em {
-          color: var(--ui-deck-text);
-        }
-
-        b {
-          font-weight: 700;
-          opacity: 1;
-        }
+        transition: color 0.2s linear;
       }
 
       // 總覽
       &--all {
         flex: none;
         height: 44px;
-
-        b {
-          font-weight: 600;
-          opacity: 1;
-        }
       }
 
-      // 一類的第一章，上面隔一條線
+      // 一類的第一章，跟上一類隔開
       &--first {
-        margin-top: 9px;
-
-        &::before {
-          position: absolute;
-          inset: -5px 0 auto;
-          height: 1px;
-          content: "";
-          background: var(--ui-deck-hair);
-        }
+        margin-top: 16px;
       }
     }
 
-    // 玻璃邊緣的光：只露出最外面 1px
-    .deckList-rim {
-      position: absolute;
-      inset: 0;
-      padding: 1px;
-      pointer-events: none;
-      background: var(--ui-deck-rim);
-      border-radius: inherit;
-      mask:
-        linear-gradient(#000 0 0) content-box exclude,
-        linear-gradient(#000 0 0);
+    // 章名，選到的放大
+    .deckList-name {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 30px;
+      color: var(--ui-deck-text-2);
+      white-space: nowrap;
+      transform-origin: 0 50%;
+      transition:
+        color 0.2s linear,
+        transform 0.34s var(--ui-deck-ease);
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      // 先別動
+      i {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        margin-left: 9px;
+        background: var(--ui-deck-amber);
+        border-radius: 50%;
+      }
+    }
+
+    .deckList-row[aria-current="true"] {
+      em {
+        color: var(--ui-deck-text);
+      }
+
+      .deckList-name {
+        font-weight: 600;
+        color: var(--ui-deck-text);
+        transform: scale(1.3);
+      }
     }
   }
 }
@@ -171,6 +150,6 @@
 @keyframes :global(deck-list-enter) {
   from {
     opacity: 0;
-    transform: translateX(-50px) rotateY(34deg);
+    transform: translateX(-28px);
   }
 }

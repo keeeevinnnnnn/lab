@@ -1,139 +1,28 @@
-// 頂列：浮在上面的一整塊玻璃
+// 頂列：沒有框，字直接放在畫面上；空白的地方點得到底下的東西
 .deckHead {
+  position: absolute;
+  inset: 22px 28px auto;
+  z-index: 3;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  height: 64px;
+  pointer-events: none;
   zoom: var(--deck-zoom);
 
+  > * {
+    pointer-events: auto;
+  }
+
   :global {
-    // 玻璃自己一層：換頁時才模糊得到後面的畫面
-    .deckHead-glass {
-      position: absolute;
-      inset: 20px 24px auto;
-      z-index: 2;
-      height: 80px;
-      pointer-events: none;
-      background: var(--ui-deck-bar);
-      border-radius: 28px;
-      box-shadow: var(--ui-deck-bar-shadow);
-      backdrop-filter: blur(28px) saturate(1.6);
-    }
-
-    .deckHead-bar {
-      position: absolute;
-      inset: 20px 24px auto;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      gap: 24px;
-      align-items: center;
-      height: 80px;
-      padding-inline: 14px;
-    }
-
-    // 這一頁是什麼
-    .deckHead-id {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      justify-self: start;
-      max-width: 100%;
-      text-align: left;
-      border-radius: 17px;
-
-      &--back:hover .deckHead-mark {
-        transform: translateX(-2px);
-      }
-    }
-
-    .deckHead-mark {
-      display: grid;
-      flex: none;
-      place-items: center;
-      width: 52px;
-      height: 52px;
-      color: var(--ui-deck-text);
-      background: var(--ui-deck-slab);
-      border-radius: 17px;
-      box-shadow: var(--ui-deck-slab-shadow);
-      transition: transform 0.2s ease-out;
-    }
-
-    .deckHead-name {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-
-      > * {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      b {
-        font-size: 18px;
-        font-weight: 700;
-        line-height: 25px;
-        color: var(--ui-deck-text);
-        letter-spacing: -0.01em;
-      }
-
-      span {
-        font-size: 14px;
-        line-height: 20px;
-        color: var(--ui-deck-text-3);
-      }
-    }
-
-    // 章節的分類
-    .deckHead-zones {
-      display: flex;
-      gap: 2px;
-    }
-
-    .deckHead-zone {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      height: 52px;
-      padding-inline: 20px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ui-deck-text-2);
-      white-space: nowrap;
-      border-radius: 17px;
-      transition:
-        color 0.15s ease-out,
-        background-color 0.15s ease-out;
-
-      &--open,
-      &:hover {
-        color: var(--ui-deck-text);
-        background: var(--ui-deck-wash);
-      }
-
-      &--here {
-        color: var(--ui-deck-text);
-      }
-    }
-
-    // 幾題要回答
-    .deckHead-asks {
-      padding-inline: 8px;
-      font-size: 13px;
-      font-style: normal;
-      font-weight: 700;
-      line-height: 22px;
-      color: var(--ui-deck-solid-ink);
-      background: var(--ui-deck-solid);
-      border-radius: var(--ui-radius-pill);
-    }
-
     .deckHead-tools {
       display: flex;
-      gap: 6px;
-      align-items: center;
-      justify-self: end;
+      flex: none;
+      gap: 12px;
+      margin-left: auto;
     }
 
-    // 繁簡、深淺
+    // 找字、繁簡、深淺
     .deckHead-tool {
       display: grid;
       place-items: center;
@@ -142,7 +31,7 @@
       font-size: 17px;
       font-weight: 600;
       color: var(--ui-deck-text-2);
-      border-radius: 17px;
+      border-radius: 50%;
       transition:
         color 0.15s ease-out,
         background-color 0.15s ease-out;
@@ -151,23 +40,6 @@
         color: var(--ui-deck-text);
         background: var(--ui-deck-wash);
       }
-    }
-
-    // 找字
-    .deckHead-find {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-      height: 52px;
-      padding-right: 22px;
-      padding-left: 18px;
-      margin-left: 6px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ui-deck-solid-ink);
-      white-space: nowrap;
-      background: var(--ui-deck-solid);
-      border-radius: 17px;
     }
   }
 }

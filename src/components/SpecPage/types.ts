@@ -169,7 +169,7 @@ export type SpecBlock<Scene extends string = string> =
   | {
       type: "table"
       head: string[]
-      /** 畫面上不畫欄名那一列；複製全文與原地展開照樣帶欄名 */
+      /** 畫面上不畫欄名那一列；複製給 AI 與原地展開照樣帶欄名 */
       isHeadHidden?: boolean
       /** 欄多又窄時：前兩欄內容疊成上下兩行（序號欄不算），其餘欄照舊排在右邊 */
       stack?: boolean
@@ -229,11 +229,11 @@ export type SpecItem<Scene extends string = string> = {
   isLegacy?: boolean
   /** 已上線的小節在原文有自己的編號：照樣標出來，也能被參照 */
   keepNo?: boolean
-  /** 我們整理的、原文沒有的一節：導覽列出入口，複製全文時標明不是原文 */
+  /** 我們整理的、原文沒有的一節：導覽列出入口，複製給 AI 時標明不是原文 */
   isDigest?: boolean
-  /** 複製全文時寫在這一節標題下的一句，例「索引，規則以各節為準」 */
+  /** 複製給 AI 時寫在這一節標題後的一句，例「索引，規則以各節為準」 */
   copyNote?: string
-  /** 讀本外殼：整節由頁面自己畫，blocks 只給複製全文、參照與指回來的句子用 */
+  /** 讀本外殼：整節由頁面自己畫，blocks 只給複製給 AI 的文字、參照與指回來的句子用 */
   isBoard?: boolean
   blocks: SpecBlock<Scene>[]
 }
@@ -262,7 +262,7 @@ export type SpecSection<Scene extends string = string> = {
   scene?: Scene
   /** 讀本外殼：點出來的畫面只陪著那一列，那一列捲出畫面就換回這一章一開始那張 */
   isSceneLocal?: boolean
-  /** 複製全文時寫在這一章標題下的一句，例「提案，尚未定案，不是本期規格」 */
+  /** 複製給 AI 時寫在這一章標題後的一句，例「提案，尚未定案，不是本期規格」 */
   copyNote?: string
   items: SpecItem<Scene>[]
 }

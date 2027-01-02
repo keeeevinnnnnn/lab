@@ -135,7 +135,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
 export const PORTAL_SPLIT_LEAD =
   "沒列到的地方維持原字。三種譯文與要新增哪一筆，寫在第 16、17 章的清單[[16.3]][[17.1]]。"
 
-/** 複製全文用的同一份內容，一處一列 */
+/** 複製給 AI 用的同一份內容，一處一列 */
 export const PORTAL_SPLIT_BLOCKS: SpecBlock[] = [
   { type: "text", text: PORTAL_SPLIT_LEAD },
   {

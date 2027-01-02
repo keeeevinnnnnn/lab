@@ -1,4 +1,5 @@
 import { getSpecDeckPages, getSpecDeckZones } from "./chapters"
+import Copy from "./components/Copy"
 import Find from "./components/Find"
 import type { FindOption } from "./components/Find/search"
 import Head from "./components/Head"
@@ -23,6 +24,7 @@ import useDeckRoute from "./useDeckRoute"
 import useDeckSpot from "./useDeckSpot"
 import PeekContent from "@/components/SpecPage/components/PeekContent"
 import { getSpecLocalRefs } from "@/components/SpecPage/constants"
+import type { SpecHandoff } from "@/components/SpecPage/handoff/types"
 import { getSpecIndex } from "@/components/SpecPage/specIndex"
 import type {
   SpecJumpFrom,
@@ -55,6 +57,8 @@ type SpecDeckProps<Scene extends string> = {
   isStopNo?: (no: string) => boolean
   /** 換字的規格才有：可以找的字 */
   words?: SpecDeckWords
+  /** 怎麼分給前端、後端、QA 各自的 AI，沒有就不放複製鈕 */
+  handoff?: SpecHandoff
 }
 
 /**
@@ -74,6 +78,7 @@ const SpecDeck = <Scene extends string>({
   thumb,
   isStopNo,
   words,
+  handoff,
 }: SpecDeckProps<Scene>) => {
   /** 整頁放大幾倍 */
   const [zoom, setZoom] = useState(getSpecDeckZoom)
@@ -227,6 +232,19 @@ const SpecDeck = <Scene extends string>({
         hasWords={!!words}
         theme={theme}
         lang={lang}
+        copy={
+          handoff && (
+            <Copy
+              key={at}
+              handoff={handoff}
+              title={brief.headline}
+              sections={sections}
+              index={shared.index}
+              page={page}
+              lang={lang}
+            />
+          )
+        }
         onBack={onBack}
         onOpen={handleOpen}
         onFind={handleFind}

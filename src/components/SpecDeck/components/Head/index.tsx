@@ -3,7 +3,7 @@ import Icon from "../Icon"
 import Title from "../Title"
 import styles from "./index.module.scss"
 import type { SpecLang, SpecTheme } from "@/components/SpecPage/types"
-import { memo } from "react"
+import { memo, type ReactNode } from "react"
 
 type HeadProps = {
   zones: SpecDeckZone[]
@@ -15,6 +15,8 @@ type HeadProps = {
   hasWords: boolean
   theme: SpecTheme
   lang: SpecLang
+  /** 複製給 AI 的鈕，沒有就不顯示 */
+  copy?: ReactNode
   onBack: () => void
   /** 打開某一節 */
   onOpen: (no: string) => void
@@ -23,7 +25,7 @@ type HeadProps = {
   onToggleLang: () => void
 }
 
-/** 頂列：沒有框，打開後左邊是章名，右邊固定是找字、繁簡、深淺 */
+/** 頂列：沒有框，打開後左邊是章名，右邊固定是找字、複製給 AI、繁簡、深淺 */
 const Head = memo(
   ({
     zones,
@@ -32,6 +34,7 @@ const Head = memo(
     hasWords,
     theme,
     lang,
+    copy,
     onBack,
     onOpen,
     onFind,
@@ -56,7 +59,7 @@ const Head = memo(
           />
         )}
 
-        {/* 找字 & 繁簡 & 深淺 */}
+        {/* 找字 & 複製給 AI & 繁簡 & 深淺 */}
         <div className="deckHead-tools">
           <button
             type="button"
@@ -67,6 +70,7 @@ const Head = memo(
           >
             <Icon name="search" />
           </button>
+          {copy}
           <button
             type="button"
             className="deckHead-tool"

@@ -63,7 +63,7 @@ export type PortalWordBlock = {
   /** 小節編號 */
   no: string
   title: string
-  /** 只放進複製全文的補充，頁面上不顯示 */
+  /** 只放進複製給 AI 的文字，頁面上不顯示 */
   lead?: string
   /** 「要改的字」標籤旁的一句：這張圖從哪裡進來、是哪一個頁籤 */
   note?: string

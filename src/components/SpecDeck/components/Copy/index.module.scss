@@ -1,0 +1,211 @@
+// 複製給 AI：頂列的一顆鈕，點了往下打開
+.deckCopy {
+  display: contents;
+
+  :global {
+    .deckHead-tool.deckCopy-btn--open {
+      color: var(--ui-deck-text);
+      background: var(--ui-deck-wash);
+    }
+
+    // 打開的面板，右緣對齊頂列
+    .deckCopy-pop {
+      position: absolute;
+      top: 70px;
+      right: 0;
+      width: 408px;
+      padding: 16px;
+      background: var(--ui-deck-pop);
+      border-radius: 32px;
+      box-shadow: var(--ui-deck-pop-shadow);
+      backdrop-filter: blur(34px) saturate(1.5);
+    }
+
+    // 複製多少：三選一
+    .deckCopy-scopes {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 4px;
+      background: var(--ui-deck-wash);
+      border-radius: 18px;
+
+      // 選中底
+      > i {
+        position: absolute;
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        width: calc((100% - 8px) / 3);
+        background: var(--ui-deck-on);
+        border-radius: 14px;
+        box-shadow: var(--ui-deck-on-shadow);
+        transform: translateX(calc(var(--copy-at) * 100%));
+        transition: transform 0.28s var(--ui-deck-ease);
+      }
+    }
+
+    .deckCopy-scope {
+      position: relative;
+      height: 40px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ui-deck-text-2);
+      border-radius: 14px;
+      transition: color 0.15s ease-out;
+
+      &:hover,
+      &--on {
+        color: var(--ui-deck-text);
+      }
+    }
+
+    // 範圍的名稱
+    .deckCopy-name {
+      padding: 14px 14px 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ui-deck-text-3);
+      white-space: nowrap;
+
+      em {
+        margin-right: 8px;
+        font-style: normal;
+      }
+    }
+
+    // 給誰：整列點了就複製
+    .deckCopy-role {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 76px;
+      padding-right: 8px;
+      border-radius: 20px;
+      transition: background-color 0.12s ease-out;
+
+      &:hover {
+        background: var(--ui-deck-wash);
+      }
+
+      // 停在這一列，或用鍵盤停在上面；停在網址鈕上的不算
+      .deckCopy-pick:hover ~ .deckCopy-size,
+      .deckCopy-pick:focus-visible ~ .deckCopy-size {
+        em {
+          opacity: 0;
+        }
+
+        strong {
+          opacity: 1;
+        }
+      }
+
+      &--none {
+        background: none;
+        opacity: 0.5;
+      }
+    }
+
+    .deckCopy-pick {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 2px;
+      justify-content: center;
+      min-width: 0;
+      height: 100%;
+      padding-left: 14px;
+      text-align: left;
+      border-radius: 20px;
+
+      &:disabled {
+        cursor: default;
+      }
+
+      // 點得到的範圍是整列
+      &::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+      }
+
+      b {
+        font-size: 20px;
+        font-weight: 650;
+        line-height: 28px;
+      }
+
+      span {
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--ui-deck-text-2);
+      }
+    }
+
+    // 多長，複製完換成已複製
+    .deckCopy-size {
+      display: grid;
+      gap: 4px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--ui-deck-text-3);
+      white-space: nowrap;
+
+      &--done {
+        display: flex;
+        font-weight: 600;
+        color: var(--ui-deck-text);
+      }
+
+      // 平常寫多長，滑過換成「複製」，疊在同一格寬度才不會跳
+      em,
+      strong {
+        grid-area: 1 / 1;
+        justify-self: end;
+        font-style: normal;
+        transition: opacity 0.12s ease-out;
+      }
+
+      strong {
+        font-weight: 600;
+        color: var(--ui-deck-text);
+        opacity: 0;
+      }
+
+      svg {
+        width: 18px;
+        height: 18px;
+        stroke-width: 2.2;
+      }
+    }
+
+    // 複製網址
+    .deckCopy-link {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-left: 4px;
+      color: var(--ui-deck-text-2);
+      border-radius: 50%;
+      transition:
+        color 0.15s ease-out,
+        background-color 0.15s ease-out;
+
+      &:hover {
+        color: var(--ui-deck-text);
+        background: var(--ui-deck-wash);
+      }
+
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}

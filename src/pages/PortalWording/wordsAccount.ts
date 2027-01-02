@@ -20,7 +20,7 @@ const toSearchHint = (now: string): PortalWord => ({
   look: "hint",
   wait: { label: BACKEND_LABEL, text: "等搜尋查得到電話號碼，再換這句" },
 })
-/** 代理列表與會員列表的搜尋欄怎麼改，只放進複製全文 */
+/** 代理列表與會員列表的搜尋欄怎麼改，只放進複製給 AI 的文字 */
 const SEARCH_LEAD =
   "**搜尋欄現在有兩格，要合成一格：輸入框留著，下拉選單拿掉。**\n接口說明寫的是帳號、名稱、信箱都能查，只缺電話。"
 /** 同上，輸入框的名稱 */
@@ -155,7 +155,7 @@ const LOGIN_CASES: PortalWordCase[] = [
   { when: "從來沒有登入過", now: "Not logged", after: "–" },
   { when: "最後登入到現在不滿 24 小時", now: "Today", after: "Today" },
   { when: "滿 24 小時，不滿 48 小時", now: "1 day ago", after: "1 day ago" },
-  { when: "滿 48 小時以上，沒有上限", now: "{天數} days ago，例 393 days ago", after: "{天數} days ago，例 393 days ago" },
+  { when: "滿 48 小時以上，天數不進位，60 小時是 2", now: "{天數} days ago，例 393 days ago", after: "{天數} days ago，例 393 days ago" },
 ]
 
 /** 在線狀態那一欄，新字容易看成帳號狀態 */
@@ -310,7 +310,10 @@ export const PORTAL_WORDS_PLAYER: PortalWordPage = {
           cases: [
             { when: "沒有驗證，或驗證被拒絕", now: "Not vertified", after: "Not Verified" },
             { when: "驗證通過", now: "verified", after: "Verified" },
-            { when: "其他四種", now: "Review pending、Verification failed、Additional Info、Under Review", after: "Review pending、Verification failed、Additional Info、Under Review" },
+            { when: "等審核", now: "Review pending", after: "Review pending" },
+            { when: "驗證失敗，跟被拒絕是兩種", now: "Verification failed", after: "Verification failed" },
+            { when: "要補資料", now: "Additional Info", after: "Additional Info" },
+            { when: "等複審", now: "Under Review", after: "Under Review" },
           ],
         },
         { now: "Action", after: "Manage" },

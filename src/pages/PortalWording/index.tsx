@@ -10,6 +10,7 @@ import { PORTAL_WORDING_SECTIONS } from "./content"
 import { PORTAL_REFS_NO } from "./contentDecided"
 import { PORTAL_DETAILS } from "./detail"
 import { PORTAL_FIND } from "./findWords"
+import { PORTAL_HANDOFF } from "./handoff"
 import { PORTAL_SPLIT_NO } from "./splitWords"
 import SpecDeck from "@/components/SpecDeck"
 import type { SpecDeckThumb } from "@/components/SpecDeck/types"
@@ -49,6 +50,7 @@ const PortalWording = () => {
       scenes={PORTAL_WORDING_SCENES}
       thumb={thumb}
       words={PORTAL_FIND}
+      handoff={PORTAL_HANDOFF}
       isStopNo={isStopNo}
       renderScreen={renderScreen}
       renderBoard={renderBoard}

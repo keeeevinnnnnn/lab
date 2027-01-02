@@ -75,10 +75,10 @@ export const PORTAL_NONE = "（現在沒有）"
 export const PORTAL_GONE = "（拿掉）"
 
 /** 手機版的另一筆字沒寫在哪裡時，就是在這裡 */
-const PORTAL_PHONE_PLACE = "手機版明細"
+export const PORTAL_PHONE_PLACE = "手機版明細"
 
 /** 規格表說明欄開頭，標明這個字在畫面上是什麼 */
-const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
+export const PORTAL_LOOK_LABELS: Record<PortalWordLook, string> = {
   field: "欄名",
   value: "欄位的值",
   hint: "提示文字",
@@ -238,7 +238,7 @@ const getPortalArea = (no: string, cell: number | PortalPair) => {
 }
 
 /** 這個字在畫面的每一處：圖上它是什麼 → 有名字的那幾張圖 → 圖上看不到的地方 */
-const getPortalPlace = (
+export const getPortalPlace = (
   no: string,
   cell: number | PortalPair,
   look: PortalWordLook = "field",
@@ -321,7 +321,7 @@ const toPortalRows = (word: PortalWord, place: string) => {
 }
 
 /** 圖上畫到、但列在別節的字，一個只留一次 */
-const getPortalOthers = ({ no, words }: PortalWordBlock) =>
+export const getPortalOthers = ({ no, words }: PortalWordBlock) =>
   collectPortalCells(PORTAL_SHOTS[no])
     .flatMap((cell) =>
       typeof cell === "object" && isPortalPair(cell) ? cell : [],
@@ -406,7 +406,7 @@ const toPortalBlocks = (
   ]
 }
 
-/** 第幾塊要改的字 → 規格的一個小節：畫面上是大圖，表格給複製全文、參照與指回來的句子用 */
+/** 第幾塊要改的字 → 規格的一個小節：畫面上是大圖，表格給參照與指回來的句子用 */
 const toPortalItem = (
   page: PortalWordPage,
   block: PortalWordBlock,

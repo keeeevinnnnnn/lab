@@ -22,10 +22,10 @@
       }
 
       // 要先等別人的：貼齊上緣的一條
-      &--stop,
-      &--ask {
+      &--stop {
         padding: 13px 18px 14px;
         margin: -4px -18px 0;
+        background: var(--ui-board-stop-wash);
         border-bottom: 1px solid var(--ui-board-stop-edge);
         border-radius: 14px 14px 0 0;
 
@@ -41,18 +41,6 @@
         + .detail-row--where {
           margin-top: 0;
         }
-      }
-
-      &--stop {
-        background: var(--ui-board-stop-wash);
-      }
-
-      &--ask {
-        background: linear-gradient(
-          100deg,
-          color-mix(in srgb, var(--ui-board-stop) 7%, transparent),
-          transparent 46%
-        );
       }
 
       // 去哪裡改：貼齊下緣的一條，點開的表接在同一條裡
@@ -200,7 +188,7 @@
       }
     }
 
-    // 要先等誰、還要問誰
+    // 要先等誰
     .detail-state {
       flex: none;
       place-self: start;
@@ -209,17 +197,11 @@
       font-size: 12px;
       font-style: normal;
       font-weight: 600;
-      line-height: 20px;
+      line-height: 22px;
       color: var(--ui-board-stop);
       white-space: nowrap;
       background: var(--ui-board-stop-bg);
-      border: 1px solid transparent;
       border-radius: 6px;
-
-      &--ask {
-        background: transparent;
-        border-color: color-mix(in srgb, var(--ui-board-stop) 42%, transparent);
-      }
     }
 
     // 改字清單的哪幾節

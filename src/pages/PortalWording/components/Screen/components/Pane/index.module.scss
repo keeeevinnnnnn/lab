@@ -9,17 +9,8 @@
   &--after {
     --mark-line: var(--diff-line);
     --mark-solid: var(--diff-solid);
-    --mark-dash: var(--diff-line);
-    --mark-empty-bg: var(--diff-wash);
-    --mark-empty-ink: var(--diff-ink);
     --pane-frame:
       0 0 0 2px var(--ui-mark-line), 0 18px 34px -18px rgb(47 107 255 / 55%);
-  }
-
-  // 還沒定的做法，外框換成琥珀虛線
-  &--open {
-    --pane-frame: none;
-    --pane-outline: 2px dashed #e0a93a;
   }
 
   // 標頭在左、畫面在右
@@ -67,8 +58,6 @@
       font-variant-numeric: tabular-nums;
       line-height: 18px;
       color: #606266;
-      outline: var(--pane-outline, none);
-      outline-offset: 2px;
       background: var(--ui-demo-bg);
       border-radius: 10px;
       box-shadow: var(--pane-frame, var(--ui-demo-shadow));

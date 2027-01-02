@@ -110,23 +110,11 @@ const LangScreen = memo(() => {
         </LoginCorner>
       </Pane>
 
-      {/* 做法一：下拉留著，沒有國旗 */}
-      <Pane isAfter label="做法一" word="留著下拉" isOpen isRow>
+      {/* 改版後：下拉留著，沒有國旗 */}
+      <Pane isAfter word="有下拉、沒有國旗" isRow>
         <LoginCorner>
           <Mark isFocused>
             <div className="langScreen-drop">
-              English
-              <Icon name="down" />
-            </div>
-          </Mark>
-        </LoginCorner>
-      </Pane>
-
-      {/* 做法二：下拉的位置空出來 */}
-      <Pane isAfter label="做法二" word="下拉拿掉" isOpen isRow>
-        <LoginCorner>
-          <Mark isFocused emptyText="拿掉">
-            <div className="langScreen-drop langScreen-drop--gone">
               English
               <Icon name="down" />
             </div>

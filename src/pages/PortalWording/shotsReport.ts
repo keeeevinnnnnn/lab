@@ -181,7 +181,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
           { name: 8, group: SETTLED_AREA, values: ["3,200.00", "3,200.00"] },
           { name: 9, group: SETTLED_AREA, values: ["40", "40"] },
           { name: "Bet Amount", group: SETTLED_AREA, values: ["3,400.00", "3,400.00"] },
-          { name: "Profit/Loss", group: SETTLED_AREA, values: ["-320.00", "-320.00"] },
+          { name: 12, group: SETTLED_AREA, values: ["-320.00", "-320.00"] },
           { name: "Rebate", group: SETTLED_AREA, values: ["16.00", "16.00"] },
         ],
       },
@@ -263,7 +263,7 @@ export const PORTAL_SHOTS_REPORT: Record<string, PortalShotPlan> = {
     strips: [
       { place: "右下角懸浮鈕開的總計", cells: [TOTAL_WIN] },
       { place: "手機版卡片、明細與總計", cells: [{ now: "Valid bet amount", after: "Valid Bet Amount" }] },
-      { place: "手機版明細的主隊、客隊", cells: [{ now: "[主]", after: "H" }, { now: "[客]", after: "A" }] },
+      { place: "手機版明細的主隊、客隊", cells: [{ now: "[主]", after: "[H]" }, { now: "[客]", after: "[A]" }] },
       { place: "串關注單按 Parlay Com Detail 開的彈窗", cells: [11] },
     ],
     shots: [

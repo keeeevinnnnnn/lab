@@ -1,5 +1,5 @@
 import { PORTAL_PAIRED_KINDS } from "../../constants"
-import type { PortalBoard, PortalBoardAsk, PortalDetail } from "../../types"
+import type { PortalBoard, PortalDetail } from "../../types"
 import { setPortalLang, usePortalLang } from "../../view"
 import { BOARD_LANG_SWAP, BOARD_LANG_SWAP_TIMING } from "./animations"
 import type { BoardHead } from "./boardContext"
@@ -16,12 +16,10 @@ type BoardProps = {
   board: PortalBoard
   /** 圖上看不到的細節 */
   detail: PortalDetail
-  /** 這一節等回覆的題目 */
-  asks: PortalBoardAsk[]
 }
 
 /** 一節的示意圖：要改的字與圖上看不到的細節在上面，改完的樣子在下面，只有圖 */
-const Board = memo(({ board, detail, asks }: BoardProps) => {
+const Board = memo(({ board, detail }: BoardProps) => {
   /** 改完的樣子看哪一種語言 */
   const lang = usePortalLang()
   /** 換語言之前，改完的樣子上每個字寫什麼 */
@@ -61,11 +59,11 @@ const Board = memo(({ board, detail, asks }: BoardProps) => {
       onLang: handleLang,
       note,
       hasLate: detail.stops.some(({ words }) => words.length > 0),
-      counts: { stops: detail.stops.length, asks: asks.length },
+      stopCount: detail.stops.length,
     }),
-    [lang, handleLang, note, detail, asks],
+    [lang, handleLang, note, detail],
   )
-  const zone = { board, asks, head }
+  const zone = { board, head }
 
   /** 滑過要改的字 → 改完的樣子上同一個字亮起來，滑開就滅 */
   const handleHover = useMemoizedFn((event: PointerEvent<HTMLDivElement>) => {
@@ -101,7 +99,7 @@ const Board = memo(({ board, detail, asks }: BoardProps) => {
   })
 
   /** 圖上看不到的細節，接在要改的字下面 */
-  const details = <Detail detail={detail} asks={asks} />
+  const details = <Detail detail={detail} />
 
   return (
     <div

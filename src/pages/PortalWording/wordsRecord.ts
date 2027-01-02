@@ -68,14 +68,21 @@ const VERIFY_WORDS: PortalWord[] = [
   {
     now: "Verification Identity Status", after: "KYC Status",
     cases: [
-      { when: "沒有驗證，或驗證被拒絕", now: "Not vertified", after: "Not Verified" },
+      { when: "沒有驗證", now: "Not vertified", after: "Not Verified" },
       { when: "驗證通過", now: "Approved", after: "Approved" },
-      { when: "其他五種", now: "Review pending、Verification failed、Additional Info、Under Review、Pending Review", after: "Review pending、Verification failed、Additional Info、Under Review、Pending Review" },
+      { when: "其他五種，驗證被拒絕顯示 Pending Review", now: "Review pending、Verification failed、Additional Info、Under Review、Pending Review", after: "Review pending、Verification failed、Additional Info、Under Review、Pending Review" },
     ],
   },
   { now: "Mobile Verification Code", after: "Mobile OTP" },
   { now: "Verification code check", after: "Verify Code" },
 ]
+/** 驗證狀態的每一種，後端回的是哪個數字 */
+const VERIFY_NUMBERS =
+  "**KYC Status**：後端回的數字 0 沒有驗證、1 通過、2 等審核、3 失敗、5 補資料、6 等複審、7 被拒絕"
+/** 充值與提現兩個表單多出來的標題，放哪裡、長什麼樣 */
+const TITLE_MORE =
+  "表單現在沒有標題，要多一行：放在表格上面靠左，樣式照實名驗證頁既有的小標題"
+
 /** 選驗證方式的那一列，實名驗證頁沒有 */
 const METHOD_WORDS: PortalWord[] = [
   { now: "Select verification method", after: "Verification Method" },
@@ -120,13 +127,14 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       name: "充值頁的 Deposit 頁籤",
       crumbNow: "Recharge",
       crumb: "Home > Deposit Record > Deposit",
+      wordContents: [VERIFY_NUMBERS],
       words: [
-        { now: "", after: "Player Information", look: "title", more: "表單現在沒有標題，要多一行" },
+        { now: "", after: "Player Information", look: "title", more: TITLE_MORE },
         ...VERIFY_WORDS,
         ...METHOD_WORDS,
         { now: "Recharge Amount", after: "Deposit Amount" },
         { now: "Alert", after: "Confirmation", look: "title" },
-        { now: "Confirm if you are deposite toplayer001", after: "You are about to deposit ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入", moreLine: "確認那句的 ₱ 跟著系統的幣別" },
+        { now: "Confirm if you are deposite toplayer001", after: "You are about to deposit ₱1,000.00 to player player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入", moreLine: "確認那句的 ₱ 跟著系統的幣別" },
       ],
     },
     {
@@ -134,9 +142,11 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "提現記錄",
       crumbNow: "Withdrawal Record",
       crumb: "Home > Withdrawal Record",
+      contents: [
+        "**Amount Withdrawn** 是實際出款，**Requested Amount** 是會員申請",
+      ],
       wordContents: [
         "**Player ID**：會員帳號，格子裡前面有「Member full name：」",
-        "**Amount Withdrawn** 是實際出款，**Requested Amount** 是會員申請。跟運營的表格對調過，不是寫反",
       ],
       words: [
         { now: "Withdrawal record", after: "Withdrawal Records", look: "tab" },
@@ -157,17 +167,18 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       name: "提現頁的 Withdraw 頁籤",
       crumbNow: "Withdraw",
       crumb: "Home > Withdrawal Record > Withdraw",
-      contents: ["**Turnover Requirement**：流水不夠時要扣掉的錢，不是要求的流水"],
+      sames: ["按 View details 開的彈窗，欄名 Need bet money 不變"],
+      wordContents: [VERIFY_NUMBERS],
       words: [
-        { now: "", after: "Withdrawal Details", look: "title", more: "表單現在沒有標題，要多一行" },
+        { now: "", after: "Withdrawal Details", look: "title", more: TITLE_MORE },
         ...VERIFY_WORDS,
         ...METHOD_WORDS,
         { now: "Withdraw amount", after: "Withdrawal Amount" },
         { now: "User balance", after: "Available Balance" },
-        { now: "Turnover check", after: "Turnover Requirement" },
+        { now: "Turnover check", after: "Turnover Deduction" },
         { now: "Actual Withdrawal Amount", after: "Amount Withdrawn" },
         { now: "Alert", after: "Confirmation", look: "title" },
-        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to affiliate player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額。下面三行的金額不變，名稱照圖改", moreLine: "確認那句的 ₱ 跟著系統的幣別，金額放會員申請的，不是實際出款" },
+        { now: "Confirm if you are withdrawal to【player001】？", after: "You are about to withdraw ₱1,000.00 to player player001. Please confirm to proceed.", look: "line", more: "改成整句帶金額與帳號，₱ 照系統的幣別代入。句子裡放會員申請的金額。下面三行依序是 Requested Amount、Turnover Deduction、Amount Withdrawn，金額不變", moreLine: "確認那句的 ₱ 跟著系統的幣別，金額放會員申請的，不是實際出款" },
       ],
     },
     {
@@ -175,10 +186,12 @@ export const PORTAL_WORDS_CASHIER: PortalWordPage = {
       title: "實名驗證（KYC）",
       crumbNow: "Verification Identity",
       crumb: "Home > KYC",
+      lead: "手機版只有頁名，沒有表單。",
+      wordContents: [VERIFY_NUMBERS],
       words: [
         ...VERIFY_WORDS,
         { now: "Real-name authentication", after: "Start KYC Verification", look: "button" },
-        { now: "Action", after: "", more: "只拿掉左邊的 Action，右邊的按鈕留著。這一筆字別頁還在用，不要刪" },
+        { now: "Action", after: "", more: "只拿掉左邊的 Action，右邊的按鈕留著", code: "這一筆字別頁還在用，不要刪" },
       ],
     },
   ],

@@ -2,6 +2,7 @@ import {
   getPortalCrumb,
   getPortalCrumbLocals,
   getPortalLocals,
+  getPortalMore,
   PORTAL_NONE,
   PORTAL_PAIRED_KINDS,
   PORTAL_SHOTS,
@@ -37,10 +38,10 @@ const toBoardCase = (item: PortalWordCase) => {
 /** 一個字 → 大圖上點得開的字，格子裡會變的字一起列出去哪裡改 */
 const toBoardWord = (
   id: string,
-  { more, wait, hold, phone = [], ...word }: PortalWord,
+  word: PortalWord,
   row?: string,
 ): PortalBoardWord => {
-  const { now, after } = word
+  const { now, after, wait, hold, phone = [] } = word
   const sources = findPortalSources(word)
 
   return {
@@ -54,7 +55,7 @@ const toBoardWord = (
     phoneSources: phone.flatMap((pair) =>
       findPortalSources({ ...pair, after }),
     ),
-    more,
+    more: getPortalMore(word),
     wait,
     isHold: !!hold,
   }

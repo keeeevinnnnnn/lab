@@ -8,7 +8,7 @@ import {
   getSpecRowKey,
 } from "@/components/SpecPage/constants"
 
-/** 這兩節的字在新分頁新增一筆，原本那一筆留著 */
+/** 這兩節的字在檔裡新增一筆，原本那一筆留著 */
 const NEW_ROW_ITEMS = ["16.2", "16.3"]
 
 /** 四種改法，照動手的先後 */
@@ -19,15 +19,19 @@ const CODE_WAY: PortalWordWay = {
 }
 const LOCAL_WAY: PortalWordWay = {
   order: 1,
-  name: "試算表新分頁",
-  short: "試算表新分頁",
+  name: "直接改檔",
+  short: "直接改檔",
 }
 const NEW_ROW_WAY: PortalWordWay = {
   order: 2,
-  name: "新分頁新增，原本那筆不動",
-  short: "新分頁新增，不動",
+  name: "檔裡新增，原本那筆不動",
+  short: "檔裡新增，不動",
 }
-const SHEET_WAY: PortalWordWay = { order: 3, name: "試算表", short: "試算表" }
+const SHEET_WAY: PortalWordWay = {
+  order: 3,
+  name: "檔與試算表都改",
+  short: "檔與試算表",
+}
 
 /** 改字清單的某一節是哪一種改法 */
 const getWay = (no: string) => {

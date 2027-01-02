@@ -8,31 +8,6 @@ import styles from "./index.module.scss"
 import ShotTag from "@/components/SpecPage/components/ShotTag"
 import { memo } from "react"
 
-/** 動手前要知道的有幾件：實心點是要先等別人的，空心點是還要問的；都沒有就不顯示 */
-const Legend = memo(() => {
-  const { counts } = useBoard()
-  const { stops, asks } = counts
-
-  return (
-    <>
-      {stops > 0 && (
-        <span className="head-wait">
-          <i />
-          要先等 {stops}
-        </span>
-      )}
-      {asks > 0 && (
-        <span className="head-wait">
-          <i className="is-ask" />
-          先照改，還要問 {asks}
-        </span>
-      )}
-    </>
-  )
-})
-
-Legend.displayName = "Legend"
-
 /** 改完的樣子切四種語言看 */
 const Langs = memo(() => {
   const { lang, onLang } = useBoard()
@@ -63,7 +38,7 @@ Langs.displayName = "Langs"
 /** 每一張圖的抬頭：這一張是什麼 → 接在標籤後面的幾句 → 切語言看 */
 const Head = memo(() => {
   /** 畫的是哪一張 & 接在標籤後面的 */
-  const { isDone, note, hasLate } = useBoard()
+  const { isDone, note, hasLate, stopCount } = useBoard()
 
   // 改完的樣子
   if (isDone)
@@ -92,7 +67,13 @@ const Head = memo(() => {
         <span className="head-more">表格可以往右捲</span>
         {/* 從哪裡進來、哪一個頁籤：有寫才顯示 */}
         {note && <span className="head-note">{note}</span>}
-        <Legend />
+        {/* 要先等別人的有幾件：有才顯示 */}
+        {stopCount > 0 && (
+          <span className="head-wait">
+            <i />
+            要先等 {stopCount}
+          </span>
+        )}
       </span>
     </div>
   )

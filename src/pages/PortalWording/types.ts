@@ -1,5 +1,5 @@
 import type { PortalPair, PortalShot } from "./shotTypes"
-import type { SpecBacklink, SpecRefTarget } from "@/components/SpecPage/types"
+import type { SpecRefTarget } from "@/components/SpecPage/types"
 
 /**
  * 這個字在畫面上是什麼：
@@ -40,6 +40,8 @@ export type PortalWord = PortalPair & {
   below?: string
   /** 不只換字的，還要動什麼，點開這個字才看得到 */
   more?: string
+  /** 接在 more 後面，程式要怎麼動，畫面上看不出來的 */
+  code?: string
   /** 同一件事寫在圖下面的短句，看圖就懂的不寫 */
   moreLine?: string
   /** 這個字要先等誰做完 */
@@ -163,27 +165,6 @@ export type PortalBoardWord = Pick<PortalWord, "more" | "wait"> & {
 /** 一格字拆出來的一個：要改的點得開，沒變的只有字 */
 export type PortalBoardLine = string | PortalBoardWord
 
-/** 等回覆的一題縮成一句話：問誰、現在先怎麼做 */
-export type PortalAskBrief = {
-  /** 第幾題 */
-  row: string
-  /** 問誰 */
-  who: string
-  text: string
-  /** 問到的新字 */
-  words?: string[]
-}
-
-/** 這一節等回覆的一題，rows 是它問到圖上的哪幾個字，空的就是問整節 */
-export type PortalBoardAsk = {
-  link: SpecBacklink
-  rows: string[]
-  brief: PortalAskBrief
-}
-
-/** 圖上與細節裡掛的記號：wait 是要先等別人，ask 是先照改、還要問人 */
-export type PortalWordState = "wait" | "ask"
-
 /** 點開的面板的一列 */
 export type PortalCardRow = {
   /** 這張面板裡唯一的代號 */
@@ -200,8 +181,6 @@ export type PortalCardRow = {
   rest?: string
   /** 這次先不要改 */
   isHold?: boolean
-  /** 等哪幾題回覆，先不要改的才有 */
-  asks?: SpecBacklink[]
   sources: PortalWordSource[]
   /** 之後才換的新字，整列淡一階 */
   isLater?: boolean

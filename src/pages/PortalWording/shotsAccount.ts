@@ -130,7 +130,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
         kind: "screen",
         hasBack: true,
         columns: [
-          { name: 1, values: [{ text: { of: 1, now: "Online" } }, { text: { of: 1, now: "Offline" } }, SAME, SAME, SAME] },
+          { name: 1, values: ["Online", "Offline", SAME, SAME, SAME] },
           { name: "Username", values: ["player001", "player002 (Ana R.)", "player003", "player004", "player005"] },
           { name: 2, values: ["2,450.00", "0.00", "120.00", "0.00", "0.00"] },
           { name: 3, values: [{ text: "Normal", look: "green" }, { text: { of: 3, now: "Frozen" }, look: "red" }, { text: { of: 3, now: "Disabled" }, look: "gray" }, { text: "DisabledAll", look: "gray" }, { text: "Unknown", look: "gray" }] },
@@ -188,7 +188,7 @@ export const PORTAL_SHOTS_ACCOUNT: Record<string, PortalShotPlan> = {
           { button: "Search" },
         ],
         columns: [
-          { name: 2, values: [{ text: { of: 2, now: "Online" } }, { text: { of: 2, now: "Offline" } }, SAME, SAME, SAME, SAME] },
+          { name: 2, values: ["Online", "Offline", SAME, SAME, SAME, SAME] },
           { name: "Username", values: ["player001", "player002", "player003", "player004", "player005", "player006"] },
           { name: "Agent", values: ["agent001", SAME, SAME, SAME, SAME, SAME] },
           { name: 3, values: ["2,450", "0", "120", "0", "0", "0"] },

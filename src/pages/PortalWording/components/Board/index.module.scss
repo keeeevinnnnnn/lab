@@ -251,7 +251,7 @@
       }
     }
 
-    // 動手前要先看的字，點在右上角
+    // 要先等別人的字，點在右上角
     .board-dot {
       position: relative;
       display: inline-block;
@@ -264,19 +264,12 @@
         top: -7px;
         left: -3px;
         z-index: 2;
-        box-sizing: border-box;
         width: 9px;
         height: 9px;
         content: "";
         background: #f0a020;
-        border: 2px solid #f0a020;
         border-radius: 50%;
         box-shadow: 0 0 0 2px #fff;
-      }
-
-      // 先照改、還要問的
-      &--ask::after {
-        background: #fff;
       }
     }
 

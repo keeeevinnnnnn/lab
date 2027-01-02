@@ -189,7 +189,7 @@ export const PORTAL_SHOTS_RECORD: Record<string, PortalShotPlan> = {
     ],
   },
   "11.4": {
-    strips: [ID_STRIP, { place: "Turnover Requirement 按 View details 開的彈窗", cells: [12] }],
+    strips: [ID_STRIP, { place: "Turnover Deduction 按 View details 開的彈窗", cells: [12] }],
     shots: [
       {
         kind: "form",

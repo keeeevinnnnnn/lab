@@ -1,5 +1,4 @@
 import {
-  getPortalAskName,
   PORTAL_CONTENTS_LABEL,
   PORTAL_MORES_LABEL,
   PORTAL_SAMES_LABEL,
@@ -9,14 +8,13 @@ import {
   getPortalPlaceGlyph,
   type PortalDetailGlyph,
 } from "../../../../detailGlyphs"
-import type { PortalBoardAsk, PortalDetail } from "../../../../types"
+import type { PortalDetail } from "../../../../types"
 import Row from "./components/Row"
 import State from "./components/State"
 import Word from "./components/Word"
 import styles from "./index.module.scss"
 import PeekLink from "@/components/SpecPage/components/PeekLink"
 import Rich from "@/components/SpecPage/components/Rich"
-import { toSpecTarget } from "@/components/SpecPage/constants"
 import { memo } from "react"
 
 type NotesProps = {
@@ -45,23 +43,17 @@ Notes.displayName = "Notes"
 
 type DetailProps = {
   detail: PortalDetail
-  /** 這一節等回覆的題目 */
-  asks: PortalBoardAsk[]
 }
 
 /** 接在要改的字下面，只放圖上看不到的：動手前先看 → 要改什麼 → 補充 → 去哪裡改 */
-const Detail = memo(({ detail, asks }: DetailProps) => {
+const Detail = memo(({ detail }: DetailProps) => {
   const { stops, mores, places, unseen, sames, contents, files } = detail
 
   return (
     <div className={styles.detail}>
-      {/* 動手前先看：要先等誰 & 還要問誰，有才顯示 */}
-      {stops.length + asks.length > 0 && (
-        <Row
-          glyph="stop"
-          label="動手前先看"
-          tone={stops.length ? "stop" : "ask"}
-        >
+      {/* 動手前先看：要先等誰，有才顯示 */}
+      {stops.length > 0 && (
+        <Row glyph="stop" label="動手前先看" tone="stop">
           <div className="detail-stops">
             {stops.map(({ label, text, words }) => (
               <div key={text}>
@@ -70,18 +62,6 @@ const Detail = memo(({ detail, asks }: DetailProps) => {
                   <State label={label} />
                 </div>
                 <Rich text={text} />
-              </div>
-            ))}
-            {asks.map(({ link, brief }) => (
-              <div key={`${link.no} ${link.row}`}>
-                <div className="detail-who">
-                  <strong>{brief.words?.join("、")}</strong>
-                  <State label={brief.who} isAsk />
-                </div>
-                {brief.text}{" "}
-                <PeekLink target={toSpecTarget(link.no, link.row)}>
-                  {getPortalAskName(link)}
-                </PeekLink>
               </div>
             ))}
           </div>
@@ -95,7 +75,7 @@ const Detail = memo(({ detail, asks }: DetailProps) => {
         <Row key={place} glyph={getPortalPlaceGlyph(place)} label={place}>
           <div className="detail-words">
             {words.map((item) => (
-              <Word key={`${item.now} ${item.after}`} item={item} asks={asks} />
+              <Word key={`${item.now} ${item.after}`} item={item} />
             ))}
           </div>
         </Row>

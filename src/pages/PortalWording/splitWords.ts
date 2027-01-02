@@ -40,7 +40,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "代理報表的第三方遊戲報表", after: "Transactions/Count" },
   ] },
   { now: "Credit Balance", places: [
-    { place: "會員的充值彈窗", after: "Current Balance" },
+    { place: "會員的充值彈窗", after: "Available Balance" },
   ] },
   { now: "Event amount、packet amount", places: [
     { place: "代理報表、會員報表的匯出檔", after: "Promotion Amount、Bonus Packet Amount" },
@@ -64,14 +64,12 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
   ] },
   { now: "Number of Bets", places: [
     { place: "會員報表的體育報表：投注區", after: "Bets Placed/Count" },
-    { place: "會員報表的體育報表：已結算區", after: "Settled Bets/Count" },
+    { place: "代理報表、會員報表的體育報表：已結算區", after: "Settled Bets/Count" },
     { place: "會員報表的第三方遊戲報表", after: "Bets Placed" },
     { place: "代理報表的體育報表：投注區，現在寫 Number of bets", after: "Bets Placed" },
-    { place: "代理報表的體育報表：已結算區", after: "Single Bets" },
   ] },
   { now: "Online", places: [
-    { place: "代理的會員頁、會員列表的欄名", after: "Active Status" },
-    { place: "那一欄格子裡的值", after: "Activated" },
+    { place: "代理的會員頁、會員列表的欄名，格子裡的值不變", after: "Active Status" },
   ] },
   { now: "Order Number", places: [
     { place: "投注記錄、投注站投注記錄、投注站兌換記錄的篩選，現金額度報表、提現記錄", after: "Order No." },
@@ -81,6 +79,10 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
   ] },
   { now: "Please select type", places: [
     { place: "三方投注記錄的類型篩選", after: "All Types" },
+  ] },
+  { now: "Profit/Loss", places: [
+    { place: "投注記錄、投注站投注記錄", after: "Win/Loss" },
+    { place: "會員報表的體育報表", after: "Member Win/Loss" },
   ] },
   { now: "Real-name authentication", places: [
     { place: "實名驗證頁的按鈕", after: "Start KYC Verification" },
@@ -126,8 +128,7 @@ export const PORTAL_SPLIT_WORDS: PortalSplitWord[] = [
     { place: "出款彈窗小標題下的第一行", after: "Requested Amount" },
   ] },
   { now: "Withdrawal record", places: [
-    { place: "選單與頁名", after: "Withdrawal Record" },
-    { place: "頁籤", after: "Withdrawal Records" },
+    { place: "提現頁的頁籤", after: "Withdrawal Records" },
   ] },
 ]
 

@@ -13,10 +13,9 @@ type RowProps = {
   /**
    * 要比其他列醒目的：
    * stop → 要先等別人的
-   * ask → 先照改、還要問的
    * where → 去哪裡改，收成最底下一條
    */
-  tone?: "stop" | "ask" | "where"
+  tone?: "stop" | "where"
   children: ReactNode
 }
 

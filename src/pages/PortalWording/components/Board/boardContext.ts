@@ -1,4 +1,4 @@
-import type { PortalBoard, PortalBoardAsk } from "../../types"
+import type { PortalBoard } from "../../types"
 import { createContext, useContext, type ReactNode } from "react"
 
 /** 每一張圖的抬頭要寫的，整節共用 */
@@ -11,8 +11,8 @@ export type BoardHead = {
   note?: string
   /** 有沒有要先維持舊的字 */
   hasLate: boolean
-  /** 動手前要知道的各有幾件：要先等誰的、還要問的 */
-  counts: { stops: number; asks: number }
+  /** 要先等別人的有幾件 */
+  stopCount: number
 }
 
 type BoardContextValue = BoardHead & {
@@ -20,8 +20,6 @@ type BoardContextValue = BoardHead & {
   crumb?: PortalBoard["crumb"]
   /** 圖上每一格要改的字，key 是那一格的代號 */
   lines: PortalBoard["lines"]
-  /** 這一節等回覆的題目 */
-  asks: PortalBoardAsk[]
   /** 畫的是改完的樣子，只寫新字 */
   isDone?: boolean
   /** 點開的是哪一個字，沒有就是收著 */
@@ -39,10 +37,9 @@ type BoardContextValue = BoardHead & {
 /** 目前畫的是哪一節的大圖、點開哪一個字 */
 export const BoardContext = createContext<BoardContextValue>({
   lines: new Map(),
-  asks: [],
   lang: 0,
   hasLate: false,
-  counts: { stops: 0, asks: 0 },
+  stopCount: 0,
   onLang: () => {},
   onToggle: () => {},
 })

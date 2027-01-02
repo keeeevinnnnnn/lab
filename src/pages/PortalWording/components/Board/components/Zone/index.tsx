@@ -1,4 +1,4 @@
-import type { PortalBoard, PortalBoardAsk } from "../../../../types"
+import type { PortalBoard } from "../../../../types"
 import WordCard from "../../../CardBoard/components/WordCard"
 import { BoardContext, useBoard, type BoardHead } from "../../boardContext"
 import usePeekHost from "@/components/SpecPage/usePeekHost"
@@ -7,8 +7,6 @@ import { memo, useMemo, type ReactNode } from "react"
 
 type ZoneProps = {
   board: PortalBoard
-  /** 這一節等回覆的題目 */
-  asks: PortalBoardAsk[]
   /** 抬頭要寫的 */
   head: BoardHead
   /** 畫的是改完的樣子 */
@@ -17,7 +15,7 @@ type ZoneProps = {
 }
 
 /** 一塊圖的字 & 點開哪一個：點開的那一塊由裡面的圖決定放在哪裡 */
-const Zone = memo(({ board, asks, head, isDone, children }: ZoneProps) => {
+const Zone = memo(({ board, head, isDone, children }: ZoneProps) => {
   /** 外面那一塊圖 */
   const outer = useBoard()
   /** 這一塊圖點開的字 */
@@ -31,7 +29,7 @@ const Zone = memo(({ board, asks, head, isDone, children }: ZoneProps) => {
     const word = board.words.find((it) => it.id === id)
     if (!word) return
     const title = (word.isHold ? word.now : word.after) || word.now
-    const content = <WordCard word={word} asks={asks} />
+    const content = <WordCard word={word} />
     peek.onToggle(id, { custom: { title, content } }, el)
   })
 
@@ -43,7 +41,6 @@ const Zone = memo(({ board, asks, head, isDone, children }: ZoneProps) => {
       ...head,
       crumb,
       lines,
-      asks,
       isDone,
       openId: openKey,
       upperId,
@@ -55,7 +52,6 @@ const Zone = memo(({ board, asks, head, isDone, children }: ZoneProps) => {
       head,
       crumb,
       lines,
-      asks,
       isDone,
       openKey,
       upperId,

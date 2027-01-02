@@ -1,5 +1,4 @@
-import type { PortalBoardAsk, PortalDetailWord } from "../../../../../../types"
-import { getPortalWordState } from "../../../../../../wordState"
+import type { PortalDetailWord } from "../../../../../../types"
 import WordCard from "../../../../../CardBoard/components/WordCard"
 import State from "../State"
 import Rich from "@/components/SpecPage/components/Rich"
@@ -9,12 +8,10 @@ import { memo, useId, type MouseEvent } from "react"
 
 type WordProps = {
   item: PortalDetailWord
-  /** 這一節等回覆的題目 */
-  asks: PortalBoardAsk[]
 }
 
 /** 細節裡點得開的一個字：舊字 → 新字 → 要先等誰 */
-const Word = memo(({ item, asks }: WordProps) => {
+const Word = memo(({ item }: WordProps) => {
   /** 要打開在哪裡 */
   const peek = usePeek()
   /** 這一個字自己的代號 */
@@ -22,12 +19,11 @@ const Word = memo(({ item, asks }: WordProps) => {
 
   const { now, after, word, row } = item
   const isOpen = peek?.openKey === id
-  const state = getPortalWordState(asks, { after, wait: word.wait })
 
   /** 點 → 在這一列下面打開這個字，再點一次收起 */
   const handleClick = useMemoizedFn((event: MouseEvent<HTMLElement>) => {
     const title = word.after || word.now
-    const content = <WordCard word={word} asks={asks} />
+    const content = <WordCard word={word} />
     peek?.onToggle(id, { custom: { title, content } }, event.currentTarget)
   })
 
@@ -46,8 +42,7 @@ const Word = memo(({ item, asks }: WordProps) => {
         </s>
       )}
       <mark>{after || "拿掉"}</mark>
-      {state === "wait" && word.wait && <State label={word.wait.label} />}
-      {state === "ask" && <State label="先照改" isAsk />}
+      {word.wait && <State label={word.wait.label} />}
     </button>
   )
 })

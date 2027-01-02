@@ -5,6 +5,7 @@ import {
   isPortalPair,
 } from "./shotCells"
 import type {
+  PortalCell,
   PortalMenuItem,
   PortalPair,
   PortalScreenFilter,
@@ -43,7 +44,6 @@ import type {
   SpecBlock,
   SpecItem,
   SpecSection,
-  SpecShotTone,
 } from "@/components/SpecPage/types"
 
 /** 每一頁要改的字，照章號排 */
@@ -225,17 +225,25 @@ const getPortalFilterPlace = (filters: PortalScreenFilter[]) => {
   return "篩選的名稱"
 }
 
-/** 這一欄在哪一個大欄底下，沒有大欄的表就沒有 */
-const getPortalArea = (no: string, cell: number | PortalPair) => {
-  const group = (PORTAL_SHOTS[no]?.shots ?? [])
-    .flatMap((shot) => (shot.kind === "screen" ? (shot.columns ?? []) : []))
-    .find(({ name }) => name === cell)?.group
-  if (typeof group !== "number") return group
+/** 圖上一格改版後的字，看不出是哪個字就沒有 */
+const getPortalCellName = (no: string, cell: PortalCell = 0) => {
+  if (typeof cell === "string") return cell
+  if (typeof cell === "object")
+    return isPortalPair(cell) ? cell.after : undefined
 
   return PORTAL_WORD_PAGES.flatMap(({ blocks }) => blocks).find(
     (block) => block.no === no,
-  )?.words[group - 1]?.after
+  )?.words[cell - 1]?.after
 }
+
+/** 這一欄在哪一個大欄底下，沒有大欄的表就沒有 */
+const getPortalArea = (no: string, cell: number | PortalPair) =>
+  getPortalCellName(
+    no,
+    (PORTAL_SHOTS[no]?.shots ?? [])
+      .flatMap((shot) => (shot.kind === "screen" ? (shot.columns ?? []) : []))
+      .find(({ name }) => name === cell)?.group,
+  )
 
 /** 這個字在畫面的每一處：圖上它是什麼 → 有名字的那幾張圖 → 圖上看不到的地方 */
 export const getPortalPlace = (
@@ -266,11 +274,17 @@ export const getPortalPlace = (
   )
 
   const area = getPortalArea(no, cell)
+  /** 提示文字是哪一格篩選的 */
+  const [field] = filters.flatMap((filter) =>
+    look === "hint" && "icon" in filter && filter.hint === cell
+      ? (getPortalCellName(no, filter.name) ?? [])
+      : [],
+  )
+  /** 圖上它是什麼，看得出屬於誰的一起寫 */
+  const main = `${field ? `${field} 的` : ""}${area ? `${area} 底下的` : ""}${label}`
 
   return [
-    ...(isColumn || (mains.length && look !== "field")
-      ? [area ? `${area} 底下的${label}` : label]
-      : []),
+    ...(isColumn || (mains.length && look !== "field") ? [main] : []),
     ...(filters.length && look === "field"
       ? [getPortalFilterPlace(filters)]
       : []),
@@ -279,9 +293,14 @@ export const getPortalPlace = (
   ].join("、")
 }
 
+/** 一個字不只換字的：看得到的 → 程式要怎麼動 */
+export const getPortalMore = ({ more, code }: PortalWord) =>
+  [more, code].filter(Boolean).join("。")
+
 /** 一個字 → 連譯文的一列：拆成幾個就幾列，手機版的另一筆與底下多的一行各自一列 */
 const toPortalRows = (word: PortalWord, place: string) => {
-  const { now, after, below, more, wait, phone = [], cases } = word
+  const { now, after, below, wait, phone = [], cases } = word
+  const more = getPortalMore(word)
 
   return [
     ...after.split("\n").map((name) => ({
@@ -469,21 +488,6 @@ export const getPortalThumbWidth = (board?: PortalBoard) => {
 
 /** 並排的兩張圖，右邊沒有標記那一張的名字 */
 export const PORTAL_DONE_LABEL = "改完的樣子"
-
-/** 語言切換的示意圖上方掛哪一種標籤 */
-export const getPortalPaneTone = (
-  isAfter: boolean,
-  isOpen?: boolean,
-): SpecShotTone => {
-  if (isOpen) return "open"
-  return isAfter ? "done" : "now"
-}
-
-/** 等回覆的題目，前面標的字 */
-export const PORTAL_ASK_LABEL = "待確認"
-
-/** 等回覆的一題怎麼稱呼 */
-export const getPortalAskName = ({ row }: { row?: string }) => `第 ${row} 題`
 
 /** 整句的新字，跟舊字上下排才放得下 */
 export const isPortalLongWord = (after: string) => after.length > 60

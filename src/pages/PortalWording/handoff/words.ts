@@ -8,9 +8,11 @@ import {
   PORTAL_GONE,
   PORTAL_LOOK_LABELS,
   PORTAL_PHONE_PLACE,
+  PORTAL_SHOTS,
 } from "../constants"
 import { PORTAL_WORDING_FILES } from "../contentFiles"
 import { findPortalLayerSource, findPortalSources } from "../fileWords"
+import { isPortalCase } from "../shotCells"
 import type { PortalPair } from "../shotTypes"
 import type {
   PortalWait,
@@ -33,6 +35,8 @@ type FileRow = {
   keep: string
   now: string
   after: string
+  /** 換的就是這一筆；新增的、用已有的都不是 */
+  isInPlace: boolean
 }
 
 /** 一張表的一列要改的字 */
@@ -42,6 +46,8 @@ export type PortalHandoffWord = {
   locals: string[]
   place: string
   sources: PortalWordSource[]
+  /** 手機版的同一欄，存的是另一筆字 */
+  isOther?: boolean
   /** 整條麵包屑，一層一層改 */
   isCrumb?: boolean
   /** 什麼情況才看到 */
@@ -77,10 +83,12 @@ const splitCell = (cell: string) => {
 /** 這一節的字不用動程式時，怎麼做 */
 const WAYS: Record<string, string> = {
   "15": "換這一筆的字",
-  "16.1": "改試算表這一筆，再同步",
-  "16.2": "新分頁新增一筆，代理後台全部換用新的，原本這一筆不動",
-  "16.3": "新分頁新增一筆，只有這裡換用新的，原本這一筆不動",
+  "16.1": "檔與試算表的這一筆都改",
+  "16.2": "在 old.json 新增一筆，代理後台全部換用新的，原本這一筆不動",
+  "16.3": "在 old.json 新增一筆，只有這裡換用新的，原本這一筆不動",
 }
+/** 整節都是新增一筆的 */
+const NEW_ROW_NOS = ["16.2", "16.3"]
 
 /** 用已有的那一筆時，指到改字清單的哪一列 */
 const findRef = (cell: string) => {
@@ -91,8 +99,19 @@ const findRef = (cell: string) => {
 
 /** 改字清單的每一列，key 是「小節編號 完整列名」；另外用「小節編號 舊字」也找得到 */
 const FILE_ROWS = new Map<string, FileRow>()
-/** 「小節編號 舊字」→ 名稱，給「用已有的」查 */
-const FILE_KEYS = new Map<string, string>()
+/** 「小節編號 舊字」→ 那一筆的名稱、現在與改版後的字，給「用已有的」查 */
+const FILE_KEYS = new Map<string, { id: string; now: string; after: string }>()
+
+/** 「用已有的」那一筆叫什麼；現在還不是要的字時，寫明這次會一起改 */
+const toReuseText = (ref: string, after: string) => {
+  const target = FILE_KEYS.get(ref)
+  if (!target) return ""
+  const { id, now } = target
+  const isLater = now !== after && target.after === after
+  return isLater
+    ? `名稱是 ${id}，現在是 ${now}，這次在 ${ref.split(" ")[0]} 改成 ${after}`
+    : `名稱是 ${id}`
+}
 
 PORTAL_WORDING_FILES.forEach(({ items }) =>
   items.forEach(({ no, blocks }) =>
@@ -100,7 +119,8 @@ PORTAL_WORDING_FILES.forEach(({ items }) =>
       if (block.type !== "table") return
       block.rows.forEach(({ cells, id }) => {
         const now = splitCell(cells[0] ?? "").main
-        if (id) FILE_KEYS.set(`${no} ${now}`, id)
+        if (id)
+          FILE_KEYS.set(`${no} ${now}`, { id, now, after: cells[1] ?? "" })
       })
     }),
   ),
@@ -120,11 +140,11 @@ PORTAL_WORDING_FILES.forEach(({ items }) =>
         const doing = getCell(cells, "怎麼做")
         const how = splitCell(doing)
         const where = splitCell(getCell(cells, "換哪裡"))
-        const reuse = doing.includes("用已有的") ? findRef(doing) : undefined
-        const reuseKey = reuse && FILE_KEYS.get(reuse)
+        const isReuse = doing.includes("用已有的")
+        const reuse = isReuse ? findRef(doing) : undefined
         const way = WAYS[no] ?? WAYS[no.split(".")[0] ?? ""]
         const text = [
-          [how.main || way, reuseKey && `名稱是 ${reuseKey}`]
+          [how.main || way, reuse && toReuseText(reuse, cells[1] ?? "")]
             .filter(Boolean)
             .join("，"),
           where.main && `換在：${where.main}`,
@@ -141,6 +161,8 @@ PORTAL_WORDING_FILES.forEach(({ items }) =>
           keep: getCell(cells, "不要動") || where.keep,
           now: first.main,
           after: cells[1] === PORTAL_GONE ? "" : (cells[1] ?? ""),
+          isInPlace:
+            !isReuse && !doing.includes("新增") && !NEW_ROW_NOS.includes(no),
         }
         FILE_ROWS.set(`${no} ${getSpecRowFullKey(cells)}`, row)
         if (id) FILE_ROWS.set(`${no} ${getSpecRowIdKey(cells, id)}`, row)
@@ -190,8 +212,9 @@ const toWords = (word: PortalWord, where: string): PortalHandoffWord[] => {
       now: pair.now,
       after,
       locals: getPortalLocals(after, NO_LOCAL),
-      place: `${at}的同一欄，存的是另一筆字`,
+      place: `${at}的同一欄`,
       sources: findPortalSources({ ...pair, after }),
+      isOther: true,
     })),
     ...(below
       ? [
@@ -246,17 +269,31 @@ export const getPortalWords = (block: PortalWordBlock, crumb?: PortalPair) => {
   ]
 }
 
+/** 第 of 個字的某一種情況，還會出現在哪裡：下拉的選項這類 */
+const getCasePlaces = (no: string, of: number, now: string) =>
+  (PORTAL_SHOTS[no]?.strips ?? []).flatMap(({ place, cells }) =>
+    cells.some(
+      (cell) =>
+        typeof cell === "object" &&
+        isPortalCase(cell) &&
+        cell.of === of &&
+        cell.now === now,
+    )
+      ? place
+      : [],
+  )
+
 /** 格子裡的字，每一種情況一列 */
 export const getPortalCases = ({
   no,
   words,
 }: PortalWordBlock): PortalHandoffWord[] =>
-  words.flatMap(({ after, cases = [] }) =>
+  words.flatMap(({ after, cases = [] }, i) =>
     cases.map((item) => ({
       now: item.now,
       after: item.after,
       locals: getPortalLocals(item.after, NO_LOCAL),
-      place: after,
+      place: [after, ...getCasePlaces(no, i + 1, item.now)].join("、"),
       when: item.when,
       sources: findPortalSources(item),
     })),
@@ -279,8 +316,10 @@ const KEY_PLACES = new Map(
       ...getPortalWords(block).filter(({ isCrumb }) => !isCrumb),
       ...getPortalCases(block).filter(({ now, after }) => now !== after),
     ].flatMap(({ sources }) =>
-      getPortalFileRows(sources).flatMap(({ key, after }) =>
-        key ? [[`${no} ${key} ${after}`, { no, key, after }] as const] : [],
+      getPortalFileRows(sources).flatMap(({ key, after, isInPlace }) =>
+        key
+          ? [[`${no} ${key} ${after}`, { no, key, after, isInPlace }] as const]
+          : [],
       ),
     ),
   ),
@@ -295,14 +334,18 @@ export const PORTAL_USED_ROWS = new Set(
   ),
 )
 
-/** 同一筆字還用在哪幾節：新字相同的一起變，不同的各改各的 */
+/** 直接換這一筆時，還用在哪幾節：新字相同的一起變，不同的各改各的 */
 export const getPortalShares = (no: string, rows: FileRow[]) => {
-  const keys = rows.map(({ key }) => key).filter(Boolean)
+  /** 換的就是這一筆的才會動到別節 */
+  const places = rows.filter(({ isInPlace }) => isInPlace)
+  const keys = places.map(({ key }) => key).filter(Boolean)
   const others = [...KEY_PLACES].filter(
     ([, it]) => it.no !== no && keys.includes(it.key),
   )
-  const afters = new Set(rows.map(({ after }) => after))
-  const same = others.flatMap(([, it]) => (afters.has(it.after) ? it.no : []))
+  const afters = new Set(places.map(({ after }) => after))
+  const same = others.flatMap(([, it]) =>
+    afters.has(it.after) && it.isInPlace ? it.no : [],
+  )
   const diff = others.flatMap(([, it]) =>
     afters.has(it.after) ? [] : `${it.no} 改成 ${it.after || "拿掉"}`,
   )

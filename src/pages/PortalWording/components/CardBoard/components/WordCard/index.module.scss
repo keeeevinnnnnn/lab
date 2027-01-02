@@ -55,7 +55,21 @@
       box-decoration-break: clone;
     }
 
-    // 還沒定的新字
+    // 先不要改的標籤，跟圖上同色
+    .wordCard-hold {
+      display: inline-block;
+      padding-inline: 7px;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 20px;
+      color: #6b3d00;
+      white-space: nowrap;
+      background: #ffdf9c;
+      border-radius: 5px;
+    }
+
+    // 之後才換的新字
     .is-later td,
     .is-rest {
       color: var(--ui-text-2);
@@ -72,19 +86,6 @@
       > b {
         flex-shrink: 0;
       }
-    }
-
-    // 等回覆的整題
-    .wordCard-ask {
-      padding-top: 12px;
-      margin-top: 12px;
-      border-top: 1px solid var(--ui-line);
-    }
-
-    .wordCard-askHead {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
     }
   }
 }

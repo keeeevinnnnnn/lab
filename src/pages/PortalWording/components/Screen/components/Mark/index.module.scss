@@ -11,25 +11,4 @@
       0 0 0 2.5px var(--mark-solid, #3d4657),
       0 0 0 5px rgb(255 255 255 / 85%);
   }
-
-  // 這個版本沒有，虛線框留位置
-  &--empty,
-  &--empty[data-focus] {
-    outline: 2px dashed var(--mark-dash, #5b6473);
-    background: var(--mark-empty-bg, #f1f3f6);
-    box-shadow: 0 0 0 4px var(--mark-empty-halo, rgb(255 255 255 / 80%));
-  }
-}
-
-// 虛線框裡的字
-.markEmptyText {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--mark-empty-ink, #4b5568);
-  white-space: nowrap;
 }

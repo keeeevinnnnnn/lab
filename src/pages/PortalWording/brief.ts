@@ -6,22 +6,34 @@ export const PORTAL_BRIEF: SpecDeckBrief = {
   ready: { text: "英文換字，現在就能做", go: "2.1" },
   holds: [
     {
-      text: "拿掉中文、加三種新語言",
-      who: "運營、產品、後端",
+      text: "加三種新語言、拿掉中文",
+      who: "運營、後端",
       go: "1.1",
       chapters: ["1"],
     },
     {
-      text: "搜尋提示、權限選單名稱",
+      text: "搜尋提示寫「電話也能查」",
       who: "後端",
       go: "4.1",
-      chapters: ["4", "5", "12"],
+      chapters: ["4", "5"],
     },
     {
       text: "拿掉改密碼的鈕",
       who: "忘記密碼上線",
       go: "4.1",
       chapters: ["4"],
+    },
+    {
+      text: "角色權限裡的選單名稱",
+      who: "後端",
+      go: "12.2",
+      chapters: ["12"],
+    },
+    {
+      text: "管理後台（BO）的字",
+      who: "運營",
+      go: "18.1",
+      chapters: [],
     },
   ],
   zones: [
@@ -44,7 +56,7 @@ export const PORTAL_BRIEF: SpecDeckBrief = {
       ],
     },
     { title: "從哪裡改", chapters: ["15", "16", "17"] },
-    { title: "要回覆的", chapters: ["18", "19"] },
+    { title: "這次不做的", chapters: ["18"] },
   ],
   changes: {
     "1": "拿掉中文，多三種語言",
@@ -61,11 +73,10 @@ export const PORTAL_BRIEF: SpecDeckBrief = {
     "12": "兩個頁籤改名",
     "13": "四個頁籤改名",
     "14": "篩選與欄名換字",
-    "15": "還沒開好就先改前端的檔",
-    "16": "共用的另開，其餘直接改",
+    "15": "直接改檔就好",
+    "16": "檔與試算表都要改",
     "17": "先改程式，才換得上去",
-    "18": "照誰回答分成五節",
-    "19": "沒有意見就照做",
+    "18": "缺的東西到了再做",
   },
   cover: "5",
 }

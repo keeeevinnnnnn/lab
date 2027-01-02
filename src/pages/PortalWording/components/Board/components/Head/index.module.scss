@@ -40,8 +40,7 @@
     }
 
     // 句子中間的細線
-    .head-note + .head-wait,
-    .head-wait + .head-wait {
+    .head-note + .head-wait {
       padding-left: 11px;
       margin-left: 11px;
       border-left: 1px solid var(--ui-board-tail-line);
@@ -52,18 +51,12 @@
       color: var(--ui-board-stop);
 
       i {
-        box-sizing: border-box;
         display: inline-block;
         width: 8px;
         height: 8px;
         margin-right: 6px;
         background: var(--ui-board-dot);
-        border: 2px solid var(--ui-board-dot);
         border-radius: 50%;
-
-        &.is-ask {
-          background: transparent;
-        }
       }
     }
 

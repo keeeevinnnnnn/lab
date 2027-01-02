@@ -7,8 +7,6 @@ import "@fontsource-variable/manrope"
 import { lazy, memo, Suspense, type ComponentType } from "react"
 import { HashRouter, Route, Routes } from "react-router-dom"
 
-/** 指紋／面容快捷登錄規格書 */
-const BiometricLogin = lazy(() => import("@/pages/BiometricLogin"))
 /** 規格書示意頁 */
 const DailySpec = lazy(() => import("@/pages/DailySpec"))
 /** 動效配方展示頁 */
@@ -27,8 +25,6 @@ const MysteryBox = lazy(() => import("@/pages/MysteryBox"))
 const PortalWording = lazy(() => import("@/pages/PortalWording"))
 /** 周卡改版待確認事項 */
 const WeeklyCardDeposit = lazy(() => import("@/pages/WeeklyCardDeposit"))
-/** 周卡活動 v3 規格書 */
-const WeeklyPass = lazy(() => import("@/pages/WeeklyPass"))
 
 /** 只放在本機、不進倉庫的頁面：資料夾在才找得到 */
 const localPages = import.meta.glob<{ default: ComponentType }>(
@@ -58,8 +54,6 @@ const App = memo(() => {
               path="/weekly-card-deposit"
               element={<WeeklyCardDeposit />}
             />
-            <Route path="/weekly-pass" element={<WeeklyPass />} />
-            <Route path="/biometric-login" element={<BiometricLogin />} />
             <Route path="/agent-portal-wording" element={<PortalWording />} />
             {IgamingReport && (
               <Route

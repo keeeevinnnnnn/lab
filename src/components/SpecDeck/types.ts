@@ -102,11 +102,3 @@ export type SpecDeckWords = {
   /** 那個字在打開後那一頁的哪裡，圖上沒有就是空的 */
   findSpots: (stage: HTMLElement, spot: SpecDeckSpot) => HTMLElement[]
 }
-
-/** 大圖有兩面可以換著看時用的 */
-export type SpecDeckFlip = {
-  /** 換到另一面 */
-  onToggle: () => void
-  /** 回到第一面 */
-  onReset: () => void
-}

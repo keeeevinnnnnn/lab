@@ -1,6 +1,5 @@
 // 一節的示意圖
 .board {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -13,6 +12,11 @@
       --ui-diff-cell: var(--ui-shot-new-cell);
       --ui-diff-hover: #ebabf2;
       --ui-diff-solid: #a313b3;
+    }
+
+    // 下面那張
+    .board-below {
+      margin-top: 40px;
     }
 
     // 左右並排的幾組 & 細節
@@ -336,14 +340,4 @@
       }
     }
   }
-}
-
-// 兩面疊在同一個位置，沒在看的那一面收起來；寬度留著，兩面才對得齊
-.mark > :global(.board-below),
-.done > :global([data-frame]) {
-  position: absolute;
-  inset: 0 0 auto;
-  visibility: hidden;
-  height: 0;
-  overflow: clip;
 }

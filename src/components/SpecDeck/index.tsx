@@ -15,7 +15,6 @@ import { passDeckClick } from "./deckMove"
 import styles from "./index.module.scss"
 import type {
   SpecDeckBrief,
-  SpecDeckFlip,
   SpecDeckShared,
   SpecDeckThumb,
   SpecDeckWords,
@@ -56,8 +55,6 @@ type SpecDeckProps<Scene extends string> = {
   isStopNo?: (no: string) => boolean
   /** 換字的規格才有：可以找的字 */
   words?: SpecDeckWords
-  /** 大圖有兩面可以換著看：空白鍵換面，找字時換回第一面 */
-  flip?: SpecDeckFlip
 }
 
 /**
@@ -77,7 +74,6 @@ const SpecDeck = <Scene extends string>({
   thumb,
   isStopNo,
   words,
-  flip,
 }: SpecDeckProps<Scene>) => {
   /** 整頁放大幾倍 */
   const [zoom, setZoom] = useState(getSpecDeckZoom)
@@ -114,12 +110,10 @@ const SpecDeck = <Scene extends string>({
     return scene && renderScreen?.(scene.value)
   })
 
-  /** 點參照 → 打開那一節，指到列的停在那一列；大圖先換回有標記的那一面 */
+  /** 點參照 → 打開那一節，指到列的停在那一列 */
   const handleJump = useMemoizedFn(
-    (no: string, jumpFrom?: SpecJumpFrom, row?: string) => {
-      if (row) flip?.onReset()
-      onOpen(no, { from: jumpFrom?.no, row })
-    },
+    (no: string, jumpFrom?: SpecJumpFrom, row?: string) =>
+      onOpen(no, { from: jumpFrom?.no, row }),
   )
   /** 每一頁共用的操作 */
   const shared = useMemo<SpecDeckShared>(
@@ -143,7 +137,6 @@ const SpecDeck = <Scene extends string>({
   /** 點找到的地方 → 打開那一節，是字的就框起來 */
   const handleFindPick = useMemoizedFn(({ no, spot: next }: FindOption) => {
     handleFindClose()
-    flip?.onReset()
     onShow(next)
     onOpen(no)
   })
@@ -156,7 +149,7 @@ const SpecDeck = <Scene extends string>({
     onHome()
   }
 
-  // 找字、收起、左右鍵換節、空白鍵換面
+  // 找字、收起、左右鍵換節
   useEventListener(
     "keydown",
     (event: KeyboardEvent) => {
@@ -172,10 +165,6 @@ const SpecDeck = <Scene extends string>({
       const step = { ArrowLeft: -1, ArrowRight: 1 }[key]
       const next = step && pages[pageIndex + step]
       if (next) onOpen(next.item.no, { isStill: true })
-      if (key === " " && flip && !(target instanceof HTMLButtonElement)) {
-        event.preventDefault()
-        flip.onToggle()
-      }
     },
     { target: document, capture: true },
   )

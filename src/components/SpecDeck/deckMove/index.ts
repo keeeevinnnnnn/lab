@@ -34,11 +34,15 @@ let running: {
   onStop: () => void
 } | null = null
 
-/** 照順序找第一個畫面上看得到的 */
+/** 照順序找第一種看得到的，同一種可能有好幾張 */
 const findShown = (root: ParentNode | null, queries: string[]) =>
   queries
-    .flatMap((query) => [...(root?.querySelectorAll<HTMLElement>(query) ?? [])])
-    .find((el) => el.checkVisibility({ visibilityProperty: true }))
+    .map((query) =>
+      [...(root?.querySelectorAll<HTMLElement>(query) ?? [])].filter((el) =>
+        el.checkVisibility({ visibilityProperty: true }),
+      ),
+    )
+    .find((els) => els.length > 0) ?? []
 
 const findPage = () => document.querySelector<HTMLElement>(PAGE)
 /** 整頁放大了幾倍 */
@@ -135,8 +139,8 @@ export const startDeckMove = ({
   const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   if (!document.startViewTransition || isCalm) return swap()
 
-  const findCoverHero = () => findShown(findCover(chapter), COVER_HEROES)
-  const findHero = () => findShown(findPage(), HEROES)
+  const findCoverHero = () => findShown(findCover(chapter), COVER_HEROES)[0]
+  const findHero = () => findShown(findPage(), HEROES)[0]
   /** 掛著過場名字的元素 */
   let named: HTMLElement[] = []
   const setName = (el: HTMLElement | null | undefined, name: string) => {
@@ -159,13 +163,14 @@ export const startDeckMove = ({
     delete root.dataset.deckFrom
     delete root.dataset.deckShort
   }
-  /** 離開的那一頁由主視覺接手，捲到看不見就不用 */
+  /** 離開的那一頁由露出來最多的那張主視覺接手，都捲到看不見就不用 */
   const setFrom = () => {
-    const hero = findHero()
-    const view = hero && readView(hero)
-    if (!view || view.height < VIEW_MIN) return
-    setName(hero, HERO_NAME)
-    setView("from", view)
+    const [most] = findShown(findPage(), HEROES)
+      .map((hero) => ({ hero, view: readView(hero) }))
+      .sort((a, b) => b.view.height - a.view.height)
+    if (!most || most.view.height < VIEW_MIN) return
+    setName(most.hero, HERO_NAME)
+    setView("from", most.view)
     root.dataset.deckFrom = "page"
   }
 

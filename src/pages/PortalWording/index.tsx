@@ -11,7 +11,6 @@ import { PORTAL_REFS_NO } from "./contentDecided"
 import { PORTAL_DETAILS } from "./detail"
 import { PORTAL_FIND } from "./findWords"
 import { PORTAL_SPLIT_NO } from "./splitWords"
-import { PORTAL_FLIP } from "./view"
 import SpecDeck from "@/components/SpecDeck"
 import type { SpecDeckThumb } from "@/components/SpecDeck/types"
 import { useMemoizedFn } from "ahooks"
@@ -50,7 +49,6 @@ const PortalWording = () => {
       scenes={PORTAL_WORDING_SCENES}
       thumb={thumb}
       words={PORTAL_FIND}
-      flip={PORTAL_FLIP}
       isStopNo={isStopNo}
       renderScreen={renderScreen}
       renderBoard={renderBoard}

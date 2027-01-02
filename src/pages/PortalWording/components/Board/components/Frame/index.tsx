@@ -24,10 +24,10 @@ const Frame = memo(({ board, shots, children }: FrameProps) => {
 
   return (
     <div className={clsx(styles.frame, isStacked && styles.stacked)} data-frame>
-      {/* 抬頭：可以換著看兩面的列表才顯示 */}
+      {/* 抬頭：列表上下兩張才顯示 */}
       {isStacked && (
         <div className="frame-head">
-          <Head hasSides />
+          <Head />
         </div>
       )}
 

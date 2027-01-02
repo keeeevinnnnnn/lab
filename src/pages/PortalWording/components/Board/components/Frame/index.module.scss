@@ -14,25 +14,13 @@
   }
 }
 
-// 可以換著看兩面的列表：圖浮在一圈淡框上
+// 上下兩張的其中一張：圖浮在一圈淡框上
 .stacked {
   display: block;
 
   :global {
     .frame-head {
-      margin-bottom: 12px;
-    }
-
-    // 有好幾句的尾巴自己一顆
-    .head-tail {
-      padding-left: 14px;
-      margin-left: 12px;
-      border-radius: var(--ui-radius-pill);
-    }
-
-    .head-langs {
-      background: var(--ui-board-bezel);
-      box-shadow: 0 0 0 1px var(--ui-line);
+      margin-bottom: 14px;
     }
 
     .board-frame {
